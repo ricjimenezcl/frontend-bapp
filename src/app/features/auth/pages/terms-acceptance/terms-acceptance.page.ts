@@ -9,6 +9,7 @@ import {
 } from '@ionic/angular/standalone';
 import { AuthService } from '../../services/auth.service';
 import { I18nService } from '../../../../shared/services/i18n.service';
+import { LoginModalService } from '../../../../shared/services/login-modal.service';
 
 @Component({
   selector: 'app-terms-acceptance',
@@ -25,6 +26,8 @@ export class TermsAcceptancePage {
   private authService = inject(AuthService);
   private router = inject(Router);
   private alertController = inject(AlertController);
+  private loginModalService = inject(LoginModalService);
+  private loginModal = inject(LoginModalService);
   readonly i18n = inject(I18nService);
 
   termsAccepted = false;
@@ -63,7 +66,12 @@ export class TermsAcceptancePage {
   }
 
   onDecline(): void {
+    const role = this.authService.getCurrentUser()?.role === 'PROVIDER' ? 'provider' : 'client';
     this.authService.logout();
-    this.router.navigate(['/auth/login']);
+    void this.loginModal.open(role);
+  }
+
+  openLoginModal() {
+    this.loginModalService.open();
   }
 }

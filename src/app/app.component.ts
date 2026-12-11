@@ -15,6 +15,8 @@ import { Subject, takeUntil } from 'rxjs';
 import { environment } from '../environments/environment';
 import { CommonModule } from '@angular/common';
 import { ThemeService } from './shared/services/theme.service';
+import { Capacitor } from '@capacitor/core';
+import { LoginModalService } from './shared/services/login-modal.service';
 
 @Component({
   selector: 'app-root',
@@ -44,7 +46,8 @@ export class AppComponent implements OnInit, OnDestroy {
     private themeService: ThemeService,
     public profileCompletion: ProfileCompletionService,
     private router: Router,
-    private alertCtrl: AlertController
+    private alertCtrl: AlertController,
+    private loginModalService: LoginModalService
   ) {
     // Fuerza inicialización temprana del tema para evitar pantallas con estilos inconsistentes.
     this.themeService.isDarkMode();
@@ -95,7 +98,7 @@ export class AppComponent implements OnInit, OnDestroy {
       buttons: [{
         text: 'Iniciar sesión',
         handler: () => {
-          this.router.navigate(['/auth/login'], { replaceUrl: true, queryParams: { sessionExpired: 'true' } });
+          void this.loginModalService.open('client');
         }
       }]
     });
@@ -165,11 +168,11 @@ export class AppComponent implements OnInit, OnDestroy {
           } else if (user?.role === 'CLIENT') {
             this.router.navigate(['/client/tabs/home']);
           } else {
-            this.router.navigate(['/auth/login']);
+            void this.loginModalService.open('client');
           }
         }
       } catch {
-        this.router.navigate(['/auth/login']);
+        void this.loginModalService.open('client');
       }
     });
   }
@@ -180,7 +183,15 @@ export class AppComponent implements OnInit, OnDestroy {
     const action = parsed.searchParams.get('action');
 
     if (status === 'success') {
-      this.authService.fetchUserProfileFromApi().subscribe({ error: () => {} });
+      this.authService.refreshAuthSession().subscribe({
+        next: () => {
+          this.authService.fetchUserProfileFromApi().subscribe({ error: () => {} });
+        },
+        error: () => {
+          // No limpiar la sesión ante un fallo temporal de refresh.
+          this.authService.fetchUserProfileFromApi().subscribe({ error: () => {} });
+        }
+      });
     }
 
     const target = this.resolveReturnTarget(returnTo);

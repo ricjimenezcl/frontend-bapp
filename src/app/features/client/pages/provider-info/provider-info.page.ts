@@ -582,8 +582,8 @@ export class ProviderInfoPage implements OnInit {
     if (!currentUser) {
       await this.presentGuestAccessModal({
         message: 'Para reservar este servicio debes continuar con el acceso desde el modal de autenticación.',
-        registerRoute: '/auth/login',
-        loginRoute: '/auth/login'
+        registerRoute: '/auth/register-client',
+        loginRoute: 'modal'
       });
       return;
     }
@@ -723,8 +723,8 @@ export class ProviderInfoPage implements OnInit {
     if (!this.authService.isAuthenticated()) {
       await this.presentGuestAccessModal({
         message: 'Para abrir el chat con un proveedor debes continuar desde el modal de autenticación.',
-        registerRoute: '/auth/login',
-        loginRoute: '/auth/login'
+        registerRoute: '/auth/register-client',
+        loginRoute: 'modal'
       });
       return;
     }
@@ -760,8 +760,8 @@ export class ProviderInfoPage implements OnInit {
       console.error('❌ Error starting chat:', error);
       await this.presentGuestAccessModal({
         message: 'No pudimos abrir el chat. Puedes continuar con el modal de autenticación para ingresar o registrarte.',
-        registerRoute: '/auth/login',
-        loginRoute: '/auth/login'
+        registerRoute: '/auth/register-client',
+        loginRoute: 'modal'
       });
     } finally {
       this.isStartingChat = false;

@@ -12,6 +12,7 @@ import { PaymentRedirectService } from '../../../../services/payment-redirect.se
 import { PlatformDetectionService } from '../../../../services/platform-detection.service';
 import { ProductService, Transaction } from '../../../../services/product.service';
 import { parseUtcDate } from '../../../../shared/utils/date.util';
+import { LoginModalService } from '../../../../shared/services/login-modal.service';
 
 @Component({
   selector: 'app-client-profile',
@@ -67,7 +68,8 @@ export class ClientProfilePage implements OnInit, OnDestroy {
     private toastCtrl: ToastController,
     private paymentRedirect: PaymentRedirectService,
     private platformDetection: PlatformDetectionService,
-    private productService: ProductService
+    private productService: ProductService,
+    private loginModal: LoginModalService
   ) {}
 
   ngOnInit() {
@@ -204,7 +206,7 @@ export class ClientProfilePage implements OnInit, OnDestroy {
           text: 'Sí, salir',
           handler: () => {
             this.authService.logout();
-            this.navCtrl.navigateRoot(['/auth/login']);
+            void this.loginModal.open('client');
           }
         }
       ]
@@ -243,7 +245,7 @@ export class ClientProfilePage implements OnInit, OnDestroy {
     this.authService.deleteAccount().subscribe({
       next: async () => {
         this.authService.logout();
-        await this.navCtrl.navigateRoot(['/auth/login']);
+        await this.loginModal.open('client');
       },
       error: async () => {
         await this.presentToast('No se pudo eliminar la cuenta. Intenta nuevamente.', 'danger');

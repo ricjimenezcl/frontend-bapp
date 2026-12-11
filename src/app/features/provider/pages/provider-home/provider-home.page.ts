@@ -17,7 +17,7 @@ import { ProductService, Transaction } from '../../../../services/product.servic
 import { PaymentRedirectService } from '../../../../services/payment-redirect.service';
 import { PlatformDetectionService } from '../../../../services/platform-detection.service';
 import { parseUtcDate } from '../../../../shared/utils/date.util';
-import { AccessAuthModalComponent } from '../../../../shared/components/access-auth-modal/access-auth-modal.component';
+import { LoginModalService } from '../../../../shared/services/login-modal.service';
 
 @Component({
   selector: 'app-provider-home',
@@ -70,7 +70,8 @@ export class ProviderHomePage implements OnInit, OnDestroy {
     private readonly authService: AuthService,
     private readonly productService: ProductService,
     private readonly paymentRedirect: PaymentRedirectService,
-    private readonly platformDetection: PlatformDetectionService
+    private readonly platformDetection: PlatformDetectionService,
+    private readonly loginModal: LoginModalService
   ) { }
 
   ngOnInit() {
@@ -170,10 +171,10 @@ export class ProviderHomePage implements OnInit, OnDestroy {
           text: isGuestProvider ? 'Crear cuenta' : 'Iniciar sesión',
           handler: async () => {
             if (isGuestProvider) {
-              await this.openAccessAuthModal('register');
+              await this.router.navigate(['/auth/register-provider']);
               return;
             }
-            this.router.navigate(['/auth/login']);
+            void this.loginModal.open('provider');
           }
         },
         {
@@ -184,7 +185,7 @@ export class ProviderHomePage implements OnInit, OnDestroy {
               this.router.navigate(['/provider/tabs/home']);
               return;
             }
-            this.router.navigate(['/auth/login']);
+            void this.loginModal.open('provider');
           }
         }
       ]
@@ -286,27 +287,15 @@ export class ProviderHomePage implements OnInit, OnDestroy {
   }
 
   async openProviderRegisterModal() {
-    await this.openAccessAuthModal('register', 'provider');
+    await this.router.navigate(['/auth/register-provider']);
   }
 
   async openAccessAuthModal(mode: 'login' | 'register' = 'register', role: 'client' | 'provider' = 'provider') {
-    const modal = await this.modalCtrl.create({
-      component: AccessAuthModalComponent,
-      backdropDismiss: true,
-      cssClass: 'access-auth-modal'
-    });
-
-    const instance = (modal as any).componentInstance as AccessAuthModalComponent | undefined;
-    if (instance) {
-      instance.configure({
-        mode,
-        role,
-        appleSignInAvailable: false
-      });
-      instance.open(mode, role);
+    if (mode === 'login') {
+      await this.loginModal.open(role);
+      return;
     }
-
-    await modal.present();
+    await this.router.navigate([role === 'provider' ? '/auth/register-provider' : '/auth/register-client']);
   }
 
   /**
@@ -473,4 +462,4 @@ export class ProviderHomePage implements OnInit, OnDestroy {
     await sheet.present();
   }
 }
-   
+

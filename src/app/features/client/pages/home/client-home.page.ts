@@ -1,6 +1,6 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { IonicModule, ModalController } from '@ionic/angular';
+import { IonicModule } from '@ionic/angular';
 import { Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { Subject } from 'rxjs';
@@ -13,9 +13,8 @@ import { ProductService, Transaction } from '../../../../services/product.servic
 import { PaymentRedirectService } from '../../../../services/payment-redirect.service';
 import { PlatformDetectionService } from '../../../../services/platform-detection.service';
 import { parseUtcDate } from '../../../../shared/utils/date.util';
-import { AccessAuthModalComponent } from '../../../../shared/components/access-auth-modal/access-auth-modal.component';
-import { ProviderActionSheetComponent } from '../../../../shared/components/provider-action-sheet/provider-action-sheet.component';
 import { environment } from '../../../../../environments/environment';
+import { LoginModalService } from '../../../../shared/services/login-modal.service';
 
 interface QuickAccessItem {
   label: string;
@@ -79,7 +78,7 @@ export class ClientHomePage implements OnInit, OnDestroy {
     private paymentRedirect: PaymentRedirectService,
     private platformDetection: PlatformDetectionService,
     private http: HttpClient,
-    private modalCtrl: ModalController
+    private loginModal: LoginModalService
   ) {}
 
   ngOnInit() {
@@ -192,27 +191,15 @@ export class ClientHomePage implements OnInit, OnDestroy {
   }
 
   async openClientRegisterModal() {
-    await this.openAccessAuthModal('register', 'client');
+    await this.router.navigate(['/auth/register-client']);
   }
 
   async openAccessAuthModal(mode: 'login' | 'register' = 'register', role: 'client' | 'provider' = 'client') {
-    const modal = await this.modalCtrl.create({
-      component: AccessAuthModalComponent,
-      backdropDismiss: true,
-      cssClass: 'access-auth-modal'
-    });
-
-    const instance = (modal as any).componentInstance as AccessAuthModalComponent | undefined;
-    if (instance) {
-      instance.configure({
-        mode,
-        role,
-        appleSignInAvailable: false
-      });
-      instance.open(mode, role);
+    if (mode === 'login') {
+      await this.loginModal.open(role);
+      return;
     }
-
-    await modal.present();
+    await this.router.navigate([role === 'provider' ? '/auth/register-provider' : '/auth/register-client']);
   }
 
   handleQuickAccess(item: QuickAccessItem) {
@@ -225,7 +212,7 @@ export class ClientHomePage implements OnInit, OnDestroy {
   }
 
   goTo(route: string[]) {
-    if (this.isGuestMode && (route[0] === '/client/tabs/chats' || route[0] === '/client/tabs/bookings' || route[0] === '/client/tabs/profile' || route[0] === '/auth/login')) {
+    if (this.isGuestMode && (route[0] === '/client/tabs/chats' || route[0] === '/client/tabs/bookings' || route[0] === '/client/tabs/profile')) {
       this.openClientRegisterModal();
       return;
     }

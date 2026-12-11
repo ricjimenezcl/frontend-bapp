@@ -2,6 +2,7 @@ import { Injectable, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthService } from '../../features/auth/services/auth.service';
 import { User } from '../models/user.model';
+import { LoginModalService } from '../../shared/services/login-modal.service';
 
 /**
  * Session Service - Sincronizado con proyecto WEB
@@ -13,6 +14,7 @@ import { User } from '../models/user.model';
 export class SessionService {
   private authService = inject(AuthService);
   private router = inject(Router);
+  private loginModalService = inject(LoginModalService);
 
   // Estado de la sesión
   isSessionValid = signal(true);
@@ -67,9 +69,8 @@ export class SessionService {
   async handleInvalidSession(): Promise<void> {
     this.isSessionValid.set(false);
     await this.authService.logout();
-    await this.router.navigate(['/auth/login'], {
-      queryParams: { sessionExpired: 'true' }
-    });
+    const role = this.authService.getCurrentUser()?.role === 'PROVIDER' ? 'provider' : 'client';
+    void this.loginModalService.open(role);
   }
 
   /**

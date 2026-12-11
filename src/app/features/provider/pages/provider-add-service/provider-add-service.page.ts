@@ -223,23 +223,7 @@ export class ProviderAddServicePage implements OnInit, OnDestroy {
     registerRoute?: string;
     loginRoute?: string;
   }) {
-    const modal = await this.modalCtrl.create({
-      component: AccessAuthModalComponent,
-      backdropDismiss: true,
-      cssClass: 'access-auth-modal'
-    });
-
-    const instance = (modal as any).componentInstance as AccessAuthModalComponent | undefined;
-    if (instance) {
-      instance.configure({
-        mode: 'register',
-        role: 'provider',
-        appleSignInAvailable: false
-      });
-      instance.open('register', 'provider');
-    }
-
-    await modal.present();
+    await this.router.navigate(['/auth/register-provider']);
   }
 
   ngOnInit(): void {
@@ -247,8 +231,8 @@ export class ProviderAddServicePage implements OnInit, OnDestroy {
     if (!this.currentUser || typeof this.currentUser !== 'object' || !this.currentUser.id) {
       this.presentGuestAccessModal({
         message: 'Para agregar servicios y gestionar tu negocio debes crear una cuenta de proveedor.',
-        registerRoute: '/auth/login',
-        loginRoute: '/auth/login'
+        registerRoute: '/auth/register-provider',
+        loginRoute: 'modal'
       });
       this.cancel();
       return;

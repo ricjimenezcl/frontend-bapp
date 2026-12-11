@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { IonicModule } from '@ionic/angular';
 import { AuthService } from '../../services/auth.service';
+import { LoginModalService } from '../../../../shared/services/login-modal.service';
 
 @Component({
   selector: 'app-email-verification',
@@ -19,6 +20,7 @@ export class EmailVerificationPage implements OnInit {
     private route: ActivatedRoute,
     private router: Router,
     private authService: AuthService,
+    private loginModal: LoginModalService,
   ) {}
 
   ngOnInit(): void {
@@ -47,6 +49,6 @@ export class EmailVerificationPage implements OnInit {
   }
 
   goToLogin(): void {
-    this.router.navigate(['/auth/login']);
+    void this.loginModal.open('client');
   }
 }

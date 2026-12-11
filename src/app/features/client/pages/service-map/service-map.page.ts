@@ -117,7 +117,8 @@ export class ServiceMapPage implements OnInit, OnDestroy {
 
   // Ionic lifecycle — fires when this tab becomes visible via ion-router-outlet.
   ionViewWillEnter() {
-    this.initMapIfNeeded();
+    // No inicializar aquí: al entrar a service-search la vista activa es lista
+    // y este componente puede estar display:none. MapLibre se inicia al cambiar a Mapa.
     setTimeout(() => this.mapService.resize(), 200);
   }
 
@@ -143,6 +144,14 @@ export class ServiceMapPage implements OnInit, OnDestroy {
 
   async initializeFlow() {
     if (this.mapInitialized) return;
+
+    const width = this.mapContainer?.nativeElement?.offsetWidth ?? 0;
+    const height = this.mapContainer?.nativeElement?.offsetHeight ?? 0;
+    if (width === 0 || height === 0) {
+      // No inicializar si todavía está oculto o Angular no ha aplicado el layout.
+      setTimeout(() => this.initMapIfNeeded(), 200);
+      return;
+    }
 
     try {
       await this.loadUserLocation();

@@ -25,6 +25,7 @@ import { ContentFilterService } from '../../../../shared/services/content-filter
 import { offensiveContentAsyncValidator } from '../../../../shared/validators/content-filter.validators';
 import { logGoogleIdTokenPayload } from '../../../../shared/utils/jwt-debug.util';
 import { PhoneFormatter } from '../../../../shared/formatters';
+import { LoginModalService } from '../../../../shared/services/login-modal.service';
 
 @Component({
   selector: 'app-register-client',
@@ -46,6 +47,7 @@ export class RegisterClientPage {
   private alertController = inject(AlertController);
   private socialAuthService = inject(SocialAuthService);
   private contentFilterService = inject(ContentFilterService);
+  private loginModal = inject(LoginModalService);
 
   registerForm: FormGroup;
   isLoading = false;
@@ -209,7 +211,7 @@ export class RegisterClientPage {
             message: 'Te enviamos un correo electrónico para validar tu cuenta. Revisa tu bandeja de entrada (y spam) y confirma tu correo antes de iniciar sesión.',
             buttons: [{ 
               text: 'Entendido', 
-              handler: () => this.router.navigate(['/auth/login']) 
+              handler: () => void this.loginModal.open('client')
             }]
           });
           await alert.present();
@@ -256,11 +258,7 @@ export class RegisterClientPage {
   }
 
   goToLogin(): void {
-    this.router.navigate(['/auth/login'], {
-      queryParams: { tab: 'login' },
-      replaceUrl: true,
-      queryParamsHandling: 'merge'
-    });
+    void this.loginModal.open('client');
   }
 
   async showAlert(header: string, message: string): Promise<void> {

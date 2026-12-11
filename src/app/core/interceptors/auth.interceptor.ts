@@ -14,6 +14,7 @@ import { Router } from '@angular/router';
 import { StorageService } from '../storage/storage.service';
 import { AlertController } from '@ionic/angular';
 import { environment } from '../../../environments/environment';
+import { LoginModalService } from '../../shared/services/login-modal.service';
 
 // Dominios externos que NO deben recibir el JWT token
 const EXTERNAL_DOMAINS = [
@@ -32,6 +33,7 @@ export const authInterceptor: HttpInterceptorFn = (
   next: HttpHandlerFn
 ): Observable<HttpEvent<unknown>> => {
   const storageService = inject(StorageService);
+  const loginModal = inject(LoginModalService);
 
   // Si es una API externa, pasar sin token
   const isExternal = EXTERNAL_DOMAINS.some(domain => req.url.includes(domain));
@@ -166,6 +168,7 @@ export const errorInterceptor: HttpInterceptorFn = (
   const storageService = inject(StorageService);
   const alertController = inject(AlertController);
   const http = inject(HttpClient);
+  const loginModal = inject(LoginModalService);
 
   // No aplicar refresh en APIs externas, refresh o login
   const isExternal = EXTERNAL_DOMAINS.some(domain => req.url.includes(domain));
@@ -218,7 +221,7 @@ export const errorInterceptor: HttpInterceptorFn = (
             }
             // null → token verdaderamente expirado → mostrar alert y limpiar sesión
             refreshToken$.next(REFRESH_FAILED_SENTINEL);
-            return from(showSessionExpiredAlert(alertController, storageService, router)).pipe(
+            return from(showSessionExpiredAlert(alertController, storageService, router, loginModal)).pipe(
               switchMap(() => throwError(() => error))
             );
           }),
@@ -229,7 +232,7 @@ export const errorInterceptor: HttpInterceptorFn = (
             if (refreshErr === error) {
               return throwError(() => refreshErr);
             }
-            return from(showSessionExpiredAlert(alertController, storageService, router)).pipe(
+            return from(showSessionExpiredAlert(alertController, storageService, router, loginModal)).pipe(
               switchMap(() => throwError(() => refreshErr))
             );
           })
@@ -254,7 +257,8 @@ export const errorInterceptor: HttpInterceptorFn = (
 async function showSessionExpiredAlert(
   alertController: AlertController,
   storageService: StorageService,
-  router: Router
+  router: Router,
+  loginModal: LoginModalService
 ): Promise<void> {
   if (router.url.includes('/auth/login') || isShowingSessionAlert) return;
   isShowingSessionAlert = true;
@@ -267,7 +271,7 @@ async function showSessionExpiredAlert(
       text: 'Aceptar',
       handler: () => {
         isShowingSessionAlert = false;
-        router.navigate(['/auth/login'], { replaceUrl: true, queryParams: { sessionExpired: 'true' } });
+        void loginModal.open('client');
       }
     }]
   });

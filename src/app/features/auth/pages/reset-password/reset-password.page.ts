@@ -1,9 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { IonContent, IonInput, IonButton, IonLabel, IonText, IonItem, IonSpinner } from '@ionic/angular/standalone';
 import { AuthService } from '../../services/auth.service';
+import { LoginModalService } from '../../../../shared/services/login-modal.service';
 
 @Component({
   selector: 'app-reset-password',
@@ -26,6 +27,9 @@ export class ResetPasswordPage {
   isLoading = false;
   errorMessage = '';
   successMessage = '';
+
+  // Inyectar LoginModalService
+  private loginModalService = inject(LoginModalService);
 
   constructor(private fb: FormBuilder, private authService: AuthService, private router: Router) {
     this.resetForm = this.fb.group({
@@ -55,6 +59,6 @@ export class ResetPasswordPage {
   }
 
   onBack(): void {
-    this.router.navigate(['/auth/login']);
+    void this.loginModalService.open('client');
   }
 }

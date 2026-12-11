@@ -92,7 +92,7 @@ export class ClientTabsPage implements OnInit, OnDestroy {
 
   async openGuestAccessPrompt() {
     const hasStoredUser = !!localStorage.getItem('user_data');
-    this.accessAuthMode = hasStoredUser ? 'login' : 'register';
+    this.accessAuthMode = 'login';
     this.accessAuthError = '';
     this.accessAuthLoading = false;
 

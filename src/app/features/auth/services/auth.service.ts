@@ -1,8 +1,8 @@
 // auth.service.ts (versión corregida)
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, BehaviorSubject, forkJoin } from 'rxjs';
-import { tap, catchError, map } from 'rxjs/operators';
+import { Observable, BehaviorSubject, forkJoin, from } from 'rxjs';
+import { tap, catchError, map, switchMap } from 'rxjs/operators';
 import { environment } from '../../../../environments/environment';
 import { SocialAuthService, SocialUser } from '@abacritt/angularx-social-login';
 import { ProviderService, ProviderProfile, ServiceProviderData } from '../../../features/provider/services/provider.service';
@@ -833,5 +833,34 @@ export class AuthService {
       token, 
       new_password: newPassword 
     });
+  }
+
+  /**
+   * Renueva la sesión usando el refresh token persistido
+   */
+  refreshAuthSession(): Observable<{ access_token: string; refresh_token?: string }> {
+    return from(this.storageService.getRefreshToken()).pipe(
+      switchMap((refreshToken) => {
+        const fallbackRefreshToken = refreshToken || localStorage.getItem('refresh_token') || undefined;
+        return this.http.post<{ access_token: string; refresh_token?: string }>(
+          `${this.apiUrl}/auth/refresh`,
+          { refresh_token: fallbackRefreshToken || undefined }
+        ).pipe(
+          tap((response) => {
+            if (!response?.access_token) return;
+            this.persistTokens(response.access_token, response.refresh_token);
+            const currentUser = this.currentUserSubject.value;
+            if (currentUser) {
+              this.setUser({
+                ...currentUser,
+                access_token: response.access_token,
+                token: response.access_token,
+                refresh_token: response.refresh_token ?? currentUser.refresh_token,
+              }, response.access_token);
+            }
+          })
+        );
+      })
+    );
   }
 }

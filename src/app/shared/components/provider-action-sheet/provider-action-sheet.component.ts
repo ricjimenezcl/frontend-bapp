@@ -1068,8 +1068,8 @@ export class ProviderActionSheetComponent implements OnInit {
     } catch {
       await this.presentGuestAccessModal({
         message: 'No pudimos abrir el chat. Regístrate como cliente para contactar con proveedores.',
-        registerRoute: '/auth/login',
-        loginRoute: '/auth/login'
+        registerRoute: '/auth/register-client',
+        loginRoute: '/auth/register-client'
       });
     } finally {
       this.isStartingChat = false;

@@ -1,13 +1,14 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpParams } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
 import {
   BehaviorSubject,
   Observable,
   forkJoin,
   of,
-  throwError
+  throwError,
+  timer
 } from 'rxjs';
-import { catchError, map, shareReplay, switchMap, tap } from 'rxjs/operators';
+import { catchError, map, mergeMap, retryWhen, shareReplay, switchMap, tap } from 'rxjs/operators';
 
 import { environment } from '../../../environments/environment';
 import { AuthService, User } from '../../features/auth/services/auth.service';
@@ -62,6 +63,7 @@ export interface ConversationLoadOptions {
   skip?: number;
   limit?: number;
   withDetails?: boolean;
+  retryAttempts?: number;
 }
 
 interface GetConversationOptions {
@@ -104,7 +106,26 @@ export class ChatService {
       .set('skip', String(options.skip ?? 0))
       .set('limit', String(options.limit ?? 20));
 
+    const retryAttempts = Math.max(0, options.retryAttempts ?? 2);
+
     return this.http.get<any>(`${this.chatUrl}/conversations`, { params }).pipe(
+      retryWhen(errors =>
+        errors.pipe(
+          mergeMap((error, attempt) => {
+            const isTransient = error instanceof HttpErrorResponse
+              ? [500, 502, 503, 504].includes(error.status) || error.status === 0
+              : false;
+
+            if (!isTransient || attempt >= retryAttempts) {
+              return throwError(() => error);
+            }
+
+            const delayMs = 750 * (attempt + 1);
+            console.warn(`[ChatService] Backend temporalmente no disponible para conversaciones. Reintentando en ${delayMs}ms (${attempt + 1}/${retryAttempts})`, error);
+            return timer(delayMs);
+          })
+        )
+      ),
       switchMap(response => {
         // Backend may return either a paginated wrapper { items: [...] } or a plain array of list items.
         const items: any[] = Array.isArray(response) ? response : (response.items ?? []);
@@ -122,8 +143,6 @@ export class ChatService {
           return of(this.sortConversations(lightweight));
         }
 
-
-
         // Default (legacy) behaviour: fetch details for each conversation but avoid duplicate requests by using cache
         const detailRequests = items.map(item => this.fetchConversationDetailWithCache(item.id));
         return forkJoin(detailRequests).pipe(
@@ -136,12 +155,12 @@ export class ChatService {
         this.conversationsCacheTime = Date.now();
       }),
       catchError(error => {
-        console.error('[ChatService] loadConversations failed', error);
+        console.warn('[ChatService] loadConversations failed after retries; using empty list to keep UI stable.', error);
         const cached = this.conversationsSubject.value;
         if (cached.length > 0) {
           return of(cached);
         }
-        return throwError(() => error);
+        return of([] as ConversationUI[]);
       })
     );
   }

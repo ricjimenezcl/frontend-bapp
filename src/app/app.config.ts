@@ -3,6 +3,7 @@ import { ApplicationConfig, importProvidersFrom, provideZoneChangeDetection } fr
 import { provideRouter, withPreloading, PreloadAllModules } from '@angular/router';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { provideIonicAngular } from '@ionic/angular/standalone';
+import { ModalController } from '@ionic/angular';
 
 import {
   SocialLoginModule,
@@ -55,6 +56,7 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes, withPreloading(PreloadAllModules)),
     provideHttpClient(withInterceptors([authInterceptor, errorInterceptor, nativeHttpInterceptor])),
     provideIonicAngular({ mode: 'ios' }),
+    ModalController,
     importProvidersFrom(SocialLoginModule),
     {
       provide: 'SocialAuthServiceConfig',

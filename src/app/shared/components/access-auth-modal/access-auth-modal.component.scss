@@ -4,6 +4,18 @@
   display: block;
 }
 
+ion-modal.access-auth-modal {
+  --width: 100%;
+  --height: 100%;
+  --max-width: 100%;
+  --max-height: 100vh;
+  --border-radius: 0;
+  --background: var(--bapp-bg-page);
+  --box-shadow: none;
+  --ion-safe-area-bottom: 0px;
+  --ion-safe-area-top: 0px;
+}
+
 .access-auth-modal {
   --width: 100%;
   --height: 100%;
@@ -214,4 +226,100 @@ ion-title {
   height: auto;
   box-sizing: border-box;
   padding-bottom: max(12px, env(safe-area-inset-bottom));
+}
+
+.access-auth-mode-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 4px;
+  margin: 0 0 var(--bapp-space-4);
+  border: 1px solid var(--bapp-border);
+  border-radius: var(--bapp-radius-xl);
+  background: var(--bapp-bg-input);
+
+  button {
+    min-height: 42px;
+    border: 0;
+    border-radius: var(--bapp-radius-lg);
+    background: transparent;
+    color: var(--bapp-text-secondary);
+    font-size: var(--bapp-text-sm);
+    font-weight: var(--bapp-font-semibold);
+
+    &.active {
+      background: var(--bapp-color-primary);
+      color: var(--bapp-text-inverse);
+    }
+  }
+}
+
+.access-auth-role-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--bapp-space-2);
+  margin-bottom: var(--bapp-space-4);
+
+  p {
+    grid-column: 1 / -1;
+    margin: 0 0 2px;
+    color: var(--bapp-text-secondary);
+    font-size: var(--bapp-text-sm);
+    font-weight: var(--bapp-font-semibold);
+  }
+
+  button {
+    min-height: 82px;
+    display: flex;
+    align-items: center;
+    gap: var(--bapp-space-2);
+    padding: var(--bapp-space-3);
+    border: 1.5px solid var(--bapp-border);
+    border-radius: var(--bapp-radius-xl);
+    background: var(--bapp-bg-card);
+    color: var(--bapp-text-primary);
+    text-align: left;
+
+    ion-icon {
+      font-size: 22px;
+      color: var(--bapp-text-secondary);
+      flex-shrink: 0;
+    }
+
+    span {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    strong {
+      font-size: var(--bapp-text-sm);
+    }
+
+    small {
+      color: var(--bapp-text-tertiary);
+      font-size: var(--bapp-text-xs);
+      line-height: 1.25;
+    }
+
+    &.active {
+      border-color: var(--bapp-color-primary);
+      background: var(--bapp-color-primary-subtle);
+
+      ion-icon {
+        color: var(--bapp-color-primary-dark);
+      }
+    }
+  }
+}
+
+.access-auth-shell {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background: var(--bapp-bg-page);
 }

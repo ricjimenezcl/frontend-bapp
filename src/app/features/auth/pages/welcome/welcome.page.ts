@@ -1,12 +1,13 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 import { IonicModule } from '@ionic/angular';
+import { AccessAuthModalComponent } from '../../../../shared/components/access-auth-modal/access-auth-modal.component';
 
 interface WelcomeSlide {
   title: string;
   description: string;
-  icon: string;
+  image: string;
   accent: 'client' | 'provider';
 }
 
@@ -15,9 +16,11 @@ interface WelcomeSlide {
   templateUrl: './welcome.page.html',
   styleUrls: ['./welcome.page.scss'],
   standalone: true,
-  imports: [CommonModule, IonicModule, RouterModule],
+  imports: [CommonModule, IonicModule, RouterModule, AccessAuthModalComponent],
 })
 export class WelcomePage implements OnInit {
+  @ViewChild(AccessAuthModalComponent) accessAuthModal?: AccessAuthModalComponent;
+
   private readonly storageKey = 'bapp_welcome_seen';
   private readonly selectedRoleKey = 'bapp_user_role';
 
@@ -25,34 +28,30 @@ export class WelcomePage implements OnInit {
     {
       title: 'Encuentra servicios cerca de ti',
       description: 'Busca profesionales verificados, compara perfiles y descubre opciones rápidas para tu día a día.',
-      icon: 'search-outline',
+      image: 'assets/images/step-1.svg',
       accent: 'client',
     },
     {
       title: 'Agenda y contacta sin fricción',
       description: 'Revisa disponibilidad, lee reseñas y avanza en tu reserva desde una sola experiencia.',
-      icon: 'calendar-outline',
+      image: 'assets/images/step-2.svg',
       accent: 'client',
     },
     {
       title: 'Elige cómo empezar hoy',
       description: 'Explora como invitado, entra con tu cuenta o ofrece tus servicios si eres proveedor.',
-      icon: 'sparkles-outline',
+      image: 'assets/images/step-3.svg',
       accent: 'provider',
     },
   ];
 
   activeSlide = 0;
   guestProfileSelectorVisible = false;
+  private touchStartX = 0;
 
   constructor(private router: Router) {}
 
   ngOnInit(): void {
-    this.clearWelcomeState();
-  }
-
-  private clearWelcomeState(): void {
-    localStorage.removeItem(this.storageKey);
     localStorage.removeItem(this.selectedRoleKey);
   }
 
@@ -85,29 +84,63 @@ export class WelcomePage implements OnInit {
   }
 
   finishWelcome(role: 'client' | 'provider' = 'client'): void {
-    this.clearWelcomeState();
+    localStorage.setItem(this.storageKey, '1');
+    sessionStorage.setItem('bapp_tab_onboarding_seen', '1');
+    this.saveSelectedRole(role);
 
     if (role === 'provider') {
-      this.saveSelectedRole(role);
       this.router.navigate(['/provider/tabs/home']);
       return;
     }
 
-    this.saveSelectedRole(role);
     this.router.navigate(['/client/categories']);
   }
 
   goToLogin(): void {
-    this.clearWelcomeState();
-    this.router.navigate(['/auth/login']);
+    this.accessAuthModal?.configure({
+      mode: 'login',
+      role: 'client',
+      appleSignInAvailable: false
+    });
+    this.accessAuthModal?.open('login', 'client');
   }
 
   goToProviderRegister(): void {
-    this.clearWelcomeState();
-    this.router.navigate(['/auth/login']);
+    localStorage.setItem(this.storageKey, '1');
+    sessionStorage.setItem('bapp_tab_onboarding_seen', '1');
+    this.accessAuthModal?.configure({ mode: 'login', role: 'provider', appleSignInAvailable: false });
+    this.accessAuthModal?.open('login', 'provider');
   }
 
   get isLastSlide(): boolean {
     return this.activeSlide === this.slides.length - 1;
+  }
+
+  goToSlide(index: number): void {
+    if (index >= 0 && index < this.slides.length) {
+      this.activeSlide = index;
+    }
+  }
+
+  skip(): void {
+    this.activeSlide = this.slides.length - 1;
+    this.guestProfileSelectorVisible = false;
+  }
+
+  onTouchStart(event: TouchEvent): void {
+    this.touchStartX = event.changedTouches[0]?.clientX ?? 0;
+  }
+
+  onTouchEnd(event: TouchEvent): void {
+    const endX = event.changedTouches[0]?.clientX ?? this.touchStartX;
+    const distance = endX - this.touchStartX;
+
+    if (Math.abs(distance) < 45) return;
+
+    if (distance < 0) {
+      this.next();
+    } else {
+      this.previous();
+    }
   }
 }

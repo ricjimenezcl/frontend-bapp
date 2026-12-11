@@ -13,6 +13,7 @@ import { PaymentRedirectService } from '../../../../services/payment-redirect.se
 import { PlatformDetectionService } from '../../../../services/platform-detection.service';
 import { ProductService, Transaction } from '../../../../services/product.service';
 import { parseUtcDate } from '../../../../shared/utils/date.util';
+import { LoginModalService } from '../../../../shared/services/login-modal.service';
 
 @Component({
   selector: 'app-provider-profile',
@@ -42,7 +43,8 @@ export class ProviderProfilePage implements OnInit, OnDestroy {
     private providerService: ProviderService,
     private paymentRedirect: PaymentRedirectService,
     private platformDetection: PlatformDetectionService,
-    private productService: ProductService
+    private productService: ProductService,
+    private loginModal: LoginModalService
   ) { }
 
   ngOnInit() {
@@ -210,7 +212,7 @@ export class ProviderProfilePage implements OnInit, OnDestroy {
           text: 'Okay',
           handler: async () => {
             this.authService.logout();
-            this.navCtrl.navigateRoot(['/auth/login']);
+            void this.loginModal.open('provider');
           }
         }
       ]
@@ -242,7 +244,7 @@ export class ProviderProfilePage implements OnInit, OnDestroy {
     this.authService.deleteAccount().subscribe({
       next: async () => {
         this.authService.logout();
-        await this.navCtrl.navigateRoot(['/auth/login']);
+        await this.loginModal.open('provider');
       },
       error: async () => {
         const toast = await this.toastCtrl.create({

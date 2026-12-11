@@ -19,6 +19,7 @@ import { Capacitor } from '@capacitor/core';
 import { AuthService } from '../features/auth/services/auth.service';
 import { ProductType } from '../core/models/payment.model';
 import { AppleIapService } from './apple-iap.service';
+import { LoginModalService } from '../shared/services/login-modal.service';
 
 export interface PaymentRedirectOptions {
   /** Tipo de producto a comprar (debe coincidir con PRODUCT_TYPE_CONFIG del backend) */
@@ -41,6 +42,7 @@ export class PaymentRedirectService {
   private readonly appleIap   = inject(AppleIapService);
   private readonly loadingCtrl = inject(LoadingController);
   private readonly toastCtrl   = inject(ToastController);
+  private readonly loginModal  = inject(LoginModalService);
 
   /**
    * Abre el sitio de pago en el navegador del sistema con los parámetros
@@ -62,6 +64,17 @@ export class PaymentRedirectService {
     // localStorage siempre devuelve null allí. AuthService.getToken() ya contempla
     // el fallback correcto (currentUserSubject en memoria → localStorage en web).
     const token  = this.auth.getToken() ?? '';
+
+    if (!token) {
+      void this.toastCtrl.create({
+        message: 'Tu sesión expiró. Inicia sesión nuevamente para continuar.',
+        duration: 3500,
+        color: 'warning',
+        position: 'bottom'
+      }).then((toast) => toast.present());
+      void this.loginModal.open(role.toLowerCase() === 'provider' ? 'provider' : 'client');
+      return;
+    }
 
     const params = new URLSearchParams({
       token,
@@ -158,5 +171,15 @@ export class PaymentRedirectService {
       position: 'bottom',
     });
     await toast.present();
+  }
+
+  /**
+   * Abre el modal de login si no hay sesión activa.
+   */
+  openLoginModalIfNeeded(role: string): void {
+    const token = this.auth.getToken();
+    if (!token) {
+      void this.loginModal.open(role.toLowerCase() === 'provider' ? 'provider' : 'client');
+    }
   }
 }

@@ -157,9 +157,13 @@
     <!-- ── Empty state ───────────────────────────────────────────────── -->
     <app-empty-state
       *ngIf="!isLoading && filteredProviders.length === 0"
-      icon="business-outline"
-      title="Sin proveedores"
-      subtitle="Intenta cambiar los filtros o seleccionar otros servicios">
+      [icon]="selectedServices.length === 0 ? 'search-outline' : 'business-outline'"
+      [title]="selectedServices.length === 0 ? 'Selecciona servicios' : 'La búsqueda no arrojó resultados'"
+      [subtitle]="selectedServices.length === 0
+        ? 'Elige una categoría y los servicios que necesitas antes de buscar proveedores.'
+        : 'No encontramos proveedores para esta búsqueda. Prueba cambiar los servicios o ampliar la ubicación.'"
+      [actionLabel]="selectedServices.length === 0 ? 'Seleccionar servicios' : 'Cambiar búsqueda'"
+      (actionClick)="goBack()">
     </app-empty-state>
 
     <div class="list-spacer"></div>

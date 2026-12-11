@@ -13,6 +13,7 @@ import { PaymentRedirectService } from '../../../../services/payment-redirect.se
 import { PlatformDetectionService } from '../../../../services/platform-detection.service';
 import { AccessAuthModalComponent } from '../../../../shared/components/access-auth-modal/access-auth-modal.component';
 import { environment } from '../../../../../environments/environment';
+import { LoginModalService } from '../../../../shared/services/login-modal.service';
 
 type ServiceLimitProductType = 'PROVIDER_PLAN_7D' | 'PROVIDER_PLAN_MONTHLY' | 'PROVIDER_PLAN_ANNUAL';
 
@@ -49,6 +50,7 @@ export class ProviderServiceDetailsPage implements OnInit, OnDestroy {
   private readonly http = inject(HttpClient);
   private readonly paymentRedirect = inject(PaymentRedirectService);
   private readonly platformDetection = inject(PlatformDetectionService);
+  private readonly loginModal = inject(LoginModalService);
 
   currentUser: any;
   servicios: ProviderServices[] = [];
@@ -86,23 +88,11 @@ export class ProviderServiceDetailsPage implements OnInit, OnDestroy {
   }
 
   private async openGuestAccessModal(mode: 'login' | 'register' = 'register') {
-    const modal = await this.modalCtrl.create({
-      component: AccessAuthModalComponent,
-      backdropDismiss: true,
-      cssClass: 'access-auth-modal'
-    });
-
-    const instance = (modal as any).componentInstance as AccessAuthModalComponent | undefined;
-    if (instance) {
-      instance.configure({
-        mode,
-        role: 'provider',
-        appleSignInAvailable: false
-      });
-      instance.open(mode, 'provider');
+    if (mode === 'login') {
+      await this.loginModal.open('provider');
+      return;
     }
-
-    await modal.present();
+    await this.router.navigate(['/auth/register-provider']);
   }
 
   private loadUserData() {
@@ -115,7 +105,7 @@ export class ProviderServiceDetailsPage implements OnInit, OnDestroy {
       }
 
       this.presentAlert('Error', 'Usuario no autenticado');
-      this.router.navigate(['/auth/login']);
+      void this.loginModal.open('provider');
     }
   }
 

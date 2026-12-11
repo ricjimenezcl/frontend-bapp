@@ -1,33 +1,20 @@
 // src/app/auth/guards/auth.guard.ts
 import { inject } from '@angular/core';
 import { Router, CanActivateFn, ActivatedRouteSnapshot, RouterStateSnapshot } from '@angular/router';
-import { ModalController } from '@ionic/angular';
 import { AuthService } from '../services/auth.service';
-import { AccessAuthModalComponent } from '../../../shared/components/access-auth-modal/access-auth-modal.component';
+import { LoginModalService } from '../../../shared/services/login-modal.service';
 
-const openGuestAccessModal = async (
+const openGuestAccessModal = (
   mode: 'login' | 'register' = 'register',
   guestRole: 'client' | 'provider' = 'client'
 ) => {
-  const modalCtrl = inject(ModalController);
-  const modal = await modalCtrl.create({
-    component: AccessAuthModalComponent,
-    backdropDismiss: true,
-    cssClass: 'access-auth-modal'
-  });
-
-  const resolvedRole = guestRole === 'provider' ? 'provider' : 'client';
-  const instance = (modal as any).componentInstance as AccessAuthModalComponent | undefined;
-  if (instance) {
-    instance.configure({
-      mode,
-      role: resolvedRole,
-      appleSignInAvailable: false
-    });
-    instance.open(mode, resolvedRole);
+  const router = inject(Router);
+  if (mode === 'login') {
+    const loginModal = inject(LoginModalService);
+    void loginModal.open(guestRole);
+    return;
   }
-
-  await modal.present();
+  void router.navigate([guestRole === 'provider' ? '/auth/register-provider' : '/auth/register-client']);
 };
 
 /**
@@ -74,10 +61,9 @@ export const authGuard: CanActivateFn = (
     return false;
   }
   
-  console.log('❌ authGuard: Usuario no autenticado, redirigiendo a login');
-  router.navigate(['/auth/login'], { 
-    queryParams: { returnUrl: state.url } 
-  });
+  console.log('❌ authGuard: Usuario no autenticado, abre login modal');
+  const loginModal = inject(LoginModalService);
+  void loginModal.open('client');
   return false;
 };
 
@@ -149,10 +135,9 @@ export const roleGuard = (allowedRoles: string[]): CanActivateFn => {
         return false;
       }
 
-      console.log('❌ roleGuard: No autenticado');
-      router.navigate(['/auth/login'], { 
-        queryParams: { returnUrl: state.url } 
-      });
+      console.log('❌ roleGuard: No autenticado, abre login modal');
+      const loginModal = inject(LoginModalService);
+      void loginModal.open('client');
       return false;
     }
     

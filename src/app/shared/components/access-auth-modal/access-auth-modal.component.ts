@@ -2,13 +2,14 @@ import { CommonModule } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { AlertController, IonicModule } from '@ionic/angular';
+import { AlertController, IonicModule, ModalController } from '@ionic/angular';
 import { firstValueFrom } from 'rxjs';
 import { AuthService } from '../../../features/auth/services/auth.service';
 import { CameraService } from '../../services/camera.service';
 import { ContentFilterService } from '../../services/content-filter.service';
 import { PhoneFormatter } from '../../formatters';
 import { CustomValidators } from '../../validators/custom-validators';
+import { LoginModalService } from '../../services/login-modal.service';
 
 @Component({
   selector: 'app-access-auth-modal',
@@ -23,6 +24,8 @@ export class AccessAuthModalComponent {
   private readonly alertCtrl = inject(AlertController);
   private readonly cameraService = inject(CameraService);
   private readonly contentFilterService = inject(ContentFilterService);
+  private readonly modalCtrl = inject(ModalController);
+  private readonly loginModalService = inject(LoginModalService);
 
   isOpen = false;
   mode: 'login' | 'register' = 'login';
@@ -57,6 +60,7 @@ export class AccessAuthModalComponent {
 
   closeModal(): void {
     this.isOpen = false;
+    void this.modalCtrl.dismiss().catch(() => undefined);
     this.providerRegistrationStep = 1;
     this.loading = false;
     this.error = '';
@@ -95,6 +99,20 @@ export class AccessAuthModalComponent {
     this.registerTermsAccepted = options.registerTermsAccepted ?? this.registerTermsAccepted;
     this.registerEmailOptIn = options.registerEmailOptIn ?? this.registerEmailOptIn;
     this.appleSignInAvailable = options.appleSignInAvailable ?? this.appleSignInAvailable;
+  }
+
+  setMode(mode: 'login' | 'register'): void {
+    this.mode = mode;
+    this.providerRegistrationStep = 1;
+    this.loading = false;
+    this.error = '';
+  }
+
+  setRole(role: 'client' | 'provider'): void {
+    this.role = role;
+    this.providerRegistrationStep = 1;
+    this.loading = false;
+    this.error = '';
   }
 
   async submitAuth(): Promise<void> {
@@ -336,7 +354,7 @@ export class AccessAuthModalComponent {
             message: 'Te enviamos un correo para validar tu cuenta de proveedor. Revisa tu bandeja de entrada y confirma tu cuenta antes de iniciar sesión.',
             buttons: [{
               text: 'Entendido',
-              handler: () => this.router.navigate(['/auth/login'])
+              handler: () => void this.loginModalService.open('provider')
             }]
           });
           await alert.present();
@@ -368,7 +386,7 @@ export class AccessAuthModalComponent {
           message: 'Te enviamos un correo para validar tu cuenta de cliente. Revisa tu bandeja de entrada y confirma tu cuenta antes de iniciar sesión.',
           buttons: [{
             text: 'Entendido',
-            handler: () => this.router.navigate(['/auth/login'])
+            handler: () => void this.loginModalService.open('client')
           }]
         });
         await alert.present();

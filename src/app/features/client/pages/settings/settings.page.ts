@@ -7,6 +7,7 @@ import { I18nService } from '../../../../shared/services/i18n.service';
 import { UserSettingsService } from '../../../../shared/services/user-settings.service';
 import { AuthService } from '../../../../features/auth/services/auth.service';
 import { ApiService } from '../../../../shared/services/api.service';
+import { LoginModalService } from '../../../../shared/services/login-modal.service';
 
 @Component({
   selector: 'app-settings',
@@ -26,7 +27,8 @@ export class SettingsPage implements OnInit {
     private authService: AuthService,
     private apiService: ApiService,
     private alertCtrl: AlertController,
-    private loadingCtrl: LoadingController
+    private loadingCtrl: LoadingController,
+    private loginModal: LoginModalService
   ) {}
 
   ngOnInit(): void {
@@ -232,7 +234,7 @@ export class SettingsPage implements OnInit {
             handler: () => {
               // Redirigir a login para reautenticarse
               this.authService.logout();
-              this.router.navigate(['/auth/login']);
+              void this.loginModal.open('client');
             }
           }
         ]

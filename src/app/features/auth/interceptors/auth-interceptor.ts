@@ -2,12 +2,12 @@ import { Injectable } from '@angular/core';
 import { HttpInterceptor, HttpRequest, HttpHandler, HttpEvent, HttpErrorResponse } from '@angular/common/http';
 import { Observable, throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
-import { Router } from '@angular/router';
+import { LoginModalService } from '../../../../shared/services/login-modal.service';
 
 @Injectable()
 export class AuthInterceptor implements HttpInterceptor {
 
-  constructor(private router: Router) {}
+  constructor(private loginModal: LoginModalService) {}
 
   intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
     // Obtener el token del localStorage
@@ -31,7 +31,7 @@ export class AuthInterceptor implements HttpInterceptor {
         if (error.status === 401) {
           localStorage.removeItem('token');
           localStorage.removeItem('refresh_token');
-          this.router.navigate(['/auth/login']);
+          this.loginModal.open();
         }
         
         // Re-lanzar el error

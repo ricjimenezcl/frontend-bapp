@@ -14,7 +14,7 @@ android {
         applicationId "io.ionic.bappsearch"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 7
+        versionCode 17
         versionName "1.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
@@ -35,13 +35,20 @@ android {
     }
     buildTypes {
         release {
-            minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             if (hasSigningConfig) {
                 signingConfig signingConfigs.release
             }
         }
     }
+}
+
+configurations.all {
+    // La app solo se publica en Google Play. Esta libreria aporta "-dontoptimize"
+    // a R8 (0% de optimizacion DEX) y no se usa.
+    exclude group: 'com.revenuecat.purchases', module: 'purchases-store-amazon'
 }
 
 repositories {

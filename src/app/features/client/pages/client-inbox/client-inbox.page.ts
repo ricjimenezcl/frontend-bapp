@@ -9,6 +9,7 @@ import { ChatService } from '../../../../core/services/chat.service';
 import { ConversationUI, NotificationType } from '../../../../core/models/chat.model';
 import { WebSocketService } from '../../../../core/services/websocket.service';
 import { AuthService } from '../../../../features/auth/services/auth.service';
+import { LoginModalService } from '../../../../shared/services/login-modal.service';
 
 @Component({
   selector: 'app-client-inbox',
@@ -59,7 +60,8 @@ export class ClientInboxPage implements OnInit, OnDestroy {
     private readonly chatService: ChatService,
     private readonly router: Router,
     private readonly webSocketService: WebSocketService,
-    private readonly authService: AuthService
+    private readonly authService: AuthService,
+    private readonly loginModal: LoginModalService
   ) {}
 
   ngOnInit(): void {
@@ -149,7 +151,7 @@ export class ClientInboxPage implements OnInit, OnDestroy {
       .subscribe(() => {
         console.warn('ClientInboxPage: sesión expirada detectada por WS, redirigiendo a login');
         this.authService.clearAllData();
-        this.router.navigate(['/auth/login'], { replaceUrl: true, queryParams: { sessionExpired: 'true' } });
+        void this.loginModal.open('client');
       });
 
     this.webSocketService.connectToNotifications().catch(error =>

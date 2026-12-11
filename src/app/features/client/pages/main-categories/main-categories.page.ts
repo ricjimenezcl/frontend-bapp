@@ -124,8 +124,10 @@ export class MainCategoriesPage implements OnInit, OnDestroy {
   }
 
   ionViewWillEnter() {
-    // Limpiar selecciones previas al entrar
+    // Limpiar selecciones previas al entrar. stateService es la fuente real
+    // usada por service-search; limpiarlo evita mostrar una búsqueda vieja.
     this.selectionService.clearSelectedServices();
+    this.stateService.setSelectedServices([]);
   }
 
   async loadMainCategories() {
@@ -323,12 +325,21 @@ export class MainCategoriesPage implements OnInit, OnDestroy {
   }
 
 
+  private isConfirmingSelection = false;
+
   async confirmSelection() {
+    if (this.isConfirmingSelection) {
+      return;
+    }
+
     if (!this.selectedMainCategory || this.selectedServices.length === 0) {
       return;
     }
 
-    // Convertir a SelectedService para el SelectionService
+    this.isConfirmingSelection = true;
+
+    // Guardar la selección antes de navegar para que la página de resultados
+    // pueda leerla inmediatamente al montar.
     const selectedServicesData = this.selectedServices.map(service => ({
       id: service.id,
       name: service.name,
@@ -337,29 +348,15 @@ export class MainCategoriesPage implements OnInit, OnDestroy {
       mainCategoryName: this.selectedMainCategory!.name
     }));
 
-    // Guardar en el servicio compartido
     this.stateService.setSelectedServices(selectedServicesData);
 
-    // Obtener y guardar ubicación actual del usuario
+    // Navegar inmediatamente. La página de resultados gestiona la ubicación una sola vez
+    // y conserva el fallback de Santiago si el usuario rechaza o pierde el GPS.
     try {
-      const position = await this.geoLocationService.getCurrentLocation();
-      this.stateService.setUserLocation({
-        latitude: position.latitude,
-        longitude: position.longitude,
-        timestamp: Date.now()
-      });
-    } catch (error) {
-      console.error('Error obteniendo ubicación:', error);
-      // Si el GPS falla, seguimos con Santiago Centro como fallback para no bloquear la búsqueda.
-      this.stateService.setUserLocation({
-        latitude: -33.4489,
-        longitude: -70.6693,
-        timestamp: Date.now()
-      });
+      await this.router.navigate(['/client/tabs/service-search'], { replaceUrl: true });
+    } finally {
+      this.isConfirmingSelection = false;
     }
-
-    // Navegar directo a los resultados de búsqueda (siempre, independiente de si la ubicación falló)
-    this.router.navigate(['/client/tabs/service-search'], { replaceUrl: true });
   }
 
   // ── Location search ──────────────────────────────────────────────────

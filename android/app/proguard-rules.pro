@@ -12,10 +12,14 @@
 #   public *;
 #}
 
-# Uncomment this to preserve the line number information for
-# debugging stack traces.
-#-keepattributes SourceFile,LineNumberTable
+# Preservar numeros de linea para stack traces (Play Console los desofusca con mapping.txt)
+-keepattributes SourceFile,LineNumberTable
+-renamesourcefileattribute SourceFile
 
-# If you keep the line number information, uncomment this to
-# hide the original source file name.
-#-renamesourcefileattribute SourceFile
+# Atributos requeridos por Capacitor (plugins via anotaciones/reflexion)
+-keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod
+
+# Mover clases ofuscadas a un unico paquete: reduce DEX y sube el % de ofuscacion
+-repackageclasses ''
+-allowaccessmodification
+-optimizationpasses 5

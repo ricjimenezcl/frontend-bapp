@@ -20,6 +20,7 @@ import { ContentFilterService } from '../../../../shared/services/content-filter
 import { offensiveContentAsyncValidator } from '../../../../shared/validators/content-filter.validators';
 import { PhoneFormatter } from '../../../../shared/formatters';
 import { logGoogleIdTokenPayload } from '../../../../shared/utils/jwt-debug.util';
+import { LoginModalService } from '../../../../shared/services/login-modal.service';
 
 @Component({
   selector: 'app-register-provider',
@@ -46,6 +47,7 @@ export class RegisterProviderPage implements OnInit {
   private loadingController = inject(LoadingController);
   private socialAuthService = inject(SocialAuthService);
   private contentFilterService = inject(ContentFilterService);
+  private loginModal = inject(LoginModalService);
 
   registerForm: FormGroup;
   isLoading = false;
@@ -403,9 +405,7 @@ export class RegisterProviderPage implements OnInit {
             message: 'Te enviamos un correo electrónico para validar tu cuenta de proveedor. Revisa tu bandeja de entrada (y spam) y confirma tu correo antes de iniciar sesión.',
             buttons: [{
               text: 'Ir al Login',
-              handler: () => {
-                this.router.navigate(['/auth/login']);
-              }
+              handler: () => void this.loginModal.open('provider'),
             }]
           });
           await alert.present();
@@ -437,9 +437,7 @@ export class RegisterProviderPage implements OnInit {
                 },
                 {
                   text: 'Ir al Login',
-                  handler: () => {
-                    this.router.navigate(['/auth/login']);
-                  }
+                  handler: () => void this.loginModal.open('provider'),
                 }
               ]
             });
@@ -485,15 +483,11 @@ export class RegisterProviderPage implements OnInit {
 
   goSalir(): void {
     this.authService.logout();
-    this.router.navigate(['/auth/login']);
+    void this.loginModal.open('provider');
   }
 
   goToLogin(): void {
-    this.router.navigate(['/auth/login'], {
-      queryParams: { tab: 'login' },
-      replaceUrl: true,
-      queryParamsHandling: 'merge'
-    });
+    void this.loginModal.open('provider');
   }
 
   // ==================== REGISTRO SOCIAL ====================
@@ -704,7 +698,7 @@ export class RegisterProviderPage implements OnInit {
       this.showAlert('Cuenta de Cliente Detectada', 'Esta cuenta está registrada como Cliente. Para registrarte como Proveedor, utiliza un correo diferente o contacta a soporte.');
       // En lugar de ir a provider, lo mandamos a client o login
       this.authService.logout();
-      this.router.navigate(['/auth/login']);
+      void this.loginModal.open('provider');
       return;
     }
 

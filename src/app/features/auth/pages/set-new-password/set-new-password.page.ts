@@ -1,9 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule, AbstractControl, ValidationErrors } from '@angular/forms';
 import { Router, RouterModule, ActivatedRoute } from '@angular/router';
 import { IonContent, IonInput, IonButton, IonLabel, IonText, IonSpinner, IonIcon } from '@ionic/angular/standalone';
 import { AuthService } from '../../services/auth.service';
+import { LoginModalService } from '../../../../shared/services/login-modal.service';
 
 @Component({
   selector: 'app-set-new-password',
@@ -29,6 +30,8 @@ export class SetNewPasswordPage {
   token = '';
   showPassword = false;
   showConfirmPassword = false;
+
+  private loginModal = inject(LoginModalService);
 
   constructor(
     private fb: FormBuilder,
@@ -79,7 +82,7 @@ export class SetNewPasswordPage {
         next: () => {
           this.isLoading = false;
           this.successMessage = 'Contraseña restablecida correctamente. Ahora puedes iniciar sesión.';
-          setTimeout(() => this.router.navigate(['/auth/login']), 2000);
+          setTimeout(() => void this.loginModal.open('client'), 2000);
         },
         error: (error) => {
           this.isLoading = false;
@@ -92,7 +95,7 @@ export class SetNewPasswordPage {
   }
 
   onBack(): void {
-    this.router.navigate(['/auth/login']);
+    void this.loginModal.open('client');
   }
 
   togglePasswordVisibility(field: 'password' | 'confirm'): void {
@@ -101,5 +104,9 @@ export class SetNewPasswordPage {
       return;
     }
     this.showConfirmPassword = !this.showConfirmPassword;
+  }
+
+  openLoginModal() {
+    this.loginModal.open();
   }
 }

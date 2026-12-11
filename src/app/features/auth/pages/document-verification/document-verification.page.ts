@@ -25,6 +25,7 @@ import { addIcons } from 'ionicons';
 import { camera, checkmarkCircle, closeCircle, document, cloudUpload, image, alertCircle, arrowForward, refresh, shieldCheckmarkOutline, cameraOutline, cloudUploadOutline, documentOutline, imageOutline, alertCircleOutline, checkmarkCircleOutline, arrowForwardOutline, refreshOutline } from 'ionicons/icons';
 import { Subject, firstValueFrom } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
+import { LoginModalService } from '../../../../shared/services/login-modal.service';
 
 interface VerificationState {
   selfieUrl: string | null;
@@ -112,7 +113,8 @@ export class DocumentVerificationPage implements OnInit, OnDestroy {
     private readonly router: Router,
     private readonly feedback: FeedbackService,
     private readonly toastController: ToastController,
-    private readonly authService: AuthService
+    private readonly authService: AuthService,
+    private readonly loginModal: LoginModalService
   ) {
     addIcons({shieldCheckmarkOutline,cameraOutline,checkmarkCircle,cloudUploadOutline,documentOutline,imageOutline,alertCircleOutline,checkmarkCircleOutline,arrowForwardOutline,closeCircle,refreshOutline,camera,cloudUpload,document,image,alertCircle,arrowForward,refresh});
   }
@@ -736,7 +738,7 @@ export class DocumentVerificationPage implements OnInit, OnDestroy {
     }
 
     if (!currentUser) {
-      this.router.navigate(['/auth/login'], { replaceUrl: true });
+      void this.loginModal.open('client');
       return;
     }
 
@@ -750,7 +752,7 @@ export class DocumentVerificationPage implements OnInit, OnDestroy {
       return;
     }
 
-    this.router.navigate(['/auth/login'], { replaceUrl: true });
+    void this.loginModal.open(currentUser?.role === 'PROVIDER' ? 'provider' : 'client');
   }
 
   /**

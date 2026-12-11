@@ -170,7 +170,7 @@ export class ServiceSearchPage implements OnInit, OnDestroy {
   }
 
   goBack() {
-    this.router.navigate(['/client/tabs/categories']);
+    this.router.navigate(['/client/categories']);
   }
 
   async loadData() {

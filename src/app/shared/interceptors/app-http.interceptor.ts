@@ -12,13 +12,15 @@ import { Router } from '@angular/router';
 
 import { StateService } from '../services/state.service';
 import { ErrorHandlerService } from '../services/error-handler.service';
+import { LoginModalService } from '../services/login-modal.service';
 
 @Injectable()
 export class AppHttpInterceptor implements HttpInterceptor {
   constructor(
     private stateService: StateService,
     private errorHandlerService: ErrorHandlerService,
-    private router: Router
+    private router: Router,
+    private loginModal: LoginModalService
   ) {}
 
   intercept(
@@ -71,7 +73,7 @@ export class AppHttpInterceptor implements HttpInterceptor {
   private handleUnauthorized(appError: any): Observable<never> {
     this.stateService.clearState();
     this.errorHandlerService.showError(appError);
-    this.router.navigate(['/auth/login']);
+    void this.loginModal.open('client');
     return throwError(() => appError);
   }
 
