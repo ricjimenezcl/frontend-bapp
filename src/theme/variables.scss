@@ -30,11 +30,6 @@
   font-weight: 700;
   font-display: swap;
 }
-// Alias legacy (compatibilidad con código existente)
-@font-face { font-family: "regular";   src: url(../assets/fonts/NotoSans-Regular.ttf);   }
-@font-face { font-family: "medium";    src: url(../assets/fonts/NotoSans-Medium.ttf);    }
-@font-face { font-family: "semi-bold"; src: url(../assets/fonts/NotoSans-SemiBold.ttf);  }
-@font-face { font-family: "bold";      src: url(../assets/fonts/NotoSans-Bold.ttf);      }
 
 $ionicons-font-path: "../assets/fonts";
 
@@ -152,7 +147,6 @@ $bp-xl: 1280px;
   --bapp-surface-01: var(--bapp-bg-card);
   --bapp-surface-02: var(--bapp-bg-card-raised);
   --bapp-surface-03: #363636;
-  --bapp-surface-card:     var(--bapp-bg-card);
   --bapp-surface-elevated: var(--bapp-bg-card-raised);
   --bapp-surface-input:    var(--bapp-bg-input);
   --bapp-surface-overlay:  var(--bapp-bg-overlay);
@@ -166,7 +160,6 @@ $bp-xl: 1280px;
   --bapp-border-primary:    rgba(253, 215, 53, 0.35);
   --bapp-border-accent:     rgba(14, 165, 233, 0.35);
   // Aliases legacy
-  --bapp-border-default:    var(--bapp-border);
   --bapp-border-subtle:     var(--bapp-border);
   --bapp-border-focus:      var(--bapp-color-primary);
 
@@ -185,7 +178,6 @@ $bp-xl: 1280px;
   // ── 3.6 TIPOGRAFÍA ───────────────────────────────────────────────────────
   // Familias
   --bapp-font-sans:    'NotoSans', -apple-system, 'Segoe UI', system-ui, sans-serif;
-  --bapp-font-display: 'Good Times', 'NotoSans', system-ui, sans-serif; // brand headings
   --bapp-font-mono:    'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
 
   // Escala de tamaños (mobile-first, alineada con referencia handyservice)
@@ -211,7 +203,6 @@ $bp-xl: 1280px;
   --bapp-weight-semibold: var(--bapp-font-semibold);
   --bapp-weight-bold:     var(--bapp-font-bold);
   --bapp-font-base:       var(--bapp-font-sans);
-  --bapp-text-base:       var(--bapp-text-md);
   --bapp-text-2xs:        var(--bapp-text-xs);
   --bapp-transition-base: var(--bapp-transition-normal);
 

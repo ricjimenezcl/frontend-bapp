@@ -8,83 +8,62 @@ ion-content {
 }
 
 ion-item {
-  --background: var(--ion-color-dark);
-  --border-radius: 12px;
-  border-radius: 12px;
-  margin-bottom: 12px;
-  border: 1px solid var(--ion-color-primary);
-  
+  --background: var(--bapp-bg-card);
+  --border-radius: var(--bapp-radius-md);
+  border-radius: var(--bapp-radius-md);
+  margin-bottom: var(--bapp-space-3);
+  border: 1px solid var(--bapp-color-primary);
+
   ion-icon {
-    color: var(--ion-color-primary);
-    margin-right: 16px;
-    font-size: 24px;
+    color: var(--bapp-color-primary);
+    margin-right: var(--bapp-space-4);
+    font-size: var(--bapp-text-2xl);
   }
-  
-  ion-label {
-    font-weight: 500;
-    color: #fff;
-  }
-  
+
   ion-input {
-    --padding-start: 8px;
-    --color: #fff;
-    --background: var(--ion-color-dark);
-    --placeholder-color: rgba(255,255,255,0.4);
+    --padding-start: var(--bapp-space-2);
+    --color: var(--bapp-text-primary);
+    --background: var(--bapp-bg-card);
+    --placeholder-color: var(--bapp-text-tertiary);
 
     input {
-      color: #fff !important;
-      caret-color: var(--ion-color-primary);
+      color: var(--bapp-text-primary) !important;
+      caret-color: var(--bapp-color-primary);
 
       &:-webkit-autofill,
       &:-webkit-autofill:hover,
       &:-webkit-autofill:focus,
       &:-webkit-autofill:active {
-        -webkit-text-fill-color: #fff !important;
-        -webkit-box-shadow: 0 0 0 1000px var(--ion-color-dark) inset !important;
-        box-shadow: 0 0 0 1000px var(--ion-color-dark) inset !important;
-        caret-color: var(--ion-color-primary);
+        -webkit-text-fill-color: var(--bapp-text-primary) !important;
+        -webkit-box-shadow: 0 0 0 1000px var(--bapp-bg-card) inset !important;
+        box-shadow: 0 0 0 1000px var(--bapp-bg-card) inset !important;
+        caret-color: var(--bapp-color-primary);
         transition: background-color 99999s ease-in-out 0s;
       }
     }
   }
 }
 
-/* Loading State */
 .loading-container {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   height: 50vh;
-
-  ion-spinner {
-    width: 48px;
-    height: 48px;
-  }
-
-  p {
-    margin-top: 16px;
-    color: #fff;
-  }
-}
-
-ion-datetime {
-  --background:var(--ion-color-dark);
 }
 
 /* Main Content - Adaptado de salon-info-screen */
 .salon-info-screen {
   padding-bottom: 100px;
 
-  /* Top Header con Imagen Simple */
   .top-header {
     position: relative;
 
     .top-btn {
       position: absolute;
-      top: 40px;
+      top: var(--bapp-space-10);
       width: 100%;
-      padding: 10px 16px;
+      padding: 10px var(--bapp-space-4);
       display: flex;
       flex-direction: row;
       justify-content: space-between;
@@ -93,11 +72,10 @@ ion-datetime {
 
       .header-right-buttons {
         display: flex;
-        gap: 4px;
+        gap: var(--bapp-space-1);
       }
     }
 
-    /* Banner Image (Static) */
     .top-gallery-content {
       height: 250px;
       width: 100%;
@@ -110,14 +88,13 @@ ion-datetime {
         height: 250px;
         width: 100%;
         position: relative;
-        background-color: rgba(0, 0, 0, 0.65);
+        background-color: var(--bapp-bg-overlay);
       }
     }
   }
 
-  /* Name Content */
   .name-content {
-    padding: 10px 16px;
+    padding: 10px var(--bapp-space-4);
 
     .top-content {
       display: flex;
@@ -127,43 +104,42 @@ ion-datetime {
 
       .title {
         font-size: var(--bapp-text-lg);
-        font-family: 'bold';
-        color: #fff;
+        font-weight: var(--bapp-font-bold);
+        color: var(--bapp-text-primary);
         text-align: start;
-        margin: 5px 0px;
+        margin: 5px 0;
         flex: 1;
       }
 
       .options {
         font-size: var(--bapp-text-xs);
-        font-family: 'bold';
-        color: var(--ion-color-light);
-        background-color: var(--ion-color-primary);
-        padding: 5px 12px;
-        border-radius: 50px;
+        font-weight: var(--bapp-font-bold);
+        color: var(--bapp-color-on-primary);
+        background-color: var(--bapp-color-primary);
+        padding: 5px var(--bapp-space-3);
+        border-radius: var(--bapp-radius-full);
         width: max-content;
-        margin-left: 8px;
+        margin-left: var(--bapp-space-2);
       }
     }
 
     .address {
       font-size: var(--bapp-text-sm);
-      font-family: 'regular';
-      color: var(--ion-color-medium);
-      margin: 5px 0px;
+      font-weight: var(--bapp-font-regular);
+      color: var(--bapp-text-secondary);
+      margin: 5px 0;
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: var(--bapp-space-1);
     }
   }
 
-  /* Bottom Content - Action Buttons */
   .bottom-content {
     display: flex;
     flex-direction: row;
     justify-content: space-around;
     align-items: flex-start;
-    margin: 10px 0px;
+    margin: 10px 0;
     padding: 10px 0;
 
     .content {
@@ -173,20 +149,20 @@ ion-datetime {
       align-items: center;
 
       .circle {
-        background-color: rgb(248 158 2 / 13%);
-        height: 40px;
-        width: 40px;
+        background-color: var(--bapp-color-primary-subtle);
+        height: var(--bapp-space-10);
+        width: var(--bapp-space-10);
         border-radius: 50%;
         display: flex;
         flex-direction: column;
         justify-content: center;
         align-items: center;
         cursor: pointer;
-        transition: all 0.3s ease;
+        transition: all var(--bapp-duration-slow) var(--bapp-ease-default);
 
         &:hover {
           transform: scale(1.1);
-          background-color: rgb(248 158 2 / 20%);
+          background-color: var(--bapp-color-primary-glow);
         }
 
         ion-icon {
@@ -196,101 +172,58 @@ ion-datetime {
 
       .title {
         font-size: var(--bapp-text-xs);
-        font-family: 'bold';
-        color: #fff;
+        font-weight: var(--bapp-font-bold);
+        color: var(--bapp-text-primary);
         text-align: center;
-        margin: 5px 0px;
+        margin: 5px 0;
       }
     }
   }
 
-  /* Break Line */
   .break {
     height: 1px;
-    background-color: #f3f3f3;
+    background-color: var(--bapp-border);
     width: 100%;
-    margin: 20px 0px;
+    margin: var(--bapp-space-5) 0;
   }
 
-  /* Main Title */
   .main-title {
     display: flex;
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
-    padding: 0px 16px;
-    margin-bottom: 12px;
+    padding: 0 var(--bapp-space-4);
+    margin-bottom: var(--bapp-space-3);
 
     .title {
       font-size: var(--bapp-text-sm);
-      font-family: 'bold';
-      color: #fff;
+      font-weight: var(--bapp-font-bold);
+      color: var(--bapp-text-primary);
       text-align: start;
     }
-
-    ion-button {
-      margin: 0;
-      font-size: var(--bapp-text-xs);
-    }
   }
 
-  /* Description */
   .desc {
     font-size: var(--bapp-text-sm);
-    font-family: 'regular';
-    color: #fff;
-    padding: 0px 16px;
-    margin-bottom: 20px;
-    line-height: 1.5;
+    font-weight: var(--bapp-font-regular);
+    color: var(--bapp-text-primary);
+    padding: 0 var(--bapp-space-4);
+    margin-bottom: var(--bapp-space-5);
+    line-height: var(--bapp-leading-normal);
   }
 
-  /* Price Info Section */
-  .price-info {
-    padding: 0px 16px;
-    margin-bottom: 20px;
-
-    .price-box {
-      background: linear-gradient(135deg, var(--ion-color-primary) 0%, #0066cc 100%);
-      color: #fff;
-      border-radius: 12px;
-      padding: 24px;
-      text-align: center;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-
-      .price-label {
-        display: block;
-        font-size: var(--bapp-text-xs);
-        font-family: 'semi-bold';
-        color: rgba(255, 255, 255, 0.9);
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        margin-bottom: 12px;
-      }
-
-      .price-value {
-        display: block;
-        font-size: 48px;
-        font-family: 'bold';
-        font-weight: 700;
-        line-height: 1;
-        color: #fff;
-      }
-    }
-  }
-
-  /* Contact List */
   .contact-list {
-    padding: 0px 16px;
-    margin-bottom: 20px;
+    padding: 0 var(--bapp-space-4);
+    margin-bottom: var(--bapp-space-5);
 
     .contact-item {
       display: flex;
       align-items: flex-start;
-      padding: 12px;
-      background: var(--ion-color-medium);
-      border-radius: 8px;
+      padding: var(--bapp-space-3);
+      background: var(--bapp-bg-card);
+      border-radius: var(--bapp-radius-sm);
       margin-bottom: 10px;
-      gap: 12px;
+      gap: var(--bapp-space-3);
 
       ion-icon {
         flex-shrink: 0;
@@ -301,29 +234,28 @@ ion-datetime {
       .contact-info {
         display: flex;
         flex-direction: column;
-        gap: 4px;
+        gap: var(--bapp-space-1);
         flex: 1;
 
         .label {
           font-size: var(--bapp-text-xs);
-          font-family: 'semi-bold';
-          color: #fff;
+          font-weight: var(--bapp-font-semibold);
+          color: var(--bapp-text-primary);
         }
 
         .value {
           font-size: var(--bapp-text-sm);
-          font-family: 'semi-bold';
-          color: #fff;
+          font-weight: var(--bapp-font-semibold);
+          color: var(--bapp-text-primary);
         }
       }
     }
   }
 
-  /* Contact List — bloqueo para clientes sin plan premium */
   .contact-wrapper {
     position: relative;
-    padding: 0px 16px;
-    margin-bottom: 20px;
+    padding: 0 var(--bapp-space-4);
+    margin-bottom: var(--bapp-space-5);
 
     .contact-list {
       padding: 0;
@@ -343,11 +275,11 @@ ion-datetime {
     gap: 6px;
     text-decoration: none;
 
-    .value { color: #fff; }
+    .value { color: var(--bapp-text-primary); }
 
     .whatsapp-icon {
       font-size: var(--bapp-text-lg);
-      color: #25D366;
+      color: var(--bapp-color-success);
       flex-shrink: 0;
       margin: 0;
     }
@@ -362,413 +294,138 @@ ion-datetime {
     justify-content: center;
     gap: 10px;
     text-align: center;
-    padding: 24px;
-    background: rgba(15, 15, 20, 0.6);
-    border-radius: 12px;
+    padding: var(--bapp-space-6);
+    background: var(--bapp-bg-overlay);
+    border-radius: var(--bapp-radius-md);
 
     .contact-locked-icon {
-      font-size: 32px;
-      color: var(--ion-color-primary);
+      font-size: var(--bapp-text-4xl);
+      color: var(--bapp-color-primary);
       margin: 0;
     }
 
     p {
       max-width: 280px;
       font-size: var(--bapp-text-sm);
-      font-family: 'regular';
-      color: #fff;
+      font-weight: var(--bapp-font-regular);
+      color: var(--bapp-text-primary);
       margin: 0;
     }
 
     ion-button {
       margin: 0;
-    }
-  }
-
-  /* Form Group */
-  .form-group {
-    padding: 0px 16px;
-    margin-bottom: 16px;
-     --background:var(--ion-color-dark);
-
-    .form-label {
-      display: block;
-      font-size: var(--bapp-text-sm);
-      font-family: 'bold';
-      color: var(--ion-color-dark);
-      margin-bottom: 8px;
-    }
-
-    .datetime-button {
-      --padding-start: 12px;
-      --padding-end: 12px;
-      height: auto;
-      min-height: 44px;
-      font-size: var(--bapp-text-sm);
-      text-align: left;
-      margin: 0;
-    }
-
-    .error-hint {
-      color: var(--ion-color-danger);
-      font-size: var(--bapp-text-xs);
-      margin: 8px 0 0 0;
-    }
-  }
-
-  /* Input with Suggestions */
-  .input-with-suggestions {
-    position: relative;
-
-    ion-item {
-      margin: 0;
-      --background:var(--ion-color-dark);
-      --border-radius: 8px;
-      border-radius: 8px;
-    }
-
-    .suggestions-container {
-      position: absolute;
-      top: 100%;
-      left: 0;
-      right: 0;
-      background: #fff;
-      border: 1px solid #e0e0e0;
-      border-top: none;
-      border-radius: 0 0 8px 8px;
-      max-height: 300px;
-      overflow-y: auto;
-      z-index: 10;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-
-      .suggestion-item {
-        display: flex;
-        align-items: flex-start;
-        padding: 12px 16px;
-        cursor: pointer;
-        transition: background 0.2s;
-        border-bottom: 1px solid #f0f0f0;
-
-        &:last-child {
-          border-bottom: none;
-        }
-
-        &:hover {
-          background: #f9f9f9;
-        }
-
-        ion-icon {
-          flex-shrink: 0;
-          margin-right: 12px;
-          margin-top: 2px;
-          font-size: var(--bapp-text-lg);
-        }
-
-        .suggestion-text {
-          flex: 1;
-          min-width: 0;
-
-          .suggestion-main {
-            font-size: var(--bapp-text-sm);
-            font-weight: 500;
-            color: #333;
-            word-break: break-word;
-          }
-
-          .suggestion-details {
-            font-size: var(--bapp-text-xs);
-            color: #999;
-            margin-top: 4px;
-            word-break: break-word;
-          }
-        }
-      }
-    }
-  }
-
-  .input-item {
-    --background:var(--ion-color-dark);
-    --border-radius: 8px;
-    border-radius: 8px;
-    margin: 0;
-
-    ion-textarea {
-      --padding-start: 12px;
-      --padding-end: 12px;
+      --border-radius: var(--bapp-radius-md);
+      height: var(--bapp-button-h-sm);
     }
   }
 }
 
-/* DateTime Modal */
-.datetime-modal {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 9999;
-  display: flex;
-  align-items: flex-end;
-
-  .modal-overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(0, 0, 0, 0.5);
-  }
-
-  .modal-content {
-    position: relative;
-    background: #fff;
-    width: 100%;
-    max-height: 70vh;
-    border-radius: 20px 20px 0 0;
-    display: flex;
-    flex-direction: column;
-    animation: slideUp 0.3s ease-out;
-
-    @keyframes slideUp {
-      from {
-        transform: translateY(100%);
-      }
-      to {
-        transform: translateY(0);
-      }
-    }
-
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 16px;
-      border-bottom: 1px solid #f0f0f0;
-
-      h2 {
-        margin: 0;
-        font-size: var(--bapp-text-lg);
-        font-weight: 600;
-      }
-
-      ion-button {
-        margin: 0;
-      }
-    }
-
-    .modal-body {
-      flex: 1;
-      overflow-y: auto;
-      padding: 16px;
-
-      .form-group {
-        margin-bottom: 16px;
-        padding: 0;
-
-        label {
-          display: block;
-          font-size: var(--bapp-text-sm);
-          font-weight: 600;
-          margin-bottom: 8px;
-          color: #333;
-        }
-
-        .modal-picker,
-        .modal-select {
-          width: 100%;
-        }
-      }
-    }
-
-    .modal-footer {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      padding: 16px;
-      border-top: 1px solid #f0f0f0;
-
-      ion-button {
-        margin: 0;
-      }
-    }
-  }
-}
-
-/* Error Hint */
 .error-hint {
-  color: var(--ion-color-danger);
+  color: var(--bapp-color-danger);
   font-size: var(--bapp-text-xs);
-  margin: 4px 16px 8px 16px;
+  margin: var(--bapp-space-1) var(--bapp-space-4) var(--bapp-space-2);
   padding: 0;
 }
 
-/* Footer Booking */
-.booking-footer {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  z-index: 100;
-  background: linear-gradient(to top, #fff 70%, rgba(255, 255, 255, 0));
-  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08);
-
-  ion-toolbar {
-    --background:  var(--ion-color-primary);
-    --padding-top: 8px;
-    --padding-bottom: 8px;
-    --padding-start: 12px;
-    --padding-end: 12px;
-    --min-height: 70px;
-
-    ion-row {
-      width: 100%;
-      margin: 0;
-    }
-
-    ion-col {
-      padding: 4px;
-    }
-  }
-
-  .footer-button {
-    margin: 0;
-    --border-radius: 8px;
-    height: 48px;
-    font-size: var(--bapp-text-sm);
-    font-family: 'bold';
-    text-transform: none;
-
-    &:disabled {
-      opacity: 0.5;
-    }
-  }
-}
-
-/* Responsive Design */
 @media (max-width: 600px) {
   .salon-info-screen {
-    .name-content {
-      .top-content {
-        flex-direction: column;
-        align-items: flex-start;
+    .name-content .top-content {
+      flex-direction: column;
+      align-items: flex-start;
 
-        .title {
-          width: 100%;
-          margin-bottom: 8px;
-        }
+      .title {
+        width: 100%;
+        margin-bottom: var(--bapp-space-2);
+      }
 
-        .options {
-          margin-left: 0;
-        }
+      .options {
+        margin-left: 0;
       }
     }
 
-    .main-title {
-      padding: 0px 12px;
-    }
-
-    .desc {
-      padding: 0px 12px;
-    }
-
-    .price-info {
-      padding: 0px 12px;
-    }
-
+    .main-title,
+    .desc,
     .contact-list {
-      padding: 0px 12px;
-    }
-
-    .form-group {
-      padding: 0px 12px;
+      padding: 0 var(--bapp-space-3);
     }
   }
 
   .error-hint {
-    margin: 4px 12px 8px 12px;
-  }
-
-  .booking-footer {
-    ion-toolbar {
-      --padding-start: 8px;
-      --padding-end: 8px;
-    }
+    margin: var(--bapp-space-1) var(--bapp-space-3) var(--bapp-space-2);
   }
 }
 
 /* ==================== BOOKING MODAL STYLES ==================== */
 
 ion-modal.booking-modal {
-  --background: var(--ion-background-color, #1a1a1a);
-  --border-radius: 20px 20px 0 0;
-  --box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.2);
+  --background: var(--bapp-bg-page);
+  --border-radius: var(--bapp-radius-xl) var(--bapp-radius-xl) 0 0;
+  --box-shadow: var(--bapp-shadow-lg);
 
-  ion-header {
-    ion-toolbar {
-      --background: var(--ion-color-primary);
-      --color: #fff;
-      
-      ion-title {
-        font-size: var(--bapp-text-lg);
-        font-family: 'bold';
-      }
+  ion-header ion-toolbar {
+    --background: var(--bapp-color-primary);
+    --color: var(--bapp-color-on-primary);
+
+    ion-title {
+      font-size: var(--bapp-text-lg);
+      font-weight: var(--bapp-font-bold);
     }
   }
 
   .booking-modal-content {
-    --background: var(--ion-background-color, #1a1a1a);
+    --background: var(--bapp-bg-page);
     --padding-top: 0;
-    --padding-bottom: 20px;
+    --padding-bottom: var(--bapp-space-5);
   }
 
   .booking-form-container {
-    padding: 16px;
-    max-height: calc(75vh - 56px); // 75vh - altura del header
+    padding: var(--bapp-space-4);
+    max-height: calc(75vh - 56px);
     overflow-y: auto;
 
     .provider-summary {
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 12px;
-      background: var(--ion-color-step-50, #2a2a2a);
-      border-radius: 12px;
-      margin-bottom: 16px;
+      gap: var(--bapp-space-3);
+      padding: var(--bapp-space-3);
+      background: var(--bapp-surface-input);
+      border-radius: var(--bapp-radius-md);
+      margin-bottom: var(--bapp-space-4);
 
       ion-icon {
-        font-size: 28px;
+        font-size: var(--bapp-text-3xl);
       }
 
       .provider-info {
         flex: 1;
         display: flex;
         flex-direction: column;
-        gap: 4px;
+        gap: var(--bapp-space-1);
 
         strong {
           font-size: var(--bapp-text-md);
-          font-family: 'bold';
-          color: var(--ion-color-light);
+          font-weight: var(--bapp-font-bold);
+          color: var(--bapp-text-primary);
         }
 
         .provider-rate {
           font-size: var(--bapp-text-sm);
-          color: var(--ion-color-primary);
-          font-family: 'semi-bold';
+          color: var(--bapp-color-primary);
+          font-weight: var(--bapp-font-semibold);
         }
       }
     }
 
     .booking-field {
-      margin-bottom: 16px;
+      margin-bottom: var(--bapp-space-4);
 
       .field-label {
         display: flex;
         align-items: center;
-        gap: 8px;
+        gap: var(--bapp-space-2);
         font-size: var(--bapp-text-sm);
-        font-family: 'semi-bold';
-        color: var(--ion-color-light);
+        font-weight: var(--bapp-font-semibold);
+        color: var(--bapp-text-primary);
         margin-bottom: 10px;
 
         ion-icon {
@@ -776,24 +433,14 @@ ion-modal.booking-modal {
         }
       }
 
-      .datetime-button {
-        --padding-start: 16px;
-        --padding-end: 16px;
-        height: 52px;
-        font-size: var(--bapp-text-sm);
-        text-align: left;
-        margin: 0;
-        --border-radius: 12px;
-      }
-
       .error-hint {
         display: flex;
         align-items: center;
         gap: 6px;
-        color: var(--ion-color-danger);
+        color: var(--bapp-color-danger);
         font-size: var(--bapp-text-xs);
-        margin: 8px 0 0 0;
-        padding-left: 4px;
+        margin: var(--bapp-space-2) 0 0;
+        padding-left: var(--bapp-space-1);
 
         ion-icon {
           font-size: var(--bapp-text-md);
@@ -804,13 +451,13 @@ ion-modal.booking-modal {
         position: relative;
 
         .address-input {
-          --background: var(--ion-color-step-50, #2a2a2a);
-          --border-radius: 12px;
-          border-radius: 12px;
+          --background: var(--bapp-surface-input);
+          --border-radius: var(--bapp-radius-md);
+          border-radius: var(--bapp-radius-md);
           margin: 0;
-          --padding-start: 8px;
-          --padding-end: 8px;
-          --min-height: 52px;
+          --padding-start: var(--bapp-space-2);
+          --padding-end: var(--bapp-space-2);
+          --min-height: var(--bapp-input-height);
         }
 
         .suggestions-container {
@@ -818,35 +465,35 @@ ion-modal.booking-modal {
           top: 100%;
           left: 0;
           right: 0;
-          background: #fff;
-          border: 1px solid #e0e0e0;
+          background: var(--bapp-surface-elevated);
+          border: 1px solid var(--bapp-border);
           border-top: none;
-          border-radius: 0 0 12px 12px;
+          border-radius: 0 0 var(--bapp-radius-md) var(--bapp-radius-md);
           max-height: 200px;
           overflow-y: auto;
           z-index: 1000;
-          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+          box-shadow: var(--bapp-shadow-md);
           margin-top: 2px;
 
           .suggestion-item {
             display: flex;
             align-items: flex-start;
-            padding: 12px 16px;
+            padding: var(--bapp-space-3) var(--bapp-space-4);
             cursor: pointer;
-            transition: background 0.2s;
-            border-bottom: 1px solid #f0f0f0;
+            transition: background var(--bapp-duration-normal);
+            border-bottom: 1px solid var(--bapp-border);
 
             &:last-child {
               border-bottom: none;
             }
 
             &:hover {
-              background: #f5f5f5;
+              background: var(--bapp-surface-hover);
             }
 
             ion-icon {
               flex-shrink: 0;
-              margin-right: 12px;
+              margin-right: var(--bapp-space-3);
               margin-top: 2px;
               font-size: var(--bapp-text-lg);
             }
@@ -857,15 +504,15 @@ ion-modal.booking-modal {
 
               .suggestion-main {
                 font-size: var(--bapp-text-sm);
-                font-weight: 500;
-                color: #333;
+                font-weight: var(--bapp-font-medium);
+                color: var(--bapp-text-primary);
                 word-break: break-word;
               }
 
               .suggestion-details {
                 font-size: var(--bapp-text-xs);
-                color: #999;
-                margin-top: 4px;
+                color: var(--bapp-text-tertiary);
+                margin-top: var(--bapp-space-1);
                 word-break: break-word;
               }
             }
@@ -874,64 +521,55 @@ ion-modal.booking-modal {
       }
 
       .notes-input {
-        --background: var(--ion-color-step-50, #2a2a2a);
-        --border-radius: 12px;
-        border-radius: 12px;
+        --background: var(--bapp-surface-input);
+        --border-radius: var(--bapp-radius-md);
+        border-radius: var(--bapp-radius-md);
         margin: 0;
-        --padding-start: 8px;
-        --padding-end: 8px;
+        --padding-start: var(--bapp-space-2);
+        --padding-end: var(--bapp-space-2);
         --min-height: 100px;
 
         ion-textarea {
-          --padding-start: 12px;
-          --padding-end: 12px;
-          --padding-top: 12px;
-          --padding-bottom: 12px;
+          --padding-start: var(--bapp-space-3);
+          --padding-end: var(--bapp-space-3);
+          --padding-top: var(--bapp-space-3);
+          --padding-bottom: var(--bapp-space-3);
           font-size: var(--bapp-text-sm);
         }
       }
 
-      // Customización del datetime para fecha (compacto)
       ion-datetime.compact-date {
-        --background: var(--ion-color-step-50, #2a2a2a);
+        --background: var(--bapp-surface-input);
         --background-rgb: 42, 42, 42;
-        border-radius: 12px;
-        padding: 12px;
+        border-radius: var(--bapp-radius-md);
+        padding: var(--bapp-space-3);
         max-height: 320px;
         width: 100%;
         display: block;
-        
+
         ::part(calendar-day) {
           font-size: var(--bapp-text-sm);
           height: 32px;
           width: 32px;
         }
       }
-
-      // Selector de hora personalizado
-      .time-select {
-        width: 100%;
-        --padding-start: 12px;
-        --padding-end: 12px;
-        --padding-top: 12px;
-        --padding-bottom: 12px;
-        font-size: var(--bapp-text-sm);
-        border: 1px solid var(--ion-color-step-200, #3a3a3a);
-        border-radius: 8px;
-      }
     }
 
     .action-buttons {
-      margin-top: 20px;
-      padding-top: 16px;
-      border-top: 1px solid var(--ion-color-step-150, #3a3a3a);
+      margin-top: var(--bapp-space-5);
+      padding-top: var(--bapp-space-4);
+      border-top: 1px solid var(--bapp-border);
+
+      .confirm-button,
+      .cancel-button {
+        --border-radius: var(--bapp-radius-md);
+        height: var(--bapp-button-h-md);
+        text-transform: none;
+      }
 
       .confirm-button {
-        --border-radius: 12px;
-        height: 52px;
         font-size: var(--bapp-text-md);
-        font-family: 'bold';
-        text-transform: none;
+        font-weight: var(--bapp-font-bold);
         margin-bottom: 10px;
 
         &:disabled {
@@ -940,19 +578,11 @@ ion-modal.booking-modal {
       }
 
       .cancel-button {
-        --border-radius: 12px;
-        height: 44px;
         font-size: var(--bapp-text-sm);
-        font-family: 'semi-bold';
-        text-transform: none;
+        font-weight: var(--bapp-font-semibold);
       }
     }
   }
-}
-
-// Asegurar que el datetime modal aparezca sobre el booking modal
-.datetime-modal {
-  z-index: 10001 !important;
 }
 
 /* ══ PORTAFOLIO GRID ═════════════════════════════════════════════ */
@@ -960,9 +590,9 @@ ion-modal.booking-modal {
 .pi-portfolio-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 4px;
-  margin: 12px 0;
-  border-radius: 12px;
+  gap: var(--bapp-space-1);
+  margin: var(--bapp-space-3) 0;
+  border-radius: var(--bapp-radius-md);
   overflow: hidden;
 }
 
@@ -975,7 +605,7 @@ ion-modal.booking-modal {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: opacity 0.2s;
+    transition: opacity var(--bapp-duration-normal);
     display: block;
   }
 
@@ -987,9 +617,9 @@ ion-modal.booking-modal {
 .pi-lb-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,0.92);
+  background: color-mix(in srgb, var(--bapp-bg-base) 92%, transparent);
   z-index: 9000;
-  animation: lb-fadeIn 0.2s ease;
+  animation: lb-fadeIn var(--bapp-duration-normal) var(--bapp-ease-default);
 }
 
 .pi-lb-box {
@@ -1000,71 +630,62 @@ ion-modal.booking-modal {
   align-items: center;
   justify-content: center;
   pointer-events: none;
-  animation: lb-fadeIn 0.2s ease;
+  animation: lb-fadeIn var(--bapp-duration-normal) var(--bapp-ease-default);
 }
 
 .pi-lb-img {
   max-width: 94vw;
   max-height: 86dvh;
   object-fit: contain;
-  border-radius: 8px;
+  border-radius: var(--bapp-radius-sm);
   pointer-events: auto;
-  animation: lb-scaleIn 0.25s cubic-bezier(0.34,1.56,0.64,1);
+  animation: lb-scaleIn var(--bapp-duration-normal) var(--bapp-ease-spring);
+}
+
+.pi-lb-close,
+.pi-lb-nav {
+  position: fixed;
+  background: var(--bapp-bg-overlay);
+  border: none;
+  color: var(--bapp-text-primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  pointer-events: auto;
+  z-index: 9002;
+
+  ion-icon { font-size: var(--bapp-text-xl); }
 }
 
 .pi-lb-close {
-  position: fixed;
-  top: 16px;
-  right: 16px;
-  background: rgba(0,0,0,0.6);
-  border: none;
-  color: #fff;
+  top: var(--bapp-space-4);
+  right: var(--bapp-space-4);
   width: 36px;
   height: 36px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  pointer-events: auto;
-  z-index: 9002;
-
-  ion-icon { font-size: 20px; }
 }
 
 .pi-lb-nav {
-  position: fixed;
   top: 50%;
   transform: translateY(-50%);
-  background: rgba(0,0,0,0.5);
-  border: none;
-  color: #fff;
   width: 44px;
   height: 44px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  pointer-events: auto;
-  z-index: 9002;
-
-  ion-icon { font-size: 22px; }
 }
 
-.pi-lb-prev { left: 12px; }
-.pi-lb-next { right: 12px; }
+.pi-lb-prev { left: var(--bapp-space-3); }
+.pi-lb-next { right: var(--bapp-space-3); }
 
 .pi-lb-counter {
   position: fixed;
-  bottom: 24px;
+  bottom: var(--bapp-space-6);
   left: 50%;
   transform: translateX(-50%);
-  background: rgba(0,0,0,0.5);
-  color: #fff;
-  font-size: 13px;
-  padding: 4px 12px;
-  border-radius: 12px;
+  background: var(--bapp-bg-overlay);
+  color: var(--bapp-text-primary);
+  font-size: var(--bapp-text-xs);
+  padding: var(--bapp-space-1) var(--bapp-space-3);
+  border-radius: var(--bapp-radius-md);
   pointer-events: auto;
   z-index: 9002;
 }
@@ -1081,19 +702,19 @@ ion-modal.booking-modal {
 
 /* Tabs: Perfil y servicios / Reseñas / Contacto */
 .tabs-wrap {
-  padding: 0 16px 16px;
+  padding: 0 var(--bapp-space-4) var(--bapp-space-4);
 
   ion-segment {
-    --background: var(--ion-color-dark);
-    border: 1px solid var(--ion-color-medium);
-    border-radius: 12px;
-    padding: 4px;
+    --background: var(--bapp-bg-card);
+    border: 1px solid var(--bapp-border-medium);
+    border-radius: var(--bapp-radius-md);
+    padding: var(--bapp-space-1);
   }
 
   ion-segment-button {
-    --color: var(--ion-color-medium);
-    --color-checked: #000;
-    --indicator-color: var(--ion-color-primary);
+    --color: var(--bapp-text-secondary);
+    --color-checked: var(--bapp-color-on-primary);
+    --indicator-color: var(--bapp-color-primary);
     min-height: 34px;
     font-size: var(--bapp-text-xs);
     text-transform: none;
@@ -1101,51 +722,50 @@ ion-modal.booking-modal {
 }
 
 .services-list {
-  padding: 0 16px 8px;
+  padding: 0 var(--bapp-space-4) var(--bapp-space-2);
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--bapp-space-3);
 }
 
 .service-card {
-  background: var(--ion-color-medium);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 12px;
-  padding: 12px;
+  background: var(--bapp-bg-card);
+  border: 1px solid var(--bapp-border);
+  border-radius: var(--bapp-radius-md);
+  padding: var(--bapp-space-3);
 }
 
 .service-top {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 8px;
+  gap: var(--bapp-space-2);
 
   h3 {
     margin: 0;
-    color: #fff;
+    color: var(--bapp-text-primary);
     font-size: var(--bapp-text-sm);
-    font-family: 'bold';
+    font-weight: var(--bapp-font-bold);
   }
 }
 
 .service-price {
-  color: var(--ion-color-primary);
+  color: var(--bapp-color-primary);
   font-size: var(--bapp-text-xs);
-  font-family: 'semi-bold';
+  font-weight: var(--bapp-font-semibold);
   white-space: nowrap;
 }
 
 .service-desc {
-  margin: 8px 0;
-  color: #fff;
-  opacity: 0.9;
+  margin: var(--bapp-space-2) 0;
+  color: var(--bapp-text-secondary);
   font-size: var(--bapp-text-xs);
-  line-height: 1.45;
+  line-height: var(--bapp-leading-normal);
 }
 
 .service-address {
   margin: 0;
-  color: var(--ion-color-light);
+  color: var(--bapp-text-primary);
   font-size: var(--bapp-text-xs);
   display: flex;
   align-items: center;
@@ -1153,11 +773,11 @@ ion-modal.booking-modal {
 }
 
 .empty-block {
-  margin: 0 16px 12px;
-  padding: 12px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--ion-color-medium);
+  margin: 0 var(--bapp-space-4) var(--bapp-space-3);
+  padding: var(--bapp-space-3);
+  border-radius: var(--bapp-radius-md);
+  background: var(--bapp-surface-hover);
+  color: var(--bapp-text-secondary);
   font-size: var(--bapp-text-xs);
   text-align: center;
 }

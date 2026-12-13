@@ -58,7 +58,7 @@ app-service-map {
 // ── Sticky sub-header (replaces ion-header) ────────────────────────────────
 .ss-ion-header {
   flex-shrink: 0;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  box-shadow: var(--bapp-shadow-sm);
   z-index: 10;
 }
 
@@ -86,15 +86,15 @@ app-service-map {
   margin-bottom: 0;
 
   .filter-segment {
-    --background: rgba(255,255,255,0.06);
+    --background: var(--bapp-surface-hover);
     border-radius: var(--bapp-radius-lg) var(--bapp-radius-lg) 0 0;
-    padding: 3px 3px 0;
+    padding: var(--bapp-space-0_5) var(--bapp-space-0_5) 0;
 
     ion-segment-button {
       --background: transparent;
       --background-checked: var(--bapp-color-primary);
       --color: var(--bapp-text-tertiary);
-      --color-checked: #000;
+      --color-checked: var(--bapp-color-on-primary);
       --border-radius: var(--bapp-radius-md);
       --indicator-height: 0;
       --padding-top: 7px;
@@ -137,9 +137,9 @@ app-service-map {
   border-radius: var(--bapp-radius-xl);
 
   .skel-avatar {
-    width: 64px;
-    height: 64px;
-    border-radius: 50%;
+    width: var(--bapp-avatar-lg);
+    height: var(--bapp-avatar-lg);
+    border-radius: var(--bapp-radius-full);
     flex-shrink: 0;
     @include skeleton;
   }
@@ -174,22 +174,22 @@ app-service-map {
   cursor: pointer;
   position: relative;
   overflow: hidden;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);  // 🔥 Transición mejorada del web
-  animation: cardIn 0.3s ease both;  // ✅ Animación de entrada
+  transition: all var(--bapp-duration-slow) var(--bapp-ease-inout);
+  animation: cardIn var(--bapp-duration-slow) var(--bapp-ease-out) both;
 
   // ✅ ACTIVE STATE (mobile/touch)
   &:active {
     transform: scale(0.98);
     box-shadow: none;
-    border-color: rgba(255, 255, 255, 0.12);
+    border-color: var(--bapp-border-medium);
   }
 
   // ✅ HOVER STATE (desktop only) — homologado con web
   @media (hover: hover) {
     &:hover {
-      border-color: rgba(255, 255, 255, 0.14);  // 🔥 Borde más claro al hover
+      border-color: var(--bapp-border-medium);  // Borde más claro al hover
       transform: translateY(-2px);  // ✅ Efecto elevación
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);  // ✅ Sombra dramática
+      box-shadow: var(--bapp-shadow-md);
     }
   }
 }
@@ -201,11 +201,11 @@ app-service-map {
 
 // ✅ SERVICE TAG (NUEVO) — categoría en la parte superior
 .service-tag {
-  font-size: 10px;
-  font-weight: 800;
+  font-size: var(--bapp-text-xs);
+  font-weight: var(--bapp-font-bold);
   color: var(--bapp-text-tertiary);
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: var(--bapp-tracking-wider);
   display: block;
   margin-bottom: var(--bapp-space-2);  // 6px → 8px
 }
@@ -222,7 +222,7 @@ app-service-map {
 .lock-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(10, 10, 10, 0.65);
+  background: var(--bapp-bg-overlay);
   backdrop-filter: blur(3px);
   @include flex-center;
   border-radius: inherit;
@@ -232,12 +232,12 @@ app-service-map {
     @include flex-column-center;
     gap: var(--bapp-space-1);
 
-    ion-icon { font-size: 24px; color: var(--bapp-color-primary); }
+    ion-icon { font-size: var(--bapp-text-2xl); color: var(--bapp-color-primary); }
     span {
       font-size: var(--bapp-text-xs);
       font-weight: var(--bapp-font-bold);
       color: var(--bapp-color-primary);
-      letter-spacing: 0.08em;
+      letter-spacing: var(--bapp-tracking-wider);
       text-transform: uppercase;
     }
   }
@@ -251,9 +251,9 @@ app-service-map {
   .provider-avatar {
     width: 56px;   // 🔥 CAMBIADO: 64px → 56px (como web)
     height: 56px;  // 🔥 CAMBIADO: 64px → 56px
-    border-radius: 12px;  // 🔥 CAMBIADO: 50% → 12px (redondeado, NO circular)
+    border-radius: var(--bapp-radius-md);  // redondeado, no circular
     object-fit: cover;
-    border: 1.5px solid #FFF9C4;  // 🔥 CRÍTICO: borde amarillo destacado (no gris)
+    border: 1px solid var(--bapp-border-primary);  // borde amarillo destacado
     display: block;
   }
 
@@ -264,7 +264,7 @@ app-service-map {
     right: -2px;
     width: 11px;
     height: 11px;
-    border-radius: 50%;
+    border-radius: var(--bapp-radius-full);
     background: var(--bapp-color-success);
     border: 2px solid var(--bapp-bg-card);
   }
@@ -311,16 +311,16 @@ app-service-map {
   align-items: center;
   gap: 4px;  // Separación entre icono y texto
   padding: 3px 8px 3px 6px;  // Más padding a la derecha
-  border-radius: 12px;
+  border-radius: var(--bapp-radius-md);
   font-size: var(--bapp-text-xs);  // 12px
   font-weight: var(--bapp-font-semibold);  // 600
   line-height: 1;
   flex-shrink: 0;  // Nunca se comprime
   white-space: nowrap;  // No rompe en varias líneas
-  transition: all 0.2s ease;
+  transition: all var(--bapp-duration-normal) var(--bapp-ease-out);
   
   ion-icon {
-    font-size: 16px;
+    font-size: var(--bapp-text-md);
     flex-shrink: 0;
   }
   
@@ -331,25 +331,25 @@ app-service-map {
 
 // ✅ VERDE: Identidad verificada
 .verification-badge.verified {
-  background: rgba(16, 185, 129, 0.15);  // Fondo verde translúcido
-  color: var(--bapp-color-success);  // Texto verde #10B981
-  border: 1px solid rgba(16, 185, 129, 0.35);  // Borde verde sutil
+  background: var(--bapp-color-success-subtle);
+  color: var(--bapp-color-success);
+  border: 1px solid color-mix(in srgb, var(--bapp-color-success) 35%, transparent);
   
   ion-icon {
     color: var(--bapp-color-success);
-    filter: drop-shadow(0 0 4px rgba(16, 185, 129, 0.6));
+    filter: drop-shadow(0 0 4px color-mix(in srgb, var(--bapp-color-success) 60%, transparent));
   }
 }
 
 // ❌ ROJO: Identidad no verificada
 .verification-badge.rejected {
-  background: rgba(239, 68, 68, 0.15);  // Fondo rojo translúcido
-  color: var(--bapp-color-danger);  // Texto rojo #EF4444
-  border: 1px solid rgba(239, 68, 68, 0.35);  // Borde rojo sutil
+  background: var(--bapp-color-danger-subtle);
+  color: var(--bapp-color-danger);
+  border: 1px solid color-mix(in srgb, var(--bapp-color-danger) 35%, transparent);
   
   ion-icon {
     color: var(--bapp-color-danger);
-    filter: drop-shadow(0 0 4px rgba(239, 68, 68, 0.6));
+    filter: drop-shadow(0 0 4px color-mix(in srgb, var(--bapp-color-danger) 60%, transparent));
   }
 }
 
@@ -357,8 +357,8 @@ app-service-map {
   font-size: var(--bapp-text-xs);
   font-weight: var(--bapp-font-bold);
   color: var(--bapp-color-primary);
-  background: rgba(253, 215, 53, 0.12);
-  border: 1px solid rgba(253, 215, 53, 0.25);
+  background: var(--bapp-color-primary-subtle);
+  border: 1px solid var(--bapp-border-primary);
   border-radius: var(--bapp-radius-full);
   padding: 2px 8px;
   flex-shrink: 0;
@@ -381,7 +381,7 @@ app-service-map {
 
   .star-icon { 
     color: var(--bapp-color-primary); 
-    font-size: 13px;  // ✅ Tamaño exacto del web
+    font-size: var(--bapp-text-xs);  // Tamaño del rating
   }
   .reviews-icon {
     width: 12px;
@@ -403,7 +403,7 @@ app-service-map {
 .meta-dot {
   width: 3px;
   height: 3px;
-  border-radius: 50%;
+  border-radius: var(--bapp-radius-full);
   background: var(--bapp-text-disabled);
   flex-shrink: 0;
 }
@@ -433,7 +433,7 @@ app-service-map {
   gap: 4px;
 
   ion-icon {
-    font-size: 12px;
+    font-size: var(--bapp-text-xs);
     color: var(--bapp-color-danger);  // Pin rojo
   }
 }
@@ -441,7 +441,7 @@ app-service-map {
 .card-chevron {
   width: 14px;
   height: 14px;
-  color: rgba(255, 255, 255, 0.24);
+  color: var(--bapp-text-disabled);
   flex-shrink: 0;
 }
 
@@ -457,10 +457,10 @@ app-service-map {
   font-size: var(--bapp-text-xs);
   font-weight: var(--bapp-font-semibold);
   color: var(--bapp-text-secondary);
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--bapp-surface-hover);
   border: 1px solid var(--bapp-border);
   border-radius: var(--bapp-radius-full);
-  padding: 2px 8px;
+  padding: var(--bapp-space-0_5) var(--bapp-space-2);
   white-space: nowrap;
   @include truncate-text(1);
   max-width: 140px;
@@ -476,11 +476,11 @@ app-service-map {
   .empty-icon-wrap {
     width: 72px;
     height: 72px;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.05);
+    border-radius: var(--bapp-radius-full);
+    background: var(--bapp-surface-hover);
     @include flex-center;
 
-    ion-icon { font-size: 36px; color: var(--bapp-text-disabled); }
+    ion-icon { font-size: var(--bapp-text-5xl); color: var(--bapp-text-disabled); }
   }
 
   .empty-title {

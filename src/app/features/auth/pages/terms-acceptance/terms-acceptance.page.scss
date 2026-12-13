@@ -54,12 +54,12 @@ ion-content {
   width: 56px;
   height: 56px;
   border-radius: var(--bapp-radius-xl);
-  background: rgba(253, 215, 53, 0.12);
-  border: 1px solid rgba(253, 215, 53, 0.3);
+  background: var(--bapp-color-primary-subtle);
+  border: 1px solid var(--bapp-border-primary);
   @include flex-center;
 
   ion-icon {
-    font-size: 28px;
+    font-size: var(--bapp-text-3xl);
     color: var(--bapp-color-primary);
   }
 }
@@ -90,7 +90,7 @@ ion-content {
   gap: var(--bapp-space-3);
 
   &::-webkit-scrollbar { width: 3px; }
-  &::-webkit-scrollbar-thumb { background: var(--bapp-border); border-radius: 2px; }
+  &::-webkit-scrollbar-thumb { background: var(--bapp-border); border-radius: var(--bapp-radius-xs); }
 }
 
 .ta-terms-heading {
@@ -139,7 +139,7 @@ ion-content {
     --checkbox-background-checked: var(--bapp-color-primary);
     --border-color-checked: var(--bapp-color-primary);
     --border-color: var(--bapp-border);
-    --checkmark-color: #000;
+    --checkmark-color: var(--bapp-color-on-primary);
     margin-inline-end: var(--bapp-space-3);
   }
 }
@@ -172,11 +172,11 @@ ion-content {
 }
 
 .submit-btn {
-  --border-radius: var(--bapp-radius-full);
+  --border-radius: var(--bapp-radius-md);
   --background: var(--bapp-color-primary);
-  --color: #000;
+  --color: var(--bapp-color-on-primary);
   font-weight: var(--bapp-font-semibold);
-  height: 48px;
+  height: var(--bapp-button-h-md);
 }
 
 .ta-decline-btn {

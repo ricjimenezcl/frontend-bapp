@@ -23,7 +23,7 @@
   flex-direction: column;
   justify-content: center;
   padding: var(--bapp-space-6) var(--bapp-space-4) var(--bapp-space-8);
-  gap: var(--bapp-space-5);
+  gap: var(--bapp-space-0_5);
 }
 
 .login-logo {
@@ -66,17 +66,17 @@
 
   .titulo-fallback {
     display: none;
-    font-size: 40px;
-    font-weight: 700;
-    color: rgba(17, 24, 39, 0.18);
-    letter-spacing: 0.5px;
+    font-size: var(--bapp-text-5xl);
+    font-weight: var(--bapp-font-bold);
+    color: var(--bapp-text-disabled);
+    letter-spacing: var(--bapp-tracking-wide);
   }
 }
 
 .login-subtitle {
   margin: 0;
   font-size: var(--bapp-text-sm);
-  color: rgba(15, 23, 42, 0.5);
+  color: var(--bapp-text-secondary);
   text-align: center;
 }
 
@@ -153,9 +153,9 @@
   h1 {
     margin: 0 0 var(--bapp-space-3);
     color: var(--bapp-text-primary);
-    font-size: clamp(28px, 7.2vw, 40px);
-    line-height: 1.08;
-    letter-spacing: -0.04em;
+    font-size: clamp(var(--bapp-text-3xl), 7.2vw, var(--bapp-text-5xl));
+    line-height: var(--bapp-leading-tight);
+    letter-spacing: var(--bapp-tracking-tight);
   }
 
   p {
@@ -200,16 +200,16 @@
   --background-activated: var(--bapp-color-primary-hover);
   --background-hover: var(--bapp-color-primary-hover);
   --color: var(--bapp-color-on-primary);
-  --border-radius: var(--bapp-radius-full);
-  --box-shadow: 0 12px 24px rgba(253, 215, 53, 0.2);
-  min-height: 52px;
+  --border-radius: var(--bapp-radius-md);
+  --box-shadow: var(--bapp-shadow-primary);
+  min-height: var(--bapp-button-h-lg);
   font-weight: var(--bapp-font-semibold);
 }
 
 .secondary-btn {
   --color: var(--bapp-text-primary);
-  --border-radius: var(--bapp-radius-full);
-  min-height: 48px;
+  --border-radius: var(--bapp-radius-md);
+  min-height: var(--bapp-button-h-md);
   font-weight: var(--bapp-font-medium);
 }
 
@@ -250,17 +250,17 @@
   cursor: pointer;
 
   ion-icon {
-    font-size: 24px;
+    font-size: var(--bapp-text-xl);
   }
 }
 
 .client-option {
-  border-color: rgba(253, 215, 53, 0.35);
+  border-color: var(--bapp-border-primary);
   color: var(--bapp-color-primary);
 }
 
 .provider-option {
-  border-color: rgba(14, 165, 233, 0.35);
+  border-color: var(--bapp-border-accent);
   color: var(--bapp-color-accent);
 }
 
@@ -312,7 +312,7 @@
   cursor: pointer;
 
   ion-icon {
-    font-size: 28px;
+    font-size: var(--bapp-text-xl);
   }
 }
 
@@ -407,9 +407,9 @@
   h1 {
     margin: 0 0 var(--bapp-space-3);
     color: var(--bapp-text-primary);
-    font-size: clamp(28px, 7.2vw, 40px);
-    line-height: 1.08;
-    letter-spacing: -0.04em;
+    font-size: clamp(var(--bapp-text-3xl), 7.2vw, var(--bapp-text-5xl));
+    line-height: var(--bapp-leading-tight);
+    letter-spacing: var(--bapp-tracking-tight);
   }
 
   p {
@@ -457,22 +457,22 @@
 
 .primary-onboarding-btn {
   width: 100%;
-  min-height: 54px;
+  min-height: var(--bapp-button-h-lg);
   display: flex;
   align-items: center;
   justify-content: center;
   gap: var(--bapp-space-2);
   border: 0;
-  border-radius: var(--bapp-radius-full);
+  border-radius: var(--bapp-radius-md);
   background: var(--bapp-color-primary);
   color: var(--bapp-color-on-primary);
-  box-shadow: 0 14px 28px var(--bapp-color-primary-glow);
+  box-shadow: var(--bapp-shadow-primary);
   font-size: var(--bapp-text-md);
   font-weight: var(--bapp-font-semibold);
   cursor: pointer;
 
   ion-icon {
-    font-size: 20px;
+    font-size: var(--bapp-text-xl);
   }
 
   &:active {
@@ -513,7 +513,7 @@
   cursor: pointer;
 
   ion-icon {
-    font-size: 20px;
+    font-size: var(--bapp-text-xl);
   }
 }
 
@@ -557,7 +557,7 @@
   }
 
   .slide-copy h1 {
-    font-size: 26px;
+    font-size: var(--bapp-text-2xl);
   }
 
   .slide-copy p {

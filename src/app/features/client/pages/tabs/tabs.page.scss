@@ -30,7 +30,7 @@ ion-header.tabs-header {
   .tabs-toolbar {
     --background: var(--bapp-bg-card);
     --border-color: var(--bapp-border);
-    --min-height: 56px;
+    --min-height: var(--bapp-header-height);
     --padding-start: var(--bapp-space-4);
     --padding-end: var(--bapp-space-3);
     box-shadow: 0 1px 0 var(--bapp-border);
@@ -45,17 +45,17 @@ ion-header.tabs-header {
   font-size: var(--bapp-text-lg);
   font-weight: var(--bapp-font-bold);
   color: var(--bapp-text-primary);
-  letter-spacing: -0.02em;
+  letter-spacing: var(--bapp-tracking-tight);
 }
 
 // Services chip (shows when services selected)
 .services-chip {
   @include flex-center;
-  gap: 4px;
+  gap: var(--bapp-space-1);
   height: 28px;
   padding: 0 var(--bapp-space-2);
-  background: rgba(253,215,53,0.12);
-  border: 1.5px solid rgba(253,215,53,0.35);
+  background: var(--bapp-color-primary-subtle);
+  border: 1px solid var(--bapp-border-primary);
   border-radius: var(--bapp-radius-full);
   cursor: pointer;
   margin-right: var(--bapp-space-2);
@@ -71,23 +71,23 @@ ion-header.tabs-header {
 
 // Profile button (icon only, header)
 .profile-btn {
-  width: 36px;
-  height: 36px;
-  border-radius: var(--bapp-radius-lg);
+  width: var(--bapp-button-h-sm);
+  height: var(--bapp-button-h-sm);
+  border-radius: var(--bapp-radius-md);
   background: var(--bapp-bg-card-raised);
   border: 1px solid var(--bapp-border);
   @include flex-center;
   cursor: pointer;
   transition: background var(--bapp-transition-fast);
 
-  ion-icon { font-size: 18px; color: var(--bapp-text-secondary); }
-  &:active { background: rgba(255,255,255,0.1); }
+  ion-icon { font-size: var(--bapp-text-lg); color: var(--bapp-text-secondary); }
+  &:active { background: var(--bapp-surface-active); }
 
   &.profile-btn-active {
     background: var(--bapp-color-primary);
     border-color: var(--bapp-color-primary);
 
-    ion-icon { color: #000; }
+    ion-icon { color: var(--bapp-color-on-primary); }
   }
 }
 
@@ -175,7 +175,7 @@ ion-header.tabs-header {
     }
 
     ion-icon {
-      font-size: 26px; // reducido desde 33px, a pedido del usuario
+      font-size: var(--bapp-text-2xl);
       margin: 0;
       transition: color var(--bapp-transition-fast), transform var(--bapp-transition-fast);
     }
@@ -185,8 +185,8 @@ ion-header.tabs-header {
       ion-icon { transform: scale(1.08); }
     }
 
-    &.notch-adjacent-left  { border-top-right-radius: 24px; }
-    &.notch-adjacent-right { border-top-left-radius: 24px; }
+    &.notch-adjacent-left  { border-top-right-radius: var(--bapp-radius-2xl); }
+    &.notch-adjacent-right { border-top-left-radius: var(--bapp-radius-2xl); }
 
     ion-badge {
       position: absolute;
@@ -194,8 +194,8 @@ ion-header.tabs-header {
       right: calc(50% - 22px);
       min-width: 16px;
       height: 16px;
-      padding: 0 4px;
-      font-size: 10px;
+      padding: 0 var(--bapp-space-1);
+      font-size: var(--bapp-text-xs);
       font-weight: var(--bapp-font-bold);
       line-height: 1;
     }
@@ -242,7 +242,7 @@ ion-header.tabs-header {
   z-index: 1;
   width: 70px;
   height: 70px;
-  border-radius: 50%;
+  border-radius: var(--bapp-radius-full);
   background: var(--bapp-bg-page);
   display: flex;
   align-items: center;
@@ -264,7 +264,7 @@ ion-header.tabs-header {
   --box-shadow: var(--bapp-shadow-primary);
   pointer-events: auto;
 
-  ion-icon { font-size: 24px; }
+  ion-icon { font-size: var(--bapp-text-2xl); }
 }
 
 // ── Safe area (iOS) ───────────────────────────────────────────────────────────

@@ -20,10 +20,10 @@ ion-content {
     display: inline-flex;
     align-items: center;
     gap: var(--bapp-space-2);
-    background: rgba(15, 23, 42, 0.18);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: var(--bapp-surface-hover);
+    border: 1px solid var(--bapp-border-medium);
     color: var(--bapp-text-primary);
-    border-radius: var(--bapp-radius-full);
+    border-radius: var(--bapp-radius-md);
     padding: 8px 12px 8px 10px;
     font-size: var(--bapp-text-sm);
     font-weight: var(--bapp-font-medium);
@@ -31,12 +31,12 @@ ion-content {
     transition: background 0.2s ease, transform 0.2s ease;
 
     ion-icon {
-      font-size: 18px;
+      font-size: var(--bapp-text-lg);
     }
 
     &:active {
       transform: translateY(1px);
-      background: rgba(15, 23, 42, 0.24);
+      background: var(--bapp-surface-active);
     }
   }
 }
@@ -77,7 +77,7 @@ ion-content {
 .login-subtitle {
   margin: 0;
   font-size: var(--bapp-text-sm);
-  color: rgba(255, 255, 255, 0.75);
+  color: var(--bapp-text-secondary);
   text-align: center;
 }
 
@@ -129,7 +129,7 @@ ion-content {
 
   &:focus-within {
     border-color: var(--bapp-color-primary);
-    box-shadow: 0 0 0 2px rgba(253, 215, 53, 0.15);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--bapp-color-primary) 15%, transparent);
   }
 
   &.input-wrap-error {
@@ -137,7 +137,7 @@ ion-content {
   }
 
   .input-icon {
-    font-size: 18px;
+    font-size: var(--bapp-text-lg);
     color: var(--bapp-text-tertiary);
     flex-shrink: 0;
     margin-right: var(--bapp-space-2);
@@ -181,7 +181,7 @@ ion-content {
     flex-shrink: 0;
 
     ion-icon {
-      font-size: 18px;
+      font-size: var(--bapp-text-lg);
     }
 
     &:focus {
@@ -230,7 +230,7 @@ ion-content {
 // ── Submit button ──────────────────────────────────────────────────────────────
 .submit-btn {
   margin-top: var(--bapp-space-1);
-  --border-radius: var(--bapp-radius-full);
+  --border-radius: var(--bapp-radius-md);
   --background: var(--bapp-color-primary);
   --color: var(--bapp-color-on-primary);
   --background-activated: var(--bapp-color-primary-dark);
@@ -269,7 +269,7 @@ ion-content {
   justify-content: center;
   align-items: center;
   width: 100%;
-  height: 44px;
+  height: var(--bapp-button-h-md);
   border-radius: var(--bapp-radius-md);
   overflow: hidden;
 }
@@ -278,7 +278,7 @@ ion-content {
   @include flex-center;
   gap: var(--bapp-space-2);
   width: 100%;
-  height: 44px;
+  height: var(--bapp-button-h-md);
   background: var(--bapp-bg-card-raised);
   border: 1px solid var(--bapp-border);
   border-radius: var(--bapp-radius-md);
@@ -288,7 +288,7 @@ ion-content {
   cursor: pointer;
   transition: background var(--bapp-transition-fast);
 
-  &:active { background: rgba(255, 255, 255, 0.08); }
+  &:active { background: var(--bapp-surface-hover); }
   &:disabled { opacity: 0.5; cursor: not-allowed; }
 }
 
@@ -328,11 +328,11 @@ ion-content {
 .terms-text {
   margin: 0;
   font-size: var(--bapp-text-xs);
-  color: rgba(255, 255, 255, 0.55);
+  color: var(--bapp-text-tertiary);
   text-align: center;
 }
 
 .terms-link-footer {
-  color: rgba(255, 255, 255, 0.75);
+  color: var(--bapp-text-secondary);
   text-decoration: underline;
 }

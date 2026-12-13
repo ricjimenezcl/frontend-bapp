@@ -13,9 +13,9 @@
 ion-modal {
   --height: auto;
   --max-height: 84vh;
-  --border-radius: 22px 22px 0 0;
+  --border-radius: var(--bapp-radius-xl) var(--bapp-radius-xl) 0 0;
   --background: var(--bapp-bg-page);
-  --box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.24);
+  --box-shadow: var(--bapp-shadow-modal);
   --ion-safe-area-bottom: 0px;
 }
 
@@ -29,10 +29,10 @@ ion-modal {
 .pas-hero-section {
   position: relative;
   @include flex-column-center;
-  padding: 56px var(--bapp-space-6) var(--bapp-space-6);
+  padding: var(--bapp-space-14) var(--bapp-space-6) var(--bapp-space-6);
   background: linear-gradient(
     180deg,
-    rgba(253, 215, 53, 0.10) 0%,
+    var(--bapp-color-primary-subtle) 0%,
     var(--bapp-bg-page) 100%
   );
   border-bottom: 1px solid var(--bapp-border);
@@ -41,13 +41,13 @@ ion-modal {
 
 .pas-back-btn {
   position: absolute;
-  top: 16px;
-  left: 16px;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
+  top: var(--bapp-space-4);
+  left: var(--bapp-space-4);
+  width: var(--bapp-space-10);
+  height: var(--bapp-space-10);
+  border-radius: var(--bapp-radius-full);
   border: 1px solid var(--bapp-border-medium);
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--bapp-surface-hover);
   color: var(--bapp-text-primary);
   @include flex-center;
   cursor: pointer;
@@ -55,8 +55,8 @@ ion-modal {
   -webkit-backdrop-filter: blur(8px);
   transition: background var(--bapp-transition-fast);
 
-  ion-icon { font-size: 20px; }
-  &:active { background: rgba(255, 255, 255, 0.12); }
+  ion-icon { font-size: var(--bapp-text-xl); }
+  &:active { background: var(--bapp-surface-active); }
 }
 
 .pas-avatar-wrap {
@@ -65,24 +65,24 @@ ion-modal {
 }
 
 .pas-avatar {
-  width: 96px;
-  height: 96px;
-  border-radius: 50%;
+  width: var(--bapp-space-24);
+  height: var(--bapp-space-24);
+  border-radius: var(--bapp-radius-full);
   object-fit: cover;
   border: 3px solid var(--bapp-color-primary);
-  box-shadow: 0 0 0 6px rgba(253, 215, 53, 0.15);
+  box-shadow: 0 0 0 var(--bapp-space-1) var(--bapp-color-primary-subtle);
   display: block;
 }
 
 .pas-online-dot {
   position: absolute;
-  bottom: 4px;
-  right: 4px;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
+  bottom: var(--bapp-space-1);
+  right: var(--bapp-space-1);
+  width: var(--bapp-space-4);
+  height: var(--bapp-space-4);
+  border-radius: var(--bapp-radius-full);
   background: var(--bapp-color-success);
-  border: 2.5px solid var(--bapp-bg-page);
+  border: 2px solid var(--bapp-bg-page);
 }
 
 .pas-name {
@@ -100,7 +100,7 @@ ion-modal {
   gap: var(--bapp-space-1);
   flex-wrap: wrap;
 
-  ion-icon { font-size: 14px; }
+  ion-icon { font-size: var(--bapp-text-sm); }
 
   .pas-rating-val {
     font-size: var(--bapp-text-sm);
@@ -109,7 +109,7 @@ ion-modal {
   }
 
   .pas-review-cnt { font-size: var(--bapp-text-sm); color: var(--bapp-text-tertiary); }
-  .pas-dot        { font-size: var(--bapp-text-sm); color: var(--bapp-text-tertiary); margin: 0 2px; }
+  .pas-dot        { font-size: var(--bapp-text-sm); color: var(--bapp-text-tertiary); margin: 0 var(--bapp-space-0_5); }
   .pas-dist       { font-size: var(--bapp-text-sm); color: var(--bapp-text-tertiary); }
 }
 
@@ -126,7 +126,7 @@ ion-modal {
   flex: 1;
   @include flex-column-center;
   padding: var(--bapp-space-4) var(--bapp-space-2);
-  gap: 3px;
+  gap: var(--bapp-space-1);
 
   &--sep {
     border-left: 1px solid var(--bapp-border);
@@ -161,7 +161,7 @@ ion-modal {
 
 .pas-pill {
   flex: 1;
-  height: 36px;
+  height: var(--bapp-button-h-sm);
   border-radius: var(--bapp-radius-full);
   border: 1px solid var(--bapp-border-medium);
   background: transparent;
@@ -174,11 +174,11 @@ ion-modal {
 
   &--active {
     background: var(--bapp-color-primary);
-    color: var(--bapp-text-inverse);
+    color: var(--bapp-color-on-primary);
     border-color: transparent;
   }
 
-  &:active:not(.pas-pill--active) { background: rgba(255, 255, 255, 0.05); }
+  &:active:not(.pas-pill--active) { background: var(--bapp-surface-hover); }
 }
 
 // ── Scrollable content ────────────────────────────────────────────────────────
@@ -242,7 +242,7 @@ ion-modal {
   color: var(--bapp-text-primary);
 }
 
-.pas-stars ion-icon { font-size: 13px; }
+.pas-stars ion-icon { font-size: var(--bapp-text-sm); }
 
 .pas-review-text {
   font-size: var(--bapp-text-sm);
@@ -272,21 +272,21 @@ ion-modal {
 }
 
 .pas-contact-icon {
-  width: 40px;
-  height: 40px;
+  width: var(--bapp-space-10);
+  height: var(--bapp-space-10);
   border-radius: var(--bapp-radius-lg);
   background: var(--bapp-color-primary-subtle);
   @include flex-center;
   flex-shrink: 0;
 
   ion-icon {
-    font-size: 20px;
+    font-size: var(--bapp-text-xl);
     color: var(--bapp-color-primary);
   }
 }
 
 .pas-contact-info {
-  @include flex-column(3px);
+  @include flex-column(var(--bapp-space-1));
 }
 
 .pas-contact-lbl {
@@ -324,7 +324,7 @@ ion-modal {
 
   .pas-whatsapp-icon {
     font-size: var(--bapp-text-lg);
-    color: #25D366;
+    color: var(--bapp-color-success);
     flex-shrink: 0;
   }
 }
@@ -339,11 +339,11 @@ ion-modal {
   gap: var(--bapp-space-2);
   text-align: center;
   padding: var(--bapp-space-6);
-  background: rgba(15, 15, 20, 0.6);
+  background: var(--bapp-bg-overlay);
   border-radius: var(--bapp-radius-xl);
 
   .pas-contact-locked-icon {
-    font-size: 32px;
+    font-size: var(--bapp-text-4xl);
     color: var(--bapp-color-primary);
   }
 
@@ -369,17 +369,17 @@ ion-modal {
   padding: var(--bapp-space-3);
   background: transparent;
   border: 1px solid var(--bapp-border-medium);
-  border-radius: var(--bapp-radius-xl);
+  border-radius: var(--bapp-radius-md);
   color: var(--bapp-color-danger);
   font-size: var(--bapp-text-sm);
   font-weight: var(--bapp-font-semibold);
   cursor: pointer;
   transition: all var(--bapp-transition-fast);
 
-  ion-icon { font-size: 18px; }
+  ion-icon { font-size: var(--bapp-text-lg); }
 
   &:active {
-    background: rgba(255, 0, 0, 0.05);
+    background: var(--bapp-color-danger-subtle);
     border-color: var(--bapp-color-danger);
   }
 }
@@ -398,7 +398,7 @@ ion-modal {
 .pas-btn {
   flex: 1;
   height: var(--bapp-button-h-lg);
-  border-radius: var(--bapp-radius-xl);
+  border-radius: var(--bapp-radius-md);
   border: none;
   font-size: var(--bapp-text-sm);
   font-weight: var(--bapp-font-bold);
@@ -407,11 +407,11 @@ ion-modal {
   cursor: pointer;
   transition: all var(--bapp-transition-fast);
 
-  ion-icon { font-size: 18px; }
+  ion-icon { font-size: var(--bapp-text-lg); }
 
   &--primary {
     background: var(--bapp-color-primary);
-    color: var(--bapp-text-inverse);
+    color: var(--bapp-color-on-primary);
     box-shadow: var(--bapp-shadow-primary);
 
     &:active { filter: brightness(0.92); transform: scale(0.98); }
@@ -442,9 +442,9 @@ ion-modal {
   border-radius: var(--bapp-radius-xl);
   margin-bottom: var(--bapp-space-5);
 
-  .bm-biz-icon { font-size: 24px; flex-shrink: 0; }
+  .bm-biz-icon { font-size: var(--bapp-text-2xl); flex-shrink: 0; }
   .bm-provider-name { font-size: var(--bapp-text-sm); font-weight: var(--bapp-font-semibold); color: var(--bapp-text-primary); }
-  .bm-provider-rate { font-size: var(--bapp-text-xs); color: var(--bapp-text-tertiary); margin-top: 2px; }
+  .bm-provider-rate { font-size: var(--bapp-text-xs); color: var(--bapp-text-tertiary); margin-top: var(--bapp-space-0_5); }
 }
 
 .bm-section { margin-bottom: var(--bapp-space-4); }
@@ -456,13 +456,13 @@ ion-modal {
   font-weight: var(--bapp-font-semibold);
   color: var(--bapp-text-primary);
   margin-bottom: var(--bapp-space-3);
-  ion-icon { font-size: 16px; color: var(--bapp-color-primary); }
+  ion-icon { font-size: var(--bapp-text-md); color: var(--bapp-color-primary); }
 }
 
 .bm-item {
   --background: var(--bapp-bg-card);
   border: 1.5px solid var(--bapp-border);
-  border-radius: var(--bapp-radius-xl);
+  border-radius: var(--bapp-radius-md);
   overflow: hidden;
 
   ion-input, ion-textarea {
@@ -480,7 +480,7 @@ ion-modal {
   border-radius: var(--bapp-radius-lg);
   font-size: var(--bapp-text-xs);
   color: var(--bapp-text-tertiary);
-  ion-icon { font-size: 18px; }
+  ion-icon { font-size: var(--bapp-text-lg); }
 }
 
 .bm-loading {
@@ -489,7 +489,7 @@ ion-modal {
   padding: var(--bapp-space-3) 0;
   font-size: var(--bapp-text-sm);
   color: var(--bapp-text-tertiary);
-  .bm-spinner-sm { width: 16px; height: 16px; }
+  .bm-spinner-sm { width: var(--bapp-space-4); height: var(--bapp-space-4); }
 }
 
 .bm-error {
@@ -519,12 +519,12 @@ ion-modal {
   transition: background var(--bapp-transition-fast);
 
   &:last-child { border-bottom: none; }
-  &:active { background: rgba(255, 255, 255, 0.05); }
+  &:active { background: var(--bapp-surface-hover); }
 
-  ion-icon { font-size: 16px; flex-shrink: 0; }
+  ion-icon { font-size: var(--bapp-text-md); flex-shrink: 0; }
 
   .bm-sug-main { font-size: var(--bapp-text-sm); color: var(--bapp-text-primary); }
-  .bm-sug-ctx  { font-size: var(--bapp-text-xs); color: var(--bapp-text-tertiary); margin-top: 2px; }
+  .bm-sug-ctx  { font-size: var(--bapp-text-xs); color: var(--bapp-text-tertiary); margin-top: var(--bapp-space-0_5); }
 }
 
 .bm-cancel-btn { margin-top: var(--bapp-space-2); }
@@ -541,15 +541,15 @@ ion-modal {
   --background: transparent;
   --padding-start: 0;
   --inner-padding-end: 0;
-  --min-height: 48px;
+  --min-height: var(--bapp-button-h-md);
   border: 1px solid var(--bapp-border);
-  border-radius: var(--bapp-radius-xl);
+  border-radius: var(--bapp-radius-md);
   background: var(--bapp-bg-card);
   padding: 0 var(--bapp-space-2);
 
   ion-checkbox {
-    --size: 20px;
-    --checkmark-color: var(--bapp-text-inverse);
+    --size: var(--bapp-space-5);
+    --checkmark-color: var(--bapp-color-on-primary);
     --background: transparent;
     --border-color: var(--bapp-border-medium);
     --background-checked: var(--bapp-color-primary);
@@ -597,9 +597,9 @@ ion-modal {
   justify-content: center;
   gap: var(--bapp-space-2);
   width: 100%;
-  min-height: 48px;
+  min-height: var(--bapp-button-h-md);
   border: 1px solid var(--bapp-border-medium);
-  border-radius: var(--bapp-radius-xl);
+  border-radius: var(--bapp-radius-md);
   background: var(--bapp-bg-card);
   color: var(--bapp-text-primary);
   font-size: var(--bapp-text-sm);
@@ -623,14 +623,15 @@ ion-modal {
 }
 
 .social-btn--apple {
-  background: #000000;
-  color: #ffffff;
-  border-color: #000000;
+  // Color de marca Apple (Sign in with Apple): negro/blanco por guideline
+  background: #000;
+  color: #fff;
+  border-color: #000;
 }
 
 .google-icon {
-  width: 18px;
-  height: 18px;
+  width: var(--bapp-space-5);
+  height: var(--bapp-space-5);
   flex-shrink: 0;
 }
 
@@ -643,7 +644,7 @@ ion-modal {
   max-height: 100%;
   height: auto;
   box-sizing: border-box;
-  padding-bottom: max(12px, env(safe-area-inset-bottom));
+  padding-bottom: max(var(--bapp-space-3), env(safe-area-inset-bottom));
 }
 
 // ── Calendar strip ────────────────────────────────────────────────────────────
@@ -651,16 +652,16 @@ ion-modal {
   display: flex;
   gap: var(--bapp-space-2);
   overflow-x: auto;
-  padding: var(--bapp-space-1) 2px var(--bapp-space-2);
+  padding: var(--bapp-space-1) var(--bapp-space-0_5) var(--bapp-space-2);
   @include hide-scrollbar;
 }
 
 .cal-day {
   flex-shrink: 0;
   @include flex-column-center;
-  gap: 2px;
+  gap: var(--bapp-space-0_5);
   width: 52px;
-  padding: 10px 4px;
+  padding: var(--bapp-space-3) var(--bapp-space-1);
   border: 1.5px solid var(--bapp-border);
   border-radius: var(--bapp-radius-xl);
   background: var(--bapp-bg-card);
@@ -670,7 +671,7 @@ ion-modal {
   .cal-weekday {
     font-size: var(--bapp-text-xs);
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: var(--bapp-tracking-wide);
     color: var(--bapp-text-tertiary);
     font-weight: var(--bapp-font-semibold);
   }
@@ -691,15 +692,15 @@ ion-modal {
   &.cal-day--disabled { opacity: 0.35; cursor: not-allowed; }
 
   &.cal-day--active {
-    border-color: rgba(253, 215, 53, 0.35);
-    background: rgba(253, 215, 53, 0.07);
+    border-color: var(--bapp-border-primary);
+    background: color-mix(in srgb, var(--bapp-color-primary) 5%, transparent);
     cursor: pointer;
 
     .cal-num { color: var(--bapp-color-primary); }
     .cal-weekday, .cal-month { color: var(--bapp-text-secondary); }
 
     &:hover {
-      background: rgba(253, 215, 53, 0.15);
+      background: var(--bapp-color-primary-subtle);
       border-color: var(--bapp-color-primary);
     }
   }
@@ -707,9 +708,9 @@ ion-modal {
   &.cal-day--selected {
     background: var(--bapp-color-primary);
     border-color: var(--bapp-color-primary);
-    box-shadow: 0 4px 14px rgba(253, 215, 53, 0.35);
+    box-shadow: var(--bapp-shadow-primary);
 
-    .cal-weekday, .cal-num, .cal-month { color: var(--bapp-text-inverse); }
+    .cal-weekday, .cal-num, .cal-month { color: var(--bapp-color-on-primary); }
   }
 }
 
@@ -723,8 +724,8 @@ ion-modal {
 
 .time-slot-btn {
   @include flex-column-center;
-  gap: 2px;
-  padding: 10px 4px;
+  gap: var(--bapp-space-0_5);
+  padding: var(--bapp-space-3) var(--bapp-space-1);
   border: 1.5px solid var(--bapp-border);
   border-radius: var(--bapp-radius-lg);
   background: var(--bapp-bg-card);
@@ -735,14 +736,14 @@ ion-modal {
   transition: all var(--bapp-transition-fast);
 
   &:hover:not(:disabled):not(.booked) {
-    background: rgba(253, 215, 53, 0.12);
+    background: var(--bapp-color-primary-subtle);
     border-color: var(--bapp-color-primary);
   }
 
   &.selected {
     background: var(--bapp-color-primary);
     border-color: var(--bapp-color-primary);
-    color: var(--bapp-text-inverse);
+    color: var(--bapp-color-on-primary);
     font-weight: var(--bapp-font-bold);
   }
 
@@ -820,18 +821,18 @@ ion-modal {
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0);
+  background: transparent;
   @include flex-center;
   opacity: 0;
   transition: all var(--bapp-transition-fast);
 
   ion-icon {
-    font-size: 32px;
-    color: white;
+    font-size: var(--bapp-text-4xl);
+    color: var(--bapp-text-primary);
   }
 
   .pas-portfolio-card:active & {
-    background: rgba(0, 0, 0, 0.4);
+    background: var(--bapp-bg-overlay);
     opacity: 1;
   }
 }
@@ -843,21 +844,6 @@ ion-modal {
   font-weight: var(--bapp-font-medium);
   text-align: center;
   @include truncate-text(1);
-}
-
-.pas-hint {
-  @include flex-start;
-  gap: var(--bapp-space-1);
-  padding: 0 var(--bapp-space-4);
-  font-size: var(--bapp-text-xs);
-  color: var(--bapp-text-tertiary);
-  line-height: var(--bapp-leading-normal);
-
-  ion-icon {
-    font-size: 14px;
-    flex-shrink: 0;
-    margin-top: 1px;
-  }
 }
 
 // ══ SERVICIOS LIST ═══════════════════════════════════════════════════════════
@@ -879,131 +865,12 @@ ion-modal {
   }
 }
 
-.pas-service-header {
-  @include flex-between;
-  align-items: flex-start;
-  gap: var(--bapp-space-3);
-}
-
-.pas-service-info {
-  @include flex-column(var(--bapp-space-1));
-  flex: 1;
-}
-
 .pas-service-name {
   font-size: var(--bapp-text-lg);
   font-weight: var(--bapp-font-bold);
   color: var(--bapp-text-primary);
   margin: 0;
   line-height: var(--bapp-leading-snug);
-}
-
-.pas-service-category {
-  @include flex-start;
-  gap: 4px;
-  font-size: var(--bapp-text-xs);
-  color: var(--bapp-color-primary);
-  font-weight: var(--bapp-font-semibold);
-
-  ion-icon { font-size: 12px; }
-}
-
-.pas-service-price {
-  flex-shrink: 0;
-  font-size: var(--bapp-text-xl);
-  font-weight: var(--bapp-font-bold);
-  color: var(--bapp-text-primary);
-  text-align: right;
-
-  .pas-price-unit {
-    font-size: var(--bapp-text-xs);
-    font-weight: var(--bapp-font-medium);
-    color: var(--bapp-text-tertiary);
-  }
-}
-
-.pas-service-desc {
-  font-size: var(--bapp-text-sm);
-  color: var(--bapp-text-secondary);
-  line-height: var(--bapp-leading-relaxed);
-  margin: 0;
-  @include truncate-text(2);
-}
-
-.pas-service-meta {
-  @include flex-start;
-  gap: var(--bapp-space-2);
-  flex-wrap: wrap;
-}
-
-.pas-service-address {
-  @include flex-start;
-  gap: 4px;
-  font-size: var(--bapp-text-xs);
-  color: var(--bapp-text-tertiary);
-
-  ion-icon { font-size: 12px; }
-}
-
-.pas-service-btn-locked {
-  position: relative;
-  @include flex-center;
-  gap: var(--bapp-space-2);
-  width: 100%;
-  height: var(--bapp-button-h-md);
-  background: linear-gradient(135deg, rgba(253, 215, 53, 0.08) 0%, rgba(253, 215, 53, 0.02) 100%);
-  border: 1.5px solid var(--bapp-color-primary);
-  border-radius: var(--bapp-radius-xl);
-  color: var(--bapp-color-primary);
-  font-size: var(--bapp-text-sm);
-  font-weight: var(--bapp-font-semibold);
-  cursor: pointer;
-  transition: all var(--bapp-transition-fast);
-  overflow: hidden;
-
-  ion-icon { font-size: 18px; }
-
-  &:active {
-    transform: scale(0.98);
-    background: linear-gradient(135deg, rgba(253, 215, 53, 0.12) 0%, rgba(253, 215, 53, 0.04) 100%);
-  }
-}
-
-.pas-premium-badge {
-  position: absolute;
-  top: -1px;
-  right: -1px;
-  @include flex-center;
-  gap: 3px;
-  padding: 3px 10px;
-  background: var(--bapp-color-primary);
-  color: rgba(0, 0, 0, 0.85);
-  font-size: 10px;
-  font-weight: var(--bapp-font-bold);
-  text-transform: uppercase;
-  letter-spacing: var(--bapp-tracking-wide);
-  border-radius: 0 var(--bapp-radius-xl) 0 var(--bapp-radius-md);
-
-  ion-icon { font-size: 10px; }
-}
-
-.pas-paywall-info {
-  @include flex-start;
-  gap: var(--bapp-space-2);
-  margin-top: var(--bapp-space-4);
-  padding: var(--bapp-space-3) var(--bapp-space-4);
-  background: rgba(255, 193, 7, 0.08);
-  border: 1px solid rgba(255, 193, 7, 0.3);
-  border-radius: var(--bapp-radius-xl);
-  font-size: var(--bapp-text-xs);
-  color: var(--bapp-text-secondary);
-  line-height: var(--bapp-leading-relaxed);
-
-  ion-icon { 
-    font-size: 16px; 
-    flex-shrink: 0;
-    margin-top: 1px;
-  }
 }
 
 // ══ CUSTOM ALERT STYLES (global scope) ══════════════════════════════════════
@@ -1032,8 +899,8 @@ ion-modal {
     }
 
     .alert-button-premium {
-      font-weight: 700;
-      color: var(--ion-color-warning) !important;
+      font-weight: var(--bapp-font-bold);
+      color: var(--bapp-color-warning) !important;
     }
   }
 }

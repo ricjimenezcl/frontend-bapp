@@ -7,14 +7,14 @@
 .map-picker-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.65);
+  background: var(--bapp-bg-overlay);
   backdrop-filter: blur(4px);
   z-index: 99999;
-  animation: fadeIn 0.2s ease-out;
+  animation: fadeIn var(--bapp-duration-fast) var(--bapp-ease-out);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 1rem;
+  padding: var(--bapp-space-4);
 
   @media (max-width: 768px) {
     padding: 0;
@@ -25,14 +25,14 @@
 .map-picker-container {
   background: var(--bapp-bg-card-raised);
   border: 1px solid var(--bapp-border);
-  border-radius: 1.5rem;
+  border-radius: var(--bapp-radius-2xl);
   box-shadow: var(--bapp-shadow-modal);
   width: 100%;
   max-width: 600px;
   max-height: 90vh;
   display: flex;
   flex-direction: column;
-  animation: slideUp 0.3s ease-out;
+  animation: slideUp var(--bapp-duration-normal) var(--bapp-ease-out);
   overflow: hidden;
 
   @media (max-width: 768px) {
@@ -45,8 +45,8 @@
 .map-picker-header {
   display: flex;
   align-items: flex-start;
-  gap: 1rem;
-  padding: 1.25rem 1.5rem;
+  gap: var(--bapp-space-4);
+  padding: var(--bapp-space-5) var(--bapp-space-6);
   border-bottom: 1px solid var(--bapp-border);
 
   .flex-1 {
@@ -54,35 +54,35 @@
   }
 
   h2 {
-    margin: 0 0 0.25rem 0;
-    font-size: 1.25rem;
-    font-weight: 600;
+    margin: 0 0 var(--bapp-space-1) 0;
+    font-size: var(--bapp-text-xl);
+    font-weight: var(--bapp-font-semibold);
     color: var(--bapp-text-primary);
   }
 
   p {
     margin: 0;
-    font-size: 0.875rem;
+    font-size: var(--bapp-text-sm);
     color: var(--bapp-text-secondary);
   }
 
   .close-btn {
     background: transparent;
     border: none;
-    padding: 0.5rem;
-    border-radius: 50%;
+    padding: var(--bapp-space-2);
+    border-radius: var(--bapp-radius-full);
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: background 0.2s ease;
+    transition: background var(--bapp-duration-fast) var(--bapp-ease-out);
 
     &:hover {
-      background: rgba(255, 255, 255, 0.08);
+      background: var(--bapp-surface-hover);
     }
 
     ion-icon {
-      font-size: 1.5rem;
+      font-size: var(--bapp-text-2xl);
       color: var(--bapp-text-secondary);
     }
   }
@@ -101,7 +101,7 @@
   // Leaflet control styles
   .leaflet-control-zoom {
     border: none;
-    border-radius: 0.75rem;
+    border-radius: var(--bapp-radius-lg);
     overflow: hidden;
     box-shadow: var(--bapp-shadow-sm);
 
@@ -109,14 +109,14 @@
       width: 36px;
       height: 36px;
       line-height: 36px;
-      font-size: 20px;
+      font-size: var(--bapp-text-xl);
       border: none;
       background: var(--bapp-bg-card-raised);
       color: var(--bapp-text-primary);
-      transition: all 0.2s ease;
+      transition: all var(--bapp-duration-fast) var(--bapp-ease-out);
 
       &:hover {
-        background: rgba(255, 255, 255, 0.08);
+        background: var(--bapp-surface-hover);
         color: var(--bapp-text-primary);
       }
     }
@@ -159,7 +159,7 @@
     width: 50px;
     height: 50px;
     display: block;
-    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+    filter: drop-shadow(0 var(--bapp-space-1) var(--bapp-space-2) var(--bapp-bg-overlay));
   }
   
   .pin-shadow {
@@ -169,8 +169,8 @@
     transform: translateX(-50%);
     width: 20px;
     height: 8px;
-    background: rgba(0, 0, 0, 0.3);
-    border-radius: 50%;
+    background: var(--bapp-bg-overlay);
+    border-radius: var(--bapp-radius-full);
     filter: blur(3px);
   }
   
@@ -197,83 +197,83 @@
 .loading-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(26, 26, 26, 0.92);
+  background: color-mix(in srgb, var(--bapp-bg-card) 92%, transparent);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1rem;
+  gap: var(--bapp-space-4);
   z-index: 2000;
 
   .spinner-wrap {
     ion-spinner {
-      --color: var(--ion-color-primary);
+      --color: var(--bapp-color-primary);
       transform: scale(1.5);
     }
   }
 
   span {
-    font-size: 0.875rem;
+    font-size: var(--bapp-text-sm);
     color: var(--bapp-text-secondary);
-    font-weight: 500;
+    font-weight: var(--bapp-font-medium);
   }
 }
 
 .error-alert {
   position: absolute;
-  top: 1rem;
-  left: 1rem;
-  right: 1rem;
-  background: var(--ion-color-danger);
-  color: white;
-  padding: 1rem;
-  border-radius: 0.75rem;
+  top: var(--bapp-space-4);
+  left: var(--bapp-space-4);
+  right: var(--bapp-space-4);
+  background: var(--bapp-color-danger);
+  color: var(--bapp-text-primary);
+  padding: var(--bapp-space-4);
+  border-radius: var(--bapp-radius-lg);
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: var(--bapp-space-3);
   box-shadow: var(--bapp-shadow-danger);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--bapp-border-medium);
   z-index: 2000;
 
   ion-icon {
-    font-size: 1.5rem;
+    font-size: var(--bapp-text-2xl);
     flex-shrink: 0;
   }
 
   p {
     margin: 0;
-    font-size: 0.875rem;
-    font-weight: 500;
+    font-size: var(--bapp-text-sm);
+    font-weight: var(--bapp-font-medium);
   }
 }
 
 .address-card {
   position: absolute;
-  top: 1rem;
-  left: 1rem;
-  right: 1rem;
-  background: rgba(28, 28, 30, 0.92);
+  top: var(--bapp-space-4);
+  left: var(--bapp-space-4);
+  right: var(--bapp-space-4);
+  background: color-mix(in srgb, var(--bapp-bg-card-raised) 92%, transparent);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--bapp-border);
-  border-radius: 1rem;
-  padding: 1rem;
+  border-radius: var(--bapp-radius-xl);
+  padding: var(--bapp-space-4);
   box-shadow: var(--bapp-shadow-md);
   z-index: 1000;
-  animation: slideDown 0.3s ease-out 0.2s both;
+  animation: slideDown var(--bapp-duration-normal) var(--bapp-ease-out) 0.2s both;
 
   .address-content {
     display: flex;
     align-items: start;
-    gap: 0.75rem;
+    gap: var(--bapp-space-3);
   }
 
   .icon-container {
-    width: 2.5rem;
-    height: 2.5rem;
-    border-radius: 0.5rem;
+    width: var(--bapp-space-10);
+    height: var(--bapp-space-10);
+    border-radius: var(--bapp-radius-md);
     background: var(--bapp-color-primary-subtle);
     display: flex;
     align-items: center;
@@ -281,8 +281,8 @@
     flex-shrink: 0;
 
     ion-icon {
-      font-size: 1.25rem;
-      color: var(--ion-color-primary);
+      font-size: var(--bapp-text-xl);
+      color: var(--bapp-color-primary);
     }
   }
 
@@ -291,68 +291,70 @@
     min-width: 0;
 
     .label {
-      margin: 0 0 0.25rem 0;
-      font-size: 0.75rem;
-      font-weight: 600;
+      margin: 0 0 var(--bapp-space-1) 0;
+      font-size: var(--bapp-text-xs);
+      font-weight: var(--bapp-font-semibold);
       color: var(--bapp-text-secondary);
       text-transform: uppercase;
-      letter-spacing: 0.025em;
+      letter-spacing: var(--bapp-tracking-wide);
     }
 
     .address {
       margin: 0;
-      font-size: 0.875rem;
-      font-weight: 500;
+      font-size: var(--bapp-text-sm);
+      font-weight: var(--bapp-font-medium);
       color: var(--bapp-text-primary);
-      line-height: 1.4;
+      line-height: var(--bapp-leading-snug);
     }
   }
 }
 
 .map-hint {
   position: absolute;
-  bottom: 1rem;
+  bottom: var(--bapp-space-4);
   left: 50%;
   transform: translateX(-50%);
-  background: rgba(0, 0, 0, 0.75);
+  background: var(--bapp-bg-overlay);
   backdrop-filter: blur(8px);
-  padding: 0.5rem 1rem;
-  border-radius: 9999px;
+  padding: var(--bapp-space-2) var(--bapp-space-4);
+  border-radius: var(--bapp-radius-full);
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  color: white;
+  gap: var(--bapp-space-2);
+  color: var(--bapp-text-primary);
   z-index: 1000;
-  animation: fadeIn 0.3s ease-out 0.4s both;
-  font-size: 0.8rem;
+  animation: fadeIn var(--bapp-duration-normal) var(--bapp-ease-out) 0.4s both;
+  font-size: var(--bapp-text-xs);
   white-space: nowrap;
 
   @media (max-width: 768px) {
-    bottom: 0.75rem;
-    font-size: 0.7rem;
+    bottom: var(--bapp-space-3);
+    font-size: var(--bapp-text-xs);
   }
 
   ion-icon {
-    font-size: 1rem;
+    font-size: var(--bapp-text-md);
     flex-shrink: 0;
   }
 
   span {
-    font-weight: 500;
+    font-weight: var(--bapp-font-medium);
   }
 }
 
 .map-picker-footer {
   display: flex;
-  gap: 0.75rem;
-  padding: 1rem 1.5rem;
+  gap: var(--bapp-space-3);
+  padding: var(--bapp-space-4) var(--bapp-space-6);
   border-top: 1px solid var(--bapp-border);
   background: var(--bapp-bg-card-raised);
 
   ion-button {
     flex: 1;
     margin: 0;
-    font-weight: 600;
+    --border-radius: var(--bapp-radius-md);
+    height: var(--bapp-button-h-md);
+    font-weight: var(--bapp-font-semibold);
     text-transform: none;
     letter-spacing: 0;
 

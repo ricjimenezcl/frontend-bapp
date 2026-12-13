@@ -37,7 +37,7 @@ ion-content.mc-content {
     font-size: var(--bapp-text-xs);
     font-weight: var(--bapp-font-medium);
     color: var(--bapp-text-tertiary);
-    letter-spacing: 0.06em;
+    letter-spacing: var(--bapp-tracking-wider);
     text-transform: uppercase;
     margin: 0 0 var(--bapp-space-1);
   }
@@ -46,23 +46,23 @@ ion-content.mc-content {
     font-size: var(--bapp-text-2xl);
     font-weight: var(--bapp-font-bold);
     color: var(--bapp-text-primary);
-    letter-spacing: -0.02em;
+    letter-spacing: var(--bapp-tracking-tight);
     margin: 0;
-    line-height: 1.15;
+    line-height: var(--bapp-leading-tight);
   }
 }
 
 .header-logo-wrap {
-  width: 44px;
-  height: 44px;
+  width: var(--bapp-avatar-md);
+  height: var(--bapp-avatar-md);
   border-radius: var(--bapp-radius-xl);
-  background: rgba(253, 215, 53, 0.12);
-  border: 1.5px solid rgba(253, 215, 53, 0.3);
+  background: var(--bapp-color-primary-subtle);
+  border: 1px solid var(--bapp-border-primary);
   @include flex-center;
   flex-shrink: 0;
 
   .header-logo-icon {
-    font-size: 22px;
+    font-size: var(--bapp-text-2xl);
     color: var(--bapp-color-primary);
   }
 }
@@ -72,8 +72,8 @@ ion-content.mc-content {
   @include flex-between;
   width: 100%;
   background: var(--bapp-bg-input);
-  border: 1.5px solid var(--bapp-border);
-  border-radius: var(--bapp-radius-xl);
+  border: 1px solid var(--bapp-border);
+  border-radius: var(--bapp-radius-md);
   padding: var(--bapp-space-2) var(--bapp-space-3) var(--bapp-space-2) var(--bapp-space-3);
   margin-bottom: var(--bapp-space-3);
   cursor: pointer;
@@ -89,7 +89,7 @@ ion-content.mc-content {
     min-width: 0;
 
     .loc-icon {
-      font-size: 15px;
+      font-size: var(--bapp-text-md);
       color: var(--bapp-color-primary);
       flex-shrink: 0;
     }
@@ -103,7 +103,7 @@ ion-content.mc-content {
   }
 
   .loc-chevron {
-    font-size: 16px;
+    font-size: var(--bapp-text-md);
     color: var(--bapp-text-tertiary);
     flex-shrink: 0;
   }
@@ -115,8 +115,9 @@ ion-content.mc-content {
   width: 100%;
   gap: var(--bapp-space-2);
   background: var(--bapp-bg-card);
-  border: 1.5px solid rgba(253, 215, 53, 0.4);
-  border-radius: var(--bapp-radius-xl);
+  border: 1px solid var(--bapp-border-primary);
+  border-radius: var(--bapp-radius-md);
+  min-height: var(--bapp-button-h-sm);
   padding: var(--bapp-space-2) var(--bapp-space-3);
   margin-bottom: var(--bapp-space-3);
   cursor: pointer;
@@ -124,13 +125,13 @@ ion-content.mc-content {
   text-align: center;
 
   &:active {
-    background: rgba(253, 215, 53, 0.08);
-    border-color: rgba(253, 215, 53, 0.6);
+    background: var(--bapp-color-primary-subtle);
+    border-color: var(--bapp-color-primary);
     transform: scale(0.98);
   }
 
   .map-icon {
-    font-size: 16px;
+    font-size: var(--bapp-text-md);
     color: var(--bapp-color-primary);
   }
 
@@ -156,7 +157,7 @@ ion-content.mc-content {
     padding: var(--bapp-space-3) var(--bapp-space-3);
 
     .loc-input-icon {
-      font-size: 16px;
+      font-size: var(--bapp-text-md);
       color: var(--bapp-color-primary);
       flex-shrink: 0;
     }
@@ -173,7 +174,7 @@ ion-content.mc-content {
       &::placeholder { color: var(--bapp-text-disabled); }
     }
 
-    .loc-spinner { width: 18px; height: 18px; flex-shrink: 0; --color: var(--bapp-color-primary); }
+    .loc-spinner { width: var(--bapp-text-lg); height: var(--bapp-text-lg); flex-shrink: 0; --color: var(--bapp-color-primary); }
   }
 
   .loc-results {
@@ -193,20 +194,20 @@ ion-content.mc-content {
     transition: background var(--bapp-transition-fast);
 
     &:last-child { border-bottom: none; }
-    &:active { background: rgba(255,255,255,0.06); }
+    &:active { background: var(--bapp-surface-hover); }
 
     .loc-result-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
+      width: var(--bapp-space-2);
+      height: var(--bapp-space-2);
+      border-radius: var(--bapp-radius-full);
       background: var(--bapp-color-primary);
       flex-shrink: 0;
-      margin-top: 3px;
+      margin-top: var(--bapp-space-1);
     }
 
     .loc-result-text {
       @include flex-column;
-      gap: 2px;
+      gap: var(--bapp-space-0_5);
       flex: 1;
       min-width: 0;
 
@@ -230,20 +231,20 @@ ion-content.mc-content {
 .search-wrap {
   .mc-searchbar {
     --background: var(--bapp-bg-input);
-    --border-radius: var(--bapp-radius-xl);
+    --border-radius: var(--bapp-radius-md);
     --color: var(--bapp-text-primary);
     --placeholder-color: var(--bapp-text-disabled);
     --icon-color: var(--bapp-text-tertiary);
     --clear-button-color: var(--bapp-text-tertiary);
     --box-shadow: none;
     padding: 0;
-    border: 1.5px solid var(--bapp-border);
-    border-radius: var(--bapp-radius-xl);
+    border: 1px solid var(--bapp-border);
+    border-radius: var(--bapp-radius-md);
     font-size: var(--bapp-text-sm);
     font-family: var(--bapp-font-sans);
     transition: border-color var(--bapp-transition-fast);
 
-    &.searchbar-focused { border-color: var(--bapp-color-primary); }
+    &:focus-within { border-color: var(--bapp-color-primary); }
   }
 }
 
@@ -259,7 +260,7 @@ ion-content.mc-content {
   .autocomplete-label {
     font-size: var(--bapp-text-xs);
     font-weight: var(--bapp-font-semibold);
-    letter-spacing: 0.08em;
+    letter-spacing: var(--bapp-tracking-wider);
     text-transform: uppercase;
     color: var(--bapp-text-tertiary);
     padding: var(--bapp-space-3) var(--bapp-space-4) 0;
@@ -282,38 +283,38 @@ ion-content.mc-content {
 
     // 🔥 ICON BUBBLE — homologado con WEB
     .autocomplete-icon-wrap {
-      width: 64px;  // 36px → 64px
-      height: 64px; // 36px → 64px
-      border-radius: 20px;  // var(--bapp-radius-lg) → 20px exacto
-      background: var(--bapp-bg-card-raised);  // rgba(253, 215, 53, 0.1) → fondo oscuro
-      border: 1px solid var(--bapp-border);  // ✅ NUEVO: borde consistente
+      width: var(--bapp-avatar-lg);
+      height: var(--bapp-avatar-lg);
+      border-radius: var(--bapp-radius-xl);
+      background: var(--bapp-bg-card-raised);
+      border: 1px solid var(--bapp-border);
       @include flex-center;
       flex-shrink: 0;
-      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);  // ✅ Transición suave del web
+      transition: all var(--bapp-duration-slow) var(--bapp-ease-out);
       position: relative;
       overflow: hidden;
 
       ion-icon, i {
-        font-size: 26px;  // 18px → 26px (proporcional al tamaño)
+        font-size: var(--bapp-text-2xl);
         color: var(--bapp-text-secondary);
-        transition: color 0.3s;
+        transition: color var(--bapp-duration-slow);
       }
 
       img {
-        width: 32px;
-        height: 32px;
+        width: var(--bapp-space-8);
+        height: var(--bapp-space-8);
         object-fit: contain;
       }
     }
 
-    // ✅ ACTIVE STATE (mobile/touch)
+    // Estado activo (touch)
     &:active {
-      background: rgba(255,255,255,0.06);
+      background: var(--bapp-surface-hover);
       transform: scale(0.98);
 
       .autocomplete-icon-wrap {
         transform: scale(0.95);
-        border-color: rgba(253, 215, 53, 0.3);
+        border-color: var(--bapp-border-primary);
 
         ion-icon, i {
           color: var(--bapp-color-primary);
@@ -321,16 +322,16 @@ ion-content.mc-content {
       }
     }
 
-    // ✅ HOVER STATE (desktop only) — homologado con WEB
+    // Estado hover (solo desktop)
     @media (hover: hover) {
       &:hover {
-        background: rgba(255, 255, 255, 0.04);
+        background: var(--bapp-surface-hover);
 
         .autocomplete-icon-wrap {
           transform: translateY(-4px);
-          background: rgba(255, 255, 255, 0.06);
-          border-color: rgba(253, 215, 53, 0.3);
-          box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+          background: var(--bapp-surface-hover);
+          border-color: var(--bapp-border-primary);
+          box-shadow: var(--bapp-shadow-md);
 
           ion-icon, i {
             color: var(--bapp-color-primary);
@@ -341,7 +342,7 @@ ion-content.mc-content {
 
     .autocomplete-info {
       @include flex-column;
-      gap: 2px;
+      gap: var(--bapp-space-0_5);
       flex: 1;
       min-width: 0;
 
@@ -360,7 +361,7 @@ ion-content.mc-content {
     }
 
     .autocomplete-arrow {
-      font-size: 16px;
+      font-size: var(--bapp-text-md);
       color: var(--bapp-text-disabled);
       flex-shrink: 0;
     }
@@ -375,7 +376,7 @@ ion-content.mc-content {
   text-align: center;
 
   .no-results-icon {
-    font-size: 40px;
+    font-size: var(--bapp-text-5xl);
     color: var(--bapp-text-disabled);
     opacity: 0.5;
   }
@@ -398,78 +399,6 @@ ion-content.mc-content {
   padding-top: var(--bapp-space-4);
 }
 
-// ── Hero banner ───────────────────────────────────────────────────────────────
-.hero-banner {
-  position: relative;
-  margin: 0 var(--bapp-space-4) var(--bapp-space-5);
-  padding: var(--bapp-space-5) var(--bapp-space-5);
-  background: linear-gradient(135deg, #FDE68A 0%, #F0A500 100%);
-  border-radius: var(--bapp-radius-2xl);
-  overflow: hidden;
-
-  .hero-inner {
-    position: relative;
-    z-index: 2;
-  }
-
-  .hero-badge {
-    @include flex-start;
-    gap: var(--bapp-space-1);
-    display: inline-flex;
-    background: rgba(0, 0, 0, 0.12);
-    border-radius: var(--bapp-radius-full);
-    padding: 4px var(--bapp-space-2);
-    margin-bottom: var(--bapp-space-3);
-
-    ion-icon { font-size: 13px; color: rgba(0,0,0,0.7); }
-    span {
-      font-size: var(--bapp-text-xs);
-      font-weight: var(--bapp-font-semibold);
-      color: rgba(0,0,0,0.7);
-      letter-spacing: 0.04em;
-    }
-  }
-
-  .hero-title {
-    font-size: var(--bapp-text-xl);
-    font-weight: var(--bapp-font-bold);
-    color: #111;
-    line-height: 1.25;
-    letter-spacing: -0.02em;
-    margin: 0 0 var(--bapp-space-2);
-  }
-
-  .hero-sub {
-    font-size: var(--bapp-text-xs);
-    color: rgba(0,0,0,0.55);
-    margin: 0;
-    font-weight: var(--bapp-font-medium);
-  }
-
-  // Decorative orbs
-  .hero-orb {
-    position: absolute;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.15);
-    z-index: 1;
-  }
-
-  .hero-orb-1 {
-    width: 100px;
-    height: 100px;
-    right: -20px;
-    top: -30px;
-  }
-
-  .hero-orb-2 {
-    width: 60px;
-    height: 60px;
-    right: 50px;
-    bottom: -20px;
-    background: rgba(255,255,255,0.1);
-  }
-}
-
 // ── Section ───────────────────────────────────────────────────────────────────
 .section {
   padding: 0 var(--bapp-space-4);
@@ -484,11 +413,11 @@ ion-content.mc-content {
     font-size: var(--bapp-text-md);
     font-weight: var(--bapp-font-semibold);
     color: var(--bapp-text-primary);
-    letter-spacing: -0.01em;
+    letter-spacing: var(--bapp-tracking-tight);
   }
 }
 
-// ── Category grid — 3 cols ────────────────────────────────────────────────────
+// Category grid (3 cols)
 .cat-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -508,30 +437,30 @@ ion-content.mc-content {
 
   // 🔥 ICON BUBBLE — homologado con web (cat-icon-bubble)
   .cat-tile-icon-wrap {
-    width: 64px;
-    height: 64px;
-    border-radius: 20px;
+    width: var(--bapp-avatar-lg);
+    height: var(--bapp-avatar-lg);
+    border-radius: var(--bapp-radius-xl);
     background: var(--bapp-bg-card);
     border: 1px solid var(--bapp-border);
     display: flex;
     align-items: center;
     justify-content: center;
     color: var(--bapp-text-secondary);
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: all var(--bapp-duration-slow) var(--bapp-ease-out);
     position: relative;
     overflow: hidden;
     flex-shrink: 0;
   }
 
   .cat-tile-icon {
-    font-size: 26px;
+    font-size: var(--bapp-text-2xl);
     color: inherit;
-    transition: color 0.3s;
+    transition: color var(--bapp-duration-slow);
   }
 
   .cat-tile-img {
-    width: 32px;
-    height: 32px;
+    width: var(--bapp-space-8);
+    height: var(--bapp-space-8);
     object-fit: contain;
   }
 
@@ -540,20 +469,9 @@ ion-content.mc-content {
     font-weight: var(--bapp-font-medium);
     color: var(--bapp-text-secondary);
     text-align: center;
-    line-height: 1.3;
+    line-height: var(--bapp-leading-snug);
     @include truncate-text(2);
     width: 100%;
-  }
-
-  // Active state — estilo uniforme igual que web (un solo acento, sin colores por índice)
-  &.cat-tile-active {
-    .cat-tile-icon-wrap {
-      transform: scale(1.05);
-      background: var(--bapp-surface-hover);
-      border-color: var(--bapp-color-primary);
-      color: var(--bapp-color-primary);
-    }
-    .cat-tile-label { font-weight: var(--bapp-font-bold); color: var(--bapp-text-primary); }
   }
 }
 
@@ -571,7 +489,7 @@ ion-content.mc-content {
 
   .skel-text {
     width: 60%;
-    height: 10px;
+    height: var(--bapp-space-3);
     border-radius: var(--bapp-radius-sm);
     @include skeleton;
   }
@@ -583,12 +501,12 @@ ion-content.mc-content {
   gap: var(--bapp-space-3);
   margin: 0 var(--bapp-space-4) var(--bapp-space-4);
   padding: var(--bapp-space-4);
-  background: linear-gradient(135deg, rgba(253,215,53,0.08), rgba(240,165,0,0.04));
-  border: 1px solid rgba(253,215,53,0.2);
+  background: var(--bapp-color-primary-subtle);
+  border: 1px solid var(--bapp-border-primary);
   border-radius: var(--bapp-radius-xl);
 
   .hint-icon {
-    font-size: 24px;
+    font-size: var(--bapp-text-2xl);
     color: var(--bapp-color-primary);
     flex-shrink: 0;
     animation: hint-wave 2.5s ease-in-out infinite;
@@ -599,7 +517,7 @@ ion-content.mc-content {
       font-size: var(--bapp-text-sm);
       font-weight: var(--bapp-font-semibold);
       color: var(--bapp-text-primary);
-      margin: 0 0 2px;
+      margin: 0 0 var(--bapp-space-0_5);
     }
     .hint-text {
       font-size: var(--bapp-text-xs);
@@ -620,7 +538,7 @@ ion-content.mc-content {
 // ── Subcategory panel ─────────────────────────────────────────────────────────
 .subcat-panel {
   padding: 0 var(--bapp-space-4);
-  animation: slide-up 0.2s ease-out;
+  animation: slide-up var(--bapp-duration-normal) var(--bapp-ease-out);
 }
 
 @keyframes slide-up {
@@ -636,8 +554,8 @@ ion-content.mc-content {
   border-bottom: 1px solid var(--bapp-border);
 
   .back-btn {
-    width: 40px;
-    height: 40px;
+    width: var(--bapp-space-10);
+    height: var(--bapp-space-10);
     border-radius: var(--bapp-radius-xl);
     background: var(--bapp-bg-card-raised);
     border: 1px solid var(--bapp-border);
@@ -646,16 +564,16 @@ ion-content.mc-content {
     flex-shrink: 0;
     transition: background var(--bapp-transition-fast);
 
-    ion-icon { font-size: 20px; color: var(--bapp-text-primary); }
-    &:active { background: rgba(255,255,255,0.06); }
+    ion-icon { font-size: var(--bapp-text-xl); color: var(--bapp-text-primary); }
+    &:active { background: var(--bapp-surface-hover); }
   }
 
   .subcat-title {
     font-size: var(--bapp-text-xl);
     font-weight: var(--bapp-font-bold);
     color: var(--bapp-text-primary);
-    margin: 0 0 2px;
-    letter-spacing: -0.01em;
+    margin: 0 0 var(--bapp-space-0_5);
+    letter-spacing: var(--bapp-tracking-tight);
   }
 
   .subcat-subtitle {
@@ -689,7 +607,7 @@ ion-content.mc-content {
   text-align: left;
   padding: var(--bapp-space-3) var(--bapp-space-4);
   background: var(--bapp-bg-card-raised);
-  border: 1.5px solid var(--bapp-border);
+  border: 1px solid var(--bapp-border);
   border-radius: var(--bapp-radius-xl);
   cursor: pointer;
   transition: all var(--bapp-transition-fast);
@@ -697,12 +615,12 @@ ion-content.mc-content {
   &:active { transform: scale(0.98); }
 
   &.service-item-checked {
-    background: linear-gradient(135deg, rgba(253,215,53,0.1), rgba(240,165,0,0.05));
-    border-color: rgba(253,215,53,0.45);
+    background: var(--bapp-color-primary-subtle);
+    border-color: var(--bapp-border-primary);
   }
 
   .svc-check-icon {
-    font-size: 22px;
+    font-size: var(--bapp-text-xl);
     flex-shrink: 0;
     color: var(--bapp-border);
     transition: color var(--bapp-transition-fast);
@@ -723,7 +641,7 @@ ion-content.mc-content {
   }
 
   .svc-arrow {
-    font-size: 16px;
+    font-size: var(--bapp-text-md);
     color: var(--bapp-text-disabled);
     flex-shrink: 0;
   }
@@ -735,12 +653,12 @@ ion-content.mc-content {
   gap: var(--bapp-space-2);
   margin-top: var(--bapp-space-3);
   padding: var(--bapp-space-3) var(--bapp-space-4);
-  background: rgba(253,215,53,0.08);
-  border: 1px solid rgba(253,215,53,0.25);
+  background: var(--bapp-color-primary-subtle);
+  border: 1px solid var(--bapp-border-primary);
   border-radius: var(--bapp-radius-xl);
-  animation: fade-in 0.2s ease;
+  animation: fade-in var(--bapp-duration-normal) var(--bapp-ease-out);
 
-  ion-icon { font-size: 18px; color: var(--bapp-color-primary); }
+  ion-icon { font-size: var(--bapp-text-lg); color: var(--bapp-color-primary); }
   span {
     font-size: var(--bapp-text-sm);
     font-weight: var(--bapp-font-semibold);
@@ -764,7 +682,7 @@ ion-content.mc-content {
   text-align: center;
 
   .empty-icon {
-    font-size: 40px;
+    font-size: var(--bapp-text-5xl);
     color: var(--bapp-text-disabled);
     opacity: 0.5;
   }
@@ -777,13 +695,12 @@ ion-content.mc-content {
 }
 
 // ── Spacers ───────────────────────────────────────────────────────────────────
-.footer-spacer { height: 90px; }
+.footer-spacer { height: var(--bapp-space-24); }
 
 // ── Footer CTA ────────────────────────────────────────────────────────────────
 ion-footer.mc-footer {
   background: var(--bapp-bg-card);
   border-top: 1px solid var(--bapp-border);
-  box-shadow: 0 -4px 24px rgba(0,0,0,0.3);
 
   .mc-footer-toolbar {
     --background: transparent;
@@ -792,7 +709,7 @@ ion-footer.mc-footer {
     --padding-end: var(--bapp-space-4);
     --padding-top: var(--bapp-space-3);
     --padding-bottom: var(--bapp-space-3);
-    --min-height: 68px;
+    --min-height: calc(var(--bapp-button-h-md) + var(--bapp-space-5));
   }
 }
 
@@ -805,22 +722,23 @@ ion-footer.mc-footer {
 
 .btn-cancel {
   @include button-ghost;
-  height: 48px;
+  height: var(--bapp-button-h-md);
   padding: 0 var(--bapp-space-4);
   flex-shrink: 0;
   font-size: var(--bapp-text-sm);
-  border: 1.5px solid var(--bapp-border);
-  border-radius: var(--bapp-radius-full);
+  border: 1px solid var(--bapp-border);
+  border-radius: var(--bapp-radius-md);
   color: var(--bapp-text-tertiary);
   gap: var(--bapp-space-1);
 
-  ion-icon { font-size: 18px; }
+  ion-icon { font-size: var(--bapp-text-lg); }
 }
 
 .btn-search {
   @include button-primary;
   flex: 1;
-  height: 48px;
+  height: var(--bapp-button-h-md);
+  border-radius: var(--bapp-radius-md);
   font-size: var(--bapp-text-sm);
   gap: var(--bapp-space-2);
   position: relative;
@@ -832,21 +750,21 @@ ion-footer.mc-footer {
     pointer-events: none;
   }
 
-  ion-icon { font-size: 18px; }
+  ion-icon { font-size: var(--bapp-text-lg); }
 
   .btn-count {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 20px;
-    height: 20px;
-    padding: 0 5px;
-    background: rgba(0,0,0,0.2);
+    min-width: var(--bapp-space-5);
+    height: var(--bapp-space-5);
+    padding: 0 var(--bapp-space-1);
+    background: color-mix(in srgb, var(--bapp-color-on-primary) 20%, transparent);
     border-radius: var(--bapp-radius-full);
     font-size: var(--bapp-text-xs);
     font-weight: var(--bapp-font-bold);
-    color: #000;
-    animation: pop 0.18s ease;
+    color: var(--bapp-color-on-primary);
+    animation: pop var(--bapp-duration-fast) var(--bapp-ease-out);
   }
 }
 
@@ -856,55 +774,6 @@ ion-footer.mc-footer {
   100% { transform: scale(1); }
 }
 
-// ── Sección mapa de proveedores ───────────────────────────────────────────────
-.map-section {
-  margin: var(--bapp-space-4) var(--bapp-space-4) 0;
-  border-radius: var(--bapp-radius-xl);
-  border: 1px solid var(--bapp-border);
-  overflow: hidden;
-  background: var(--bapp-bg-card);
-
-  .map-section-hd {
-    @include flex-between;
-    width: 100%;
-    padding: var(--bapp-space-3) var(--bapp-space-4);
-    background: var(--bapp-bg-card);
-    border: none;
-    cursor: pointer;
-    text-align: left;
-
-    .map-section-title {
-      @include flex-start;
-      gap: var(--bapp-space-2);
-      font-size: var(--bapp-text-sm);
-      font-weight: var(--bapp-font-semibold);
-      color: var(--bapp-text-primary);
-
-      ion-icon {
-        font-size: 18px;
-        color: var(--bapp-color-primary);
-      }
-    }
-
-    .map-chevron {
-      font-size: 16px;
-      color: var(--bapp-text-tertiary);
-      flex-shrink: 0;
-    }
-  }
-
-  .map-section-body {
-    height: 300px;
-    position: relative;
-    border-top: 1px solid var(--bapp-border);
-
-    app-service-map {
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-    }
-  }
-}
 
 // ── ion-item overrides (autocomplete dropdown) ───────────────────────────────
 ion-item {

@@ -7,7 +7,7 @@
 // ── ion-button ────────────────────────────────────────────────────────────────
 
 ion-button {
-  --border-radius: var(--bapp-radius-full);
+  --border-radius: var(--bapp-radius-md);
   --box-shadow: none;
   font-family: var(--bapp-font-sans);
   font-weight: var(--bapp-font-semibold);
@@ -22,14 +22,14 @@ ion-button {
     --background-hover: var(--bapp-color-primary-dark);
     --background-activated: var(--bapp-color-primary-active);
     --color: var(--bapp-color-on-primary);
-    --ripple-color: rgba(0, 0, 0, 0.15);
+    --ripple-color: color-mix(in srgb, var(--bapp-color-on-primary) 15%, transparent);
   }
 
   // Outline variant
   &.btn-outline {
     --background: transparent;
-    --background-hover: rgba(253, 215, 53, 0.08);
-    --background-activated: rgba(253, 215, 53, 0.15);
+    --background-hover: color-mix(in srgb, var(--bapp-color-primary) 8%, transparent);
+    --background-activated: color-mix(in srgb, var(--bapp-color-primary) 15%, transparent);
     --color: var(--bapp-color-primary);
     --border-width: 1.5px;
     --border-style: solid;
@@ -39,8 +39,8 @@ ion-button {
   // Ghost variant
   &.btn-ghost {
     --background: transparent;
-    --background-hover: rgba(255,255,255,0.06);
-    --background-activated: rgba(255,255,255,0.10);
+    --background-hover: var(--bapp-surface-hover);
+    --background-activated: var(--bapp-surface-active);
     --color: var(--bapp-text-secondary);
     --border-width: 0;
   }
@@ -48,15 +48,15 @@ ion-button {
   // Danger
   &[color="danger"] {
     --background: var(--bapp-color-danger);
-    --background-hover: #{lighten(#F44336, 8%)};
-    --background-activated: #{darken(#F44336, 5%)};
-    --color: #fff;
+    --background-hover: color-mix(in srgb, var(--bapp-color-danger) 85%, var(--bapp-text-primary));
+    --background-activated: color-mix(in srgb, var(--bapp-color-danger) 85%, var(--bapp-bg-base));
+    --color: var(--bapp-text-primary);
   }
 
   // Success
   &[color="success"] {
     --background: var(--bapp-color-success);
-    --color: #fff;
+    --color: var(--bapp-text-primary);
   }
 
   // Sizes
@@ -133,12 +133,12 @@ ion-input, ion-textarea {
 
   &.ion-focused, &:focus-within {
     border-color: var(--bapp-color-primary);
-    box-shadow: 0 0 0 3px rgba(253, 215, 53, 0.12);
+    box-shadow: 0 0 0 3px var(--bapp-color-primary-subtle);
   }
 
   &.ion-invalid.ion-touched {
     border-color: var(--bapp-color-danger);
-    box-shadow: 0 0 0 3px rgba(244, 67, 54, 0.12);
+    box-shadow: 0 0 0 3px var(--bapp-color-danger-subtle);
   }
 
   &.input-icon {
@@ -155,14 +155,14 @@ ion-textarea {
 
 ion-item {
   --background: var(--bapp-bg-card);
-  --background-hover: rgba(255,255,255,0.06);
-  --background-activated: rgba(255,255,255,0.10);
+  --background-hover: var(--bapp-surface-hover);
+  --background-activated: var(--bapp-surface-active);
   --color: var(--bapp-text-primary);
   --border-color: var(--bapp-border);
   --padding-start: var(--bapp-space-4);
   --padding-end: var(--bapp-space-4);
   --min-height: 52px;
-  --ripple-color: rgba(253, 215, 53, 0.1);
+  --ripple-color: var(--bapp-color-primary-subtle);
   font-size: var(--bapp-text-sm);
 
   ion-label {
@@ -195,9 +195,9 @@ ion-badge {
   letter-spacing: 0.02em;
 
   &[color="primary"] { --background: var(--bapp-color-primary); --color: var(--bapp-color-on-primary); }
-  &[color="success"] { --background: var(--bapp-color-success); --color: #fff; }
-  &[color="warning"] { --background: var(--bapp-color-warning); --color: #1A1A1A; }
-  &[color="danger"]  { --background: var(--bapp-color-danger);  --color: #fff; }
+  &[color="success"] { --background: var(--bapp-color-success); --color: var(--bapp-text-primary); }
+  &[color="warning"] { --background: var(--bapp-color-warning); --color: var(--bapp-color-on-primary); }
+  &[color="danger"]  { --background: var(--bapp-color-danger);  --color: var(--bapp-text-primary); }
   &[color="medium"]  { --background: var(--bapp-surface-elevated); --color: var(--bapp-text-secondary); }
 }
 
@@ -266,6 +266,7 @@ ion-toolbar {
   --background: var(--bapp-bg-card);
   --border-color: var(--bapp-border);
   --color: var(--bapp-text-primary);
+  --min-height: 56px;
   --padding-start: var(--bapp-space-4);
   --padding-end: var(--bapp-space-4);
 
@@ -279,7 +280,7 @@ ion-toolbar {
 
   ion-back-button {
     --color: var(--bapp-text-primary);
-    --icon-font-size: 20px;
+    --icon-font-size: var(--bapp-text-xl);
   }
 
   ion-buttons ion-button {
@@ -308,7 +309,6 @@ ion-tab-bar {
   --color-selected: var(--bapp-color-primary);
   height: calc(var(--bapp-bottom-nav-height) + env(safe-area-inset-bottom));
   padding-bottom: env(safe-area-inset-bottom);
-  box-shadow: 0 -2px 16px rgba(0, 0, 0, 0.25);
 
   ion-tab-button {
     --background: transparent;
@@ -520,7 +520,7 @@ ion-list {
   }
 
   .provider-card-avatar {
-    @include avatar(48px);
+    @include avatar(var(--bapp-avatar-md));
     border: 2px solid var(--bapp-border);
   }
 
@@ -570,8 +570,8 @@ ion-list {
         45deg,
         transparent,
         transparent 4px,
-        rgba(0, 0, 0, 0.08) 4px,
-        rgba(0, 0, 0, 0.08) 8px
+        color-mix(in srgb, var(--bapp-color-on-primary) 8%, transparent) 4px,
+        color-mix(in srgb, var(--bapp-color-on-primary) 8%, transparent) 8px
       );
     }
   }
@@ -595,7 +595,7 @@ ion-list {
   text-align: center;
 
   ion-icon {
-    font-size: 48px;
+    font-size: var(--bapp-space-12);
     color: var(--bapp-text-disabled);
     opacity: 0.6;
   }

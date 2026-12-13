@@ -35,7 +35,7 @@
   height: 40px;
 
   ion-icon {
-    font-size: 24px;
+    font-size: var(--bapp-text-2xl);
   }
 
   &:hover {
@@ -58,7 +58,7 @@
   margin-bottom: var(--bapp-space-8);
   text-align: left;
   padding-bottom: var(--bapp-space-6);
-  border-bottom: 2px solid var(--bapp-border);
+  border-bottom: 1px solid var(--bapp-border);
 }
 
 .legal-hero-title {
@@ -80,7 +80,7 @@
 
   &::before {
     content: '📅';
-    font-size: var(--bapp-text-base);
+    font-size: var(--bapp-text-md);
   }
 }
 
@@ -95,11 +95,11 @@
   border-radius: var(--bapp-radius-xl);
   padding: var(--bapp-space-5);
   border: 1px solid var(--bapp-border);
-  transition: all 0.2s ease;
+  transition: all var(--bapp-duration-normal) var(--bapp-ease-out);
 
   &:hover {
-    border-color: var(--bapp-color-primary-alpha);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    border-color: var(--bapp-border-primary);
+    box-shadow: var(--bapp-shadow-sm);
   }
 }
 
@@ -112,7 +112,7 @@
 }
 
 .legal-section-text {
-  font-size: var(--bapp-text-base);
+  font-size: var(--bapp-text-md);
   color: var(--bapp-text-secondary);
   line-height: 1.6;
   margin: 0;
@@ -151,7 +151,7 @@
   }
 
   .legal-section-title {
-    font-size: var(--bapp-text-base);
+    font-size: var(--bapp-text-md);
   }
 
   .legal-section-text {

@@ -13,7 +13,7 @@
 
   .ep-back-btn {
     --color: var(--bapp-text-secondary);
-    --border-radius: 12px;
+    --border-radius: var(--bapp-radius-md);
     --padding-start: var(--bapp-space-2);
     --padding-end: var(--bapp-space-2);
   }
@@ -22,7 +22,7 @@
     font-size: var(--bapp-text-lg);
     font-weight: var(--bapp-font-bold);
     color: var(--bapp-text-primary);
-    letter-spacing: -0.3px;
+    letter-spacing: var(--bapp-tracking-tight);
   }
 }
 
@@ -50,7 +50,7 @@
   &.ep-avatar-editing {
     .ep-avatar {
       border-color: var(--bapp-color-primary);
-      box-shadow: 0 0 0 4px rgba(var(--bapp-color-primary-rgb), 0.1);
+      box-shadow: 0 0 0 4px var(--bapp-color-primary-subtle);
     }
   }
 }
@@ -58,10 +58,10 @@
 .ep-avatar {
   width: 100px;
   height: 100px;
-  border-radius: 35px;
+  border-radius: var(--bapp-radius-3xl);
   object-fit: cover;
   border: 3px solid var(--bapp-color-primary);
-  padding: 3px;
+  padding: var(--bapp-space-0_5);
   background: var(--bapp-bg-page);
   display: block;
   transition: all var(--bapp-transition-normal);
@@ -73,12 +73,12 @@
   right: -4px;
   width: 40px;
   height: 40px;
-  border-radius: 50%;
+  border-radius: var(--bapp-radius-full);
   background: var(--bapp-color-primary);
   border: 3px solid var(--bapp-bg-page);
   @include flex-center;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--bapp-shadow-sm);
   transition: all var(--bapp-transition-fast);
   z-index: 10;
   
@@ -86,14 +86,14 @@
   animation: camera-pulse 2s ease-in-out infinite;
 
   ion-icon { 
-    font-size: 20px; 
-    color: #000; 
-    font-weight: bold;
+    font-size: var(--bapp-text-xl); 
+    color: var(--bapp-color-on-primary); 
+    font-weight: var(--bapp-font-bold);
   }
   
   &:hover {
     transform: scale(1.1);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+    box-shadow: var(--bapp-shadow-md);
   }
   
   &:active { 
@@ -103,10 +103,10 @@
 
 @keyframes camera-pulse {
   0%, 100% {
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    box-shadow: var(--bapp-shadow-sm);
   }
   50% {
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3), 0 0 0 4px rgba(var(--bapp-color-primary-rgb), 0.3);
+    box-shadow: var(--bapp-shadow-sm), 0 0 0 4px color-mix(in srgb, var(--bapp-color-primary) 30%, transparent);
   }
 }
 
@@ -119,7 +119,7 @@
   gap: var(--bapp-space-1);
   
   ion-icon {
-    font-size: 14px;
+    font-size: var(--bapp-text-sm);
   }
 }
 
@@ -137,11 +137,11 @@
 
 .ep-label {
   display: block;
-  font-size: 11px;
-  font-weight: 800;
+  font-size: var(--bapp-text-xs);
+  font-weight: var(--bapp-font-bold);
   color: var(--bapp-text-tertiary);
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: var(--bapp-tracking-widest);
   margin-bottom: var(--bapp-space-1);
   padding-left: var(--bapp-space-1);
 }
@@ -149,13 +149,13 @@
 .ep-input-wrap {
   background: var(--bapp-bg-card);
   border: 1px solid var(--bapp-border);
-  border-radius: 15px;
+  border-radius: var(--bapp-radius-md);
   padding: 0 var(--bapp-space-1);
   transition: border-color var(--bapp-transition-fast);
 
   &:focus-within {
-    border-color: rgba(253, 215, 53, 0.4);
-    box-shadow: 0 0 0 3px rgba(253, 215, 53, 0.06);
+    border-color: var(--bapp-border-primary);
+    box-shadow: 0 0 0 3px var(--bapp-color-primary-subtle);
   }
 
   ion-input {
@@ -164,8 +164,8 @@
     --placeholder-color: var(--bapp-text-disabled);
     --padding-start: var(--bapp-space-3);
     --padding-end: var(--bapp-space-3);
-    --padding-top: 16px;
-    --padding-bottom: 16px;
+    --padding-top: var(--bapp-space-4);
+    --padding-bottom: var(--bapp-space-4);
     font-size: var(--bapp-text-sm);
   }
 
@@ -188,7 +188,7 @@
   color: var(--bapp-color-danger);
   padding-left: var(--bapp-space-1);
 
-  ion-icon { font-size: 13px; flex-shrink: 0; }
+  ion-icon { font-size: var(--bapp-text-xs); flex-shrink: 0; }
 }
 
 // ── Actions ───────────────────────────────────────────────────────────────────
@@ -204,18 +204,19 @@
   @include flex-center;
   gap: var(--bapp-space-2);
   width: 100%;
-  padding: 16px;
+  height: var(--bapp-button-h-md);
+  padding: 0 var(--bapp-space-4);
   background: var(--bapp-color-primary);
-  color: #000;
+  color: var(--bapp-color-on-primary);
   border: none;
-  border-radius: 18px;
+  border-radius: var(--bapp-radius-md);
   font-size: var(--bapp-text-sm);
   font-weight: var(--bapp-font-bold);
   cursor: pointer;
   transition: opacity var(--bapp-transition-fast);
-  letter-spacing: 0.01em;
+  letter-spacing: var(--bapp-tracking-normal);
 
-  ion-icon { font-size: 18px; }
+  ion-icon { font-size: var(--bapp-text-lg); }
 
   &:active { opacity: 0.85; }
   &:disabled { opacity: 0.4; pointer-events: none; }
@@ -225,10 +226,11 @@
   @include flex-center;
   gap: var(--bapp-space-2);
   width: 100%;
-  padding: 16px;
+  height: var(--bapp-button-h-md);
+  padding: 0 var(--bapp-space-4);
   background: transparent;
   border: 1px solid var(--bapp-border);
-  border-radius: 18px;
+  border-radius: var(--bapp-radius-md);
   color: var(--bapp-text-secondary);
   font-size: var(--bapp-text-sm);
   font-weight: var(--bapp-font-semibold);
@@ -238,4 +240,4 @@
   &:active { background: var(--bapp-bg-card); }
 }
 
-.ep-spinner { width: 18px; height: 18px; color: #000; }
+.ep-spinner { width: 18px; height: 18px; color: var(--bapp-color-on-primary); }

@@ -7,7 +7,7 @@
 // ── Headings ──────────────────────────────────────────────────────────────────
 
 h1, .h1 {
-  font-family: var(--bapp-font-display);
+  font-family: var(--bapp-font-sans);
   font-size: var(--bapp-text-4xl);
   font-weight: var(--bapp-weight-bold);
   line-height: 1.15;
@@ -17,7 +17,7 @@ h1, .h1 {
 }
 
 h2, .h2 {
-  font-family: var(--bapp-font-display);
+  font-family: var(--bapp-font-sans);
   font-size: var(--bapp-text-3xl);
   font-weight: var(--bapp-weight-bold);
   line-height: 1.2;
@@ -27,7 +27,7 @@ h2, .h2 {
 }
 
 h3, .h3 {
-  font-family: var(--bapp-font-base);
+  font-family: var(--bapp-font-sans);
   font-size: var(--bapp-text-2xl);
   font-weight: var(--bapp-weight-semibold);
   line-height: 1.25;
@@ -37,7 +37,7 @@ h3, .h3 {
 }
 
 h4, .h4 {
-  font-family: var(--bapp-font-base);
+  font-family: var(--bapp-font-sans);
   font-size: var(--bapp-text-xl);
   font-weight: var(--bapp-weight-semibold);
   line-height: 1.3;
@@ -46,7 +46,7 @@ h4, .h4 {
 }
 
 h5, .h5 {
-  font-family: var(--bapp-font-base);
+  font-family: var(--bapp-font-sans);
   font-size: var(--bapp-text-lg);
   font-weight: var(--bapp-weight-medium);
   line-height: 1.4;
@@ -55,8 +55,8 @@ h5, .h5 {
 }
 
 h6, .h6 {
-  font-family: var(--bapp-font-base);
-  font-size: var(--bapp-text-base);
+  font-family: var(--bapp-font-sans);
+  font-size: var(--bapp-text-md);
   font-weight: var(--bapp-weight-medium);
   line-height: 1.5;
   color: var(--bapp-text-secondary);
@@ -73,7 +73,7 @@ h6, .h6 {
 }
 
 .page-title {
-  font-family: var(--bapp-font-display);
+  font-family: var(--bapp-font-sans);
   font-size: var(--bapp-text-2xl);
   font-weight: var(--bapp-weight-bold);
   color: var(--bapp-text-primary);
@@ -83,7 +83,7 @@ h6, .h6 {
 // ── Body text ─────────────────────────────────────────────────────────────────
 
 .body-lg {
-  font-size: var(--bapp-text-base);
+  font-size: var(--bapp-text-md);
   font-weight: var(--bapp-weight-regular);
   line-height: 1.6;
   color: var(--bapp-text-primary);
@@ -168,7 +168,7 @@ h6, .h6 {
 // ── Price / numeric display ───────────────────────────────────────────────────
 
 .price-lg {
-  font-family: var(--bapp-font-display);
+  font-family: var(--bapp-font-sans);
   font-size: var(--bapp-text-2xl);
   font-weight: var(--bapp-weight-bold);
   color: var(--bapp-text-primary);
@@ -176,18 +176,21 @@ h6, .h6 {
 }
 
 .price-md {
+  font-family: var(--bapp-font-sans);
   font-size: var(--bapp-text-lg);
   font-weight: var(--bapp-weight-semibold);
   color: var(--bapp-text-primary);
 }
 
 .price-sm {
+  font-family: var(--bapp-font-sans);
   font-size: var(--bapp-text-sm);
   font-weight: var(--bapp-weight-medium);
   color: var(--bapp-text-secondary);
 }
 
 .price-strike {
+  font-family: var(--bapp-font-sans);
   font-size: var(--bapp-text-sm);
   font-weight: var(--bapp-weight-regular);
   color: var(--bapp-text-disabled);
@@ -219,10 +222,13 @@ h6, .h6 {
 .text-2xs   { font-size: var(--bapp-text-2xs)  !important; }
 .text-xs    { font-size: var(--bapp-text-xs)   !important; }
 .text-sm    { font-size: var(--bapp-text-sm)   !important; }
-.text-base  { font-size: var(--bapp-text-base) !important; }
+.text-base  { font-size: var(--bapp-text-md) !important; }
 .text-lg    { font-size: var(--bapp-text-lg)   !important; }
 .text-xl    { font-size: var(--bapp-text-xl)   !important; }
 .text-2xl   { font-size: var(--bapp-text-2xl)  !important; }
+.text-3xl   { font-size: var(--bapp-text-3xl)  !important; }
+.text-4xl   { font-size: var(--bapp-text-4xl)  !important; }
+.text-5xl   { font-size: var(--bapp-text-5xl)  !important; }
 
 // ── Truncate utilities ────────────────────────────────────────────────────────
 

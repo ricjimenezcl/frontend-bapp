@@ -91,7 +91,7 @@ ion-content {
   &.selected {
     .tile-icon-wrap {
       border-color: var(--bapp-color-primary);
-      background: linear-gradient(135deg, rgba(253,215,53,0.2) 0%, rgba(240,165,0,0.12) 100%);
+      background: var(--bapp-color-primary-subtle);
     }
 
     .tile-label {
@@ -104,14 +104,14 @@ ion-content {
     width: 100%;
     aspect-ratio: 1;
     border-radius: var(--bapp-radius-lg);
-    background: linear-gradient(135deg, rgba(253,215,53,0.14) 0%, rgba(240,165,0,0.08) 100%);
-    border: 1px solid rgba(253,215,53,0.2);
+    background: var(--bapp-color-primary-subtle);
+    border: 1px solid var(--bapp-border-primary);
     @include flex-center;
     overflow: hidden;
     transition: background var(--bapp-transition-fast), border-color var(--bapp-transition-fast);
 
     .category-icon {
-      font-size: 26px;
+      font-size: var(--bapp-text-2xl);
       color: var(--bapp-color-primary);
     }
   }
@@ -128,9 +128,9 @@ ion-content {
 // ─── Subcategory section ───────────────────────────────────────────────────
 .subcategory-section {
   margin-top: var(--bapp-space-3);
-  border-top: 2px solid rgba(253,215,53,0.25);
+  border-top: 1px solid var(--bapp-border-primary);
   padding-top: var(--bapp-space-1);
-  animation: slideDown 0.22s ease;
+  animation: slideDown var(--bapp-duration-normal) var(--bapp-ease-out);
 }
 
 // ─── Subcategory header ────────────────────────────────────────────────────
@@ -146,7 +146,7 @@ ion-content {
       font-size: var(--bapp-text-xl);
       font-weight: var(--bapp-font-bold);
       color: var(--bapp-text-primary);
-      margin: 0 0 2px;
+      margin: 0 0 var(--bapp-space-0_5);
     }
 
     .subcat-sub {
@@ -173,8 +173,8 @@ ion-content {
   transition: border-color var(--bapp-transition-fast), background var(--bapp-transition-fast);
 
   &.selected {
-    border-color: rgba(253,215,53,0.4);
-    background: linear-gradient(135deg, rgba(253,215,53,0.08) 0%, rgba(240,165,0,0.04) 100%);
+    border-color: var(--bapp-border-primary);
+    background: var(--bapp-color-primary-subtle);
   }
 
   .service-card-header {
@@ -184,12 +184,12 @@ ion-content {
 
     ion-checkbox.service-checkbox {
       --color: var(--bapp-text-secondary);
-      --color-checked: #000;
+      --color-checked: var(--bapp-color-on-primary);
       --background-checked: var(--bapp-color-primary);
       --border-color: var(--bapp-border);
       --border-color-checked: var(--bapp-color-primary);
-      --border-radius: 6px;
-      --size: 20px;
+      --border-radius: var(--bapp-radius-xs);
+      --size: var(--bapp-space-5);
       --checkmark-width: 2px;
       flex-shrink: 0;
     }
@@ -202,7 +202,7 @@ ion-content {
         font-size: var(--bapp-text-sm);
         font-weight: var(--bapp-font-medium);
         color: var(--bapp-text-primary);
-        margin: 0 0 2px;
+        margin: 0 0 var(--bapp-space-0_5);
       }
 
       .service-desc {
@@ -224,13 +224,13 @@ ion-content {
   @include flex-column-center;
   padding: var(--bapp-space-8) var(--bapp-space-5);
   text-align: center;
-  background: rgba(255,255,255,0.03);
+  background: var(--bapp-surface-hover);
   border-radius: var(--bapp-radius-lg);
   border: 1px dashed var(--bapp-border);
   margin: var(--bapp-space-3) var(--bapp-space-4);
 
   .empty-icon {
-    font-size: 44px;
+    font-size: var(--bapp-text-5xl);
     color: var(--bapp-text-tertiary);
     margin-bottom: var(--bapp-space-3);
   }
@@ -251,15 +251,15 @@ ion-content {
   margin: var(--bapp-space-4) var(--bapp-space-4);
 
   .hint-card {
-    background: linear-gradient(135deg, rgba(253,215,53,0.1) 0%, rgba(240,165,0,0.05) 100%);
-    border: 1px solid rgba(253,215,53,0.2);
+    background: var(--bapp-color-primary-subtle);
+    border: 1px solid var(--bapp-border-primary);
     border-radius: var(--bapp-radius-xl);
     padding: var(--bapp-space-6) var(--bapp-space-4);
     text-align: center;
     width: 100%;
 
     .hint-icon {
-      font-size: 40px;
+      font-size: var(--bapp-text-5xl);
       color: var(--bapp-color-primary);
       margin-bottom: var(--bapp-space-3);
       display: block;
@@ -289,7 +289,6 @@ ion-footer {
   --background: var(--bapp-bg-card);
   background: var(--bapp-bg-card);
   border-top: 1px solid var(--bapp-border);
-  box-shadow: 0 -4px 20px rgba(0,0,0,0.35);
 
   ion-toolbar {
     --background: var(--bapp-bg-card);
@@ -308,8 +307,8 @@ ion-footer {
 
   .footer-button {
     flex: 1;
-    --border-radius: var(--bapp-radius-full);
-    height: 46px;
+    --border-radius: var(--bapp-radius-md);
+    height: var(--bapp-button-h-md);
     font-weight: var(--bapp-font-semibold);
     font-size: var(--bapp-text-sm);
     margin: 0;
@@ -321,9 +320,9 @@ ion-footer {
     }
 
     &.btn-confirm {
-      --background: linear-gradient(135deg, #FDE68A 0%, #f0a500 100%);
-      --color: #000;
-      --box-shadow: 0 4px 12px rgba(253,215,53,0.3);
+      --background: var(--bapp-color-primary);
+      --color: var(--bapp-color-on-primary);
+      --box-shadow: var(--bapp-shadow-primary);
     }
 
     &[disabled], &.button-disabled { opacity: 0.4; }

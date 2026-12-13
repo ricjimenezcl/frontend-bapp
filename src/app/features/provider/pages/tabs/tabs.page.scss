@@ -33,13 +33,13 @@ ion-header.tabs-header {
   font-size: var(--bapp-text-lg);
   font-weight: var(--bapp-font-bold);
   color: var(--bapp-text-primary);
-  letter-spacing: -0.02em;
+  letter-spacing: var(--bapp-tracking-tight);
 }
 
 // Add service button (icon only)
 .new-search-btn {
-  width: 36px;
-  height: 36px;
+  width: var(--bapp-button-h-sm);
+  height: var(--bapp-button-h-sm);
   border-radius: var(--bapp-radius-lg);
   background: var(--bapp-bg-card-raised);
   border: 1px solid var(--bapp-border);
@@ -47,8 +47,8 @@ ion-header.tabs-header {
   cursor: pointer;
   transition: background var(--bapp-transition-fast);
 
-  ion-icon { font-size: 18px; color: var(--bapp-text-secondary); }
-  &:active { background: rgba(255,255,255,0.1); }
+  ion-icon { font-size: var(--bapp-text-lg); color: var(--bapp-text-secondary); }
+  &:active { background: var(--bapp-surface-active); }
 }
 
 // ── Content area ──────────────────────────────────────────────────────────────
@@ -147,7 +147,7 @@ ion-header.tabs-header {
     }
 
     ion-icon {
-      font-size: 26px; // reducido desde 33px, a pedido del usuario
+      font-size: var(--bapp-text-2xl); // reducido desde 33px, a pedido del usuario
       margin: 0;
       transition: color var(--bapp-transition-fast), transform var(--bapp-transition-fast);
     }
@@ -157,8 +157,8 @@ ion-header.tabs-header {
       ion-icon { transform: scale(1.08); }
     }
 
-    &.notch-adjacent-left  { border-top-right-radius: 24px; }
-    &.notch-adjacent-right { border-top-left-radius: 24px; }
+    &.notch-adjacent-left  { border-top-right-radius: var(--bapp-radius-2xl); }
+    &.notch-adjacent-right { border-top-left-radius: var(--bapp-radius-2xl); }
   }
 
   // Espacio reservado (invisible) para que los tabs de los costados no
@@ -202,7 +202,7 @@ ion-header.tabs-header {
   z-index: 1;
   width: 70px;
   height: 70px;
-  border-radius: 50%;
+  border-radius: var(--bapp-radius-full);
   background: var(--bapp-bg-page);
   display: flex;
   align-items: center;
@@ -219,12 +219,12 @@ ion-header.tabs-header {
 .center-fab-btn {
   position: relative;
   z-index: 1;
-  width: 56px;
-  height: 56px;
+  width: var(--bapp-button-h-lg);
+  height: var(--bapp-button-h-lg);
   --box-shadow: var(--bapp-shadow-primary);
   pointer-events: auto;
 
-  ion-icon { font-size: 24px; }
+  ion-icon { font-size: var(--bapp-text-2xl); }
 }
 
 // ── Safe area (iOS) ───────────────────────────────────────────────────────────

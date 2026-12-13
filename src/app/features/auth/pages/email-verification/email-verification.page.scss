@@ -60,25 +60,25 @@ ion-content {
   }
 
   &.ev-icon-loading {
-    background: rgba(253, 215, 53, 0.12);
+    background: var(--bapp-color-primary-subtle);
     ion-spinner { --color: var(--bapp-color-primary); width: 40px; height: 40px; }
   }
 
   &.ev-icon-success {
-    background: rgba(34, 197, 94, 0.12);
-    border: 1px solid rgba(34, 197, 94, 0.3);
-    svg { stroke: #22c55e; }
+    background: var(--bapp-color-success-subtle);
+    border: 1px solid color-mix(in srgb, var(--bapp-color-success) 30%, transparent);
+    svg { stroke: var(--bapp-color-success); }
   }
 
   &.ev-icon-warning {
-    background: rgba(234, 179, 8, 0.12);
-    border: 1px solid rgba(234, 179, 8, 0.3);
-    svg { stroke: #eab308; }
+    background: var(--bapp-color-warning-subtle);
+    border: 1px solid color-mix(in srgb, var(--bapp-color-warning) 30%, transparent);
+    svg { stroke: var(--bapp-color-warning); }
   }
 
   &.ev-icon-danger {
-    background: rgba(239, 68, 68, 0.12);
-    border: 1px solid rgba(239, 68, 68, 0.3);
+    background: var(--bapp-color-danger-subtle);
+    border: 1px solid color-mix(in srgb, var(--bapp-color-danger) 30%, transparent);
     svg { stroke: var(--bapp-color-danger); }
   }
 }
@@ -102,17 +102,17 @@ ion-content {
 // ── Buttons ───────────────────────────────────────────────────────────────────
 .submit-btn {
   width: 100%;
-  --border-radius: var(--bapp-radius-full);
+  --border-radius: var(--bapp-radius-md);
   --background: var(--bapp-color-primary);
-  --color: #000;
+  --color: var(--bapp-color-on-primary);
   font-weight: var(--bapp-font-semibold);
-  height: 48px;
+  height: var(--bapp-button-h-md);
 }
 
 .ev-btn-outline {
   width: 100%;
-  --border-radius: var(--bapp-radius-full);
+  --border-radius: var(--bapp-radius-md);
   --border-color: var(--bapp-border);
   --color: var(--bapp-text-secondary);
-  height: 48px;
+  height: var(--bapp-button-h-md);
 }

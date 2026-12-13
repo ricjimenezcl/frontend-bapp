@@ -6,9 +6,8 @@
 // ── Header ────────────────────────────────────────────────────────────────────
 .chat-header {
   .chat-toolbar {
-    --background: var(--bapp-surface-card);
-    --border-color: var(--bapp-border-default);
-    --min-height: 60px;
+    --background: var(--bapp-bg-card);
+    --border-color: var(--bapp-border);
   }
 }
 
@@ -25,7 +24,7 @@
 .chat-header-avatar {
   width: 38px;
   height: 38px;
-  border-radius: 50%;
+  border-radius: var(--bapp-radius-full);
   background: var(--bapp-color-primary);
   @include flex-center;
   flex-shrink: 0;
@@ -33,7 +32,7 @@
   .chat-header-initials {
     font-size: var(--bapp-text-sm);
     font-weight: var(--bapp-weight-bold);
-    color: #000;
+    color: var(--bapp-color-on-primary);
   }
 }
 
@@ -60,7 +59,7 @@
 .chat-status-dot {
   width: 7px;
   height: 7px;
-  border-radius: 50%;
+  border-radius: var(--bapp-radius-full);
   background: var(--bapp-color-success);
   flex-shrink: 0;
 }
@@ -97,15 +96,15 @@
 .chat-empty-bubble {
   width: 72px;
   height: 72px;
-  border-radius: 50%;
+  border-radius: var(--bapp-radius-full);
   background: var(--bapp-surface-elevated);
   @include flex-center;
 
-  ion-icon { font-size: 36px; color: var(--bapp-text-disabled); opacity: 0.5; }
+  ion-icon { font-size: var(--bapp-text-4xl); color: var(--bapp-text-disabled); opacity: 0.5; }
 }
 
 .chat-empty-title {
-  font-size: var(--bapp-text-base);
+  font-size: var(--bapp-text-md);
   font-weight: var(--bapp-weight-semibold);
   color: var(--bapp-text-secondary);
   margin: 0;
@@ -142,9 +141,9 @@
 .chat-msg-avatar {
   width: 28px;
   height: 28px;
-  border-radius: 50%;
+  border-radius: var(--bapp-radius-full);
   background: var(--bapp-surface-elevated);
-  border: 1px solid var(--bapp-border-default);
+  border: 1px solid var(--bapp-border);
   @include flex-center;
   flex-shrink: 0;
   margin-bottom: 2px;
@@ -167,13 +166,13 @@
     background: var(--bapp-color-primary);
     border-bottom-right-radius: 4px;
 
-    .chat-bubble-text { color: #000; }
-    .chat-bubble-time { color: rgba(0, 0, 0, 0.55); }
+    .chat-bubble-text { color: var(--bapp-color-on-primary); }
+    .chat-bubble-time { color: color-mix(in srgb, var(--bapp-color-on-primary) 55%, transparent); }
   }
 
   &.chat-bubble-other {
-    background: var(--bapp-surface-card);
-    border: 1px solid var(--bapp-border-default);
+    background: var(--bapp-bg-card);
+    border: 1px solid var(--bapp-border);
     border-bottom-left-radius: 4px;
 
     .chat-bubble-text { color: var(--bapp-text-primary); }
@@ -197,8 +196,8 @@
 
 // ── Footer / Input bar ────────────────────────────────────────────────────────
 .chat-footer {
-  background: var(--bapp-surface-card);
-  border-top: 1px solid var(--bapp-border-default);
+  background: var(--bapp-bg-card);
+  border-top: 1px solid var(--bapp-border);
   padding-bottom: env(safe-area-inset-bottom);
 }
 
@@ -214,8 +213,8 @@
   gap: var(--bapp-space-1);
   flex: 1;
   background: var(--bapp-surface-elevated);
-  border: 1.5px solid var(--bapp-border-default);
-  border-radius: var(--bapp-radius-full);
+  border: 1px solid var(--bapp-border);
+  border-radius: var(--bapp-radius-md);
   padding: var(--bapp-space-1) var(--bapp-space-1) var(--bapp-space-1) var(--bapp-space-3);
   align-items: flex-end;
   transition: border-color var(--bapp-transition-fast);
@@ -247,22 +246,22 @@
 .chat-send-btn {
   width: 42px;
   height: 42px;
-  border-radius: 50%;
+  border-radius: var(--bapp-radius-full);
   background: var(--bapp-surface-elevated);
-  border: 1.5px solid var(--bapp-border-default);
+  border: 1px solid var(--bapp-border);
   @include flex-center;
   cursor: pointer;
   flex-shrink: 0;
   transition: all var(--bapp-transition-fast);
 
-  ion-icon { font-size: 18px; color: var(--bapp-text-disabled); }
+  ion-icon { font-size: var(--bapp-text-lg); color: var(--bapp-text-disabled); }
 
   &.chat-send-btn-active {
     background: var(--bapp-color-primary);
     border-color: var(--bapp-color-primary);
-    box-shadow: 0 2px 12px rgba(253, 215, 53, 0.35);
+    box-shadow: var(--bapp-shadow-primary);
 
-    ion-icon { color: #000; }
+    ion-icon { color: var(--bapp-color-on-primary); }
   }
 
   &:active { transform: scale(0.94); }

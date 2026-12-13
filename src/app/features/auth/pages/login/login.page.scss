@@ -35,7 +35,7 @@ ion-content {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 2px;
+    gap: var(--bapp-space-0_5);
   }
 
   .logo-container {
@@ -61,10 +61,10 @@ ion-content {
 
   .titulo-fallback {
     display: none;
-    font-size: 40px;
-    font-weight: 700;
-    color: rgba(17, 24, 39, 0.18);
-    letter-spacing: 0.5px;
+    font-size: var(--bapp-text-5xl);
+    font-weight: var(--bapp-font-bold);
+    color: var(--bapp-text-disabled);
+    letter-spacing: var(--bapp-tracking-wide);
   }
 }
 
@@ -96,7 +96,7 @@ ion-content {
 .login-subtitle {
   margin: 0;
   font-size: var(--bapp-text-sm);
-  color: rgba(254, 254, 254, 0.447);
+  color: var(--bapp-text-secondary);
   text-align: center;
 }
 
@@ -104,9 +104,9 @@ ion-content {
 .login-card {
   width: 100%;
   background: var(--bapp-bg-card);
-  border: 1px solid rgba(17, 24, 39, 0.08);
+  border: 1px solid var(--bapp-border);
   border-radius: var(--bapp-radius-xl);
-  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.05);
+  box-shadow: var(--bapp-shadow-md);
   padding: var(--bapp-space-6);
   display: flex;
   flex-direction: column;
@@ -123,43 +123,43 @@ ion-content {
 
 // ── Auth Segment ─────────────────────────────────────────────────────────────
 .auth-segment {
-  --background: rgba(255, 255, 255, 0.05);
+  --background: var(--bapp-surface-hover);
   border-radius: var(--bapp-radius-lg);
-  padding: 2px;
+  padding: var(--bapp-space-0_5);
   margin: var(--bapp-space-1) 0;
-  height: 30px;
+  height: var(--bapp-button-h-sm);
 
   ion-segment-button {
     --indicator-color: var(--bapp-color-primary);
     --color-checked: var(--bapp-color-on-primary);
-    --color: rgba(255, 255, 255, 0.6);
-    --padding-top: 0px;
-    --padding-bottom: 0px;
-    min-height: 26px;
+    --color: var(--bapp-text-secondary);
+    --padding-top: var(--bapp-space-0);
+    --padding-bottom: var(--bapp-space-0);
+    min-height: var(--bapp-button-h-sm);
   }
 }
 
 ::ng-deep .auth-segment ion-segment-button {
-  min-height: 26px !important;
+  min-height: var(--bapp-button-h-sm) !important;
 
   &::part(native) {
-    padding-top: 2px;
-    padding-bottom: 2px;
-    min-height: 26px;
-    font-size: 11px;
-    font-weight: 500;
+    padding-top: var(--bapp-space-0_5);
+    padding-bottom: var(--bapp-space-0_5);
+    min-height: var(--bapp-button-h-sm);
+    font-size: var(--bapp-text-xs);
+    font-weight: var(--bapp-font-medium);
   }
 
   ion-label {
-    font-size: 11px !important;
-    font-weight: 500 !important;
+    font-size: var(--bapp-text-xs) !important;
+    font-weight: var(--bapp-font-medium) !important;
     margin: 0 !important;
   }
 }
 
 // ── Success alert ──────────────────────────────────────────────────────────────
 .success-alert {
-  background: rgba(var(--bapp-color-success-rgb), 0.1);
+  background: var(--bapp-color-success-subtle);
   border: 1px solid var(--bapp-color-success);
   border-radius: var(--bapp-radius-lg);
   padding: var(--bapp-space-3);
@@ -170,7 +170,7 @@ ion-content {
 
   ion-icon {
     color: var(--bapp-color-success);
-    font-size: 20px;
+    font-size: var(--bapp-text-xl);
   }
 
   span {
@@ -183,7 +183,7 @@ ion-content {
   margin-top: var(--bapp-space-6);
   text-align: center;
   padding-top: var(--bapp-space-4);
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-top: 1px solid var(--bapp-border);
 
   p {
     margin: 0 0 var(--bapp-space-2) 0;
@@ -218,9 +218,10 @@ ion-content {
   }
 
   .terms-text {
+    margin: 0;
     font-size: var(--bapp-text-xs);
-    color: rgba(255, 255, 255, 0.6);
-    line-height: 1.4;
+    color: var(--bapp-text-tertiary);
+    line-height: var(--bapp-leading-normal);
 
     .accent-link {
       color: var(--bapp-color-primary);
@@ -235,7 +236,7 @@ ion-content {
   display: block;
   font-size: var(--bapp-text-xs);
   color: var(--bapp-color-danger);
-  margin-top: 4px;
+  margin-top: var(--bapp-space-1);
 }
 
 // ── Error alert ────────────────────────────────────────────────────────────────
@@ -244,8 +245,8 @@ ion-content {
   align-items: flex-start;
   gap: var(--bapp-space-2);
   padding: var(--bapp-space-3);
-  background: rgba(var(--bapp-color-danger-rgb, 239, 68, 68), 0.12);
-  border: 1px solid rgba(var(--bapp-color-danger-rgb, 239, 68, 68), 0.3);
+  background: var(--bapp-color-danger-subtle);
+  border: 1px solid var(--bapp-color-danger);
   border-radius: var(--bapp-radius-md);
   color: var(--bapp-color-danger);
   font-size: var(--bapp-text-sm);
@@ -263,17 +264,17 @@ ion-content {
   align-items: center;
   gap: var(--bapp-space-2);
   padding: var(--bapp-space-3);
-  background: rgba(59, 130, 246, 0.12);
-  border: 1px solid rgba(59, 130, 246, 0.3);
+  background: var(--bapp-color-info-subtle);
+  border: 1px solid var(--bapp-border-accent);
   border-radius: var(--bapp-radius-md);
-  color: #1d4ed8;
+  color: var(--bapp-color-info);
   font-size: var(--bapp-text-sm);
 
   ion-spinner {
     flex-shrink: 0;
     width: 16px;
     height: 16px;
-    --color: #1d4ed8;
+    --color: var(--bapp-color-info);
   }
 }
 
@@ -307,7 +308,7 @@ ion-content {
 
   &:focus-within {
     border-color: var(--bapp-color-primary);
-    box-shadow: 0 0 0 2px rgba(253, 215, 53, 0.15);
+    box-shadow: 0 0 0 3px var(--bapp-color-primary-subtle);
   }
 
   &.input-wrap-error {
@@ -315,7 +316,7 @@ ion-content {
   }
 
   .input-icon {
-    font-size: 18px;
+    font-size: var(--bapp-text-lg);
     color: var(--bapp-text-tertiary);
     flex-shrink: 0;
     margin-right: var(--bapp-space-2);
@@ -359,7 +360,7 @@ ion-content {
     flex-shrink: 0;
 
     ion-icon {
-      font-size: 18px;
+      font-size: var(--bapp-text-lg);
     }
 
     &:focus {
@@ -375,8 +376,8 @@ ion-content {
 }
 
 .role-select-box {
-  border: 1px solid rgba(253, 215, 53, 0.35);
-  background: rgba(253, 215, 53, 0.08);
+  border: 1px solid var(--bapp-border-primary);
+  background: var(--bapp-color-primary-subtle);
   border-radius: var(--bapp-radius-md);
   padding: var(--bapp-space-3);
 
@@ -390,17 +391,18 @@ ion-content {
 .role-select-actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8px;
+  gap: var(--bapp-space-2);
 }
 
 .role-btn {
-  border: 1px solid rgba(253, 215, 53, 0.4);
+  border: 1px solid var(--bapp-border-primary);
   background: transparent;
   color: var(--bapp-color-primary);
   border-radius: var(--bapp-radius-md);
   font-size: var(--bapp-text-xs);
   font-weight: var(--bapp-font-semibold);
   padding: 8px 10px;
+  gap: var(--bapp-space-2);
 }
 
 // ── Forgot password ────────────────────────────────────────────────────────────
@@ -423,12 +425,12 @@ ion-content {
 // ── Submit button ──────────────────────────────────────────────────────────────
 .submit-btn {
   margin-top: var(--bapp-space-1);
-  --border-radius: var(--bapp-radius-full);
+  --border-radius: var(--bapp-radius-md);
   --background: var(--bapp-color-primary);
-  --color: #000;
-  --background-activated: var(--bapp-color-primary-dark, #e6c200);
+  --color: var(--bapp-color-on-primary);
+  --background-activated: var(--bapp-color-primary-active);
   font-weight: var(--bapp-font-semibold);
-  height: 48px;
+  height: var(--bapp-button-h-md);
 }
 
 // ── Divider ────────────────────────────────────────────────────────────────────
@@ -464,7 +466,7 @@ ion-content {
   justify-content: center;
   align-items: center;
   width: 100%;
-  height: 44px;
+  height: var(--bapp-button-h-md);
   border-radius: var(--bapp-radius-md);
   overflow: hidden;
 }
@@ -473,9 +475,9 @@ ion-content {
   @include flex-center;
   gap: var(--bapp-space-2);
   width: 100%;
-  height: 44px;
+  height: var(--bapp-button-h-md);
   background: var(--bapp-bg-card-raised);
-  border: 1px solid var(--bapp-border);
+  border: 1px solid var(--bapp-border-primary);
   border-radius: var(--bapp-radius-md);
   color: var(--bapp-text-primary);
   font-size: var(--bapp-text-sm);
@@ -483,7 +485,7 @@ ion-content {
   cursor: pointer;
   transition: background var(--bapp-transition-fast);
 
-  &:active { background: rgba(255, 255, 255, 0.08); }
+  &:active { background: var(--bapp-surface-hover); }
   &:disabled { opacity: 0.5; cursor: not-allowed; }
 }
 
@@ -526,12 +528,12 @@ ion-content {
 .terms-text {
   margin: 0;
   font-size: var(--bapp-text-xs);
-  color: rgba(255, 255, 255, 0.55);
+  color: var(--bapp-text-tertiary);
   text-align: center;
 }
 
 .terms-link {
-  color: rgba(255, 255, 255, 0.75);
+  color: var(--bapp-text-secondary);
   text-decoration: underline;
 }
 
@@ -563,7 +565,7 @@ ion-modal#example-modal {
 
       ion-icon {
         color: var(--bapp-color-primary);
-        font-size: 22px;
+        font-size: var(--bapp-text-xl);
         margin-right: var(--bapp-space-3);
       }
 

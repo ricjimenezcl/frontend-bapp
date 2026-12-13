@@ -29,8 +29,9 @@ ion-modal.access-auth-modal {
 }
 
 ion-title {
-  color: var(--ion-color-dark) !important;
-  font-family: 'bold';
+  color: var(--bapp-text-primary) !important;
+  font-family: var(--bapp-font-sans);
+  font-weight: var(--bapp-font-bold);
   text-transform: capitalize;
   font-size: var(--bapp-text-sm);
 }
@@ -40,8 +41,8 @@ ion-title {
     --width: min(520px, 92vw);
     --height: 92vh;
     --max-height: 92vh;
-    --border-radius: 24px;
-    --box-shadow: 0 16px 40px rgba(0, 0, 0, 0.24);
+    --border-radius: var(--bapp-radius-2xl);
+    --box-shadow: var(--bapp-shadow-lg);
   }
 }
 
@@ -54,9 +55,9 @@ ion-title {
   border-radius: var(--bapp-radius-xl);
   margin-bottom: var(--bapp-space-5);
 
-  .bm-biz-icon { font-size: 24px; flex-shrink: 0; }
+  .bm-biz-icon { font-size: var(--bapp-text-2xl); flex-shrink: 0; }
   .bm-provider-name { font-size: var(--bapp-text-sm); font-weight: var(--bapp-font-semibold); color: var(--bapp-text-primary); }
-  .bm-provider-rate { font-size: var(--bapp-text-xs); color: var(--bapp-text-tertiary); margin-top: 2px; }
+  .bm-provider-rate { font-size: var(--bapp-text-xs); color: var(--bapp-text-tertiary); margin-top: var(--bapp-space-0_5); }
 }
 
 .bm-section {
@@ -65,34 +66,34 @@ ion-title {
 }
 
 .bm-section--floating-label {
-  padding-top: 18px;
+  padding-top: var(--bapp-space-5);
 }
 
 .bm-label {
   position: absolute;
   top: 0;
-  left: 16px;
+  left: var(--bapp-space-4);
   z-index: 2;
   display: inline-flex;
   align-items: center;
   gap: var(--bapp-space-2);
-  padding-right: 8px;
+  padding-right: var(--bapp-space-2);
   background: var(--bapp-bg-page);
   color: var(--bapp-text-secondary);
   font-size: var(--bapp-text-xs);
-  font-weight: 400;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  font-weight: var(--bapp-font-regular);
+  line-height: var(--bapp-leading-tight);
+  letter-spacing: var(--bapp-tracking-tight);
   transform: translateY(-50%);
-  ion-icon { font-size: 18px; color: var(--bapp-text-secondary); }
+  ion-icon { font-size: var(--bapp-text-lg); color: var(--bapp-text-secondary); }
 }
 
 .bm-item {
   --background: var(--bapp-bg-card);
-  --padding-start: 16px;
-  --inner-padding-end: 16px;
-  border: 1.5px solid var(--bapp-border);
-  border-radius: var(--bapp-radius-xl);
+  --padding-start: var(--bapp-space-4);
+  --inner-padding-end: var(--bapp-space-4);
+  border: 1px solid var(--bapp-border);
+  border-radius: var(--bapp-radius-md);
   overflow: hidden;
 
   ion-input, ion-textarea {
@@ -100,8 +101,8 @@ ion-title {
     --placeholder-color: var(--bapp-text-disabled);
     --background: transparent;
     font-size: clamp(1.15rem, 2.6vw, 1.8rem);
-    letter-spacing: -0.02em;
-    font-weight: 400;
+    letter-spacing: var(--bapp-tracking-tight);
+    font-weight: var(--bapp-font-regular);
   }
 }
 
@@ -125,9 +126,9 @@ ion-title {
   --background: transparent;
   --padding-start: 0;
   --inner-padding-end: 0;
-  --min-height: 48px;
+  --min-height: var(--bapp-button-h-md);
   border: 1px solid var(--bapp-border);
-  border-radius: var(--bapp-radius-xl);
+  border-radius: var(--bapp-radius-md);
   background: var(--bapp-bg-card);
   padding: 0 var(--bapp-space-2);
 
@@ -181,9 +182,9 @@ ion-title {
   justify-content: center;
   gap: var(--bapp-space-2);
   width: 100%;
-  min-height: 48px;
+  min-height: var(--bapp-button-h-md);
   border: 1px solid var(--bapp-border-medium);
-  border-radius: var(--bapp-radius-xl);
+  border-radius: var(--bapp-radius-md);
   background: var(--bapp-bg-card);
   color: var(--bapp-text-primary);
   font-size: var(--bapp-text-sm);
@@ -206,6 +207,7 @@ ion-title {
   background: var(--bapp-bg-card);
 }
 
+// Marca de terceros (Apple): fondo negro / texto blanco obligatorios
 .social-btn--apple {
   background: #000000;
   color: #ffffff;
@@ -225,14 +227,14 @@ ion-title {
   max-height: 100%;
   height: auto;
   box-sizing: border-box;
-  padding-bottom: max(12px, env(safe-area-inset-bottom));
+  padding-bottom: max(var(--bapp-space-3), env(safe-area-inset-bottom));
 }
 
 .access-auth-mode-switch {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 6px;
-  padding: 4px;
+  gap: var(--bapp-space-2);
+  padding: var(--bapp-space-1);
   margin: 0 0 var(--bapp-space-4);
   border: 1px solid var(--bapp-border);
   border-radius: var(--bapp-radius-xl);
@@ -262,7 +264,7 @@ ion-title {
 
   p {
     grid-column: 1 / -1;
-    margin: 0 0 2px;
+    margin: 0 0 var(--bapp-space-0_5);
     color: var(--bapp-text-secondary);
     font-size: var(--bapp-text-sm);
     font-weight: var(--bapp-font-semibold);
@@ -274,14 +276,14 @@ ion-title {
     align-items: center;
     gap: var(--bapp-space-2);
     padding: var(--bapp-space-3);
-    border: 1.5px solid var(--bapp-border);
+    border: 1px solid var(--bapp-border);
     border-radius: var(--bapp-radius-xl);
     background: var(--bapp-bg-card);
     color: var(--bapp-text-primary);
     text-align: left;
 
     ion-icon {
-      font-size: 22px;
+      font-size: var(--bapp-text-xl);
       color: var(--bapp-text-secondary);
       flex-shrink: 0;
     }
@@ -289,7 +291,7 @@ ion-title {
     span {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: var(--bapp-space-0_5);
     }
 
     strong {
@@ -299,7 +301,7 @@ ion-title {
     small {
       color: var(--bapp-text-tertiary);
       font-size: var(--bapp-text-xs);
-      line-height: 1.25;
+      line-height: var(--bapp-leading-tight);
     }
 
     &.active {

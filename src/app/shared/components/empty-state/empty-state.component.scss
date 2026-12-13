@@ -22,11 +22,11 @@
   width: 72px;
   height: 72px;
   border-radius: var(--bapp-radius-2xl);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--bapp-surface-hover);
   border: 1px solid var(--bapp-border);
 
   ion-icon {
-    font-size: 32px;
+    font-size: var(--bapp-text-4xl);
     color: var(--bapp-text-disabled);
   }
 
@@ -36,7 +36,7 @@
     border-radius: var(--bapp-radius-xl);
 
     ion-icon {
-      font-size: 24px;
+      font-size: var(--bapp-text-2xl);
     }
   }
 }
@@ -53,11 +53,12 @@
   color: var(--bapp-text-tertiary);
   max-width: 260px;
   margin: 0;
-  line-height: 1.5;
+  line-height: var(--bapp-leading-normal);
 }
 
 .es-action {
   @include button-primary;
+  border-radius: var(--bapp-radius-md);
   margin-top: var(--bapp-space-2);
   padding: var(--bapp-space-3) var(--bapp-space-6);
 }

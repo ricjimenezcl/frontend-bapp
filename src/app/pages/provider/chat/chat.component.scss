@@ -1,5 +1,5 @@
 // ── Chat Component — Bappsearch ─────────────────────────────────────────────
-// Primary = #FDE68A (yellow) → contrast = #000 (black)
+// Primary = --bapp-color-primary (yellow) → contrast = --bapp-color-on-primary
 
 // ── Header ────────────────────────────────────────────────────────────────────
 .chat-title {
@@ -9,17 +9,17 @@
 
     .chat-user-info {
       h1 {
-        font-size: 17px;
-        font-weight: 600;
+        font-size: var(--bapp-text-lg);
+        font-weight: var(--bapp-font-semibold);
         margin: 0;
-        line-height: 1.2;
-        color: #fff;
+        line-height: var(--bapp-leading-tight);
+        color: var(--bapp-text-primary);
       }
 
       .status-subtitle {
-        font-size: 11px;
-        margin: 2px 0 0 0;
-        color: rgba(255,255,255,0.7);
+        font-size: var(--bapp-text-xs);
+        margin: var(--bapp-space-0_5) 0 0 0;
+        color: var(--bapp-text-secondary);
       }
     }
   }
@@ -27,7 +27,7 @@
 
 // ── Content ───────────────────────────────────────────────────────────────────
 .chat-content {
-  --background: #f0f2f5;
+  --background: var(--bapp-bg-page);
   --padding-start: 0;
   --padding-end: 0;
 
@@ -37,25 +37,25 @@
     align-items: center;
     justify-content: center;
     height: 100%;
-    gap: 16px;
-    color: #999;
+    gap: var(--bapp-space-4);
+    color: var(--bapp-text-tertiary);
 
-    ion-spinner { --color: var(--ion-color-primary); }
-    p { font-size: 14px; margin: 0; }
+    ion-spinner { --color: var(--bapp-color-primary); }
+    p { font-size: var(--bapp-text-sm); margin: 0; }
   }
 
   // ── Error banner ─────────────────────────────────────────────────────────
   .error-banner {
     display: flex;
     align-items: center;
-    gap: 8px;
-    padding: 10px 16px;
-    background: #fff3cd;
-    border-bottom: 1px solid #ffc107;
-    font-size: 13px;
-    color: #664d03;
+    gap: var(--bapp-space-2);
+    padding: var(--bapp-space-3) var(--bapp-space-4);
+    background: var(--bapp-color-warning-subtle);
+    border-bottom: 1px solid color-mix(in srgb, var(--bapp-color-warning) 25%, transparent);
+    font-size: var(--bapp-text-sm);
+    color: var(--bapp-text-warning);
 
-    ion-icon { font-size: 18px; flex-shrink: 0; }
+    ion-icon { font-size: var(--bapp-text-lg); flex-shrink: 0; }
     span { flex: 1; }
   }
 
@@ -71,12 +71,12 @@
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      padding: 12px 12px 16px;
-      gap: 4px;
+      padding: var(--bapp-space-3) var(--bapp-space-3) var(--bapp-space-4);
+      gap: var(--bapp-space-1);
 
-      &::-webkit-scrollbar { width: 4px; }
+      &::-webkit-scrollbar { width: var(--bapp-space-1); }
       &::-webkit-scrollbar-track { background: transparent; }
-      &::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.15); border-radius: 2px; }
+      &::-webkit-scrollbar-thumb { background: var(--bapp-surface-active); border-radius: var(--bapp-radius-xs); }
 
       // ── Empty state ────────────────────────────────────────────────────
       .empty-state {
@@ -85,19 +85,19 @@
         align-items: center;
         justify-content: center;
         flex: 1;
-        gap: 10px;
-        color: #aaa;
+        gap: var(--bapp-space-3);
+        color: var(--bapp-text-tertiary);
 
-        ion-icon { font-size: 52px; opacity: 0.4; }
-        p { margin: 0; font-size: 15px; }
-        .subtitle { font-size: 12px; opacity: 0.7; }
+        ion-icon { font-size: var(--bapp-text-5xl); opacity: 0.4; }
+        p { margin: 0; font-size: var(--bapp-text-md); }
+        .subtitle { font-size: var(--bapp-text-xs); opacity: 0.7; }
       }
 
       // ── Message group ──────────────────────────────────────────────────
       .message-group {
         display: flex;
         flex-direction: column;
-        margin-bottom: 6px;
+        margin-bottom: var(--bapp-space-2);
 
         // Own messages align to right
         &.own-message {
@@ -113,17 +113,17 @@
 
         .message-wrapper {
           display: flex;
-          gap: 8px;
+          gap: var(--bapp-space-2);
           align-items: flex-end;
           max-width: 85%;
 
           .message-avatar {
-            width: 30px;
-            height: 30px;
-            min-width: 30px;
-            border-radius: 50%;
+            width: var(--bapp-avatar-xs);
+            height: var(--bapp-avatar-xs);
+            min-width: var(--bapp-avatar-xs);
+            border-radius: var(--bapp-radius-full);
             overflow: hidden;
-            background: #ddd;
+            background: var(--bapp-surface-active);
             flex-shrink: 0;
 
             img { width: 100%; height: 100%; object-fit: cover; }
@@ -133,7 +133,7 @@
           .bubble-col {
             display: flex;
             flex-direction: column;
-            gap: 2px;
+            gap: var(--bapp-space-0_5);
 
             &.own-col {
               align-items: flex-end;
@@ -141,59 +141,59 @@
 
             // Sender name (received only)
             .sender-name {
-              font-size: 11px;
-              font-weight: 600;
-              color: #555;
-              padding-left: 4px;
+              font-size: var(--bapp-text-xs);
+              font-weight: var(--bapp-font-semibold);
+              color: var(--bapp-text-secondary);
+              padding-left: var(--bapp-space-1);
             }
 
             // ── Message bubble ─────────────────────────────────────────
             .message-bubble {
-              padding: 9px 13px;
-              border-radius: 18px;
+              padding: var(--bapp-space-2) var(--bapp-space-3);
+              border-radius: var(--bapp-radius-xl);
               word-wrap: break-word;
               word-break: break-word;
-              box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+              box-shadow: var(--bapp-shadow-xs);
               max-width: 280px;
 
-              // ── Received (left) ──────────────────────────────────────
-              background: #ffffff;
-              border-bottom-left-radius: 4px;
+              // Received (left)
+              background: var(--bapp-bg-card);
+              border-bottom-left-radius: var(--bapp-radius-xs);
 
               // ── Own (right) ───────────────────────────────────────────
               &.own {
-                background: var(--ion-color-primary);      // #FDE68A yellow
-                color: var(--ion-color-primary-contrast);  // #000 black
-                border-bottom-right-radius: 4px;
-                border-bottom-left-radius: 18px;
+                background: var(--bapp-color-primary);
+                color: var(--bapp-color-on-primary);
+                border-bottom-right-radius: var(--bapp-radius-xs);
+                border-bottom-left-radius: var(--bapp-radius-xl);
 
                 .message-time {
-                  color: rgba(0,0,0,0.5);  // black-tinted time on yellow
+                  color: color-mix(in srgb, var(--bapp-color-on-primary) 50%, transparent);
 
-                  .read-icon  { color: #1a8c4e; }  // dark green ✓✓
-                  .sent-icon  { color: rgba(0,0,0,0.4); }
-                  .pending-icon { color: rgba(0,0,0,0.35); }
+                  .read-icon  { color: var(--bapp-color-success); }
+                  .sent-icon  { color: color-mix(in srgb, var(--bapp-color-on-primary) 40%, transparent); }
+                  .pending-icon { color: color-mix(in srgb, var(--bapp-color-on-primary) 35%, transparent); }
                 }
               }
 
               .message-content {
-                margin: 0 0 3px 0;
-                font-size: 15px;
-                line-height: 1.4;
+                margin: 0 0 var(--bapp-space-1) 0;
+                font-size: var(--bapp-text-md);
+                line-height: var(--bapp-leading-snug);
               }
 
               .message-time {
                 margin: 0;
-                font-size: 10px;
-                color: #aaa;
+                font-size: var(--bapp-text-xs);
+                color: var(--bapp-text-tertiary);
                 display: flex;
                 align-items: center;
                 justify-content: flex-end;
-                gap: 3px;
+                gap: var(--bapp-space-1);
 
-                .read-icon   { font-size: 13px; color: var(--ion-color-primary); }
-                .sent-icon   { font-size: 13px; color: #aaa; }
-                .pending-icon { font-size: 11px; color: #bbb; }
+                .read-icon   { font-size: var(--bapp-text-sm); color: var(--bapp-color-primary); }
+                .sent-icon   { font-size: var(--bapp-text-sm); color: var(--bapp-text-tertiary); }
+                .pending-icon { font-size: var(--bapp-text-xs); color: var(--bapp-text-tertiary); }
               }
             }
           }
@@ -204,35 +204,35 @@
       .typing-indicator {
         display: flex;
         align-items: flex-end;
-        gap: 8px;
-        margin-top: 4px;
-        margin-bottom: 4px;
+        gap: var(--bapp-space-2);
+        margin-top: var(--bapp-space-1);
+        margin-bottom: var(--bapp-space-1);
 
         .typing-avatar {
-          width: 30px;
-          height: 30px;
-          min-width: 30px;
-          border-radius: 50%;
-          background: #ddd;
+          width: var(--bapp-avatar-xs);
+          height: var(--bapp-avatar-xs);
+          min-width: var(--bapp-avatar-xs);
+          border-radius: var(--bapp-radius-full);
+          background: var(--bapp-surface-active);
           overflow: hidden;
           img { width: 100%; height: 100%; object-fit: cover; }
         }
 
         .typing-bubble {
           display: flex;
-          gap: 5px;
+          gap: var(--bapp-space-1);
           align-items: center;
-          padding: 10px 14px;
-          background: #ffffff;
-          border-radius: 18px;
-          border-bottom-left-radius: 4px;
-          box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+          padding: var(--bapp-space-3) var(--bapp-space-4);
+          background: var(--bapp-bg-card);
+          border-radius: var(--bapp-radius-xl);
+          border-bottom-left-radius: var(--bapp-radius-xs);
+          box-shadow: var(--bapp-shadow-xs);
 
           .typing-dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: #bbb;
+            width: var(--bapp-space-2);
+            height: var(--bapp-space-2);
+            border-radius: var(--bapp-radius-full);
+            background: var(--bapp-text-tertiary);
             animation: typing-bounce 1.4s infinite;
 
             &:nth-child(2) { animation-delay: 0.2s; }
@@ -246,53 +246,53 @@
 
 // ── Footer ─────────────────────────────────────────────────────────────────────
 .chat-footer {
-  background: #fff;
-  box-shadow: 0 -1px 0 rgba(0,0,0,0.08);
+  background: var(--bapp-bg-card);
+  border-top: 1px solid var(--bapp-border);
 
   ion-toolbar {
-    --background: #fff;
+    --background: var(--bapp-bg-card);
     --border-color: transparent;
-    --min-height: 56px;
-    padding: 6px 0;
+    --min-height: var(--bapp-space-14);
+    padding: var(--bapp-space-2) 0;
 
     .message-form {
-      padding: 0 8px;
+      padding: 0 var(--bapp-space-2);
       margin: 0;
 
       .input-wrapper {
         display: flex;
         align-items: flex-end;
-        gap: 8px;
-        background: #f0f2f5;
-        border-radius: 24px;
-        padding: 4px 4px 4px 14px;
+        gap: var(--bapp-space-2);
+        background: var(--bapp-bg-input);
+        border-radius: var(--bapp-radius-md);
+        padding: var(--bapp-space-1) var(--bapp-space-1) var(--bapp-space-1) var(--bapp-space-4);
 
         .message-input {
           flex: 1;
           --padding-start: 0;
           --padding-end: 0;
-          --padding-top: 6px;
-          --padding-bottom: 6px;
-          --placeholder-color: #aaa;
-          font-size: 15px;
+          --padding-top: var(--bapp-space-2);
+          --padding-bottom: var(--bapp-space-2);
+          --placeholder-color: var(--bapp-text-tertiary);
+          font-size: var(--bapp-text-md);
           max-height: 120px;
-          min-height: 36px;
+          min-height: var(--bapp-button-h-sm);
         }
 
         .send-button {
           --padding-start: 0;
           --padding-end: 0;
-          width: 40px;
-          height: 40px;
+          width: var(--bapp-space-10);
+          height: var(--bapp-space-10);
           margin: 0;
           flex-shrink: 0;
 
-          ion-icon { font-size: 18px; }
+          ion-icon { font-size: var(--bapp-text-lg); }
 
           .small-spinner {
-            width: 18px;
-            height: 18px;
-            --color: var(--ion-color-primary-contrast);
+            width: var(--bapp-space-5);
+            height: var(--bapp-space-5);
+            --color: var(--bapp-color-on-primary);
           }
 
           &[disabled] { opacity: 0.4; }

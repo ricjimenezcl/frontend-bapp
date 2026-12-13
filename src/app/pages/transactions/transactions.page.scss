@@ -16,9 +16,9 @@ ion-content.tx-content { --background: var(--bapp-bg-page); }
 
   h2 {
     font-size: var(--bapp-text-xl);
-    font-weight: var(--bapp-font-extrabold);
+    font-weight: var(--bapp-font-bold);
     color: var(--bapp-text-primary);
-    letter-spacing: -0.02em;
+    letter-spacing: var(--bapp-tracking-tight);
     margin: 0 0 var(--bapp-space-1);
   }
 
@@ -40,7 +40,7 @@ ion-content.tx-content { --background: var(--bapp-bg-page); }
   height: 40px;
   border: 3px solid var(--bapp-color-primary-subtle);
   border-top-color: var(--bapp-color-primary);
-  border-radius: 50%;
+  border-radius: var(--bapp-radius-full);
   animation: tx-spin 0.7s linear infinite;
 }
 
@@ -55,7 +55,7 @@ ion-content.tx-content { --background: var(--bapp-bg-page); }
   background: var(--bapp-bg-card);
 
   .empty-icon {
-    font-size: 48px;
+    font-size: var(--bapp-text-5xl);
     color: var(--bapp-text-tertiary);
     margin: 0 auto;
     display: block;
@@ -81,16 +81,17 @@ ion-content.tx-content { --background: var(--bapp-bg-page); }
   @include flex-center;
   gap: var(--bapp-space-2);
   width: 100%;
-  padding: 16px;
-  border-radius: 18px;
+  min-height: var(--bapp-button-h-md);
+  padding: var(--bapp-space-2) var(--bapp-space-4);
+  border-radius: var(--bapp-radius-md);
   font-size: var(--bapp-text-sm);
   font-weight: var(--bapp-font-bold);
-  line-height: 1.3;
+  line-height: var(--bapp-leading-snug);
   cursor: pointer;
   transition: opacity var(--bapp-transition-fast);
 
   &:active { opacity: 0.85; }
-  ion-icon { font-size: 18px; }
+  ion-icon { font-size: var(--bapp-text-lg); }
 }
 
 .btn-primary {
@@ -102,7 +103,7 @@ ion-content.tx-content { --background: var(--bapp-bg-page); }
 .btn-outline {
   background: transparent;
   color: var(--bapp-color-primary);
-  border: 1.5px solid var(--bapp-color-primary);
+  border: 1px solid var(--bapp-color-primary);
   margin-top: var(--bapp-space-4);
 }
 
@@ -128,7 +129,7 @@ ion-content.tx-content { --background: var(--bapp-bg-page); }
 .sum-val {
   display: block;
   font-size: var(--bapp-text-2xl);
-  font-weight: var(--bapp-font-extrabold);
+  font-weight: var(--bapp-font-bold);
   color: var(--bapp-text-primary);
   margin-bottom: var(--bapp-space-1);
 
@@ -139,7 +140,7 @@ ion-content.tx-content { --background: var(--bapp-bg-page); }
 
 .sum-lbl {
   display: block;
-  font-size: 10px;
+  font-size: var(--bapp-text-xs);
   font-weight: var(--bapp-font-bold);
   color: var(--bapp-text-tertiary);
   text-transform: uppercase;
@@ -156,7 +157,7 @@ ion-content.tx-content { --background: var(--bapp-bg-page); }
 }
 
 .chip {
-  padding: 8px 14px;
+  padding: var(--bapp-space-2) var(--bapp-space-3);
   background: var(--bapp-bg-card);
   border: 1px solid var(--bapp-border);
   border-radius: var(--bapp-radius-full);
@@ -204,7 +205,7 @@ ion-content.tx-content { --background: var(--bapp-bg-page); }
   background: var(--bapp-color-primary-subtle);
   color: var(--bapp-color-primary);
 
-  ion-icon { font-size: 20px; }
+  ion-icon { font-size: var(--bapp-text-xl); }
 
   &.icon-success { background: var(--bapp-color-success-subtle); color: var(--bapp-color-success); }
   &.icon-warning { background: var(--bapp-color-warning-subtle); color: var(--bapp-color-warning); }
@@ -223,7 +224,7 @@ ion-content.tx-content { --background: var(--bapp-bg-page); }
   font-size: var(--bapp-text-sm);
   font-weight: var(--bapp-font-bold);
   color: var(--bapp-text-primary);
-  line-height: 1.25;
+  line-height: var(--bapp-leading-tight);
   overflow-wrap: break-word;
 }
 
@@ -241,15 +242,15 @@ ion-content.tx-content { --background: var(--bapp-bg-page); }
 
 .transaction-amount {
   font-size: var(--bapp-text-sm);
-  font-weight: var(--bapp-font-extrabold);
+  font-weight: var(--bapp-font-bold);
   color: var(--bapp-text-primary);
   white-space: nowrap;
 }
 
 .transaction-status {
-  font-size: 11px;
+  font-size: var(--bapp-text-xs);
   font-weight: var(--bapp-font-bold);
-  padding: 3px 10px;
+  padding: var(--bapp-space-1) var(--bapp-space-2);
   border-radius: var(--bapp-radius-full);
   white-space: nowrap;
 
@@ -300,7 +301,7 @@ ion-content.tx-content { --background: var(--bapp-bg-page); }
   font-size: var(--bapp-text-xs);
   font-weight: var(--bapp-font-semibold);
 
-  ion-icon { font-size: 18px; flex-shrink: 0; }
+  ion-icon { font-size: var(--bapp-text-lg); flex-shrink: 0; }
 
   &--active  { background: var(--bapp-color-success-subtle); color: var(--bapp-text-success); }
   &--expired { background: var(--bapp-color-warning-subtle); color: var(--bapp-text-warning); }
@@ -319,7 +320,7 @@ ion-content.tx-content { --background: var(--bapp-bg-page); }
   padding: var(--bapp-space-10) var(--bapp-space-5);
 
   ion-icon {
-    font-size: 40px;
+    font-size: var(--bapp-text-5xl);
     color: var(--bapp-text-tertiary);
     margin-bottom: var(--bapp-space-2);
   }

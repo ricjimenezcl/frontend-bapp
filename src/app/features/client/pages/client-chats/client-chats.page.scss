@@ -29,8 +29,8 @@ ion-content.chats-content {
     font-weight: var(--bapp-font-bold);
     color: var(--bapp-text-primary);
     margin: 0;
-    font-family: var(--bapp-font-display);
-    letter-spacing: -0.02em;
+    font-family: var(--bapp-font-sans);
+    letter-spacing: var(--bapp-tracking-tight);
   }
 
   &__actions {
@@ -43,8 +43,9 @@ ion-content.chats-content {
     align-items: center;
     background: var(--bapp-bg-card);
     border: 1px solid var(--bapp-border);
-    border-radius: var(--bapp-radius-xl);
-    padding: 10px var(--bapp-space-4);
+    border-radius: var(--bapp-radius-md);
+    padding: var(--bapp-space-3) var(--bapp-space-4);
+    min-height: var(--bapp-input-height);
     gap: var(--bapp-space-2);
 
     .search-icon {
@@ -71,8 +72,8 @@ ion-content.chats-content {
 }
 
 .action-btn {
-  width: 36px;
-  height: 36px;
+  width: var(--bapp-button-h-sm);
+  height: var(--bapp-button-h-sm);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -108,18 +109,18 @@ ion-content.chats-content {
   position: relative;
   border-bottom: 1px solid var(--bapp-border);
   min-height: 72px;
-  transition: background 0.15s ease;
+  transition: background var(--bapp-duration-fast) var(--bapp-ease-out);
 
   &:active {
     background: var(--bapp-bg-card);
   }
 
   &.unread {
-    background: rgba(190, 32, 46, 0.06);
+    background: color-mix(in srgb, var(--bapp-color-danger) 6%, transparent);
 
     .chat-name {
       color: var(--bapp-text-primary);
-      font-weight: 700;
+      font-weight: var(--bapp-font-bold);
     }
   }
 
@@ -132,24 +133,24 @@ ion-content.chats-content {
 // ── Avatar ────────────────────────────────────────────────────────────────────
 .chat-avatar {
   position: relative;
-  width: 48px;
-  height: 48px;
+  width: var(--bapp-avatar-md);
+  height: var(--bapp-avatar-md);
   flex-shrink: 0;
 
   img {
     width: 100%;
     height: 100%;
-    border-radius: 50%;
+    border-radius: var(--bapp-radius-full);
     object-fit: cover;
-    border: 1.5px solid var(--bapp-border-medium);
+    border: 1px solid var(--bapp-border-medium);
   }
 
   .avatar-fallback {
     width: 100%;
     height: 100%;
-    border-radius: 50%;
+    border-radius: var(--bapp-radius-full);
     background: var(--bapp-bg-card-raised);
-    border: 1.5px solid var(--bapp-border);
+    border: 1px solid var(--bapp-border);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -167,9 +168,9 @@ ion-content.chats-content {
     right: 1px;
     width: 11px;
     height: 11px;
-    background: #22C55E;
-    border-radius: 50%;
-    border: 2px solid var(--bapp-bg-base);
+    background: var(--bapp-color-success);
+    border-radius: var(--bapp-radius-full);
+    border: 1px solid var(--bapp-bg-base);
   }
 }
 
@@ -182,12 +183,12 @@ ion-content.chats-content {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 3px;
+    margin-bottom: var(--bapp-space-1);
   }
 
   .chat-name {
     font-size: var(--bapp-text-sm);
-    font-weight: 600;
+    font-weight: var(--bapp-font-semibold);
     color: var(--bapp-text-primary);
     white-space: nowrap;
     overflow: hidden;
@@ -204,8 +205,8 @@ ion-content.chats-content {
     flex-shrink: 0;
 
     &--now {
-      color: #22C55E;
-      font-weight: 600;
+      color: var(--bapp-color-success);
+      font-weight: var(--bapp-font-semibold);
     }
   }
 
@@ -233,12 +234,12 @@ ion-content.chats-content {
   justify-content: center;
   min-width: 20px;
   height: 20px;
-  padding: 0 5px;
-  background: #BE202E;
-  color: #fff;
-  font-size: 11px;
-  font-weight: 700;
-  border-radius: 99px;
+  padding: 0 var(--bapp-space-1);
+  background: var(--bapp-color-danger);
+  color: var(--bapp-text-primary);
+  font-size: var(--bapp-text-xs);
+  font-weight: var(--bapp-font-bold);
+  border-radius: var(--bapp-radius-full);
   flex-shrink: 0;
   line-height: 1;
 }
@@ -264,7 +265,7 @@ ion-content.chats-content {
   opacity: 0;
   flex-shrink: 0;
   cursor: pointer;
-  transition: opacity 0.2s, color 0.2s;
+  transition: opacity var(--bapp-duration-normal) var(--bapp-ease-out), color var(--bapp-duration-normal) var(--bapp-ease-out);
 
   svg {
     width: 16px;
@@ -272,7 +273,7 @@ ion-content.chats-content {
   }
 
   &:active {
-    color: #BE202E;
+    color: var(--bapp-text-danger);
     opacity: 1;
   }
 }
@@ -282,9 +283,9 @@ ion-content.chats-content {
   pointer-events: none;
 
   .sk-avatar {
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
+    width: var(--bapp-avatar-md);
+    height: var(--bapp-avatar-md);
+    border-radius: var(--bapp-radius-full);
     background: var(--bapp-bg-card-raised);
     flex-shrink: 0;
     animation: sk-pulse 1.5s ease-in-out infinite;
@@ -326,7 +327,7 @@ ion-content.chats-content {
     height: 56px;
     background: var(--bapp-bg-card);
     border: 1px solid var(--bapp-border);
-    border-radius: 50%;
+    border-radius: var(--bapp-radius-full);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -338,7 +339,7 @@ ion-content.chats-content {
 
   .empty-list-title {
     font-size: var(--bapp-text-md);
-    font-weight: 700;
+    font-weight: var(--bapp-font-bold);
     color: var(--bapp-text-primary);
     margin: 0 0 var(--bapp-space-2);
   }
@@ -359,7 +360,7 @@ ion-content.chats-content {
   text-align: center;
 
   ion-icon {
-    font-size: 32px;
+    font-size: var(--bapp-text-4xl);
     color: var(--bapp-text-danger);
   }
 
@@ -376,6 +377,7 @@ ion-content.chats-content {
   border-radius: var(--bapp-radius-md);
   color: var(--bapp-text-primary);
   padding: var(--bapp-space-2) var(--bapp-space-5);
+  min-height: var(--bapp-button-h-sm);
   font-size: var(--bapp-text-sm);
   cursor: pointer;
 

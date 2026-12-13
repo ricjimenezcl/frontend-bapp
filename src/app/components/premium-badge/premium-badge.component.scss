@@ -1,32 +1,32 @@
 .premium-card {
-  margin: 16px;
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  margin: var(--bapp-space-4);
+  border-radius: var(--bapp-radius-lg);
+  box-shadow: var(--bapp-shadow-md);
   overflow: hidden;
 
   &.active {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
+    background: var(--bapp-color-accent);
+    color: var(--bapp-text-primary);
 
     ion-card-content {
-      padding: 20px;
+      padding: var(--bapp-space-5);
     }
   }
 
   &.inactive {
-    border: 2px dashed var(--ion-color-medium);
-    background: var(--ion-color-light);
+    border: 1px dashed var(--bapp-border-strong);
+    background: var(--bapp-surface-elevated);
 
     ion-card-content {
-      padding: 20px;
+      padding: var(--bapp-space-5);
     }
   }
 
   &.compact {
-    margin: 8px 0;
+    margin: var(--bapp-space-2) 0;
     
     ion-card-content {
-      padding: 12px;
+      padding: var(--bapp-space-3);
     }
   }
 }
@@ -41,22 +41,22 @@
   .upgrade-header {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--bapp-space-2);
 
     ion-icon {
-      font-size: 20px;
+      font-size: var(--bapp-text-xl);
     }
 
     .premium-label,
     .upgrade-label {
-      font-weight: 600;
-      font-size: 14px;
+      font-weight: var(--bapp-font-semibold);
+      font-size: var(--bapp-text-sm);
     }
   }
 
   .days-badge {
-    font-size: 11px;
-    padding: 4px 8px;
+    font-size: var(--bapp-text-xs);
+    padding: var(--bapp-space-1) var(--bapp-space-2);
   }
 }
 
@@ -67,11 +67,11 @@
   .premium-header {
     display: flex;
     align-items: center;
-    gap: 12px;
-    margin-bottom: 20px;
+    gap: var(--bapp-space-3);
+    margin-bottom: var(--bapp-space-5);
 
     .premium-icon {
-      font-size: 36px;
+      font-size: var(--bapp-text-4xl);
     }
 
     .premium-info {
@@ -79,42 +79,42 @@
 
       h3 {
         margin: 0;
-        font-size: 18px;
-        font-weight: 700;
-        color: white;
+        font-size: var(--bapp-text-lg);
+        font-weight: var(--bapp-font-bold);
+        color: var(--bapp-text-primary);
       }
 
       p {
-        margin: 4px 0 0;
-        font-size: 13px;
+        margin: var(--bapp-space-1) 0 0;
+        font-size: var(--bapp-text-sm);
         opacity: 0.9;
-        color: white;
+        color: var(--bapp-text-primary);
       }
     }
   }
 
   // Expiration Info
   .expiration-info {
-    background: rgba(255, 255, 255, 0.15);
-    border-radius: 8px;
-    padding: 12px;
-    margin-bottom: 16px;
+    background: var(--bapp-surface-active);
+    border-radius: var(--bapp-radius-md);
+    padding: var(--bapp-space-3);
+    margin-bottom: var(--bapp-space-4);
 
     .expiration-item {
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 8px 0;
+      gap: var(--bapp-space-3);
+      padding: var(--bapp-space-2) 0;
 
       &:first-child {
-        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-        padding-bottom: 12px;
-        margin-bottom: 4px;
+        border-bottom: 1px solid var(--bapp-border-medium);
+        padding-bottom: var(--bapp-space-3);
+        margin-bottom: var(--bapp-space-1);
       }
 
       ion-icon {
-        font-size: 20px;
-        color: white;
+        font-size: var(--bapp-text-xl);
+        color: var(--bapp-text-primary);
       }
 
       > div {
@@ -124,19 +124,20 @@
         align-items: center;
 
         .label {
-          font-size: 13px;
-          color: rgba(255, 255, 255, 0.9);
+          font-size: var(--bapp-text-sm);
+          color: var(--bapp-text-primary);
+          opacity: 0.9;
         }
 
         .value {
-          font-size: 13px;
-          font-weight: 600;
-          color: white;
+          font-size: var(--bapp-text-sm);
+          font-weight: var(--bapp-font-semibold);
+          color: var(--bapp-text-primary);
         }
 
         .days-badge {
-          font-size: 12px;
-          padding: 4px 10px;
+          font-size: var(--bapp-text-xs);
+          padding: var(--bapp-space-1) var(--bapp-space-2);
         }
       }
     }
@@ -146,11 +147,13 @@
   .actions {
     display: flex;
     justify-content: flex-end;
-    margin-top: 12px;
+    margin-top: var(--bapp-space-3);
 
     .action-button {
-      --color: white;
-      font-size: 13px;
+      --color: var(--bapp-text-primary);
+      --border-radius: var(--bapp-radius-md);
+      height: var(--bapp-button-h-sm);
+      font-size: var(--bapp-text-sm);
     }
   }
 
@@ -158,11 +161,11 @@
   .upgrade-header {
     display: flex;
     align-items: center;
-    gap: 12px;
-    margin-bottom: 20px;
+    gap: var(--bapp-space-3);
+    margin-bottom: var(--bapp-space-5);
 
     .upgrade-icon {
-      font-size: 36px;
+      font-size: var(--bapp-text-4xl);
     }
 
     .upgrade-info {
@@ -170,60 +173,62 @@
 
       h3 {
         margin: 0;
-        font-size: 18px;
-        font-weight: 700;
-        color: var(--ion-color-dark);
+        font-size: var(--bapp-text-lg);
+        font-weight: var(--bapp-font-bold);
+        color: var(--bapp-text-primary);
       }
 
       p {
-        margin: 4px 0 0;
-        font-size: 13px;
-        color: var(--ion-color-medium);
+        margin: var(--bapp-space-1) 0 0;
+        font-size: var(--bapp-text-sm);
+        color: var(--bapp-text-secondary);
       }
     }
   }
 
   // Benefits List
   .benefits-list {
-    margin-bottom: 20px;
+    margin-bottom: var(--bapp-space-5);
 
     .benefit-item {
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 10px 0;
+      gap: var(--bapp-space-3);
+      padding: var(--bapp-space-2) 0;
 
       ion-icon {
-        font-size: 20px;
+        font-size: var(--bapp-text-xl);
       }
 
       span {
-        font-size: 14px;
-        color: var(--ion-color-dark);
+        font-size: var(--bapp-text-sm);
+        color: var(--bapp-text-primary);
       }
     }
   }
 
   // Upgrade Button
   .upgrade-button {
-    margin-top: 12px;
-    font-weight: 600;
+    margin-top: var(--bapp-space-3);
+    --border-radius: var(--bapp-radius-md);
+    height: var(--bapp-button-h-md);
+    font-weight: var(--bapp-font-semibold);
   }
 }
 
 // Loading State
 .premium-badge.loading {
-  margin: 16px;
-  border-radius: 12px;
+  margin: var(--bapp-space-4);
+  border-radius: var(--bapp-radius-lg);
 }
 
 // Responsive
 @media (max-width: 768px) {
   .premium-card {
-    margin: 12px;
+    margin: var(--bapp-space-3);
 
     &.compact {
-      margin: 6px 0;
+      margin: var(--bapp-space-2) 0;
     }
   }
 
@@ -232,17 +237,17 @@
     .upgrade-header {
       .premium-icon,
       .upgrade-icon {
-        font-size: 32px;
+        font-size: var(--bapp-text-4xl);
       }
 
       .premium-info,
       .upgrade-info {
         h3 {
-          font-size: 16px;
+          font-size: var(--bapp-text-md);
         }
 
         p {
-          font-size: 12px;
+          font-size: var(--bapp-text-xs);
         }
       }
     }
@@ -250,7 +255,7 @@
     .benefits-list {
       .benefit-item {
         span {
-          font-size: 13px;
+          font-size: var(--bapp-text-sm);
         }
       }
     }

@@ -1,17 +1,17 @@
 .slots-card {
-  margin: 16px;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin: var(--bapp-space-4);
+  border-radius: var(--bapp-radius-lg);
+  box-shadow: var(--bapp-shadow-sm);
 
   ion-card-content {
-    padding: 20px;
+    padding: var(--bapp-space-5);
   }
 
   &.compact {
-    margin: 8px 0;
+    margin: var(--bapp-space-2) 0;
     
     ion-card-content {
-      padding: 12px;
+      padding: var(--bapp-space-3);
     }
   }
 }
@@ -25,16 +25,16 @@
   .slots-header {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--bapp-space-2);
 
     ion-icon {
-      font-size: 20px;
+      font-size: var(--bapp-text-xl);
     }
 
     .slots-label {
-      font-weight: 600;
-      font-size: 14px;
-      color: var(--ion-color-dark);
+      font-weight: var(--bapp-font-semibold);
+      font-size: var(--bapp-text-sm);
+      color: var(--bapp-text-primary);
     }
   }
 }
@@ -46,11 +46,11 @@
   .slots-header {
     display: flex;
     align-items: center;
-    gap: 12px;
-    margin-bottom: 20px;
+    gap: var(--bapp-space-3);
+    margin-bottom: var(--bapp-space-5);
 
     .slots-icon {
-      font-size: 36px;
+      font-size: var(--bapp-text-4xl);
     }
 
     .slots-info {
@@ -58,68 +58,68 @@
 
       h3 {
         margin: 0;
-        font-size: 18px;
-        font-weight: 700;
-        color: var(--ion-color-dark);
+        font-size: var(--bapp-text-lg);
+        font-weight: var(--bapp-font-bold);
+        color: var(--bapp-text-primary);
       }
 
       p {
-        margin: 4px 0 0;
-        font-size: 13px;
-        color: var(--ion-color-medium);
+        margin: var(--bapp-space-1) 0 0;
+        font-size: var(--bapp-text-sm);
+        color: var(--bapp-text-secondary);
       }
     }
   }
 
   // Progress Container
   .progress-container {
-    margin-bottom: 20px;
+    margin-bottom: var(--bapp-space-5);
 
     .progress-labels {
       display: flex;
       justify-content: space-between;
-      margin-bottom: 8px;
+      margin-bottom: var(--bapp-space-2);
 
       span {
-        font-size: 12px;
-        font-weight: 600;
+        font-size: var(--bapp-text-xs);
+        font-weight: var(--bapp-font-semibold);
 
         &.used {
-          color: var(--ion-color-primary);
+          color: var(--bapp-color-primary);
         }
 
         &.available {
-          color: var(--ion-color-success);
+          color: var(--bapp-color-success);
         }
       }
     }
 
     ion-progress-bar {
-      height: 8px;
-      border-radius: 4px;
+      height: var(--bapp-space-2);
+      border-radius: var(--bapp-radius-xs);
     }
   }
 
   // Slot Breakdown
   .slot-breakdown {
-    background: var(--ion-color-light);
-    border-radius: 8px;
-    padding: 12px;
-    margin-bottom: 16px;
+    background: var(--bapp-surface-elevated);
+    border-radius: var(--bapp-radius-md);
+    padding: var(--bapp-space-3);
+    margin-bottom: var(--bapp-space-4);
 
     .breakdown-item {
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 10px 0;
+      gap: var(--bapp-space-3);
+      padding: var(--bapp-space-2) 0;
 
       &:not(:last-child) {
-        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+        border-bottom: 1px solid var(--bapp-border);
       }
 
       .item-icon {
         ion-icon {
-          font-size: 24px;
+          font-size: var(--bapp-text-2xl);
         }
       }
 
@@ -130,59 +130,59 @@
         align-items: center;
 
         .item-label {
-          font-size: 14px;
-          color: var(--ion-color-dark);
-          font-weight: 500;
+          font-size: var(--bapp-text-sm);
+          color: var(--bapp-text-primary);
+          font-weight: var(--bapp-font-medium);
         }
 
         .item-value {
-          font-size: 14px;
-          color: var(--ion-color-medium);
-          font-weight: 600;
+          font-size: var(--bapp-text-sm);
+          color: var(--bapp-text-secondary);
+          font-weight: var(--bapp-font-semibold);
         }
 
         .days-badge {
-          font-size: 12px;
-          padding: 4px 10px;
+          font-size: var(--bapp-text-xs);
+          padding: var(--bapp-space-1) var(--bapp-space-2);
         }
       }
 
       &.expiration {
-        background: rgba(var(--ion-color-warning-rgb), 0.05);
-        border-radius: 6px;
-        padding: 10px;
-        margin-top: 8px;
+        background: var(--bapp-color-warning-subtle);
+        border-radius: var(--bapp-radius-sm);
+        padding: var(--bapp-space-2);
+        margin-top: var(--bapp-space-2);
       }
     }
   }
 
   // Alert Card
   .alert-card {
-    margin: 16px 0;
-    border-radius: 8px;
+    margin: var(--bapp-space-4) 0;
+    border-radius: var(--bapp-radius-md);
     box-shadow: none;
 
     &.warning {
-      background: rgba(var(--ion-color-warning-rgb), 0.1);
-      border-left: 4px solid var(--ion-color-warning);
+      background: var(--bapp-color-warning-subtle);
+      border-left: 4px solid var(--bapp-color-warning);
     }
 
     &.danger {
-      background: rgba(var(--ion-color-danger-rgb), 0.1);
-      border-left: 4px solid var(--ion-color-danger);
+      background: var(--bapp-color-danger-subtle);
+      border-left: 4px solid var(--bapp-color-danger);
     }
 
     ion-card-content {
-      padding: 12px;
+      padding: var(--bapp-space-3);
     }
 
     .alert-content {
       display: flex;
       align-items: flex-start;
-      gap: 12px;
+      gap: var(--bapp-space-3);
 
       ion-icon {
-        font-size: 28px;
+        font-size: var(--bapp-text-3xl);
         flex-shrink: 0;
       }
 
@@ -190,17 +190,17 @@
         flex: 1;
 
         h4 {
-          margin: 0 0 4px;
-          font-size: 14px;
-          font-weight: 700;
-          color: var(--ion-color-dark);
+          margin: 0 0 var(--bapp-space-1);
+          font-size: var(--bapp-text-sm);
+          font-weight: var(--bapp-font-bold);
+          color: var(--bapp-text-primary);
         }
 
         p {
           margin: 0;
-          font-size: 12px;
-          color: var(--ion-color-medium);
-          line-height: 1.4;
+          font-size: var(--bapp-text-xs);
+          color: var(--bapp-text-secondary);
+          line-height: var(--bapp-leading-snug);
         }
       }
     }
@@ -211,15 +211,17 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-top: 16px;
-    gap: 8px;
+    margin-top: var(--bapp-space-4);
+    gap: var(--bapp-space-2);
 
     .action-button {
-      font-size: 13px;
+      --border-radius: var(--bapp-radius-md);
+      height: var(--bapp-button-h-md);
+      font-size: var(--bapp-text-sm);
 
       &.primary {
-        --background: var(--ion-color-primary);
-        --color: white;
+        --background: var(--bapp-color-primary);
+        --color: var(--bapp-color-on-primary);
         flex: 1;
       }
     }
@@ -228,33 +230,33 @@
 
 // Loading State
 .slots-badge.loading {
-  margin: 16px;
-  border-radius: 12px;
+  margin: var(--bapp-space-4);
+  border-radius: var(--bapp-radius-lg);
 }
 
 // Responsive
 @media (max-width: 768px) {
   .slots-card {
-    margin: 12px;
+    margin: var(--bapp-space-3);
 
     &.compact {
-      margin: 6px 0;
+      margin: var(--bapp-space-2) 0;
     }
   }
 
   .full-content {
     .slots-header {
       .slots-icon {
-        font-size: 32px;
+        font-size: var(--bapp-text-4xl);
       }
 
       .slots-info {
         h3 {
-          font-size: 16px;
+          font-size: var(--bapp-text-md);
         }
 
         p {
-          font-size: 12px;
+          font-size: var(--bapp-text-xs);
         }
       }
     }
@@ -263,17 +265,17 @@
       .breakdown-item {
         .item-icon {
           ion-icon {
-            font-size: 20px;
+            font-size: var(--bapp-text-xl);
           }
         }
 
         .item-info {
           .item-label {
-            font-size: 13px;
+            font-size: var(--bapp-text-sm);
           }
 
           .item-value {
-            font-size: 13px;
+            font-size: var(--bapp-text-sm);
           }
         }
       }
