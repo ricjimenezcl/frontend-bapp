@@ -1,227 +1,356 @@
-<ion-content>
-  <div class="login-bg">
-    <div class="login-wrap">
+<ion-content class="auth-register-new-content auth-register-provider-new">
+  <main class="auth-register-new-shell">
 
-      <div class="back-row">
-        <button type="button" class="auth-back-btn" (click)="goToLogin()" aria-label="Volver al login">
-          <ion-icon name="arrow-back-outline"></ion-icon>
-          <span>Volver</span>
+    <header class="auth-register-new-header">
+      <button type="button" class="auth-register-new-back" (click)="goBackToLogin()" aria-label="Volver al inicio de sesión">
+        <ion-icon name="chevron-back-outline"></ion-icon>
+      </button>
+      <div>
+        <span>Crear cuenta</span>
+        <h1>Proveedor</h1>
+      </div>
+      <span class="auth-register-new-mark"><img src="assets/imgs/logo.png" alt="Bappsearch"></span>
+    </header>
+
+    <section class="auth-register-new-card">
+      <div class="auth-register-new-heading">
+        <span>Perfil profesional</span>
+        <h2>Publica tus servicios</h2>
+        <p>Completa tus datos para recibir solicitudes de clientes.</p>
+      </div>
+
+      <button type="button" class="auth-register-new-avatar" (click)="takePhoto()" [disabled]="isTakingPhoto" [attr.aria-label]="avatarPreview ? 'Cambiar foto' : 'Agregar foto'">
+        <img *ngIf="avatarPreview" [src]="avatarPreview" alt="Vista previa">
+        <ion-icon *ngIf="!avatarPreview" name="camera-outline"></ion-icon>
+        <span>{{ isTakingPhoto ? 'Procesando...' : (avatarPreview ? 'Cambiar foto' : 'Agregar foto') }}</span>
+      </button>
+      <button type="button" *ngIf="avatarPreview" class="auth-register-new-remove-avatar" (click)="removeAvatar()">Eliminar foto</button>
+
+      <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" novalidate class="auth-register-new-form">
+        <div class="auth-register-new-field">
+          <label for="register-provider-fullName">Nombre completo</label>
+          <div class="auth-register-new-input" [class.is-error]="registerForm.get('fullName')?.invalid && registerForm.get('fullName')?.touched">
+            <ion-icon name="person-outline"></ion-icon>
+            <ion-input id="register-provider-fullName" name="fullName" type="text" formControlName="fullName" placeholder="Ingresa tu nombre completo" autocomplete="name"></ion-input>
+          </div>
+          <span class="auth-register-new-error" *ngIf="registerForm.get('fullName')?.touched && registerForm.get('fullName')?.errors?.['required']">El nombre es requerido</span>
+          <span class="auth-register-new-error" *ngIf="registerForm.get('fullName')?.touched && registerForm.get('fullName')?.errors?.['minlength']">El nombre debe tener al menos 2 caracteres</span>
+          <span class="auth-register-new-error" *ngIf="registerForm.get('fullName')?.dirty && registerForm.get('fullName')?.pending">Validando contenido...</span>
+          <span class="auth-register-new-error" *ngIf="registerForm.get('fullName')?.touched && registerForm.get('fullName')?.errors?.['offensiveContent']">El nombre contiene lenguaje no permitido.</span>
+        </div>
+
+        <div class="auth-register-new-field">
+          <label for="register-provider-run">RUT</label>
+          <div class="auth-register-new-input" [class.is-error]="registerForm.get('run')?.invalid && registerForm.get('run')?.touched">
+            <ion-icon name="finger-print-outline"></ion-icon>
+            <ion-input id="register-provider-run" name="run" type="text" formControlName="run" maxlength="12" placeholder="Ej: 12.345.678-5" (ionInput)="formatRUT($event)" (ionBlur)="onRUTBlur()" autocomplete="off"></ion-input>
+          </div>
+          <span class="auth-register-new-error" *ngIf="registerForm.get('run')?.touched && registerForm.get('run')?.errors?.['rutFormat']">Formato de RUT inválido</span>
+          <span class="auth-register-new-error" *ngIf="registerForm.get('run')?.touched && registerForm.get('run')?.errors?.['rutInvalid']">El RUT ingresado no es válido</span>
+        </div>
+
+        <div class="auth-register-new-field">
+          <label for="register-provider-phone">Teléfono</label>
+          <div class="auth-register-new-input" [class.is-error]="registerForm.get('phone')?.invalid && registerForm.get('phone')?.touched">
+            <ion-icon name="call-outline"></ion-icon>
+            <ion-input id="register-provider-phone" name="phone" type="tel" formControlName="phone" placeholder="+56 9 1234 5678" maxlength="17" (ionInput)="formatPhone($event)" autocomplete="tel"></ion-input>
+          </div>
+          <span class="auth-register-new-error" *ngIf="registerForm.get('phone')?.touched && registerForm.get('phone')?.errors?.['phoneLength']">El teléfono debe tener 9 dígitos</span>
+          <span class="auth-register-new-error" *ngIf="registerForm.get('phone')?.touched && registerForm.get('phone')?.errors?.['phoneFormat']">El teléfono debe comenzar con 9</span>
+          <span class="auth-register-new-error" *ngIf="registerForm.get('phone')?.touched && registerForm.get('phone')?.errors?.['pattern']">Formato de teléfono chileno inválido</span>
+        </div>
+
+        <div class="auth-register-new-field">
+          <label for="register-provider-email">Correo electrónico</label>
+          <div class="auth-register-new-input" [class.is-error]="registerForm.get('email')?.invalid && registerForm.get('email')?.touched">
+            <ion-icon name="mail-outline"></ion-icon>
+            <ion-input id="register-provider-email" name="email" type="email" formControlName="email" placeholder="tu@email.com" autocomplete="email"></ion-input>
+          </div>
+          <span class="auth-register-new-error" *ngIf="registerForm.get('email')?.touched && registerForm.get('email')?.errors?.['required']">El email es requerido</span>
+          <span class="auth-register-new-error" *ngIf="registerForm.get('email')?.touched && (registerForm.get('email')?.errors?.['email'] || registerForm.get('email')?.errors?.['strictEmail'])">Ingresa un email válido</span>
+        </div>
+
+        <div class="auth-register-new-field">
+          <label for="register-provider-password">Contraseña</label>
+          <div class="auth-register-new-input" [class.is-error]="registerForm.get('password')?.invalid && registerForm.get('password')?.touched">
+            <ion-icon name="lock-closed-outline"></ion-icon>
+            <ion-input id="register-provider-password" name="password" [type]="showPassword ? 'text' : 'password'" formControlName="password" placeholder="Mín. 8 caracteres, mayúscula y número" autocomplete="new-password"></ion-input>
+            <button type="button" (click)="togglePasswordVisibility('password')" [attr.aria-label]="showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'"><ion-icon [name]="showPassword ? 'eye-outline' : 'eye-off-outline'"></ion-icon></button>
+          </div>
+          <span class="auth-register-new-error" *ngIf="registerForm.get('password')?.touched && registerForm.get('password')?.errors?.['required']">La contraseña es requerida</span>
+          <span class="auth-register-new-error" *ngIf="registerForm.get('password')?.touched && registerForm.get('password')?.errors?.['minlength']">Mínimo 8 caracteres</span>
+          <span class="auth-register-new-error" *ngIf="registerForm.get('password')?.touched && registerForm.get('password')?.errors?.['uppercaseRequired']">Debe contener al menos una mayúscula</span>
+          <span class="auth-register-new-error" *ngIf="registerForm.get('password')?.touched && registerForm.get('password')?.errors?.['numberRequired']">Debe contener al menos un número</span>
+        </div>
+
+        <div class="auth-register-new-field">
+          <label for="register-provider-confirmPassword">Confirmar contraseña</label>
+          <div class="auth-register-new-input" [class.is-error]="registerForm.get('confirmPassword')?.invalid && registerForm.get('confirmPassword')?.touched">
+            <ion-icon name="lock-closed-outline"></ion-icon>
+            <ion-input id="register-provider-confirmPassword" name="confirmPassword" [type]="showConfirmPassword ? 'text' : 'password'" formControlName="confirmPassword" placeholder="Repite tu contraseña" autocomplete="new-password"></ion-input>
+            <button type="button" (click)="togglePasswordVisibility('confirm')" [attr.aria-label]="showConfirmPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'"><ion-icon [name]="showConfirmPassword ? 'eye-outline' : 'eye-off-outline'"></ion-icon></button>
+          </div>
+          <span class="auth-register-new-error" *ngIf="registerForm.get('confirmPassword')?.touched && registerForm.get('confirmPassword')?.errors?.['required']">Confirma tu contraseña</span>
+          <span class="auth-register-new-error" *ngIf="registerForm.get('confirmPassword')?.touched && registerForm.get('confirmPassword')?.errors?.['mismatch']">Las contraseñas no coinciden</span>
+        </div>
+
+        <div class="auth-register-new-consent">
+          <ion-checkbox formControlName="termsAccepted" class="bapp-checkbox"></ion-checkbox>
+          <span>Acepto los <a routerLink="/terms" target="_blank">Términos y Condiciones</a> y la <a routerLink="/privacy" target="_blank">Política de Privacidad</a> *</span>
+        </div>
+        <span class="auth-register-new-error" *ngIf="registerForm.get('termsAccepted')?.touched && registerForm.get('termsAccepted')?.errors?.['required']">Debes aceptar los términos para continuar</span>
+
+        <div class="auth-register-new-consent">
+          <ion-checkbox formControlName="emailOptIn" class="bapp-checkbox"></ion-checkbox>
+          <span>Deseo recibir ofertas y novedades por email.</span>
+        </div>
+
+        <button type="submit" class="auth-register-new-submit" [disabled]="!registerForm.valid || registerForm.pending || isLoading || isTakingPhoto">
+          <ion-spinner *ngIf="isLoading" name="crescent"></ion-spinner>
+          <ion-icon *ngIf="!isLoading" name="person-add-outline"></ion-icon>
+          <span>{{ isLoading ? 'Registrando...' : 'Registrarse como proveedor' }}</span>
         </button>
+      </form>
+
+      <div class="auth-register-new-social">
+        <button *ngIf="isNativePlatform" type="button" (click)="registerWithGoogle()" [disabled]="isLoading"><ion-icon name="logo-google"></ion-icon><span>Google</span></button>
+        <button type="button" (click)="registerWithFacebook()" [disabled]="isLoading"><ion-icon name="logo-facebook"></ion-icon><span>Facebook</span></button>
+        <button type="button" *ngIf="isAppleSignInAvailable" (click)="registerWithApple()" [disabled]="isLoading"><ion-icon name="logo-apple"></ion-icon><span>Apple</span></button>
       </div>
 
-      <!-- Logo -->
-      <div class="login-logo">
-        <img src="assets/imgs/logo.png" alt="logo" class="logo-img">
-        <img src="assets/imgs/titulo.png" alt="titulo" class="titulo-img">
-        <p class="login-subtitle">Conecta con proveedores de servicios</p>
-      </div>
+      <button type="button" class="auth-register-new-login" (click)="showConfirmExit()"><ion-icon name="log-out-outline"></ion-icon> Salir del registro</button>
+      <button type="button" class="auth-register-new-login" (click)="goToLogin()">¿Ya tienes cuenta? <strong>Iniciar sesión</strong></button>
+    </section>
 
-      <!-- Card -->
-      <div class="login-card">
-        <h2 class="login-card-title">Crear cuenta de Proveedor</h2>
-
-        <!-- Avatar upload section -->
-        <div class="avatar-upload-row">
-          <button type="button" class="avatar-circle-btn" (click)="takePhoto()" [disabled]="isTakingPhoto" [attr.aria-label]="avatarPreview ? 'Cambiar foto' : 'Agregar foto'">
-            <img *ngIf="avatarPreview" [src]="avatarPreview" class="avatar-circle-img" alt="Vista previa" />
-            <ion-icon *ngIf="!avatarPreview" name="camera-outline" class="avatar-circle-icon"></ion-icon>
-          </button>
-          <div class="avatar-upload-info">
-            <p class="avatar-section-label">Foto de perfil <span class="avatar-optional">(opcional)</span></p>
-            <span class="avatar-upload-hint" *ngIf="!avatarPreview">Toca el círculo para agregar una foto</span>
-            <button type="button" class="avatar-remove-link" *ngIf="avatarPreview" (click)="removeAvatar()">
-              <ion-icon name="trash-outline"></ion-icon><span>Eliminar foto</span>
-            </button>
-          </div>
-        </div>
-
-        <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" novalidate class="login-form">
-
-          <!-- Nombre Completo -->
-          <div class="form-group">
-            <label class="form-label">Nombre completo</label>
-            <div class="input-wrap" [class.input-wrap-error]="registerForm.get('fullName')?.invalid && registerForm.get('fullName')?.touched">
-              <ion-icon name="person-outline" class="input-icon"></ion-icon>
-              <ion-input
-                type="text"
-                formControlName="fullName"
-                placeholder="Ingresa tu nombre completo">
-              </ion-input>
-            </div>
-            <span class="form-error" *ngIf="registerForm.get('fullName')?.touched && registerForm.get('fullName')?.errors?.['required']">El nombre es requerido</span>
-            <span class="form-error" *ngIf="registerForm.get('fullName')?.touched && registerForm.get('fullName')?.errors?.['minlength']">El nombre debe tener al menos 2 caracteres</span>
-            <span class="form-error" *ngIf="registerForm.get('fullName')?.dirty && registerForm.get('fullName')?.pending">Validando contenido...</span>
-            <span class="form-error" *ngIf="registerForm.get('fullName')?.touched && registerForm.get('fullName')?.errors?.['offensiveContent']">El nombre contiene lenguaje no permitido. Ajusta el texto para continuar.</span>
-          </div>
-
-          <!-- RUT -->
-          <div class="form-group">
-            <label class="form-label">RUT</label>
-            <div class="input-wrap" [class.input-wrap-error]="registerForm.get('run')?.invalid && registerForm.get('run')?.touched">
-              <ion-icon name="finger-print-outline" class="input-icon"></ion-icon>
-              <ion-input
-                type="text"
-                formControlName="run"
-                maxlength="12"
-                placeholder="Ej: 12.345.678-5"
-                (ionInput)="formatRUT($event)"
-                (ionBlur)="onRUTBlur()">
-              </ion-input>
-            </div>
-            <span class="form-error" *ngIf="registerForm.get('run')?.touched && registerForm.get('run')?.errors?.['required']">El RUT es requerido</span>
-            <span class="form-error" *ngIf="registerForm.get('run')?.touched && registerForm.get('run')?.errors?.['rutFormat']">Formato de RUT inválido (ej: 12.345.678-5)</span>
-            <span class="form-error" *ngIf="registerForm.get('run')?.touched && registerForm.get('run')?.errors?.['rutInvalid']">El RUT ingresado no es válido</span>
-          </div>
-
-          <!-- Teléfono -->
-          <div class="form-group">
-            <label class="form-label">Teléfono</label>
-            <div class="input-wrap" [class.input-wrap-error]="registerForm.get('phone')?.invalid && registerForm.get('phone')?.touched">
-              <ion-icon name="call-outline" class="input-icon"></ion-icon>
-              <ion-input
-                type="tel"
-                formControlName="phone"
-                placeholder="+56 9 1234 5678"
-                maxlength="17"
-                (ionInput)="formatPhone($event)">
-              </ion-input>
-            </div>
-            <span class="form-error" *ngIf="registerForm.get('phone')?.touched && registerForm.get('phone')?.errors?.['required']">El teléfono es requerido</span>
-            <span class="form-error" *ngIf="registerForm.get('phone')?.touched && registerForm.get('phone')?.errors?.['phoneLength']">El teléfono debe tener 9 dígitos (ej: +56 9 1234 5678)</span>
-            <span class="form-error" *ngIf="registerForm.get('phone')?.touched && registerForm.get('phone')?.errors?.['phoneFormat']">El teléfono debe comenzar con 9</span>
-            <span class="form-error" *ngIf="registerForm.get('phone')?.touched && registerForm.get('phone')?.errors?.['pattern']">Formato de teléfono chileno inválido</span>
-          </div>
-
-          <!-- Email -->
-          <div class="form-group">
-            <label class="form-label">Correo electrónico</label>
-            <div class="input-wrap" [class.input-wrap-error]="registerForm.get('email')?.invalid && registerForm.get('email')?.touched">
-              <ion-icon name="mail-outline" class="input-icon"></ion-icon>
-              <ion-input
-                type="email"
-                formControlName="email"
-                placeholder="tu@email.com"
-                autocomplete="email">
-              </ion-input>
-            </div>
-            <span class="form-error" *ngIf="registerForm.get('email')?.touched && registerForm.get('email')?.errors?.['required']">El email es requerido</span>
-            <span class="form-error" *ngIf="registerForm.get('email')?.touched && (registerForm.get('email')?.errors?.['email'] || registerForm.get('email')?.errors?.['strictEmail'])">Ingresa un email válido (ej: usuario&#64;dominio.com)</span>
-          </div>
-
-          <!-- Contraseña -->
-          <div class="form-group">
-            <label class="form-label">Contraseña</label>
-            <div class="input-wrap" [class.input-wrap-error]="registerForm.get('password')?.invalid && registerForm.get('password')?.touched">
-              <ion-icon name="lock-closed-outline" class="input-icon"></ion-icon>
-              <ion-input
-                [type]="showPassword ? 'text' : 'password'"
-                formControlName="password"
-                placeholder="Mín. 8 caracteres, mayúscula y número">
-              </ion-input>
-              <button type="button" class="toggle-pass-btn" (click)="togglePasswordVisibility('password')" tabindex="-1">
-                <ion-icon [name]="showPassword ? 'eye-outline' : 'eye-off-outline'"></ion-icon>
-              </button>
-            </div>
-            <span class="form-error" *ngIf="registerForm.get('password')?.touched && registerForm.get('password')?.errors?.['required']">La contraseña es requerida</span>
-            <span class="form-error" *ngIf="registerForm.get('password')?.touched && registerForm.get('password')?.errors?.['minlength']">Mínimo 8 caracteres</span>
-            <span class="form-error" *ngIf="registerForm.get('password')?.touched && registerForm.get('password')?.errors?.['uppercaseRequired']">Debe contener al menos una mayúscula</span>
-            <span class="form-error" *ngIf="registerForm.get('password')?.touched && registerForm.get('password')?.errors?.['numberRequired']">Debe contener al menos un número</span>
-          </div>
-
-          <!-- Confirmar Contraseña -->
-          <div class="form-group">
-            <label class="form-label">Confirmar contraseña</label>
-            <div class="input-wrap" [class.input-wrap-error]="registerForm.get('confirmPassword')?.invalid && registerForm.get('confirmPassword')?.touched">
-              <ion-icon name="lock-closed-outline" class="input-icon"></ion-icon>
-              <ion-input
-                [type]="showConfirmPassword ? 'text' : 'password'"
-                formControlName="confirmPassword"
-                placeholder="Repite tu contraseña">
-              </ion-input>
-              <button type="button" class="toggle-pass-btn" (click)="togglePasswordVisibility('confirm')" tabindex="-1">
-                <ion-icon [name]="showConfirmPassword ? 'eye-outline' : 'eye-off-outline'"></ion-icon>
-              </button>
-            </div>
-            <span class="form-error" *ngIf="registerForm.get('confirmPassword')?.touched && registerForm.get('confirmPassword')?.errors?.['required']">Confirma tu contraseña</span>
-            <span class="form-error" *ngIf="registerForm.get('confirmPassword')?.touched && registerForm.get('confirmPassword')?.errors?.['mismatch']">Las contraseñas no coinciden</span>
-          </div>
-
-          <!-- Términos y Condiciones -->
-          <div class="checkbox-wrap">
-            <ion-checkbox formControlName="termsAccepted" class="bapp-checkbox"></ion-checkbox>
-            <span class="checkbox-label">
-              Acepto los <a routerLink="/terms" target="_blank" class="terms-link">Términos y Condiciones</a>
-              y la <a routerLink="/privacy" target="_blank" class="terms-link">Política de Privacidad</a> *
-            </span>
-          </div>
-          <span class="form-error" *ngIf="registerForm.get('termsAccepted')?.touched && registerForm.get('termsAccepted')?.errors?.['required']">Debes aceptar los términos para continuar</span>
-
-          <!-- Consentimiento emails -->
-          <div class="checkbox-wrap">
-            <ion-checkbox formControlName="emailOptIn" class="bapp-checkbox"></ion-checkbox>
-            <span class="checkbox-label">Deseo recibir ofertas y novedades de Bappsearch por email (opcional)</span>
-          </div>
-
-          <!-- Submit -->
-          <ion-button
-            type="submit"
-            expand="block"
-            class="submit-btn"
-            [disabled]="!registerForm.valid || registerForm.pending || isLoading || isTakingPhoto">
-            <ion-spinner *ngIf="isLoading" name="crescent" slot="start"></ion-spinner>
-            <ion-icon *ngIf="!isLoading" name="person-add-outline" slot="start"></ion-icon>
-            <span>{{ isLoading ? "Registrando..." : "Registrarse" }}</span>
-          </ion-button>
-
-        </form>
-
-        <div class="divider">
-          <span class="divider-line"></span>
-          <span class="divider-text">o regístrate con</span>
-          <span class="divider-line"></span>
-        </div>
-
-        <div class="social-btns">
-          <div class="google-btn-container">
-            <button *ngIf="isNativePlatform" type="button" class="social-btn social-btn--google" (click)="registerWithGoogle()" [disabled]="isLoading">
-              <svg class="google-icon" viewBox="0 0 24 24" aria-hidden="true">
-                <path fill="#EA4335" d="M12 10.2v3.9h5.4c-.2 1.4-1.7 4.1-5.4 4.1-3.2 0-5.8-2.7-5.8-6s2.6-6 5.8-6c1.8 0 3.1.8 3.8 1.5l2.6-2.5C16.9 3.7 14.8 3 12 3 7.1 3 3 7.1 3 12s4.1 9 9 9c5.2 0 8.6-3.7 8.6-8.9 0-.6-.1-1.2-.2-1.7H12z"/>
-              </svg>
-              Google
-            </button>
-            <asl-google-signin-button *ngIf="!isNativePlatform" type="standard" size="large" text="signin_with" theme="outline" shape="square" [width]="googleButtonWidth()"></asl-google-signin-button>
-          </div>
-          <button type="button" class="social-btn" (click)="registerWithFacebook()" [disabled]="isLoading">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="#1877F2">
-              <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-            </svg>
-            Facebook
-          </button>
-          <button type="button" class="social-btn social-btn--apple" *ngIf="isAppleSignInAvailable" (click)="registerWithApple()" [disabled]="isLoading">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="#000000">
-              <path d="M17.05 12.536c-.03-3.06 2.5-4.53 2.61-4.6-1.42-2.08-3.63-2.36-4.42-2.39-1.88-.19-3.68 1.11-4.63 1.11-.96 0-2.43-1.09-4-1.06-2.05.03-3.96 1.2-5.02 3.04-2.14 3.72-.55 9.22 1.54 12.24 1.02 1.47 2.24 3.13 3.83 3.07 1.55-.06 2.13-.99 4-.99 1.87 0 2.4.99 4.02.96 1.66-.03 2.71-1.5 3.72-2.98 1.18-1.71 1.66-3.36 1.69-3.44-.04-.02-3.23-1.24-3.26-4.92-.03-3.07 2.51-4.55 2.63-4.62-1.45-2.13-3.69-2.37-4.48-2.42h.27z"/>
-            </svg>
-            Apple
-          </button>
-        </div>
-
-        <!-- Exit link -->
-        <div class="register-links">
-          <button type="button" class="exit-link" (click)="showConfirmExit()">
-            <ion-icon name="log-out-outline"></ion-icon>
-            Salir del registro
-          </button>
-        </div>
-
-      </div>
-
-      <!-- Terms footer -->
-      <p class="terms-text">
-        Al registrarte, aceptas nuestros
-        <a routerLink="/terms" class="terms-link-footer">Términos</a> y
-        <a routerLink="/privacy" class="terms-link-footer">Política de privacidad</a>
-      </p>
-
-    </div>
-  </div>
+  </main>
 </ion-content>
+
+<div class="legacy-register-hidden">
+  <ion-content class="auth-content register-content">
+    <div class="login-bg">
+      <div class="login-wrap">
+
+        <div class="back-row">
+          <button type="button" class="auth-back-btn" (click)="goToLogin()" aria-label="Volver al login">
+            <ion-icon name="arrow-back-outline"></ion-icon>
+            <span>Volver</span>
+          </button>
+        </div>
+
+        <!-- Logo -->
+        <div class="login-logo">
+          <img src="assets/imgs/logo.png" alt="logo" class="logo-img">
+          <img src="assets/imgs/titulo.png" alt="titulo" class="titulo-img">
+          <p class="login-subtitle">Conecta con proveedores de servicios</p>
+        </div>
+
+        <!-- Card -->
+        <div class="login-card">
+          <h2 class="login-card-title">Crear cuenta de Proveedor</h2>
+
+          <!-- Avatar upload section -->
+          <div class="avatar-upload-row">
+            <button type="button" class="avatar-circle-btn" (click)="takePhoto()" [disabled]="isTakingPhoto" [attr.aria-label]="avatarPreview ? 'Cambiar foto' : 'Agregar foto'">
+              <img *ngIf="avatarPreview" [src]="avatarPreview" class="avatar-circle-img" alt="Vista previa" />
+              <ion-icon *ngIf="!avatarPreview" name="camera-outline" class="avatar-circle-icon"></ion-icon>
+            </button>
+            <div class="avatar-upload-info">
+              <p class="avatar-section-label">Foto de perfil <span class="avatar-optional">(opcional)</span></p>
+              <span class="avatar-upload-hint" *ngIf="!avatarPreview">Toca el círculo para agregar una foto</span>
+              <button type="button" class="avatar-remove-link" *ngIf="avatarPreview" (click)="removeAvatar()">
+                <ion-icon name="trash-outline"></ion-icon><span>Eliminar foto</span>
+              </button>
+            </div>
+          </div>
+
+          <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" novalidate class="login-form">
+
+            <!-- Nombre Completo -->
+            <div class="form-group">
+              <label class="form-label">Nombre completo</label>
+              <div class="input-wrap" [class.input-wrap-error]="registerForm.get('fullName')?.invalid && registerForm.get('fullName')?.touched">
+                <ion-icon name="person-outline" class="input-icon"></ion-icon>
+                <ion-input
+                  type="text"
+                  formControlName="fullName"
+                  placeholder="Ingresa tu nombre completo">
+                </ion-input>
+              </div>
+              <span class="form-error" *ngIf="registerForm.get('fullName')?.touched && registerForm.get('fullName')?.errors?.['required']">El nombre es requerido</span>
+              <span class="form-error" *ngIf="registerForm.get('fullName')?.touched && registerForm.get('fullName')?.errors?.['minlength']">El nombre debe tener al menos 2 caracteres</span>
+              <span class="form-error" *ngIf="registerForm.get('fullName')?.dirty && registerForm.get('fullName')?.pending">Validando contenido...</span>
+              <span class="form-error" *ngIf="registerForm.get('fullName')?.touched && registerForm.get('fullName')?.errors?.['offensiveContent']">El nombre contiene lenguaje no permitido. Ajusta el texto para continuar.</span>
+            </div>
+
+            <!-- RUT -->
+            <div class="form-group">
+              <label class="form-label">RUT</label>
+              <div class="input-wrap" [class.input-wrap-error]="registerForm.get('run')?.invalid && registerForm.get('run')?.touched">
+                <ion-icon name="finger-print-outline" class="input-icon"></ion-icon>
+                <ion-input
+                  type="text"
+                  formControlName="run"
+                  maxlength="12"
+                  placeholder="Ej: 12.345.678-5"
+                  (ionInput)="formatRUT($event)"
+                  (ionBlur)="onRUTBlur()">
+                </ion-input>
+              </div>
+              <span class="form-error" *ngIf="registerForm.get('run')?.touched && registerForm.get('run')?.errors?.['required']">El RUT es requerido</span>
+              <span class="form-error" *ngIf="registerForm.get('run')?.touched && registerForm.get('run')?.errors?.['rutFormat']">Formato de RUT inválido (ej: 12.345.678-5)</span>
+              <span class="form-error" *ngIf="registerForm.get('run')?.touched && registerForm.get('run')?.errors?.['rutInvalid']">El RUT ingresado no es válido</span>
+            </div>
+
+            <!-- Teléfono -->
+            <div class="form-group">
+              <label class="form-label">Teléfono</label>
+              <div class="input-wrap" [class.input-wrap-error]="registerForm.get('phone')?.invalid && registerForm.get('phone')?.touched">
+                <ion-icon name="call-outline" class="input-icon"></ion-icon>
+                <ion-input
+                  type="tel"
+                  formControlName="phone"
+                  placeholder="+56 9 1234 5678"
+                  maxlength="17"
+                  (ionInput)="formatPhone($event)">
+                </ion-input>
+              </div>
+              <span class="form-error" *ngIf="registerForm.get('phone')?.touched && registerForm.get('phone')?.errors?.['required']">El teléfono es requerido</span>
+              <span class="form-error" *ngIf="registerForm.get('phone')?.touched && registerForm.get('phone')?.errors?.['phoneLength']">El teléfono debe tener 9 dígitos (ej: +56 9 1234 5678)</span>
+              <span class="form-error" *ngIf="registerForm.get('phone')?.touched && registerForm.get('phone')?.errors?.['phoneFormat']">El teléfono debe comenzar con 9</span>
+              <span class="form-error" *ngIf="registerForm.get('phone')?.touched && registerForm.get('phone')?.errors?.['pattern']">Formato de teléfono chileno inválido</span>
+            </div>
+
+            <!-- Email -->
+            <div class="form-group">
+              <label class="form-label">Correo electrónico</label>
+              <div class="input-wrap" [class.input-wrap-error]="registerForm.get('email')?.invalid && registerForm.get('email')?.touched">
+                <ion-icon name="mail-outline" class="input-icon"></ion-icon>
+                <ion-input
+                  type="email"
+                  formControlName="email"
+                  placeholder="tu@email.com"
+                  autocomplete="email">
+                </ion-input>
+              </div>
+              <span class="form-error" *ngIf="registerForm.get('email')?.touched && registerForm.get('email')?.errors?.['required']">El email es requerido</span>
+              <span class="form-error" *ngIf="registerForm.get('email')?.touched && (registerForm.get('email')?.errors?.['email'] || registerForm.get('email')?.errors?.['strictEmail'])">Ingresa un email válido (ej: usuario&#64;dominio.com)</span>
+            </div>
+
+            <!-- Contraseña -->
+            <div class="form-group">
+              <label class="form-label">Contraseña</label>
+              <div class="input-wrap" [class.input-wrap-error]="registerForm.get('password')?.invalid && registerForm.get('password')?.touched">
+                <ion-icon name="lock-closed-outline" class="input-icon"></ion-icon>
+                <ion-input
+                  [type]="showPassword ? 'text' : 'password'"
+                  formControlName="password"
+                  placeholder="Mín. 8 caracteres, mayúscula y número">
+                </ion-input>
+                <button type="button" class="toggle-pass-btn" (click)="togglePasswordVisibility('password')" tabindex="-1">
+                  <ion-icon [name]="showPassword ? 'eye-outline' : 'eye-off-outline'"></ion-icon>
+                </button>
+              </div>
+              <span class="form-error" *ngIf="registerForm.get('password')?.touched && registerForm.get('password')?.errors?.['required']">La contraseña es requerida</span>
+              <span class="form-error" *ngIf="registerForm.get('password')?.touched && registerForm.get('password')?.errors?.['minlength']">Mínimo 8 caracteres</span>
+              <span class="form-error" *ngIf="registerForm.get('password')?.touched && registerForm.get('password')?.errors?.['uppercaseRequired']">Debe contener al menos una mayúscula</span>
+              <span class="form-error" *ngIf="registerForm.get('password')?.touched && registerForm.get('password')?.errors?.['numberRequired']">Debe contener al menos un número</span>
+            </div>
+
+            <!-- Confirmar Contraseña -->
+            <div class="form-group">
+              <label class="form-label">Confirmar contraseña</label>
+              <div class="input-wrap" [class.input-wrap-error]="registerForm.get('confirmPassword')?.invalid && registerForm.get('confirmPassword')?.touched">
+                <ion-icon name="lock-closed-outline" class="input-icon"></ion-icon>
+                <ion-input
+                  [type]="showConfirmPassword ? 'text' : 'password'"
+                  formControlName="confirmPassword"
+                  placeholder="Repite tu contraseña">
+                </ion-input>
+                <button type="button" class="toggle-pass-btn" (click)="togglePasswordVisibility('confirm')" tabindex="-1">
+                  <ion-icon [name]="showConfirmPassword ? 'eye-outline' : 'eye-off-outline'"></ion-icon>
+                </button>
+              </div>
+              <span class="form-error" *ngIf="registerForm.get('confirmPassword')?.touched && registerForm.get('confirmPassword')?.errors?.['required']">Confirma tu contraseña</span>
+              <span class="form-error" *ngIf="registerForm.get('confirmPassword')?.touched && registerForm.get('confirmPassword')?.errors?.['mismatch']">Las contraseñas no coinciden</span>
+            </div>
+
+            <!-- Términos y Condiciones -->
+            <div class="checkbox-wrap">
+              <ion-checkbox formControlName="termsAccepted" class="bapp-checkbox"></ion-checkbox>
+              <span class="checkbox-label">
+                Acepto los <a routerLink="/terms" target="_blank" class="terms-link">Términos y Condiciones</a>
+                y la <a routerLink="/privacy" target="_blank" class="terms-link">Política de Privacidad</a> *
+              </span>
+            </div>
+            <span class="form-error" *ngIf="registerForm.get('termsAccepted')?.touched && registerForm.get('termsAccepted')?.errors?.['required']">Debes aceptar los términos para continuar</span>
+
+            <!-- Consentimiento emails -->
+            <div class="checkbox-wrap">
+              <ion-checkbox formControlName="emailOptIn" class="bapp-checkbox"></ion-checkbox>
+              <span class="checkbox-label">Deseo recibir ofertas y novedades de Bappsearch por email (opcional)</span>
+            </div>
+
+            <!-- Submit -->
+            <ion-button
+              type="submit"
+              expand="block"
+              class="submit-btn"
+              [disabled]="!registerForm.valid || registerForm.pending || isLoading || isTakingPhoto">
+              <ion-spinner *ngIf="isLoading" name="crescent" slot="start"></ion-spinner>
+              <ion-icon *ngIf="!isLoading" name="person-add-outline" slot="start"></ion-icon>
+              <span>{{ isLoading ? "Registrando..." : "Registrarse" }}</span>
+            </ion-button>
+
+          </form>
+
+          <div class="divider">
+            <span class="divider-line"></span>
+            <span class="divider-text">o regístrate con</span>
+            <span class="divider-line"></span>
+          </div>
+
+          <div class="social-btns">
+            <div class="google-btn-container">
+              <button *ngIf="isNativePlatform" type="button" class="social-btn social-btn--google" (click)="registerWithGoogle()" [disabled]="isLoading">
+                <svg class="google-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="#EA4335" d="M12 10.2v3.9h5.4c-.2 1.4-1.7 4.1-5.4 4.1-3.2 0-5.8-2.7-5.8-6s2.6-6 5.8-6c1.8 0 3.1.8 3.8 1.5l2.6-2.5C16.9 3.7 14.8 3 12 3 7.1 3 3 7.1 3 12s4.1 9 9 9c5.2 0 8.6-3.7 8.6-8.9 0-.6-.1-1.2-.2-1.7H12z"/>
+                </svg>
+                Google
+              </button>
+              <asl-google-signin-button *ngIf="!isNativePlatform" type="standard" size="large" text="signin_with" theme="outline" shape="square" [width]="googleButtonWidth()"></asl-google-signin-button>
+            </div>
+            <button type="button" class="social-btn" (click)="registerWithFacebook()" [disabled]="isLoading">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="#1877F2">
+                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+              </svg>
+              Facebook
+            </button>
+            <button type="button" class="social-btn social-btn--apple" *ngIf="isAppleSignInAvailable" (click)="registerWithApple()" [disabled]="isLoading">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="#000000">
+                <path d="M17.05 12.536c-.03-3.06 2.5-4.53 2.61-4.6-1.42-2.08-3.63-2.36-4.42-2.39-1.88-.19-3.68 1.11-4.63 1.11-.96 0-2.43-1.09-4-1.06-2.05.03-3.96 1.2-5.02 3.04-2.14 3.72-.55 9.22 1.54 12.24 1.02 1.47 2.24 3.13 3.83 3.07 1.55-.06 2.13-.99 4-.99 1.87 0 2.4.99 4.02.96 1.66-.03 2.71-1.5 3.72-2.98 1.18-1.71 1.66-3.36 1.69-3.44-.04-.02-3.23-1.24-3.26-4.92-.03-3.07 2.51-4.55 2.63-4.62-1.45-2.13-3.69-2.37-4.48-2.42h.27z"/>
+              </svg>
+              Apple
+            </button>
+          </div>
+
+          <!-- Exit link -->
+          <div class="register-links">
+            <button type="button" class="exit-link" (click)="showConfirmExit()">
+              <ion-icon name="log-out-outline"></ion-icon>
+              Salir del registro
+            </button>
+          </div>
+
+        </div>
+
+        <!-- Terms footer -->
+        <p class="terms-text">
+          Al registrarte, aceptas nuestros
+          <a routerLink="/terms" class="terms-link-footer">Términos</a> y
+          <a routerLink="/privacy" class="terms-link-footer">Política de privacidad</a>
+        </p>
+
+      </div>
+    </div>
+  </ion-content>
+</div>

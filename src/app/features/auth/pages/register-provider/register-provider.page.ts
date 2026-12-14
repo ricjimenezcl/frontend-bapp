@@ -25,7 +25,6 @@ import { LoginModalService } from '../../../../shared/services/login-modal.servi
 @Component({
   selector: 'app-register-provider',
   templateUrl: './register-provider.page.html',
-  styleUrls: ['./register-provider.page.scss'],
   standalone: true,
   imports: [
     CommonModule,
@@ -488,6 +487,14 @@ export class RegisterProviderPage implements OnInit {
 
   goToLogin(): void {
     void this.loginModal.open('provider');
+  }
+
+  goBackToLogin(): void {
+    if (window.history.length > 1) {
+      window.history.back();
+      return;
+    }
+    void this.router.navigate(['/welcome'], { replaceUrl: true });
   }
 
   // ==================== REGISTRO SOCIAL ====================

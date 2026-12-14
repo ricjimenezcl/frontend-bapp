@@ -14,7 +14,6 @@ interface WelcomeSlide {
 @Component({
   selector: 'app-welcome',
   templateUrl: './welcome.page.html',
-  styleUrls: ['./welcome.page.scss'],
   standalone: true,
   imports: [CommonModule, IonicModule, RouterModule, AccessAuthModalComponent],
 })
@@ -73,8 +72,17 @@ export class WelcomePage implements OnInit {
   }
 
   continueGuestExplore(role: 'client' | 'provider' = 'client'): void {
+    this.blurActiveControl();
     this.guestProfileSelectorVisible = false;
     this.finishWelcome(role);
+  }
+
+  private blurActiveControl(): void {
+    if (typeof document === 'undefined') return;
+    const active = document.activeElement;
+    if (active instanceof HTMLElement) {
+      active.blur();
+    }
   }
 
   previous(): void {
@@ -84,16 +92,18 @@ export class WelcomePage implements OnInit {
   }
 
   finishWelcome(role: 'client' | 'provider' = 'client'): void {
+    this.blurActiveControl();
     localStorage.setItem(this.storageKey, '1');
     sessionStorage.setItem('bapp_tab_onboarding_seen', '1');
     this.saveSelectedRole(role);
+    this.guestProfileSelectorVisible = false;
 
     if (role === 'provider') {
-      this.router.navigate(['/provider/tabs/home']);
+      void this.router.navigate(['/provider/tabs/home'], { replaceUrl: true });
       return;
     }
 
-    this.router.navigate(['/client/categories']);
+    void this.router.navigate(['/client/categories'], { replaceUrl: true });
   }
 
   goToLogin(): void {

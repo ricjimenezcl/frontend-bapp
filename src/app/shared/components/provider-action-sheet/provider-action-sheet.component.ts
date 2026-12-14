@@ -35,7 +35,6 @@ interface CalendarDay {
 @Component({
   selector: 'app-provider-action-sheet',
   templateUrl: './provider-action-sheet.component.html',
-  styleUrls: ['./provider-action-sheet.component.scss'],
   standalone: true,
   imports: [CommonModule, FormsModule, IonicModule, ProviderImagePipe, AccessAuthModalComponent]
 })

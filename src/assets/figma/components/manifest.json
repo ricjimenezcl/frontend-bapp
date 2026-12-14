@@ -1,0 +1,15 @@
+{
+  "nodeId": "234-3897",
+  "source": "https://www.figma.com/design/DnT5saM7G4fbRBIbdu6f2e/Fitness---Workout-App-UI-Kit-%7C-3D-Effect--Community-?node-id=234-3897",
+  "components": {
+    "profileHero": "components/profile-hero.png",
+    "profileAvatar": "components/profile-avatar.png",
+    "gallery": [
+      "components/gallery-pump-back.png",
+      "components/gallery-gym.png",
+      "components/gallery-arm.png",
+      "components/gallery-workout.png"
+    ]
+  },
+  "note": "Recortes raster derivados de la vista previa pública; no son exports nativos SVG/PNG del archivo Figma."
+}

@@ -1,7 +1,5 @@
 <ion-header class="tabs-header">
   <ion-toolbar class="tabs-toolbar">
-
-    <!-- Dynamic title -->
     <div slot="start" class="tabs-title-wrap">
       <span class="tabs-title" *ngIf="activeTab === 'home'">Inicio</span>
       <span class="tabs-title" *ngIf="activeTab === 'service-details'">Mis Servicios</span>
@@ -9,60 +7,36 @@
       <span class="tabs-title" *ngIf="activeTab === 'bookings'">Reservas</span>
       <span class="tabs-title" *ngIf="activeTab === 'profile'">Mi Perfil</span>
     </div>
-
-
-
   </ion-toolbar>
 </ion-header>
 
-<!-- Tab content rendered by the router -->
 <div class="tabs-content">
   <ion-router-outlet></ion-router-outlet>
 </div>
 
 <app-access-auth-modal></app-access-auth-modal>
 
-<!-- ── Bottom navigation (notch style) ─────────────────────────────── -->
 <div class="app-tab-bar-wrap">
   <ion-tab-bar class="ion-no-border app-tab-bar">
-
-    <ion-tab-button
-      layout="icon-only"
-      [class.tab-active]="activeTab === 'home'"
-      (click)="changeTab('home')">
+    <ion-tab-button layout="icon-only" [class.tab-active]="activeTab === 'home'" (click)="changeTab('home')">
       <ion-icon [name]="activeTab === 'home' ? 'home' : 'home-outline'"></ion-icon>
     </ion-tab-button>
 
-    <ion-tab-button
-      layout="icon-only"
-      class="notch-adjacent-left"
-      [class.tab-active]="activeTab === 'service-details'"
-      (click)="changeTab('service-details')">
+    <ion-tab-button layout="icon-only" [class.tab-active]="activeTab === 'service-details'" (click)="changeTab('service-details')">
       <ion-icon [name]="activeTab === 'service-details' ? 'briefcase' : 'briefcase-outline'"></ion-icon>
     </ion-tab-button>
 
-    <!-- Hueco reservado: el FAB + notch flotan fuera de ion-tab-bar (ver abajo) -->
     <div class="fab-spacer"></div>
 
-    <ion-tab-button
-      layout="icon-only"
-      class="notch-adjacent-right"
-      [class.tab-active]="activeTab === 'bookings'"
-      (click)="changeTab('bookings')">
+    <ion-tab-button layout="icon-only" [class.tab-active]="activeTab === 'bookings'" (click)="changeTab('bookings')">
       <ion-icon [name]="activeTab === 'bookings' ? 'calendar' : 'calendar-outline'"></ion-icon>
     </ion-tab-button>
 
-    <ion-tab-button
-      layout="icon-only"
-      [class.tab-active]="activeTab === 'profile'"
-      (click)="changeTab('profile')">
+    <ion-tab-button layout="icon-only" [class.tab-active]="activeTab === 'profile'" (click)="changeTab('profile')">
       <ion-icon [name]="activeTab === 'profile' ? 'person' : 'person-outline'"></ion-icon>
     </ion-tab-button>
-
   </ion-tab-bar>
 
-  <!-- FAB + notch flotante: fuera de ion-tab-bar para evitar que su
-       "contain: strict" interno recorte el botón al sobresalir -->
   <div class="fab-slot">
     <svg class="tab-notch" viewBox="0 0 100 50" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M100 0v50H0V0c.543 27.153 22.72 49 50 49S99.457 27.153 99.99 0h.01z" fill-rule="evenodd"></path>

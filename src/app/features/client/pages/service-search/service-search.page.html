@@ -1,3 +1,4 @@
+<ng-container *ngIf="false">
 <!-- Sub-header: plain div instead of ion-header to avoid Ionic's JS height
      measurement running while the tab container is display:none (which caches
      a zero scroll-area height and causes the black-screen bug). -->
@@ -177,7 +178,136 @@
 
 </ion-content>
 
-<!-- Mapa embebido (antes era la página/tab "service-map" independiente).
-     Se mantiene siempre montado para conservar el estado de MapLibre y
-     solo se oculta con CSS al cambiar a la vista de lista. -->
-<app-service-map [class.ss-view-hidden]="viewMode !== 'map'"></app-service-map>
+</ng-container>
+
+<main class="bss-page">
+  <header class="bss-header">
+    <button type="button" class="bss-back" (click)="goBack()" aria-label="Volver a categorías">
+      <ion-icon name="chevron-back-outline"></ion-icon>
+    </button>
+
+    <div class="bss-heading">
+      <span>Proveedores</span>
+      <h1>Encuentra ayuda cerca de ti</h1>
+    </div>
+
+    <div class="bss-location" *ngIf="activeLocationLabel">
+      <ion-icon name="location-outline"></ion-icon>
+      <span>{{ activeLocationLabel }}</span>
+    </div>
+  </header>
+
+  <section class="bss-controls" aria-label="Controles de búsqueda">
+    <div class="bss-view-toggle bss-view-toggle--figma" role="tablist" aria-label="Modo de visualización">
+      <button type="button" role="tab" [class.is-active]="viewMode === 'list'" [attr.aria-selected]="viewMode === 'list'" (click)="setViewMode('list')">
+        <span>Lista</span>
+      </button>
+      <button type="button" role="tab" [class.is-active]="viewMode === 'map'" [attr.aria-selected]="viewMode === 'map'" (click)="setViewMode('map')">
+        <span>Mapa</span>
+      </button>
+    </div>
+
+    <div class="bss-filter-toggle" role="group" aria-label="Ordenar proveedores">
+      <button type="button" [class.is-active]="selectedFilter === 'distance'" [attr.aria-pressed]="selectedFilter === 'distance'" (click)="onFilterChange({detail:{value:'distance'}})">
+        Más cercanos
+      </button>
+      <button type="button" [class.is-active]="selectedFilter === 'rating'" [attr.aria-pressed]="selectedFilter === 'rating'" (click)="onFilterChange({detail:{value:'rating'}})">
+        Mejor calificados
+      </button>
+    </div>
+  </section>
+
+  <ion-content class="bss-list" [class.bss-view-hidden]="viewMode !== 'list'">
+    <ion-refresher slot="fixed" (ionRefresh)="refresh($event)">
+      <ion-refresher-content pullingIcon="chevron-down-circle-outline" refreshingSpinner="crescent"></ion-refresher-content>
+    </ion-refresher>
+
+    <div class="bss-list-scroll">
+      <app-loading-skeleton *ngIf="isLoading" type="provider-card" [count]="4"></app-loading-skeleton>
+
+      <div class="bss-provider-list" *ngIf="!isLoading && filteredProviders.length > 0">
+        <button
+          type="button"
+          class="bss-provider-card"
+          *ngFor="let provider of filteredProviders; let i = index"
+          [class.is-locked]="provider.locked"
+          (click)="handleProviderInteraction(provider, i)">
+
+          <span class="bss-service-tag" *ngIf="provider.serviceName">{{ provider.serviceName }}</span>
+
+          <span class="bss-provider-main">
+            <span class="bss-avatar-wrap">
+              <img [src]="provider.avatar | providerImage" [alt]="provider.business_name || provider.full_name">
+              <span class="bss-online-dot"></span>
+            </span>
+
+            <span class="bss-provider-info">
+              <span class="bss-provider-name-row">
+                <strong>{{ provider.business_name || provider.full_name }}</strong>
+                <span class="bss-verified" *ngIf="provider.validation_status === 'approved'">
+                  <ion-icon name="shield-checkmark"></ion-icon>
+                  <span>Verificado</span>
+                </span>
+                <span class="bss-not-verified" *ngIf="provider.validation_status === 'rejected'">
+                  <ion-icon name="shield-outline"></ion-icon>
+                  <span>No verificado</span>
+                </span>
+              </span>
+
+              <span class="bss-provider-rating">
+                <ion-icon name="star"></ion-icon>
+                <strong *ngIf="provider.rating_avg != null">{{ provider.rating_avg }}</strong>
+                <strong *ngIf="provider.rating_avg == null">Nuevo</strong>
+                <span *ngIf="provider.rating_avg != null">{{ provider.total_reviews || 0 }} reseñas</span>
+              </span>
+
+              <span class="bss-provider-rate" *ngIf="provider.hourly_rate">
+                ${{ provider.hourly_rate | number }} / hora
+              </span>
+            </span>
+          </span>
+
+          <span class="bss-provider-description" *ngIf="provider.description">
+            {{ provider.description.length > 96 ? provider.description.substring(0,96) + '…' : provider.description }}
+          </span>
+
+          <span class="bss-provider-footer">
+            <span>
+              <ion-icon name="location-outline"></ion-icon>
+              <span *ngIf="provider.distance">{{ provider.distance | number:'1.1-1' }} km</span>
+              <span *ngIf="!provider.distance && provider.hourly_rate">${{ provider.hourly_rate | number }}/hr</span>
+              <span *ngIf="!provider.distance && !provider.hourly_rate">Ver ubicación</span>
+            </span>
+            <ion-icon name="chevron-forward-outline"></ion-icon>
+          </span>
+
+          <span class="bss-premium-lock" *ngIf="provider.locked">
+            <ion-icon name="lock-closed"></ion-icon>
+            Premium
+          </span>
+        </button>
+      </div>
+
+      <div class="bss-empty" *ngIf="!isLoading && filteredProviders.length === 0">
+        <span class="bss-empty-icon">
+          <ion-icon [name]="selectedServices.length === 0 ? 'search-outline' : 'business-outline'"></ion-icon>
+        </span>
+        <h2>{{ selectedServices.length === 0 ? 'Selecciona servicios' : 'La búsqueda no arrojó resultados' }}</h2>
+        <p>
+          {{ selectedServices.length === 0
+            ? 'Elige una categoría y los servicios que necesitas antes de buscar proveedores.'
+            : 'No encontramos proveedores para esta búsqueda. Prueba cambiar los servicios o ampliar la ubicación.' }}
+        </p>
+        <button type="button" (click)="goBack()">
+          {{ selectedServices.length === 0 ? 'Seleccionar servicios' : 'Cambiar búsqueda' }}
+        </button>
+      </div>
+
+      <ion-infinite-scroll (ionInfinite)="loadMore($event)" [disabled]="!hasMore">
+        <ion-infinite-scroll-content loadingSpinner="crescent" loadingText="Cargando más..."></ion-infinite-scroll-content>
+      </ion-infinite-scroll>
+    </div>
+  </ion-content>
+
+  <app-service-map class="bss-map" [class.bss-view-hidden]="viewMode !== 'map'"></app-service-map>
+</main>

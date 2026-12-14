@@ -30,7 +30,6 @@ import { LoginModalService } from '../../../../shared/services/login-modal.servi
 @Component({
   selector: 'app-register-client',
   templateUrl: './register-client.page.html',
-  styleUrls: ['./register-client.page.scss'],
   standalone: true,
   imports: [IonIcon,
     CommonModule, FormsModule, ReactiveFormsModule, RouterModule,
@@ -259,6 +258,14 @@ export class RegisterClientPage {
 
   goToLogin(): void {
     void this.loginModal.open('client');
+  }
+
+  goBackToLogin(): void {
+    if (window.history.length > 1) {
+      window.history.back();
+      return;
+    }
+    void this.router.navigate(['/welcome'], { replaceUrl: true });
   }
 
   async showAlert(header: string, message: string): Promise<void> {

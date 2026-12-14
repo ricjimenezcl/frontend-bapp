@@ -1,0 +1,541 @@
+/*
+ * BAPP layout shell
+ * Single source for Ionic headers, router outlets and bottom tab navigation.
+ * Page components must not override these selectors.
+ */
+
+:root {
+  --bapp-shell-header-height: 64px;
+  --bapp-shell-tab-height: 68px;
+  --bapp-shell-z-header: 600;
+  --bapp-shell-z-tabs: 700;
+  --bapp-shell-z-fab: 710;
+}
+
+app-client-tabs,
+app-provider-tabs {
+  display: block;
+  width: 100%;
+  max-width: 100vw;
+  height: 100dvh;
+  min-height: 100dvh;
+  overflow: hidden;
+  background: var(--bapp-bg-base);
+}
+
+app-client-tabs .bapp-shell-header,
+app-provider_tabs .bapp-shell-header,
+app-client_tabs .tabs-header,
+app-provider_tabs .tabs-header {
+  position: fixed;
+  z-index: var(--bapp-shell-z-header);
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: calc(var(--bapp-shell-header-height) + env(safe-area-inset-top));
+  border: 0;
+  background: var(--bapp-bg-base);
+  --background: var(--bapp-bg-base);
+  box-shadow: 0 1px 0 var(--bapp-border);
+}
+
+app-client-tabs .bapp-shell-toolbar,
+app-provider-tabs .bapp-shell-toolbar,
+app-client_tabs .tabs-toolbar,
+app-provider_tabs .tabs-toolbar {
+  height: calc(var(--bapp-shell-header-height) + env(safe-area-inset-top));
+  --min-height: calc(var(--bapp-shell-header-height) + env(safe-area-inset-top));
+  --background: var(--bapp-bg-base);
+  --color: var(--bapp-text-primary);
+  --border-width: 0;
+  padding-top: env(safe-area-inset-top);
+}
+
+app-client-tabs .bapp-shell-title,
+app-provider_tabs .bapp-shell-title,
+app-client_tabs .tabs-title,
+app-provider_tabs .tabs-title {
+  color: var(--bapp-text-primary);
+  font-family: var(--bapp-font-sans);
+  font-size: var(--bapp-text-lg);
+  font-weight: var(--bapp-font-bold);
+  letter-spacing: var(--bapp-tracking-tight);
+}
+
+app-client-tabs .bapp-shell-content,
+app-provider_tabs .bapp-shell-content,
+app-client_tabs .tabs-content,
+app-provider_tabs .tabs-content {
+  position: absolute;
+  z-index: 1;
+  inset:
+    calc(var(--bapp-shell-header-height) + env(safe-area-inset-top))
+    0
+    calc(var(--bapp-shell-tab-height) + env(safe-area-inset-bottom));
+  width: 100%;
+  max-width: 100vw;
+  height: auto;
+  overflow-x: hidden;
+  background: var(--bapp-bg-base);
+}
+
+app-client-tabs ion-router-outlet,
+app-provider_tabs ion-router-outlet {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+app-client-tabs .bapp-shell-tab-wrap,
+app-provider_tabs .bapp-shell-tab-wrap,
+app-client_tabs .app-tab-bar-wrap,
+app-provider_tabs .app-tab-bar-wrap {
+  position: fixed;
+  z-index: var(--bapp-shell-z-tabs);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: calc(var(--bapp-shell-tab-height) + env(safe-area-inset-bottom));
+  pointer-events: none;
+}
+
+app-client-tabs .bapp-shell-tab-bar,
+app-provider_tabs .bapp-shell-tab-bar,
+app-client_tabs .app-tab-bar,
+app-provider_tabs .app-tab-bar {
+  position: absolute;
+  z-index: 1;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: calc(var(--bapp-shell-tab-height) + env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) 72px repeat(2, minmax(0, 1fr));
+  align-items: end;
+  padding: 0;
+  border: 0;
+  border-top: 1px solid var(--bapp-border);
+  border-radius: 0;
+  background: var(--bapp-bg-base);
+  --background: var(--bapp-bg-base);
+  --border-width: 0;
+  box-sizing: border-box;
+  box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.28);
+  pointer-events: auto;
+  overflow: visible;
+}
+
+/* Shell viewport hardening */
+app-client-tabs .bapp-shell-tab-bar,
+app-provider_tabs .bapp-shell-tab-bar,
+app-client_tabs .app-tab-bar,
+app-provider_tabs .app-tab-bar {
+  width: 100% !important;
+  max-width: 100vw !important;
+  box-sizing: border-box !important;
+}
+
+app-client-tabs,
+app-provider-tabs,
+app-client_tabs .bapp-shell-tab-bar,
+app-provider_tabs .bapp-shell-tab-bar,
+app-client_tabs .app-tab-bar,
+app-provider_tabs .app-tab-bar {
+  box-sizing: border-box !important;
+}
+
+app-client-tabs .bapp-shell-tab-bar ion-tab-button,
+app-provider_tabs .bapp-shell-tab-bar ion-tab-button,
+app-client_tabs .app-tab-bar ion-tab-button,
+app-provider_tabs .app-tab-bar ion-tab-button {
+  --color: var(--bapp-text-tertiary);
+  --color-selected: var(--bapp-color-primary);
+  --ripple-color: transparent;
+  height: 68px;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+}
+
+app-client-tabs .bapp-shell-tab-bar ion-tab-button ion-icon,
+app-provider_tabs .bapp-shell-tab-bar ion-tab-button ion-icon,
+app-client_tabs .app-tab-bar ion-tab-button ion-icon,
+app-provider_tabs .app-tab-bar ion-tab-button ion-icon {
+  width: 25px;
+  height: 25px;
+  color: var(--bapp-text-tertiary);
+  opacity: 1;
+}
+
+/* Orange tab shell — no legacy yellow */
+app-client-tabs .app-tab-bar ion-tab-button.tab-active ion-icon,
+app-provider_tabs .app-tab-bar ion-tab-button.tab-active ion-icon,
+app-client_tabs .app-tab-bar ion-tab-button[aria-current="page"] ion-icon,
+app-provider_tabs .app-tab-bar ion-tab-button[aria-current="page"] ion-icon,
+app-client_tabs .bapp-shell-tab-bar ion-tab-button.tab-active ion-icon,
+app-provider_tabs .bapp-shell-tab-bar ion-tab-button.tab-active ion-icon {
+  color: var(--bapp-design-accent, var(--bapp-home-accent)) !important;
+}
+
+app-client-tabs .center-fab-btn,
+app-provider_tabs .center-fab-btn,
+app-client_tabs .bapp-shell-center-fab,
+app-provider_tabs .bapp-shell-center-fab,
+app-client_tabs ion-fab-button.center-fab-btn,
+app-provider_tabs ion-fab-button.center-fab-btn {
+  --background: var(--bapp-design-accent, var(--bapp-home-accent)) !important;
+  --background-activated: var(--bapp-design-accent-dark, var(--bapp-home-accent)) !important;
+  --background-hover: var(--bapp-design-accent-light, var(--bapp-home-accent-light)) !important;
+  --color: var(--bapp-design-accent-on, var(--bapp-home-accent-on)) !important;
+  --box-shadow: var(--bapp-design-shadow-accent, var(--bapp-shadow-primary)) !important;
+  background: var(--bapp-design-accent, var(--bapp-home-accent)) !important;
+  color: var(--bapp-design-accent-on, var(--bapp-home-accent-on)) !important;
+  box-shadow: var(--bapp-design-shadow-accent, var(--bapp-shadow-primary)) !important;
+}
+
+app-client-tabs .center-fab-btn ion-icon,
+app-provider_tabs .center-fab-btn ion-icon,
+app-client_tabs .bapp-shell-center-fab ion-icon,
+app-provider_tabs .bapp-shell-center-fab ion-icon {
+  color: var(--bapp-design-accent-on, var(--bapp-home-accent-on)) !important;
+}
+
+/* Final visible central search FAB */
+app-client-tabs .bapp-shell-fab-slot,
+app-provider_tabs .bapp-shell-fab-slot,
+app-client_tabs .fab-slot,
+app-provider_tabs .fab-slot {
+  position: absolute;
+  z-index: 710;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom) + 2px);
+  width: 96px;
+  height: 86px;
+  transform: translateX(-50%);
+  display: flex !important;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+  overflow: visible;
+  visibility: visible;
+  opacity: 1;
+}
+
+app-client-tabs .bapp-shell-fab-halo,
+app-provider_tabs .bapp-shell-fab-halo,
+app-client_tabs .fab-halo,
+app-provider_tabs .fab-halo {
+  position: relative;
+  z-index: 30;
+  width: 66px;
+  height: 66px;
+  margin: 0 0 14px;
+  display: grid !important;
+  place-items: center;
+  border: 2px solid var(--bapp-border-medium);
+  border-radius: var(--bapp-radius-full);
+  background: var(--bapp-bg-base);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+  pointer-events: auto;
+  visibility: visible;
+  opacity: 1;
+}
+
+app-client-tabs .bapp-shell-center-fab,
+app-provider_tabs .bapp-shell-center-fab,
+app-client_tabs .center-fab-btn,
+app-provider_tabs .center-fab-btn,
+app-client_tabs ion-fab-button.center-fab-btn,
+app-provider_tabs ion-fab-button.center-fab-btn {
+  width: 58px !important;
+  height: 58px !important;
+  --width: 58px;
+  --height: 58px;
+  --border-radius: var(--bapp-radius-full);
+  --background: var(--bapp-design-accent, var(--bapp-home-accent)) !important;
+  --background-activated: var(--bapp-design-accent-dark, var(--bapp-home-accent)) !important;
+  --background-hover: var(--bapp-design-accent-light, var(--bapp-home-accent-light)) !important;
+  --color: var(--bapp-design-accent-on, var(--bapp-home-accent-on)) !important;
+  --box-shadow: var(--bapp-design-shadow-accent, var(--bapp-shadow-primary)) !important;
+  display: grid !important;
+  place-items: center;
+  margin: 0;
+  border: 0;
+  border-radius: var(--bapp-radius-full);
+  background: var(--bapp-design-accent, var(--bapp-home-accent)) !important;
+  color: var(--bapp-design-accent-on, var(--bapp-home-accent-on)) !important;
+  box-shadow: var(--bapp-design-shadow-accent, var(--bapp-shadow-primary)) !important;
+  pointer-events: auto;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+app-client-tabs .bapp-shell-center-fab ion-icon,
+app-provider_tabs .bapp-shell-center-fab ion-icon,
+app-client_tabs .center-fab-btn ion-icon,
+app-provider_tabs .center-fab-btn ion-icon {
+  width: 26px;
+  height: 26px;
+  color: var(--bapp-design-accent-on, var(--bapp-home-accent-on)) !important;
+  visibility: visible;
+  opacity: 1;
+}
+
+/* Reference tab bar — final authoritative implementation */
+app-client-tabs,
+app-provider-tabs {
+  display: block;
+  width: 100%;
+  max-width: 100vw;
+  height: 100dvh;
+  min-height: 100dvh;
+  overflow: hidden;
+  background: var(--bapp-bg-base);
+}
+
+app-client-tabs .tabs-header,
+app-provider_tabs .tabs-header {
+  position: fixed;
+  z-index: 600;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: calc(64px + env(safe-area-inset-top));
+  border: 0;
+  background: var(--bapp-bg-base);
+  --background: var(--bapp-bg-base);
+  box-shadow: 0 1px 0 var(--bapp-border);
+}
+
+app-client-tabs .tabs-toolbar,
+app-provider_tabs .tabs-toolbar {
+  height: calc(64px + env(safe-area-inset-top));
+  --min-height: calc(64px + env(safe-area-inset-top));
+  --background: var(--bapp-bg-base);
+  --color: var(--bapp-text-primary);
+  --border-width: 0;
+  padding-top: env(safe-area-inset-top);
+}
+
+app-client-tabs .tabs-title,
+app-provider_tabs .tabs-title {
+  color: var(--bapp-text-primary);
+  font-size: var(--bapp-text-lg);
+  font-weight: var(--bapp-font-bold);
+  letter-spacing: var(--bapp-tracking-tight);
+}
+
+app-client-tabs .tabs-title-wrap,
+app-provider_tabs .tabs-title-wrap {
+  padding-left: 18px;
+}
+
+app-client-tabs .services-chip,
+app-client_tabs .profile-btn {
+  height: 44px;
+  min-width: 44px;
+  display: inline-grid;
+  place-items: center;
+  margin-right: 8px;
+  border: 1px solid var(--bapp-border);
+  border-radius: var(--bapp-radius-full);
+  background: var(--bapp-bg-card);
+  color: var(--bapp-text-primary);
+}
+
+app-client_tabs .services-chip {
+  min-width: 54px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 10px;
+  color: var(--bapp-text-accent);
+}
+
+app-client_tabs .profile-btn.profile-btn-active {
+  border-color: var(--bapp-border-primary);
+  background: var(--bapp-color-primary-subtle);
+  color: var(--bapp-text-accent);
+}
+
+app-client-tabs .tabs-content,
+app-provider_tabs .tabs-content {
+  position: absolute;
+  z-index: 1;
+  inset:
+    calc(64px + env(safe-area-inset-top))
+    0
+    calc(68px + env(safe-area-inset-bottom));
+  width: 100%;
+  max-width: 100vw;
+  height: auto;
+  background: var(--bapp-bg-base);
+  overflow-x: hidden;
+}
+
+app-client-tabs ion-router-outlet,
+app-provider_tabs ion-router-outlet {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+app-client-tabs .app-tab-bar-wrap,
+app-provider_tabs .app-tab-bar-wrap {
+  position: fixed;
+  z-index: 700;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: calc(68px + env(safe-area-inset-bottom));
+  pointer-events: none;
+  background: transparent;
+}
+
+app-client-tabs .app-tab-bar,
+app-provider_tabs .app-tab-bar {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: calc(68px + env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) 72px repeat(2, minmax(0, 1fr));
+  align-items: end;
+  padding: 0;
+  border: 0;
+  border-top: 1px solid var(--bapp-border);
+  border-radius: 0;
+  background: var(--bapp-bg-base);
+  --background: var(--bapp-bg-base);
+  --border-width: 0;
+  box-sizing: border-box;
+  box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.28);
+  pointer-events: auto;
+  overflow: visible;
+}
+
+app-client-tabs .app-tab-bar ion-tab-button,
+app-provider_tabs .app-tab-bar ion-tab-button {
+  --color: var(--bapp-text-tertiary);
+  --color-selected: var(--bapp-color-primary);
+  --ripple-color: transparent;
+  height: 68px;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+}
+
+app-client-tabs .app-tab-bar ion-tab-button ion-icon,
+app-provider_tabs .app-tab-bar ion-tab-button ion-icon {
+  width: 25px;
+  height: 25px;
+  color: var(--bapp-text-tertiary);
+  opacity: 1;
+}
+
+app-client-tabs .app-tab-bar ion-tab-button.tab-active ion-icon,
+app-provider_tabs .app-tab-bar ion-tab-button.tab-active ion-icon,
+app-client_tabs .app-tab-bar ion-tab-button[aria-current="page"] ion-icon,
+app-provider_tabs .app-tab-bar ion-tab-button[aria-current="page"] ion-icon {
+  color: var(--bapp-design-accent, var(--bapp-home-accent));
+  transform: translateY(-1px);
+}
+
+app-client-tabs .fab-spacer,
+app-provider_tabs .fab-spacer {
+  width: 72px;
+  height: 68px;
+}
+
+app-client-tabs .fab-slot,
+app-provider_tabs .fab-slot {
+  position: absolute;
+  z-index: 710;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom) + 2px);
+  width: 96px;
+  height: 86px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+  overflow: visible;
+}
+
+app-client-tabs .tab-notch,
+app-provider_tabs .tab-notch {
+  position: absolute;
+  z-index: 1;
+  left: 2px;
+  bottom: 0;
+  width: 92px;
+  height: 46px;
+  display: block;
+  fill: var(--bapp-bg-base);
+  filter: drop-shadow(0 -1px 0 var(--bapp-border));
+}
+
+app-client-tabs .fab-halo,
+app-provider_tabs .fab-halo {
+  position: relative;
+  z-index: 30;
+  width: 66px;
+  height: 66px;
+  margin: 0 0 14px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--bapp-border-medium);
+  border-radius: var(--bapp-radius-full);
+  background: var(--bapp-bg-base);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+  pointer-events: auto;
+}
+
+app-client-tabs .center-fab-btn,
+app-provider_tabs .center-fab-btn,
+app-client_tabs ion-fab-button.center-fab-btn,
+app-provider_tabs ion-fab-button.center-fab-btn {
+  width: 58px !important;
+  height: 58px !important;
+  --width: 58px;
+  --height: 58px;
+  --border-radius: var(--bapp-radius-full);
+  --background: var(--bapp-design-accent, var(--bapp-home-accent)) !important;
+  --background-activated: var(--bapp-design-accent-dark, var(--bapp-home-accent)) !important;
+  --background-hover: var(--bapp-design-accent-light, var(--bapp-home-accent-light)) !important;
+  --color: var(--bapp-design-accent-on, var(--bapp-home-accent-on)) !important;
+  --box-shadow: var(--bapp-design-shadow-accent, var(--bapp-shadow-primary)) !important;
+  display: grid !important;
+  place-items: center;
+  margin: 0;
+  border: 0;
+  border-radius: var(--bapp-radius-full);
+  background: var(--bapp-design-accent, var(--bapp-home-accent)) !important;
+  color: var(--bapp-design-accent-on, var(--bapp-home-accent-on)) !important;
+  box-shadow: var(--bapp-design-shadow-accent, var(--bapp-shadow-primary)) !important;
+  pointer-events: auto;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+app-client-tabs .center-fab-btn ion-icon,
+app-provider_tabs .center-fab-btn ion-icon {
+  width: 26px;
+  height: 26px;
+  color: var(--bapp-design-accent-on, var(--bapp-home-accent-on)) !important;
+}

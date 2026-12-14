@@ -19,7 +19,6 @@ import { GeoLocationService } from '../../../../shared/services/geo-location.ser
 @Component({
   selector: 'app-service-map',
   templateUrl: './service-map.page.html',
-  styleUrls: ['./service-map.page.scss'],
   standalone: true,
   imports: [CommonModule, IonicModule, ProviderActionSheetComponent]
 })
@@ -227,6 +226,10 @@ export class ServiceMapPage implements OnInit, OnDestroy {
 
   addUserMarker() {
     if (!this.userLocation) return;
+    if (!this.mapService.getMap()) {
+      setTimeout(() => this.addUserMarker(), 200);
+      return;
+    }
 
     this.mapService.clearUserMarker();
 

@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { BehaviorSubject, Observable, of } from 'rxjs';
 import { map, tap } from 'rxjs/operators';
+import { AuthService } from '../features/auth/services/auth.service';
 import { environment } from '../../environments/environment';
 import type {
   Product,
@@ -42,7 +43,10 @@ export class ProductService {
   private readonly ACTIVE_PLAN_TTL_MS = 30_000;
   readonly activePlan$ = this.activePlanSubject.asObservable();
 
-  constructor(private http: HttpClient) {}
+  constructor(
+    private http: HttpClient,
+    private authService: AuthService
+  ) {}
 
   /**
    * Refresca (con TTL de 30s) el plan activo del usuario autenticado.
@@ -50,6 +54,12 @@ export class ProductService {
    * volver de un pago exitoso (deep-link payment-result).
    */
   refreshActivePlan(force = false): Observable<Transaction | null> {
+    if (!this.authService.isAuthenticated()) {
+      this.activePlanSubject.next(null);
+      this.activePlanCacheTime = 0;
+      return of(null);
+    }
+
     const isCacheValid = Date.now() - this.activePlanCacheTime < this.ACTIVE_PLAN_TTL_MS;
     if (isCacheValid && !force) {
       return of(this.activePlanSubject.value);

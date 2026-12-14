@@ -51,6 +51,10 @@ export class AccessAuthModalComponent {
 
   appleSignInAvailable = false;
 
+  showLoginPassword = false;
+  showRegisterPassword = false;
+  showRegisterConfirmPassword = false;
+
   open(mode: 'login' | 'register' = 'login', role: 'client' | 'provider' = this.role): void {
     this.mode = mode;
     this.role = role;
@@ -64,6 +68,9 @@ export class AccessAuthModalComponent {
     this.providerRegistrationStep = 1;
     this.loading = false;
     this.error = '';
+    this.showLoginPassword = false;
+    this.showRegisterPassword = false;
+    this.showRegisterConfirmPassword = false;
     this.isTakingPhoto = false;
     this.avatarPreview = null;
   }
@@ -514,5 +521,22 @@ export class AccessAuthModalComponent {
   loginWithApple(): void {
     this.error = 'El flujo de Apple se maneja desde la pantalla principal de autenticación.';
     this.loading = false;
+  }
+
+  forgotPassword(): void {
+    this.closeModal();
+    void this.router.navigate(['/auth/reset-password']);
+  }
+
+  toggleLoginPassword(): void {
+    this.showLoginPassword = !this.showLoginPassword;
+  }
+
+  toggleRegisterPassword(): void {
+    this.showRegisterPassword = !this.showRegisterPassword;
+  }
+
+  toggleRegisterConfirmPassword(): void {
+    this.showRegisterConfirmPassword = !this.showRegisterConfirmPassword;
   }
 }

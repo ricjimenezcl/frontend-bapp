@@ -24,7 +24,6 @@ import { ServiceMapPage } from '../service-map/service-map.page';
 @Component({
   selector: 'app-service-search',
   templateUrl: './service-search.page.html',
-  styleUrls: ['./service-search.page.scss'],
   standalone: true,
   imports: [CommonModule, FormsModule, IonicModule, ProviderImagePipe, ProviderActionSheetComponent, EmptyStateComponent, LoadingSkeletonComponent, ServiceMapPage]
 })
@@ -89,6 +88,14 @@ export class ServiceSearchPage implements OnInit, OnDestroy {
         this.serviceMapPage?.initMapIfNeeded();
         this.mapService.resize();
       }, 150);
+      setTimeout(() => {
+        this.serviceMapPage?.initMapIfNeeded();
+        this.mapService.resize();
+      }, 600);
+      setTimeout(() => {
+        this.serviceMapPage?.initMapIfNeeded();
+        this.mapService.resize();
+      }, 1200);
     }
   }
 
@@ -198,16 +205,23 @@ export class ServiceSearchPage implements OnInit, OnDestroy {
     }
 
     // Fallback: request GPS directly (same pattern as service-map)
-    const loading = await this.loadingCtrl.create({ message: 'Obteniendo tu ubicación...' });
-    await loading.present();
+    const isNative = typeof window !== 'undefined' && !!(window as any).Capacitor?.isNativePlatform?.();
+    let loading: any = null;
+
+    if (isNative) {
+      loading = await this.loadingCtrl.create({ message: 'Obteniendo tu ubicación...' });
+      await loading.present();
+    }
+
     try {
-      const position = await this.geoLocationService.getCurrentLocation();
+      const position = await this.geoLocationService.getCurrentLocation(isNative);
       this.userLocation = { latitude: position.latitude, longitude: position.longitude, timestamp: Date.now() };
       this.stateService.setUserLocation(this.userLocation);
-      await loading.dismiss();
+      if (loading) await loading.dismiss();
       this.loadProviders();
     } catch (error) {
-      await loading.dismiss();
+      this.blurActiveOverlayControl();
+      if (loading) await loading.dismiss();
       // Use default Santiago coordinates so the search still runs
       this.userLocation = { latitude: -33.4489, longitude: -70.6693, timestamp: Date.now() };
       this.presentToast('Usando ubicación por defecto (Santiago)', 'warning');
@@ -451,5 +465,11 @@ export class ServiceSearchPage implements OnInit, OnDestroy {
 
   bookProvider(provider: any) {
     console.log('Reservar con proveedor:', provider);
+  }
+
+  private blurActiveOverlayControl(): void {
+    if (typeof document === 'undefined') return;
+    const active = document.activeElement;
+    if (active instanceof HTMLElement) active.blur();
   }
 }

@@ -1,110 +1,100 @@
 <ion-content class="onboarding-content" [fullscreen]="true" [scrollY]="false">
-  <div class="onboarding-shell">
+  <main class="onboarding-shell">
 
-    <!-- Header: navegación y omitir -->
     <header class="onboarding-header">
       <button
         type="button"
-        class="header-action back-action"
-        [class.header-action-hidden]="activeSlide === 0"
+        class="onboarding-header-action onboarding-back"
+        [class.is-hidden]="activeSlide === 0"
         [disabled]="activeSlide === 0"
         (click)="previous()"
         aria-label="Volver al paso anterior">
         <ion-icon name="chevron-back-outline"></ion-icon>
       </button>
 
-      <button
-        type="button"
-        class="header-action skip-action"
-        (click)="skip()">
+      <button type="button" class="onboarding-header-action onboarding-skip" (click)="skip()">
         Omitir
       </button>
     </header>
 
-    <!-- Carrusel -->
-    <main
-      class="onboarding-main"
+    <section
+      class="onboarding-carousel"
       (touchstart)="onTouchStart($event)"
       (touchend)="onTouchEnd($event)">
-      <div
-        class="slides-track"
-        [style.transform]="'translateX(-' + (activeSlide * 100) + '%)'">
-        <section
+
+      <div class="onboarding-brand" aria-label="Bappsearch">
+        <img src="assets/imgs/logo.png" alt="" class="onboarding-brand-mark" loading="eager">
+        <span>Bappsearch</span>
+      </div>
+
+      <div class="onboarding-track" [style.transform]="'translateX(-' + (activeSlide * 100) + '%)'">
+        <article
           class="onboarding-slide"
           *ngFor="let slide of slides; let i = index"
           [class.is-active]="i === activeSlide"
           [attr.aria-hidden]="i !== activeSlide">
 
-          <div class="slide-visual">
-            <div class="visual-glow"></div>
-            <img
-              [src]="slide.image"
-              [alt]="slide.title"
-              class="slide-image"
-              loading="eager" />
+          <div class="onboarding-visual">
+            <div class="onboarding-orbit onboarding-orbit--outer"></div>
+            <div class="onboarding-orbit onboarding-orbit--inner"></div>
+            <div class="onboarding-visual-glow"></div>
+            <img [src]="slide.image" [alt]="slide.title" class="onboarding-illustration" loading="eager">
           </div>
 
-          <div class="slide-copy">
-            <span class="slide-counter">{{ i + 1 }} / {{ slides.length }}</span>
+          <div class="onboarding-copy">
+            <span class="onboarding-counter">{{ i + 1 }} / {{ slides.length }}</span>
             <h1>{{ slide.title }}</h1>
             <p>{{ slide.description }}</p>
           </div>
-        </section>
+        </article>
       </div>
 
-      <div class="slide-pagination" aria-label="Paginación del onboarding">
+      <nav class="onboarding-pagination" aria-label="Paginación del onboarding">
         <button
           type="button"
           *ngFor="let slide of slides; let i = index"
-          class="pagination-dot"
+          class="onboarding-dot"
           [class.is-active]="i === activeSlide"
           [attr.aria-label]="'Ir al paso ' + (i + 1)"
           [attr.aria-current]="i === activeSlide ? 'step' : null"
           (click)="goToSlide(i)">
         </button>
-      </div>
-    </main>
+      </nav>
+    </section>
 
-    <!-- Footer -->
     <footer class="onboarding-footer">
-      <button
-        *ngIf="!isLastSlide"
-        type="button"
-        class="primary-onboarding-btn"
-        (click)="next()">
+      <button *ngIf="!isLastSlide" type="button" class="onboarding-primary" (click)="next()">
         <span>Siguiente</span>
         <ion-icon name="arrow-forward-outline"></ion-icon>
       </button>
 
       <ng-container *ngIf="isLastSlide">
-        <button
-          type="button"
-          class="primary-onboarding-btn"
-          (click)="openGuestProfileSelector()">
+        <button type="button" class="onboarding-primary" (click)="openGuestProfileSelector()">
           <span>Empezar</span>
           <ion-icon name="arrow-forward-outline"></ion-icon>
         </button>
 
-        <div class="guest-profile-selector" *ngIf="guestProfileSelectorVisible">
-          <p>¿Cómo quieres comenzar?</p>
-          <div class="profile-options">
-            <button type="button" class="profile-option client-option" (click)="continueGuestExplore('client')">
-              <ion-icon name="search-outline"></ion-icon>
+        <div class="onboarding-profile-sheet" [class.is-visible]="guestProfileSelectorVisible">
+          <span class="onboarding-sheet-handle"></span>
+          <p class="onboarding-sheet-title">¿Cómo quieres comenzar?</p>
+          <div class="onboarding-profile-options">
+            <button type="button" class="onboarding-profile-option" (click)="continueGuestExplore('client')">
+              <span class="onboarding-profile-icon"><ion-icon name="search-outline"></ion-icon></span>
               <span>Buscar servicios</span>
             </button>
-            <button type="button" class="profile-option provider-option" (click)="continueGuestExplore('provider')">
-              <ion-icon name="briefcase-outline"></ion-icon>
+            <button type="button" class="onboarding-profile-option" (click)="continueGuestExplore('provider')">
+              <span class="onboarding-profile-icon"><ion-icon name="briefcase-outline"></ion-icon></span>
               <span>Ofrecer servicios</span>
             </button>
           </div>
         </div>
 
-        <button type="button" class="login-link" (click)="goToLogin()">
+        <button type="button" class="onboarding-login" (click)="goToLogin()">
           Ya tengo una cuenta
         </button>
       </ng-container>
     </footer>
 
     <app-access-auth-modal></app-access-auth-modal>
-  </div>
+  </main>
 </ion-content>

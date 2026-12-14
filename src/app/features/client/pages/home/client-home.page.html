@@ -1,147 +1,169 @@
-<ion-content class="ch-content" [fullscreen]="true">
+<ion-content class="client-home-new-content" [fullscreen]="true">
+  <main class="client-home-new-shell">
 
-  <!-- ── Saludo ───────────────────────────────────────────────────────── -->
-  <div class="ch-greeting">
-    <span class="ch-greeting-label">{{ getGreeting() }}{{ userName ? ', ' + userName : '' }}</span>
-    <h1 class="ch-title">¿Qué servicio necesitas hoy?</h1>
-  </div>
+    <header class="client-home-new-header">
+      <div class="client-home-new-greeting">
+        <span>{{ getGreeting() }}</span>
+        <h1>{{ userName ? 'Hola, ' + userName : '¿Qué necesitas hoy?' }}</h1>
+      </div>
+      <button class="client-home-new-avatar" type="button" (click)="goTo(['/client/tabs/profile'])" [attr.aria-label]="userName ? 'Perfil de ' + userName : 'Perfil'">
+        {{ (userName || 'C').charAt(0).toUpperCase() }}
+      </button>
+    </header>
 
-  <!-- ── Info Bappsearch ─────────────────────────────────────────────── -->
-  <div class="ch-info-card">
-    <ion-icon name="sparkles-outline" class="ch-info-icon"></ion-icon>
-    <div class="ch-info-text">
-      <h2>Bappsearch</h2>
-      <p>Encuentra proveedores de confianza cerca de ti y comienza a resolver tus necesidades en tu zona, de forma rápida y segura.</p>
-    </div>
-  </div>
-
-  <div class="ch-guest-card" *ngIf="isGuestMode">
-    <div class="ch-guest-header">
-      <ion-icon name="person-add-outline" class="ch-guest-icon"></ion-icon>
-      <h2>Tu acceso completo comienza con una cuenta</h2>
-    </div>
-    <p>Regístrate para guardar servicios favoritos, contactar proveedores y reservar sin perder el contexto de tu búsqueda.</p>
-    <button class="ch-btn-plan" type="button" (click)="openClientRegisterModal()">
-      Crear mi cuenta
+    <button class="client-home-new-hero" type="button" (click)="goToCategories()">
+      <span class="client-home-new-hero-copy">
+        <small>Bappsearch</small>
+        <strong>Encuentra el servicio que necesitas</strong>
+      </span>
+      <span class="client-home-new-hero-action">
+        <ion-icon name="search-outline"></ion-icon>
+      </span>
+      <span class="client-home-new-hero-orbit"></span>
     </button>
-  </div>
 
-  <!-- ── Buscar servicios (CTA principal) ───────────────────────────── -->
-  <button class="ch-search-cta" type="button" (click)="goToCategories()">
-    <ion-icon name="search-outline"></ion-icon>
-    <span>Buscar servicios</span>
-  </button>
+    <section class="client-home-new-section" *ngIf="isGuestMode">
+      <article class="client-home-new-card">
+        <div class="client-home-new-card-icon">
+          <ion-icon name="person-add-outline"></ion-icon>
+        </div>
+        <div>
+          <h2>Tu acceso completo</h2>
+          <p>Crea tu cuenta para guardar servicios, contactar proveedores y reservar.</p>
+        </div>
+        <button type="button" class="client-home-new-primary" (click)="openClientRegisterModal()">
+          Crear mi cuenta
+        </button>
+      </article>
+    </section>
 
-  <!-- ── Actividad de búsqueda ────────────────────────────────────────── -->
-  <div class="ch-search-activity" *ngIf="!isLoadingSearchStats">
-    <div class="ch-search-activity-text">
-      <h3>{{ searchesToday }}</h3>
-      <p>{{ searchesToday === 1 ? 'búsqueda realizada hoy' : 'búsquedas realizadas hoy' }}</p>
-    </div>
-    <ion-icon name="trending-up-outline" class="ch-search-activity-icon"></ion-icon>
-  </div>
+    <section class="client-home-new-section">
+      <div class="client-home-new-section-heading">
+        <div>
+          <span>Resumen</span>
+          <h2>Tu actividad</h2>
+        </div>
+      </div>
 
-  <div class="ch-search-activity ch-search-activity--skeleton" *ngIf="isLoadingSearchStats">
-    <div class="ch-sk ch-sk--val"></div>
-    <div class="ch-sk ch-sk--lbl"></div>
-  </div>
+      <div class="client-home-new-metrics" *ngIf="!isLoadingStats && !isLoadingSearchStats">
+        <button type="button" class="client-home-new-metric" (click)="goTo(['/client/tabs/chats'])">
+          <span class="client-home-new-metric-icon"><ion-icon name="chatbubble-outline"></ion-icon></span>
+          <strong>{{ unreadMessages }}</strong>
+          <small>Mensajes</small>
+        </button>
 
-  <!-- ── Resumen (Mensajes / Reservas) ────────────────────────────────── -->
-  <div class="ch-stats-row">
-    <div class="ch-stat-box ch-stat-box--clickable" (click)="goTo(['/client/tabs/chats'])">
-      <h3>{{ unreadMessages }}</h3>
-      <p>Mensajes</p>
-    </div>
-    <div class="ch-stat-box ch-stat-box--clickable" *ngIf="!isLoadingStats" (click)="goTo(['/client/tabs/bookings'])">
-      <h3>{{ bookingsUpcomingCount }}</h3>
-      <p>Reservas</p>
-    </div>
-    <div class="ch-stat-box ch-sk--val" *ngIf="isLoadingStats"></div>
-  </div>
+        <button type="button" class="client-home-new-metric" (click)="goTo(['/client/tabs/bookings'])">
+          <span class="client-home-new-metric-icon"><ion-icon name="calendar-outline"></ion-icon></span>
+          <strong>{{ bookingsUpcomingCount }}</strong>
+          <small>Reservas</small>
+        </button>
 
-  <!-- ── Plan ──────────────────────────────────────────────────────────── -->
-  <div class="ch-plan-panel ch-plan-panel--skeleton" *ngIf="!isGuestMode && isLoadingPlan">
-    <div class="ch-sk ch-sk--title"></div>
-    <div class="ch-sk ch-sk--line"></div>
-    <div class="ch-sk ch-sk--line"></div>
-  </div>
+        <div class="client-home-new-metric">
+          <span class="client-home-new-metric-icon"><ion-icon name="search-outline"></ion-icon></span>
+          <strong>{{ searchesToday }}</strong>
+          <small>Búsquedas hoy</small>
+        </div>
+      </div>
 
-  <div class="ch-plan-panel" *ngIf="!isGuestMode && !isLoadingPlan && activePlan">
-    <h2 class="ch-plan-title">
-      <ion-icon name="shield-checkmark"></ion-icon>
-      Plan activo: {{ activePlan.product?.name || 'Plan Premium' }}
-    </h2>
-    <div class="ch-plan-perk" *ngIf="activePlan.activated_at">
-      <ion-icon name="checkmark-circle"></ion-icon>
-      Inicio: {{ activePlan.activated_at | date:'dd/MM/yyyy' }}
-    </div>
-    <div class="ch-plan-perk" *ngIf="activePlan.expires_at">
-      <ion-icon name="checkmark-circle"></ion-icon>
-      Vence: {{ activePlan.expires_at | date:'dd/MM/yyyy' }} &mdash; {{ remainingDays(activePlan.expires_at) }} días restantes
-    </div>
-    <button class="ch-btn-plan ch-btn-plan--secondary" (click)="goTo(['/client/tabs/profile'])" type="button">
-      Gestionar plan
-    </button>
-  </div>
+      <div class="client-home-new-metrics" *ngIf="isLoadingStats || isLoadingSearchStats">
+        <div class="client-home-new-metric client-home-new-skeleton" *ngFor="let i of [1,2,3]"></div>
+      </div>
+    </section>
 
-  <div class="ch-plan-panel" *ngIf="!isGuestMode && !isLoadingPlan && !activePlan">
-    <h2 class="ch-plan-title">
-      <ion-icon name="shield-half-outline"></ion-icon>
-      Cuenta Gratuita
-    </h2>
-    <div class="ch-plan-perk">
-      <ion-icon name="checkmark-circle"></ion-icon>
-      Acceso ilimitado a búsquedas
-    </div>
-    <div class="ch-plan-perk">
-      <ion-icon name="checkmark-circle"></ion-icon>
-      Sin límites de servicios guardados
-    </div>
-    <div class="ch-plan-perk">
-      <ion-icon name="checkmark-circle"></ion-icon>
-      Contacta proveedores ilimitados
-    </div>
-    <button class="ch-btn-plan" *ngIf="canPurchase" (click)="goToCatalog()" type="button">
-      Desbloquear acceso 7 días — $1.490
-    </button>
-    <button class="ch-btn-plan ch-btn-plan--secondary" *ngIf="canPurchase" (click)="goToCatalog30()" type="button">
-      Desbloquear acceso 30 días — $4.990
-    </button>
-  </div>
+    <section class="client-home-new-section" *ngIf="!isGuestMode">
+      <div class="client-home-new-section-heading">
+        <div>
+          <span>Cuenta</span>
+          <h2>Tu plan</h2>
+        </div>
+      </div>
 
-  <!-- ── Mini dashboard de reservas ───────────────────────────────────── -->
-  <div class="ch-stats-row" *ngIf="!isGuestMode && !isLoadingStats && stats">
-    <div class="ch-stat-box">
-      <h3>{{ stats.pending }}</h3>
-      <p>Pendientes</p>
-    </div>
-    <div class="ch-stat-box">
-      <h3>{{ stats.confirmed }}</h3>
-      <p>Confirmadas</p>
-    </div>
-    <div class="ch-stat-box">
-      <h3 class="ch-stat--success">{{ stats.completed }}</h3>
-      <p>Completadas</p>
-    </div>
-  </div>
+      <article class="client-home-new-plan" *ngIf="isLoadingPlan">
+        <span class="client-home-new-skeleton-line"></span>
+        <span class="client-home-new-skeleton-line"></span>
+      </article>
 
-  <div class="ch-stats-row ch-stats-row--skeleton" *ngIf="!isGuestMode && isLoadingStats">
-    <div class="ch-stat-box" *ngFor="let i of [1,2,3]">
-      <div class="ch-sk ch-sk--val"></div>
-      <div class="ch-sk ch-sk--lbl"></div>
-    </div>
-  </div>
+      <article class="client-home-new-plan" *ngIf="!isLoadingPlan && activePlan">
+        <div class="client-home-new-plan-title">
+          <span class="client-home-new-plan-icon"><ion-icon name="shield-checkmark"></ion-icon></span>
+          <div>
+            <small>Plan activo</small>
+            <h3>{{ activePlan.product?.name || 'Plan Premium' }}</h3>
+          </div>
+        </div>
+        <div class="client-home-new-plan-detail" *ngIf="activePlan.activated_at">
+          <ion-icon name="checkmark-circle"></ion-icon>
+          <span>Inicio: {{ activePlan.activated_at | date:'dd/MM/yyyy' }}</span>
+        </div>
+        <div class="client-home-new-plan-detail" *ngIf="activePlan.expires_at">
+          <ion-icon name="time-outline"></ion-icon>
+          <span>Vence: {{ activePlan.expires_at | date:'dd/MM/yyyy' }} · {{ remainingDays(activePlan.expires_at) }} días</span>
+        </div>
+        <button type="button" class="client-home-new-secondary" (click)="goTo(['/client/tabs/profile'])">
+          Gestionar plan
+        </button>
+      </article>
 
-  <!-- ── Accesos rápidos ─────────────────────────────────────────────── -->
-  <div class="ch-quick-access">
-    <button
-      class="ch-quick-card"
-      type="button"
-      *ngFor="let item of quickAccess"
-      (click)="handleQuickAccess(item)">
-      <ion-icon [name]="item.icon"></ion-icon>
-      <span>{{ item.label }}</span>
-    </button>
-  </div>
+      <article class="client-home-new-plan" *ngIf="!isLoadingPlan && !activePlan">
+        <div class="client-home-new-plan-title">
+          <span class="client-home-new-plan-icon"><ion-icon name="shield-half-outline"></ion-icon></span>
+          <div>
+            <small>Acceso gratuito</small>
+            <h3>Cuenta Bappsearch</h3>
+          </div>
+        </div>
+        <div class="client-home-new-plan-detail"><ion-icon name="checkmark-circle"></ion-icon><span>Búsquedas disponibles</span></div>
+        <div class="client-home-new-plan-detail"><ion-icon name="checkmark-circle"></ion-icon><span>Servicios guardados</span></div>
+        <div class="client-home-new-plan-detail"><ion-icon name="checkmark-circle"></ion-icon><span>Contacto directo</span></div>
+        <div class="client-home-new-plan-actions" *ngIf="canPurchase">
+          <button type="button" class="client-home-new-primary" (click)="goToCatalog()">Acceso 7 días</button>
+          <button type="button" class="client-home-new-secondary" (click)="goToCatalog30()">Acceso 30 días</button>
+        </div>
+      </article>
+    </section>
 
+    <section class="client-home-new-section" *ngIf="!isGuestMode && !isLoadingStats && stats">
+      <div class="client-home-new-section-heading">
+        <div>
+          <span>Reservas</span>
+          <h2>Estado actual</h2>
+        </div>
+        <button type="button" (click)="goTo(['/client/tabs/bookings'])">Ver todas</button>
+      </div>
+
+      <div class="client-home-new-metrics">
+        <div class="client-home-new-metric">
+          <span class="client-home-new-metric-icon"><ion-icon name="time-outline"></ion-icon></span>
+          <strong>{{ stats.pending }}</strong>
+          <small>Pendientes</small>
+        </div>
+        <div class="client-home-new-metric">
+          <span class="client-home-new-metric-icon"><ion-icon name="checkmark-circle-outline"></ion-icon></span>
+          <strong>{{ stats.confirmed }}</strong>
+          <small>Confirmadas</small>
+        </div>
+        <div class="client-home-new-metric">
+          <span class="client-home-new-metric-icon"><ion-icon name="trophy-outline"></ion-icon></span>
+          <strong>{{ stats.completed }}</strong>
+          <small>Completadas</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="client-home-new-section">
+      <div class="client-home-new-section-heading">
+        <div>
+          <span>Acceso rápido</span>
+          <h2>Ir a</h2>
+        </div>
+      </div>
+      <div class="client-home-new-quick-grid">
+        <button type="button" *ngFor="let item of quickAccess" (click)="handleQuickAccess(item)">
+          <span><ion-icon [name]="item.icon"></ion-icon></span>
+          <strong>{{ item.label }}</strong>
+        </button>
+      </div>
+    </section>
+
+  </main>
 </ion-content>

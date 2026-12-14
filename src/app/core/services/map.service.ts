@@ -116,9 +116,9 @@ export class MapService {
     popupContent?: string,
     type: 'user' | 'provider' = 'provider',
     id?: number
-  ): maplibregl.Marker {
+  ): maplibregl.Marker | null {
     if (!this.map) {
-      throw new Error('Mapa no inicializado');
+      return null;
     }
 
     const marker = new maplibregl.Marker({ element, anchor: 'center' })
@@ -147,7 +147,7 @@ export class MapService {
     return marker;
   }
 
-  addMarker(lngLat: [number, number], element: HTMLElement): maplibregl.Marker {
+  addMarker(lngLat: [number, number], element: HTMLElement): maplibregl.Marker | null {
     return this.addCustomMarker(lngLat, element, undefined, 'provider');
   }
 

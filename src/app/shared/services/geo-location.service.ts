@@ -30,7 +30,31 @@ export class GeoLocationService {
    */
   async getCurrentLocation(validateGPS = true): Promise<GeolocationPosition> {
     try {
-      // Validar GPS si se solicita
+      const isNative = typeof window !== 'undefined' && !!(window as any).Capacitor?.isNativePlatform?.();
+
+      if (!isNative) {
+        if (!navigator.geolocation) {
+          throw new Error('GPS no disponible en el navegador');
+        }
+
+        const browserPosition = await new Promise<GeolocationPosition>((resolve, reject) => {
+          navigator.geolocation.getCurrentPosition(
+            position => resolve({
+              latitude: position.coords.latitude,
+              longitude: position.coords.longitude,
+              accuracy: position.coords.accuracy,
+              timestamp: position.timestamp
+            }),
+            error => reject(error),
+            { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+          );
+        });
+
+        this.locationSubject.next(browserPosition);
+        this.updateStateLocation(browserPosition);
+        return browserPosition;
+      }
+
       if (validateGPS) {
         const isGPSReady = await this.gpsValidationService.validateAndRequestGPS();
         if (!isGPSReady) {

@@ -28,7 +28,6 @@ import { ProductService } from '../../../../services/product.service';
 @Component({
   selector: 'app-provider-info',
   templateUrl: './provider-info.page.html',
-  styleUrls: ['./provider-info.page.scss'],
   standalone: true,
   imports: [CommonModule, FormsModule, IonicModule, ReportButtonComponent]
 })

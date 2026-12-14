@@ -1,4 +1,4 @@
-<ion-header class="ion-no-border ep-header">
+<ion-header class="bapp-auth-header ion-no-border ep-header">
   <ion-toolbar class="ep-toolbar">
     <ion-buttons slot="start">
       <ion-button (click)="cancel()" class="ep-close-btn">
@@ -9,39 +9,46 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding">
-  <ion-list>
-    <!-- Idiomas -->
-    <ion-item lines="none" class="content-item">
-      <ion-icon slot="start" name="language-outline" color="dark"></ion-icon>
-      <ion-label class="lbl">Idiomas</ion-label>
-      <ion-select 
-        slot="end" 
-        [(ngModel)]="currentLanguage" 
-        (ionChange)="onLanguageChange()"
-        interface="popover">
-        <ion-select-option *ngFor="let lang of availableLanguages" [value]="lang.code">
-          {{ lang.name }}
-        </ion-select-option>
-      </ion-select>
-    </ion-item>
+<ion-content class="bapp-page settings-content">
+  <div class="bapp-page-shell account-wrapper">
+    <header class="bapp-settings-heading">
+      <span class="bapp-eyebrow">Preferencias</span>
+      <h1 class="bapp-page-title">Configuración</h1>
+    </header>
 
-    <!-- Centro de Ayuda -->
-    <ion-item lines="none" class="content-item" detail (click)="onPage('help')">
-      <ion-icon slot="start" name="information-circle-outline" color="dark"></ion-icon>
-      <ion-label class="lbl">Centro de Ayuda</ion-label>
-    </ion-item>
+    <ion-list class="bapp-settings-list">
+      <!-- Idiomas -->
+      <ion-item lines="none" class="content-item" detail>
+        <ion-icon slot="start" name="language-outline"></ion-icon>
+        <ion-label class="lbl">Idioma</ion-label>
+        <ion-select
+          slot="end"
+          [(ngModel)]="currentLanguage"
+          (ionChange)="onLanguageChange()"
+          interface="popover">
+          <ion-select-option *ngFor="let lang of availableLanguages" [value]="lang.code">
+            {{ lang.name }}
+          </ion-select-option>
+        </ion-select>
+      </ion-item>
 
-    <!-- Cambiar Foto de Perfil -->
-    <ion-item lines="none" class="content-item" detail (click)="onChangeAvatar()">
-      <ion-icon slot="start" name="camera-outline" color="dark"></ion-icon>
-      <ion-label class="lbl">Cambiar Foto de Perfil</ion-label>
-    </ion-item>
+      <!-- Centro de Ayuda -->
+      <ion-item lines="none" class="content-item" detail (click)="onPage('help')">
+        <ion-icon slot="start" name="information-circle-outline"></ion-icon>
+        <ion-label class="lbl">Centro de ayuda</ion-label>
+      </ion-item>
 
-    <!-- Cambiar Contraseña -->
-    <ion-item lines="none" class="content-item" detail (click)="onChangePassword()">
-      <ion-icon slot="start" name="key-outline" color="dark"></ion-icon>
-      <ion-label class="lbl">Cambiar Contraseña</ion-label>
-    </ion-item>
-  </ion-list>
+      <!-- Cambiar Foto de Perfil -->
+      <ion-item lines="none" class="content-item" detail (click)="onChangeAvatar()">
+        <ion-icon slot="start" name="camera-outline"></ion-icon>
+        <ion-label class="lbl">Cambiar foto de perfil</ion-label>
+      </ion-item>
+
+      <!-- Cambiar Contraseña -->
+      <ion-item lines="none" class="content-item" detail (click)="onChangePassword()">
+        <ion-icon slot="start" name="key-outline"></ion-icon>
+        <ion-label class="lbl">Cambiar contraseña</ion-label>
+      </ion-item>
+    </ion-list>
+  </div>
 </ion-content>

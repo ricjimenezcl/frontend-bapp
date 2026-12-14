@@ -1,289 +1,210 @@
-<ion-content class="mc-content">
+<ion-content class="mc-content mc-new-content">
 
-  <!-- Pull to refresh -->
   <ion-refresher slot="fixed" (ionRefresh)="doRefresh($event)">
-    <ion-refresher-content
-      pullingIcon="chevron-down-circle-outline"
-      refreshingSpinner="crescent">
-    </ion-refresher-content>
+    <ion-refresher-content pullingIcon="chevron-down-circle-outline" refreshingSpinner="crescent"></ion-refresher-content>
   </ion-refresher>
 
-  <div class="page-wrapper">
+  <div class="mc-new-shell">
 
-    <!-- ── Header ─────────────────────────────────────────────────────── -->
-    <div class="mc-header">
-
-      <!-- Greeting -->
-      <div class="greeting-row">
-        <div class="greeting-text">
-          <p class="greeting-label">¿Qué necesitas hoy?</p>
-          <h1 class="greeting-title">Buscar servicio</h1>
-        </div>
-        <div class="header-logo-wrap">
-          <ion-icon name="storefront" class="header-logo-icon"></ion-icon>
-        </div>
+    <header class="mc-new-header">
+      <div>
+        <span class="mc-new-eyebrow">Bappsearch</span>
+        <h1 class="mc-new-title">¿Qué necesitas hoy?</h1>
       </div>
+      <button class="mc-new-location-avatar" type="button" (click)="openMapPicker()" aria-label="Elegir ubicación">
+        <ion-icon name="location-outline"></ion-icon>
+      </button>
+    </header>
 
-      <!-- Location pill -->
-      <button class="location-pill" (click)="toggleLocationSearch()" type="button">
-        <div class="loc-pill-left">
-          <ion-icon name="location" class="loc-icon"></ion-icon>
-          <span class="loc-text">{{ selectedLocationName }}</span>
-        </div>
-        <ion-icon
-          role="button"
-          tabindex="0"
-          [name]="selectedLocationName !== 'Tu ubicación actual' ? 'close-circle' : 'chevron-down'"
-          class="loc-chevron"
-          (click)="selectedLocationName !== 'Tu ubicación actual' ? clearLocation() : null; $event.stopPropagation()"
-          (keydown.enter)="selectedLocationName !== 'Tu ubicación actual' ? clearLocation() : null; $event.stopPropagation()"
-          (keydown.space)="selectedLocationName !== 'Tu ubicación actual' ? clearLocation() : null; $event.stopPropagation()">
-        </ion-icon>
+    <section class="mc-new-location">
+      <button class="mc-new-location-button" type="button" (click)="toggleLocationSearch()">
+        <span class="mc-new-location-icon"><ion-icon name="location"></ion-icon></span>
+        <span class="mc-new-location-copy">
+          <small>Ubicación</small>
+          <strong>{{ selectedLocationName }}</strong>
+        </span>
+        <ion-icon *ngIf="selectedLocationName === 'Tu ubicación actual'" [name]="showLocationSearch ? 'chevron-up-outline' : 'chevron-down-outline'" class="mc-new-location-chevron"></ion-icon>
+        <ion-icon *ngIf="selectedLocationName !== 'Tu ubicación actual'" name="close-circle" class="mc-new-location-chevron" (click)="clearLocation(); $event.stopPropagation()"></ion-icon>
       </button>
 
-      <!-- Map picker button -->
-      <button class="map-picker-btn" (click)="openMapPicker()" type="button">
-        <ion-icon name="map-outline" class="map-icon"></ion-icon>
-        <span>Elegir ubicación en el mapa</span>
-      </button>
-
-      <!-- Location dropdown -->
-      <div class="loc-dropdown" *ngIf="showLocationSearch">
-        <div class="loc-input-row">
-          <ion-icon name="search-outline" class="loc-input-icon"></ion-icon>
-          <label class="sr-only" for="mc-location-input">Zona, ciudad o dirección</label>
+      <div class="mc-new-location-panel" *ngIf="showLocationSearch">
+        <label class="mc-new-field-label" for="mc-new-location-input">Buscar zona o dirección</label>
+        <div class="mc-new-field">
+          <ion-icon name="search-outline"></ion-icon>
           <input
-            id="mc-location-input"
-            class="loc-input"
-            placeholder="Zona, ciudad o dirección..."
+            id="mc-new-location-input"
             [(ngModel)]="locationQuery"
             (input)="onLocationInput($event)"
-            autofocus />
-          <ion-spinner *ngIf="isLocationSearching" name="crescent" class="loc-spinner"></ion-spinner>
+            placeholder="Zona, ciudad o dirección"
+            autocomplete="street-address">
+          <ion-spinner *ngIf="isLocationSearching" name="crescent"></ion-spinner>
         </div>
-        <div class="loc-results" *ngIf="locationSuggestions.length > 0">
-          <button
-            class="loc-result-item"
-            *ngFor="let s of locationSuggestions"
-            (click)="selectLocation(s)"
-            type="button">
-            <div class="loc-result-dot"></div>
-            <div class="loc-result-text">
-              <span class="loc-result-name">{{ s.text }}</span>
-              <span class="loc-result-sub">{{ s.place_name }}</span>
-            </div>
+        <div class="mc-new-location-results" *ngIf="locationSuggestions.length > 0">
+          <button type="button" *ngFor="let s of locationSuggestions" (click)="selectLocation(s)">
+            <ion-icon name="location-outline"></ion-icon>
+            <span><strong>{{ s.text }}</strong><small>{{ s.place_name }}</small></span>
           </button>
         </div>
+        <button class="mc-new-map-button" type="button" (click)="openMapPicker()">
+          <ion-icon name="map-outline"></ion-icon>
+          Elegir en el mapa
+        </button>
       </div>
+    </section>
 
-      <!-- Search bar -->
-      <div class="search-wrap">
-        <ion-searchbar
+    <section class="mc-new-search">
+      <label class="mc-new-field-label" for="mc-new-search-input">Buscar servicios</label>
+      <div class="mc-new-search-field">
+        <ion-icon name="search-outline"></ion-icon>
+        <input
+          id="mc-new-search-input"
           [(ngModel)]="searchQuery"
-          placeholder="Buscar servicio o profesional..."
-          (ionInput)="onSearchInput($event)"
-          (ionClear)="clearSearch()"
-          [debounce]="0"
-          class="mc-searchbar">
-        </ion-searchbar>
+          (input)="onSearchInput($event)"
+          placeholder="Servicio o profesional"
+          autocomplete="off">
+        <button type="button" *ngIf="searchQuery" (click)="clearSearch()" aria-label="Limpiar búsqueda">
+          <ion-icon name="close-circle"></ion-icon>
+        </button>
       </div>
+    </section>
 
-    </div><!-- end mc-header -->
-
-    <!-- ── Autocomplete results ────────────────────────────────────────── -->
-    <div class="autocomplete-panel" *ngIf="filteredCategories.length > 0">
-      <p class="autocomplete-label">Resultados</p>
-      <button
-        class="autocomplete-item"
-        *ngFor="let cat of filteredCategories"
-        (click)="selectServiceCategory(cat)"
-        type="button">
-        <div class="autocomplete-icon-wrap">
-          <img *ngIf="isImageUrl(cat.icon)"
-               [src]="cat.icon"
-               [alt]="cat.name" />
-          <i *ngIf="isFontAwesomeIcon(cat.icon)" class="{{ cat.icon }}" aria-hidden="true"></i>
-          <ion-icon *ngIf="!isImageUrl(cat.icon) && !isFontAwesomeIcon(cat.icon)"
-                    [name]="cat.icon || getCategoryIcon(cat.name)"></ion-icon>
-        </div>
-        <div class="autocomplete-info">
-          <span class="autocomplete-name">{{ cat.name }}</span>
-          <span class="autocomplete-desc" *ngIf="cat.description">{{ cat.description }}</span>
-        </div>
-        <ion-icon name="chevron-forward-outline" class="autocomplete-arrow"></ion-icon>
-      </button>
-    </div>
-
-    <!-- ── No results ─────────────────────────────────────────────────── -->
-    <div class="no-results" *ngIf="searchQuery.length >= 2 && filteredCategories.length === 0">
-      <ion-icon name="search-outline" class="no-results-icon"></ion-icon>
-      <p class="no-results-text">Sin resultados para <strong>"{{ searchQuery }}"</strong></p>
-      <p class="no-results-hint">Intenta con otra palabra clave</p>
-    </div>
-
-    <!-- ── Main body (when no search) ────────────────────────────────── -->
-    <div class="mc-body" *ngIf="filteredCategories.length === 0 && searchQuery.length === 0">
-
-      <!-- ── Hint prompt ─────────────────────────────────────────────── -->
-      <div class="hint-card" *ngIf="!selectedMainCategory && mainCategories.length > 0 && !isLoading">
-        <ion-icon name="hand-left-outline" class="hint-icon"></ion-icon>
-        <div class="hint-body">
-          <p class="hint-title">Toca una categoría</p>
-          <p class="hint-text">Para ver los servicios disponibles</p>
-        </div>
+    <section class="mc-new-results" *ngIf="searchQuery.length > 0 && filteredCategories.length > 0">
+      <div class="mc-new-section-heading">
+        <h2>Resultados</h2>
+        <span>{{ filteredCategories.length }}</span>
       </div>
-      <!-- ── Categories grid ─────────────────────────────────────────── -->
-      <div class="section" *ngIf="!selectedMainCategory">
-        <div class="section-hd">
-          <span class="section-title-txt">Categorías principales</span>
-        </div>
+      <div class="mc-new-result-list">
+        <button type="button" class="mc-new-result-card" *ngFor="let cat of filteredCategories" (click)="selectServiceCategory(cat)">
+          <span class="mc-new-result-icon">
+            <img *ngIf="isImageUrl(cat.icon)" [src]="cat.icon" [alt]="cat.name">
+            <i *ngIf="isFontAwesomeIcon(cat.icon)" class="{{ cat.icon }}" aria-hidden="true"></i>
+            <ion-icon *ngIf="!isImageUrl(cat.icon) && !isFontAwesomeIcon(cat.icon)" [name]="cat.icon || getCategoryIcon(cat.name)"></ion-icon>
+          </span>
+          <span class="mc-new-result-copy">
+            <strong>{{ cat.name }}</strong>
+            <small *ngIf="cat.description">{{ cat.description }}</small>
+          </span>
+          <ion-icon name="chevron-forward-outline" class="mc-new-result-arrow"></ion-icon>
+        </button>
+      </div>
+    </section>
 
-        <!-- Skeleton while loading -->
-        <div class="cat-grid" *ngIf="isLoading">
-          <div class="cat-skeleton" *ngFor="let n of [0,1,2,3,4,5]">
-            <div class="skel-icon"></div>
-            <div class="skel-text"></div>
+    <section class="mc-new-empty" *ngIf="searchQuery.length >= 2 && filteredCategories.length === 0">
+      <span class="mc-new-empty-icon"><ion-icon name="search-outline"></ion-icon></span>
+      <h2>Sin resultados</h2>
+      <p>Intenta con otra palabra clave.</p>
+    </section>
+
+    <section class="mc-new-body" *ngIf="searchQuery.length === 0">
+
+      <ng-container *ngIf="!selectedMainCategory">
+        <div class="mc-new-section-heading">
+          <div>
+            <span class="mc-new-section-kicker">Explora</span>
+            <h2>Categorías</h2>
           </div>
         </div>
 
-        <!-- Category tiles -->
-        <div class="cat-grid" *ngIf="!isLoading && mainCategories.length > 0">
-          <button
-            class="cat-tile"
-            *ngFor="let cat of mainCategories; let i = index"
-            [attr.data-idx]="i % 6"
-            (click)="selectMainCategory(cat)"
-            type="button">
-            <div class="cat-tile-icon-wrap">
-              <!-- 🔥 Condicional: imagen, Font Awesome o ion-icon (homologado con web) -->
-              <img *ngIf="isImageUrl(cat.icon)" 
-                   [src]="cat.icon" 
-                   [alt]="cat.name" 
-                   class="cat-tile-img"
-                   loading="lazy" />
-              <i *ngIf="isFontAwesomeIcon(cat.icon)"
-                 class="cat-tile-icon {{ cat.icon }}"
-                 aria-hidden="true"></i>
-              <ion-icon *ngIf="!isImageUrl(cat.icon) && !isFontAwesomeIcon(cat.icon)" 
-                        [name]="cat.icon || 'construct-outline'" 
-                        class="cat-tile-icon"></ion-icon>
-            </div>
-            <span class="cat-tile-label">{{ cat.name }}</span>
+        <div class="mc-new-category-grid" *ngIf="isLoading">
+          <div class="mc-new-category-card mc-new-skeleton" *ngFor="let n of [1,2,3,4,5,6]"></div>
+        </div>
+
+        <div class="mc-new-category-grid" *ngIf="!isLoading && mainCategories.length > 0">
+          <button type="button" class="mc-new-category-card" *ngFor="let cat of mainCategories" (click)="selectMainCategory(cat)">
+            <span class="mc-new-category-icon">
+              <img *ngIf="isImageUrl(cat.icon)" [src]="cat.icon" [alt]="cat.name" loading="lazy">
+              <i *ngIf="isFontAwesomeIcon(cat.icon)" class="{{ cat.icon }}" aria-hidden="true"></i>
+              <ion-icon *ngIf="!isImageUrl(cat.icon) && !isFontAwesomeIcon(cat.icon)" [name]="cat.icon || 'construct-outline'"></ion-icon>
+            </span>
+            <strong>{{ cat.name }}</strong>
+            <ion-icon name="chevron-forward-outline" class="mc-new-category-arrow"></ion-icon>
           </button>
         </div>
 
-        <!-- Empty state -->
-        <div class="empty-state-box" *ngIf="!isLoading && mainCategories.length === 0">
-          <ion-icon name="construct-outline" class="empty-icon"></ion-icon>
-          <p class="empty-text">No hay categorías disponibles</p>
+        <div class="mc-new-empty" *ngIf="!isLoading && mainCategories.length === 0">
+          <span class="mc-new-empty-icon"><ion-icon name="construct-outline"></ion-icon></span>
+          <h2>Sin categorías</h2>
+          <p>No hay categorías disponibles por ahora.</p>
         </div>
-      </div>
+      </ng-container>
 
-      
-
-      <!-- ── Subcategory panel ────────────────────────────────────────── -->
-      <div class="subcat-panel" *ngIf="selectedMainCategory">
-
-        <!-- Panel header -->
-        <div class="subcat-panel-hd">
-          <button class="back-btn"
-                  (click)="selectedSubcategory ? clearSubcategory() : selectedMainCategory = null"
-                  type="button">
-            <ion-icon name="arrow-back-outline"></ion-icon>
+      <ng-container *ngIf="selectedMainCategory">
+        <div class="mc-new-selected-header">
+          <button type="button" (click)="selectedSubcategory ? clearSubcategory() : selectedMainCategory = null" aria-label="Volver">
+            <ion-icon name="chevron-back-outline"></ion-icon>
           </button>
           <div>
-            <h2 class="subcat-title">{{ selectedMainCategory.name }}</h2>
-            <p class="subcat-subtitle">
-              {{ selectedSubcategory ? selectedSubcategory.name + ' — Selecciona servicios' : 'Selecciona una subcategoría' }}
-            </p>
+            <span>{{ selectedSubcategory ? 'Selecciona servicios' : 'Subcategorías' }}</span>
+            <h2>{{ selectedMainCategory.name }}</h2>
           </div>
         </div>
 
-        <!-- Loading -->
-        <div class="services-loading" *ngIf="isLoading">
-          <ion-spinner name="crescent" color="primary"></ion-spinner>
-          <span>Cargando...</span>
+        <div class="mc-new-loading" *ngIf="isLoading">
+          <ion-spinner name="crescent"></ion-spinner>
+          <span>Cargando</span>
         </div>
 
-        <!-- PASO 2: grid de subcategorías con icono (homologado con web) -->
-        <div class="section" *ngIf="!isLoading && !selectedSubcategory && subcategoryOptions.length > 0">
-          <div class="section-hd">
-            <span class="section-title-txt">Subcategorías</span>
-          </div>
-          <div class="cat-grid">
-            <button
-              class="cat-tile"
-              *ngFor="let sub of subcategoryOptions; let i = index"
-              [attr.data-idx]="i % 6"
-              (click)="onSubcategoryChange(sub.id)"
-              type="button">
-              <div class="cat-tile-icon-wrap">
-                <img *ngIf="isImageUrl(sub.icon)"
-                     [src]="sub.icon"
-                     [alt]="sub.name"
-                     class="cat-tile-img"
-                     loading="lazy" />
-                <i *ngIf="isFontAwesomeIcon(sub.icon)"
-                   class="cat-tile-icon {{ sub.icon }}"
-                   aria-hidden="true"></i>
-                <ion-icon *ngIf="!isImageUrl(sub.icon) && !isFontAwesomeIcon(sub.icon)"
-                          [name]="sub.icon || selectedMainCategory.icon || 'construct-outline'"
-                          class="cat-tile-icon"></ion-icon>
-              </div>
-              <span class="cat-tile-label">{{ sub.name }}</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Sin subcategorías -->
-        <div class="empty-state-box" *ngIf="!isLoading && !selectedSubcategory && subcategoryOptions.length === 0">
-          <ion-icon name="file-tray-outline" class="empty-icon"></ion-icon>
-          <p class="empty-text">Sin subcategorías en esta categoría</p>
-        </div>
-
-        <!-- PASO 3: lista de servicios -->
-        <div class="services-list" *ngIf="!isLoading && selectedSubcategory && subcategories.length > 0">
-          <button
-            class="service-item"
-            *ngFor="let svc of subcategories"
-            [class.service-item-checked]="isServiceSelected(svc)"
-            (click)="toggleService(svc)"
-            type="button">
-            <div class="svc-check-icon">
-              <ion-icon
-                [name]="isServiceSelected(svc) ? 'checkmark-circle' : 'radio-button-off-outline'">
-              </ion-icon>
-            </div>
-            <span class="svc-name">{{ svc.name }}</span>
-            <ion-icon name="chevron-forward-outline" class="svc-arrow" *ngIf="!isServiceSelected(svc)"></ion-icon>
+        <div class="mc-new-category-grid" *ngIf="!isLoading && !selectedSubcategory && subcategoryOptions.length > 0">
+          <button type="button" class="mc-new-category-card" *ngFor="let sub of subcategoryOptions" (click)="onSubcategoryChange(sub.id)">
+            <span class="mc-new-category-icon">
+              <img *ngIf="isImageUrl(sub.icon)" [src]="sub.icon" [alt]="sub.name" loading="lazy">
+              <i *ngIf="isFontAwesomeIcon(sub.icon)" class="{{ sub.icon }}" aria-hidden="true"></i>
+              <ion-icon *ngIf="!isImageUrl(sub.icon) && !isFontAwesomeIcon(sub.icon)" [name]="sub.icon || selectedMainCategory.icon || 'construct-outline'"></ion-icon>
+            </span>
+            <strong>{{ sub.name }}</strong>
+            <ion-icon name="chevron-forward-outline" class="mc-new-category-arrow"></ion-icon>
           </button>
         </div>
 
-        <!-- Sin servicios en subcategoría -->
-        <div class="empty-state-box" *ngIf="!isLoading && selectedSubcategory && subcategories.length === 0">
-          <ion-icon name="file-tray-outline" class="empty-icon"></ion-icon>
-          <p class="empty-text">Sin servicios en esta subcategoría</p>
+        <div class="mc-new-empty" *ngIf="!isLoading && !selectedSubcategory && subcategoryOptions.length === 0">
+          <span class="mc-new-empty-icon"><ion-icon name="file-tray-outline"></ion-icon></span>
+          <h2>Sin subcategorías</h2>
         </div>
 
-        <!-- Selection summary -->
-        <div class="selection-summary" *ngIf="selectedServices.length > 0">
-          <ion-icon name="checkmark-done-outline"></ion-icon>
-          <span>
-            {{ selectedServices.length }} servicio{{ selectedServices.length > 1 ? 's' : '' }} seleccionado{{ selectedServices.length > 1 ? 's' : '' }}
-          </span>
+        <div class="mc-new-service-list" *ngIf="!isLoading && selectedSubcategory && subcategories.length > 0">
+          <button
+            type="button"
+            class="mc-new-service-card"
+            *ngFor="let svc of subcategories"
+            [class.is-selected]="isServiceSelected(svc)"
+            (click)="toggleService(svc)">
+            <span class="mc-new-service-check">
+              <ion-icon [name]="isServiceSelected(svc) ? 'checkmark' : 'add-outline'"></ion-icon>
+            </span>
+            <strong>{{ svc.name }}</strong>
+            <ion-icon name="chevron-forward-outline" class="mc-new-service-arrow"></ion-icon>
+          </button>
         </div>
 
-      </div><!-- end subcat-panel -->
+        <div class="mc-new-empty" *ngIf="!isLoading && selectedSubcategory && subcategories.length === 0">
+          <span class="mc-new-empty-icon"><ion-icon name="file-tray-outline"></ion-icon></span>
+          <h2>Sin servicios</h2>
+          <p>No hay servicios en esta subcategoría.</p>
+        </div>
 
-    </div><!-- end mc-body -->
+        <div class="mc-new-selection" *ngIf="selectedServices.length > 0">
+          <span><ion-icon name="checkmark-done-outline"></ion-icon></span>
+          <strong>{{ selectedServices.length }} seleccionado{{ selectedServices.length > 1 ? 's' : '' }}</strong>
+        </div>
+      </ng-container>
 
-    <div class="footer-spacer"></div>
+    </section>
+
+    <footer class="mc-new-footer">
+      <button type="button" class="mc-new-cancel" (click)="cancel()">
+        <ion-icon name="close-outline"></ion-icon>
+        <span>Cancelar</span>
+      </button>
+      <button type="button" class="mc-new-confirm" (click)="confirmSelection()" [disabled]="selectedServices.length === 0">
+        <ion-icon name="search-outline"></ion-icon>
+        <span>Buscar</span>
+        <strong *ngIf="selectedServices.length > 0">{{ selectedServices.length }}</strong>
+      </button>
+    </footer>
+
   </div>
-
 </ion-content>
 
-<!-- Map Picker Modal — outside ion-content to avoid transform stacking context
-     that traps position:fixed elements inside ion-content. -->
 <app-map-picker
   *ngIf="showMapPicker"
   [initialLat]="mapPickerInitialLat"
@@ -291,27 +212,3 @@
   (locationSelected)="onLocationSelected($event)"
   (closed)="onMapPickerClose()">
 </app-map-picker>
-
-<!-- ── Footer CTA ────────────────────────────────────────────────────────── -->
-<ion-footer class="mc-footer">
-  <ion-toolbar class="mc-footer-toolbar">
-    <div class="footer-cta-row">
-
-      <button class="btn-cancel" (click)="cancel()" type="button">
-        <ion-icon name="close-outline"></ion-icon>
-        <span>Cancelar</span>
-      </button>
-
-      <button
-        class="btn-search"
-        (click)="confirmSelection()"
-        [disabled]="selectedServices.length === 0"
-        type="button">
-        <ion-icon name="search-outline"></ion-icon>
-        <span>Buscar</span>
-        <span class="btn-count" *ngIf="selectedServices.length > 0">{{ selectedServices.length }}</span>
-      </button>
-
-    </div>
-  </ion-toolbar>
-</ion-footer>

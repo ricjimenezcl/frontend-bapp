@@ -1,3 +1,11 @@
 {
-    "github-actions.remote-name": "frontend-bapp"
+    "github-actions.remote-name": "frontend-bapp",
+    "chat.mcp.serverSampling": {
+        "frontend-bapp/.vscode/mcp.json: figma": {
+            "allowedModels": [
+                "copilotcli/auto",
+                "copilot/auto"
+            ]
+        }
+    }
 }

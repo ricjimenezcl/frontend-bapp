@@ -21,7 +21,6 @@ import { isFontAwesomeIcon, isImageIcon } from '../../../../shared/utils/icon-ki
 @Component({
   selector: 'app-main-categories',
   templateUrl: './main-categories.page.html',
-  styleUrls: ['./main-categories.page.scss'],
   standalone: true,
   imports: [CommonModule, FormsModule, IonicModule, MapPickerComponent],
 })

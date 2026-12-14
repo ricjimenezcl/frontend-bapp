@@ -25,7 +25,6 @@ interface QuickAccessItem {
 @Component({
   selector: 'app-client-home',
   templateUrl: './client-home.page.html',
-  styleUrls: ['./client-home.page.scss'],
   standalone: true,
   imports: [CommonModule, IonicModule]
 })

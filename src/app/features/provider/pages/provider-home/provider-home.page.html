@@ -1,220 +1,226 @@
-<ion-content class="ph-content" [fullscreen]="true">
+<ion-content class="bh-content bh-content--provider" [fullscreen]="true">
 
-  <div class="ph-greeting">
-    <span class="ph-greeting-label">{{ getGreeting() }}{{ providerProfile?.full_name ? ', ' + (providerProfile?.full_name?.split(' ')?.[0] ?? providerProfile?.full_name) : '' }}</span>
-    <h1 class="ph-title">Gestiona tu negocio</h1>
-  </div>
+  <div class="bh-shell">
 
-  <div class="ph-info-card">
-    <ion-icon name="briefcase-outline" class="ph-info-icon"></ion-icon>
-    <div class="ph-info-text">
-      <h2>Panel Bappsearch</h2>
-      <p>Administra tus servicios, reservas y clientes desde un solo lugar con la misma experiencia visual que la app cliente.</p>
-    </div>
-  </div>
-
-  <button class="ph-search-cta" type="button" (click)="goToProtectedProviderRoute(['/provider/tabs/service-details'])">
-    <ion-icon name="briefcase-outline"></ion-icon>
-    <span>Gestionar servicios</span>
-  </button>
-
-  <div class="ph-guest-card" *ngIf="isGuestMode">
-    <div class="ph-guest-header">
-      <ion-icon name="storefront-outline" class="ph-guest-icon"></ion-icon>
-      <h2>Regístrate para ofrecer tus servicios</h2>
-    </div>
-    <p>Publica tu perfil, recibe solicitudes y administra tu negocio desde una cuenta verificada.</p>
-    <button class="ph-btn-plan" type="button" (click)="openProviderRegisterModal()">
-      Crear perfil de proveedor
-    </button>
-  </div>
-
-  <div class="ph-search-activity" *ngIf="!isGuestMode && !isLoading">
-    <div class="ph-search-activity-text">
-      <h3>{{ metrics.activeServices }}</h3>
-      <p>servicios activos</p>
-    </div>
-    <ion-icon name="trending-up-outline" class="ph-search-activity-icon"></ion-icon>
-  </div>
-
-  <div class="ph-search-activity ph-search-activity--skeleton" *ngIf="!isGuestMode && isLoading">
-    <div class="ph-sk ph-sk--val"></div>
-    <div class="ph-sk ph-sk--lbl"></div>
-  </div>
-
-  <div class="ph-stats-row" *ngIf="!isGuestMode && !isLoading">
-    <div class="ph-stat-box ph-stat-box--clickable" (click)="goToProtectedProviderRoute(['/provider/tabs/bookings'])">
-      <h3>{{ stats?.pending_bookings ?? 0 }}</h3>
-      <p>Pendientes</p>
-    </div>
-    <div class="ph-stat-box ph-stat-box--clickable" (click)="goToProtectedProviderRoute(['/provider/tabs/bookings'])">
-      <h3 class="ph-stat--success">{{ stats?.completed_bookings ?? 0 }}</h3>
-      <p>Completadas</p>
-    </div>
-    <div class="ph-stat-box ph-stat-box--clickable" (click)="openReviews()">
-      <h3>
-        {{ (stats?.average_rating ?? 0) | number:'1.1-1' }}
-        <ion-icon *ngIf="stats && stats.average_rating > 0" name="star" class="ph-stat-star"></ion-icon>
-      </h3>
-      <p>Calificación</p>
-    </div>
-  </div>
-
-  <div class="ph-stats-row ph-stats-row--skeleton" *ngIf="!isGuestMode && isLoading">
-    <div class="ph-stat-box" *ngFor="let i of [1,2,3]">
-      <div class="ph-sk ph-sk--val"></div>
-      <div class="ph-sk ph-sk--lbl"></div>
-    </div>
-  </div>
-
-  <div class="ph-plan-panel ph-plan-panel--skeleton" *ngIf="!isGuestMode && isLoadingPlan">
-    <div class="ph-sk ph-sk--title"></div>
-    <div class="ph-sk ph-sk--line"></div>
-    <div class="ph-sk ph-sk--line"></div>
-  </div>
-
-  <div class="ph-plan-panel" *ngIf="!isGuestMode && !isLoadingPlan && activePlan">
-    <h2 class="ph-plan-title">
-      <ion-icon name="shield-checkmark"></ion-icon>
-      Plan activo: {{ activePlan.product?.name || 'Plan Premium' }}
-    </h2>
-    <div class="ph-plan-perk" *ngIf="activePlan.activated_at">
-      <ion-icon name="checkmark-circle"></ion-icon>
-      Inicio: {{ activePlan.activated_at | date:'dd/MM/yyyy' }}
-    </div>
-    <div class="ph-plan-perk" *ngIf="activePlan.expires_at">
-      <ion-icon name="checkmark-circle"></ion-icon>
-      Vence: {{ activePlan.expires_at | date:'dd/MM/yyyy' }} &mdash; {{ remainingDays(activePlan.expires_at) }} días restantes
-    </div>
-    <button class="ph-btn-plan ph-btn-plan--secondary" type="button" (click)="router.navigate(['/provider/tabs/profile'])">
-      Gestionar plan
-    </button>
-  </div>
-
-  <div class="ph-plan-panel" *ngIf="!isGuestMode && !isLoadingPlan && !activePlan">
-    <h2 class="ph-plan-title">
-      <ion-icon name="shield-half-outline"></ion-icon>
-      Cuenta Proveedor
-    </h2>
-    <div class="ph-plan-perk">
-      <ion-icon name="checkmark-circle"></ion-icon>
-      Publica servicios ilimitados
-    </div>
-    <div class="ph-plan-perk">
-      <ion-icon name="checkmark-circle"></ion-icon>
-      Recibe solicitudes directas
-    </div>
-    <div class="ph-plan-perk">
-      <ion-icon name="checkmark-circle"></ion-icon>
-      Gestiona tu agenda y horarios
-    </div>
-    <button class="ph-btn-plan" type="button" *ngIf="canPurchase" (click)="goToCatalog()">
-      Ver planes premium
-    </button>
-  </div>
-
-  <div class="ph-verification-banner ph-verification-banner--incomplete" *ngIf="!isGuestMode && isProfileIncomplete">
-    <div class="ph-vb-icon ph-vb-icon--incomplete">
-      <ion-icon name="person-add-outline"></ion-icon>
-    </div>
-    <div class="ph-vb-content">
-      <h4>Perfil incompleto</h4>
-      <p>Te falta registrar tu <strong>{{ missingFields.join(' y ') }}</strong>. Debes completar estos datos para poder publicar tus servicios.</p>
-    </div>
-    <div class="ph-vb-actions">
-      <button class="ph-btn-plan ph-btn-plan--small" type="button" (click)="goToCompleteProfile()">Completar perfil</button>
-    </div>
-  </div>
-
-  <div class="ph-verification-banner" *ngIf="!isGuestMode && showVerificationAlert && !isProfileIncomplete">
-    <div class="ph-vb-icon">
-      <ion-icon name="shield-checkmark-outline"></ion-icon>
-    </div>
-    <div class="ph-vb-content">
-      <h4>Verificación de identidad</h4>
-      <p>{{ verificationMessage }}</p>
-    </div>
-    <div class="ph-vb-actions">
-      <button class="ph-btn-plan ph-btn-plan--small" type="button" (click)="goToVerifyIdentity()">Verificar ahora</button>
-      <button class="ph-btn-plan ph-btn-plan--secondary ph-btn-plan--small" type="button" (click)="dismissVerificationAlert()">Más tarde</button>
-    </div>
-  </div>
-
-  <div class="ph-pending-alert" *ngIf="!isGuestMode && metrics.pendingServices > 0" (click)="goToProtectedProviderRoute(['/provider/tabs/service-details'])" role="button" tabindex="0">
-    <div class="ph-pa-icon">
-      <ion-icon name="warning-outline"></ion-icon>
-    </div>
-    <span class="ph-pa-text">
-      Tienes <strong>{{ metrics.pendingServices }}</strong> servicio{{ metrics.pendingServices !== 1 ? 's' : '' }} pendiente{{ metrics.pendingServices !== 1 ? 's' : '' }} de activación
-    </span>
-    <ion-icon name="chevron-forward" class="ph-pa-chevron"></ion-icon>
-  </div>
-
-  <div class="ph-quick-access" *ngIf="!isGuestMode">
-    <button class="ph-quick-card" type="button" (click)="goToProtectedProviderRoute(['/provider/tabs/bookings'])">
-      <ion-icon name="calendar-outline"></ion-icon>
-      <span>Reservas</span>
-    </button>
-    <button class="ph-quick-card" type="button" (click)="goToProtectedProviderRoute(['/provider/tabs/inbox'])">
-      <ion-icon name="chatbubbles-outline"></ion-icon>
-      <span>Mensajes</span>
-    </button>
-    <button class="ph-quick-card" type="button" (click)="goToProtectedProviderRoute(['/provider/tabs/profile'])">
-      <ion-icon name="person-outline"></ion-icon>
-      <span>Perfil</span>
-    </button>
-  </div>
-
-  <div class="ph-rv-overlay" *ngIf="showReviewsModal" (click)="closeReviews()" role="button" tabindex="0" aria-label="Cerrar panel"></div>
-  <div class="ph-rv-panel" [class.ph-rv-panel--open]="showReviewsModal">
-    <div class="ph-rv-header">
-      <div class="ph-rv-handle"></div>
-      <h3 class="ph-rv-title">
-        <ion-icon name="star"></ion-icon>
-        Reseñas recibidas
-        <span class="ph-rv-count" *ngIf="reviews.length > 0">({{ reviews.length }})</span>
-      </h3>
-      <ion-button fill="clear" size="small" class="ph-rv-close" (click)="closeReviews()">
-        <ion-icon name="close" slot="icon-only"></ion-icon>
-      </ion-button>
-    </div>
-
-    <div class="ph-rv-body">
-      <ng-container *ngIf="reviewsLoading">
-        <div class="ph-rv-skeleton" *ngFor="let i of [1,2,3]">
-          <div class="ph-sk ph-sk--avatar"></div>
-          <div class="ph-rv-sk-lines">
-            <div class="ph-sk ph-sk--name"></div>
-            <div class="ph-sk ph-sk--text"></div>
-          </div>
-        </div>
-      </ng-container>
-
-      <div class="ph-rv-empty" *ngIf="!reviewsLoading && reviews.length === 0">
-        <ion-icon name="star-outline"></ion-icon>
-        <p>Aún no tienes reseñas</p>
-        <small>Cuando completes reservas, los clientes podrán calificarte aquí</small>
+    <header class="bh-header">
+      <div class="bh-greeting">
+        <span class="bh-eyebrow">Panel de proveedor</span>
+        <h1 class="bh-title">{{ providerProfile?.full_name ? 'Hola, ' + (providerProfile?.full_name?.split(' ')?.[0] ?? providerProfile?.full_name) : 'Gestiona tu negocio' }}</h1>
       </div>
+      <div class="bh-avatar" [attr.aria-label]="providerProfile?.full_name || 'Proveedor'">
+        <img *ngIf="providerProfile?.avatar" [src]="providerProfile?.avatar" [alt]="providerProfile?.full_name || 'Proveedor'">
+        <span *ngIf="!providerProfile?.avatar">{{ providerName.charAt(0).toUpperCase() }}</span>
+      </div>
+    </header>
 
-      <div class="ph-rv-list" *ngIf="!reviewsLoading && reviews.length > 0">
-        <div class="ph-rv-card" *ngFor="let review of reviews">
-          <div class="ph-rv-card-header">
-            <div class="ph-rv-avatar">
-              {{ (review.client_name ?? 'C').charAt(0).toUpperCase() }}
-            </div>
-            <div class="ph-rv-card-meta">
-              <span class="ph-rv-client-name">{{ review.client_name ?? 'Cliente' }}</span>
-              <span class="ph-rv-date">{{ review.created_at | date:'dd MMM yyyy' }}</span>
-            </div>
-            <div class="ph-rv-stars">
-              <ion-icon name="star" *ngFor="let s of starArray(review.rating)" class="ph-rv-star--filled"></ion-icon>
-              <ion-icon name="star-outline" *ngFor="let s of starArray(5 - review.rating)" class="ph-rv-star--empty"></ion-icon>
-            </div>
-          </div>
-          <p class="ph-rv-comment" *ngIf="review.comment">{{ review.comment }}</p>
+    <button class="bh-hero" type="button" (click)="goToProtectedProviderRoute(['/provider/tabs/service-details'])">
+      <span class="bh-hero-content">
+        <span class="bh-hero-label">Bappsearch</span>
+        <span class="bh-hero-title">Gestiona tus servicios y reservas</span>
+      </span>
+      <span class="bh-hero-icon"><ion-icon name="briefcase-outline"></ion-icon></span>
+    </button>
+
+    <section class="bh-card" *ngIf="isGuestMode">
+      <h2 class="bh-card-title"><ion-icon name="storefront-outline"></ion-icon>Tu negocio comienza aquí</h2>
+      <p class="bh-perk">Publica tu perfil y comienza a recibir solicitudes de clientes.</p>
+      <div class="bh-actions">
+        <button class="bh-button" type="button" (click)="openProviderRegisterModal()">Crear perfil de proveedor</button>
+      </div>
+    </section>
+
+    <div class="bh-content-inner">
+      <div class="bh-info-card">
+        <ion-icon name="briefcase-outline" class="bh-info-icon"></ion-icon>
+        <div class="bh-info-text">
+          <h2>Panel Bappsearch</h2>
+          <p>Administra tus servicios, reservas y clientes desde un solo lugar con la misma experiencia visual que la app cliente.</p>
         </div>
       </div>
+
+      <section class="bh-section" *ngIf="!isGuestMode">
+        <div class="bh-section-header">
+          <h2 class="bh-section-title">Resumen</h2>
+          <button class="bh-section-action" type="button" (click)="openReviews()">Ver reseñas</button>
+        </div>
+
+        <div class="bh-metrics" *ngIf="!isLoading">
+          <button class="bh-metric" type="button" (click)="goToProtectedProviderRoute(['/provider/tabs/bookings'])">
+            <span class="bh-metric-icon"><ion-icon name="time-outline"></ion-icon></span>
+            <strong class="bh-metric-value">{{ stats?.pending_bookings ?? 0 }}</strong>
+            <span class="bh-metric-label">Pendientes</span>
+          </button>
+
+          <button class="bh-metric" type="button" (click)="goToProtectedProviderRoute(['/provider/tabs/bookings'])">
+            <span class="bh-metric-icon"><ion-icon name="checkmark-circle-outline"></ion-icon></span>
+            <strong class="bh-metric-value">{{ stats?.completed_bookings ?? 0 }}</strong>
+            <span class="bh-metric-label">Completadas</span>
+          </button>
+
+          <button class="bh-metric" type="button" (click)="openReviews()">
+            <span class="bh-metric-icon"><ion-icon name="star-outline"></ion-icon></span>
+            <strong class="bh-metric-value">{{ (stats?.average_rating ?? 0) | number:'1.1-1' }}</strong>
+            <span class="bh-metric-label">Calificación</span>
+          </button>
+        </div>
+
+        <div class="bh-metrics" *ngIf="isLoading">
+          <div class="bh-metric" *ngFor="let i of [1,2,3]">
+            <div class="bh-sk bh-sk--value"></div>
+            <div class="bh-sk bh-sk--label"></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="bh-plan-panel bh-plan-panel--skeleton" *ngIf="!isGuestMode && isLoadingPlan">
+        <div class="bh-sk bh-sk--title"></div>
+        <div class="bh-sk bh-sk--line"></div>
+        <div class="bh-sk bh-sk--line"></div>
+      </div>
+
+      <div class="bh-plan-panel" *ngIf="!isGuestMode && !isLoadingPlan && activePlan">
+        <h2 class="bh-plan-title">
+          <ion-icon name="shield-checkmark"></ion-icon>
+          Plan activo: {{ activePlan.product?.name || 'Plan Premium' }}
+        </h2>
+        <div class="bh-plan-perk" *ngIf="activePlan.activated_at">
+          <ion-icon name="checkmark-circle"></ion-icon>
+          Inicio: {{ activePlan.activated_at | date:'dd/MM/yyyy' }}
+        </div>
+        <div class="bh-plan-perk" *ngIf="activePlan.expires_at">
+          <ion-icon name="checkmark-circle"></ion-icon>
+          Vence: {{ activePlan.expires_at | date:'dd/MM/yyyy' }} &mdash; {{ remainingDays(activePlan.expires_at) }} días restantes
+        </div>
+        <button class="bh-btn-plan bh-btn-plan--secondary" type="button" (click)="router.navigate(['/provider/tabs/profile'])">
+          Gestionar plan
+        </button>
+      </div>
+
+      <div class="bh-plan-panel" *ngIf="!isGuestMode && !isLoadingPlan && !activePlan">
+        <h2 class="bh-plan-title">
+          <ion-icon name="shield-half-outline"></ion-icon>
+          Cuenta Proveedor
+        </h2>
+        <div class="bh-plan-perk">
+          <ion-icon name="checkmark-circle"></ion-icon>
+          Publica servicios ilimitados
+        </div>
+        <div class="bh-plan-perk">
+          <ion-icon name="checkmark-circle"></ion-icon>
+          Recibe solicitudes directas
+        </div>
+        <div class="bh-plan-perk">
+          <ion-icon name="checkmark-circle"></ion-icon>
+          Gestiona tu agenda y horarios
+        </div>
+        <button class="bh-btn-plan" type="button" *ngIf="canPurchase" (click)="goToCatalog()">
+          Ver planes premium
+        </button>
+      </div>
+
+      <div class="bh-verification-banner bh-verification-banner--incomplete" *ngIf="!isGuestMode && isProfileIncomplete">
+        <div class="bh-vb-icon bh-vb-icon--incomplete">
+          <ion-icon name="person-add-outline"></ion-icon>
+        </div>
+        <div class="bh-vb-content">
+          <h4>Perfil incompleto</h4>
+          <p>Te falta registrar tu <strong>{{ missingFields.join(' y ') }}</strong>. Debes completar estos datos para poder publicar tus servicios.</p>
+        </div>
+        <div class="bh-vb-actions">
+          <button class="bh-btn-plan bh-btn-plan--small" type="button" (click)="goToCompleteProfile()">Completar perfil</button>
+        </div>
+      </div>
+
+      <div class="bh-verification-banner" *ngIf="!isGuestMode && showVerificationAlert && !isProfileIncomplete">
+        <div class="bh-vb-icon">
+          <ion-icon name="shield-checkmark-outline"></ion-icon>
+        </div>
+        <div class="bh-vb-content">
+          <h4>Verificación de identidad</h4>
+          <p>{{ verificationMessage }}</p>
+        </div>
+        <div class="bh-vb-actions">
+          <button class="bh-btn-plan bh-btn-plan--small" type="button" (click)="goToVerifyIdentity()">Verificar ahora</button>
+          <button class="bh-btn-plan bh-btn-plan--secondary bh-btn-plan--small" type="button" (click)="dismissVerificationAlert()">Más tarde</button>
+        </div>
+      </div>
+
+      <div class="bh-pending-alert" *ngIf="!isGuestMode && metrics.pendingServices > 0" (click)="goToProtectedProviderRoute(['/provider/tabs/service-details'])" role="button" tabindex="0">
+        <div class="bh-pa-icon">
+          <ion-icon name="warning-outline"></ion-icon>
+        </div>
+        <span class="bh-pa-text">
+          Tienes <strong>{{ metrics.pendingServices }}</strong> servicio{{ metrics.pendingServices !== 1 ? 's' : '' }} pendiente{{ metrics.pendingServices !== 1 ? 's' : '' }} de activación
+        </span>
+        <ion-icon name="chevron-forward" class="bh-pa-chevron"></ion-icon>
+      </div>
+
+      <div class="bh-quick-access" *ngIf="!isGuestMode">
+        <button class="bh-quick-card" type="button" (click)="goToProtectedProviderRoute(['/provider/tabs/bookings'])">
+          <ion-icon name="calendar-outline"></ion-icon>
+          <span>Reservas</span>
+        </button>
+        <button class="bh-quick-card" type="button" (click)="goToProtectedProviderRoute(['/provider/tabs/inbox'])">
+          <ion-icon name="chatbubbles-outline"></ion-icon>
+          <span>Mensajes</span>
+        </button>
+        <button class="bh-quick-card" type="button" (click)="goToProtectedProviderRoute(['/provider/tabs/profile'])">
+          <ion-icon name="person-outline"></ion-icon>
+          <span>Perfil</span>
+        </button>
+      </div>
+
+      <div class="bh-rv-overlay" *ngIf="showReviewsModal" (click)="closeReviews()" role="button" tabindex="0" aria-label="Cerrar panel"></div>
+      <div class="bh-rv-panel" [class.bh-rv-panel--open]="showReviewsModal">
+        <div class="bh-rv-header">
+          <div class="bh-rv-handle"></div>
+          <h3 class="bh-rv-title">
+            <ion-icon name="star"></ion-icon>
+            Reseñas recibidas
+            <span class="bh-rv-count" *ngIf="reviews.length > 0">({{ reviews.length }})</span>
+          </h3>
+          <ion-button fill="clear" size="small" class="bh-rv-close" (click)="closeReviews()">
+            <ion-icon name="close" slot="icon-only"></ion-icon>
+          </ion-button>
+        </div>
+
+        <div class="bh-rv-body">
+          <ng-container *ngIf="reviewsLoading">
+            <div class="bh-rv-skeleton" *ngFor="let i of [1,2,3]">
+              <div class="bh-sk bh-sk--avatar"></div>
+              <div class="bh-rv-sk-lines">
+                <div class="bh-sk bh-sk--name"></div>
+                <div class="bh-sk bh-sk--text"></div>
+              </div>
+            </div>
+          </ng-container>
+
+          <div class="bh-rv-empty" *ngIf="!reviewsLoading && reviews.length === 0">
+            <ion-icon name="star-outline"></ion-icon>
+            <p>Aún no tienes reseñas</p>
+            <small>Cuando completes reservas, los clientes podrán calificarte aquí</small>
+          </div>
+
+          <div class="bh-rv-list" *ngIf="!reviewsLoading && reviews.length > 0">
+            <div class="bh-rv-card" *ngFor="let review of reviews">
+              <div class="bh-rv-card-header">
+                <div class="bh-rv-avatar">
+                  {{ (review.client_name ?? 'C').charAt(0).toUpperCase() }}
+                </div>
+                <div class="bh-rv-card-meta">
+                  <span class="bh-rv-client-name">{{ review.client_name ?? 'Cliente' }}</span>
+                  <span class="bh-rv-date">{{ review.created_at | date:'dd MMM yyyy' }}</span>
+                </div>
+                <div class="bh-rv-stars">
+                  <ion-icon name="star" *ngFor="let s of starArray(review.rating)" class="bh-rv-star--filled"></ion-icon>
+                  <ion-icon name="star-outline" *ngFor="let s of starArray(5 - review.rating)" class="bh-rv-star--empty"></ion-icon>
+                </div>
+              </div>
+              <p class="bh-rv-comment" *ngIf="review.comment">{{ review.comment }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
-
 </ion-content>
