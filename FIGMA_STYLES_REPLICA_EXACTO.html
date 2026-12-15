@@ -965,6 +965,185 @@
             min-width: 100px;
         }
 
+        /* ===== LOADING, SKELETON & EMPTY STATES ===== */
+
+        /* SPINNER/LOADER */
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(255, 160, 92, 0.3);
+            border-top-color: #FFA05C;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 200ms ease;
+        }
+
+        .loading-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .loading-content {
+            background: var(--gradient-bg-main);
+            border-radius: 12px;
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .loading-text {
+            font-size: 14px;
+            color: var(--color-gray-text-secondary);
+            font-weight: 500;
+        }
+
+        /* SKELETON SCREENS */
+        .skeleton {
+            background: linear-gradient(90deg, 
+                rgba(255, 255, 255, 0.05) 0%,
+                rgba(255, 255, 255, 0.1) 50%,
+                rgba(255, 255, 255, 0.05) 100%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+            border-radius: 8px;
+        }
+
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        .skeleton-text {
+            height: 12px;
+            margin-bottom: 8px;
+            border-radius: 4px;
+        }
+
+        .skeleton-text.large {
+            height: 20px;
+            margin-bottom: 12px;
+        }
+
+        .skeleton-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin-bottom: 12px;
+        }
+
+        .skeleton-card {
+            height: 100px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+        }
+
+        .skeleton-line {
+            height: 1px;
+            background: rgba(255, 255, 255, 0.08);
+            margin: 12px 0;
+        }
+
+        /* EMPTY STATE */
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px;
+            text-align: center;
+            min-height: 300px;
+        }
+
+        .empty-state-icon {
+            font-size: 64px;
+            margin-bottom: 16px;
+            opacity: 0.6;
+        }
+
+        .empty-state-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #FFFFFF;
+        }
+
+        .empty-state-message {
+            font-size: 14px;
+            color: var(--color-gray-text-secondary);
+            margin-bottom: 24px;
+            max-width: 250px;
+        }
+
+        .empty-state-action {
+            padding: 10px 20px;
+            border-radius: 20px;
+            background: var(--gradient-orange);
+            color: #000;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 200ms ease;
+        }
+
+        .empty-state-action:hover {
+            transform: translateY(-2px);
+            box-shadow: 0px 10px 20px rgba(255, 160, 92, 0.3);
+        }
+
+        /* PROGRESS INDICATOR */
+        .progress-circular {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: conic-gradient(
+                #FFA05C 0deg,
+                #FFA05C var(--progress, 180deg),
+                rgba(255, 255, 255, 0.1) 180deg
+            );
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 700;
+            color: #FFFFFF;
+            position: relative;
+        }
+
+        .progress-circular::after {
+            content: '';
+            position: absolute;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--gradient-bg-main);
+            top: 6px;
+            left: 6px;
+        }
+
         @media (max-width: 375px) {
             .mobile-frame {
                 width: 100vw;
@@ -994,6 +1173,7 @@
                     <button type="button" class="btn-secondary" style="font-size: 11px; height: 40px;" onclick="openModal('confirmModal')">Modal</button>
                     <button type="button" class="btn-secondary" style="font-size: 11px; height: 40px;" onclick="openBottomSheet()">Sheet</button>
                 </div>
+                <button type="button" class="btn-secondary" style="width: 100%; margin-top: 8px; height: 40px; font-size: 11px;" onclick="demoLoadingStates()">Loading Demo</button>
             </form>
 
             <div style="text-align: center; padding-bottom: 60px;">
@@ -1485,6 +1665,28 @@
         </div>
     </div>
 
+    <!-- LOADING OVERLAY -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <div class="loading-text">Cargando...</div>
+        </div>
+    </div>
+
+    <!-- SKELETON SCREEN TEMPLATE -->
+    <div id="skeletonTemplate" style="display: none;">
+        <div style="display: flex; gap: 12px; margin-bottom: 20px;">
+            <div class="skeleton skeleton-avatar"></div>
+            <div style="flex: 1;">
+                <div class="skeleton skeleton-text large"></div>
+                <div class="skeleton skeleton-text"></div>
+            </div>
+        </div>
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+    </div>
+
     <!-- NAV BAR - EXPANDABLE -->
     <div class="nav-bar" style="justify-content: flex-start; overflow-x: auto; padding: 0 8px 20px;">
         <button class="nav-btn" onclick="showScreen('screen-login')" style="margin: 0 4px;" title="Login">
@@ -1572,6 +1774,73 @@
             console.log('Selected:', option);
             closeBottomSheet();
             showNotification('Opción ' + option + ' seleccionada', 'success');
+        }
+
+        // LOADING STATE FUNCTIONS
+        function showLoading(message = 'Cargando...') {
+            const overlay = document.getElementById('loadingOverlay');
+            const text = overlay.querySelector('.loading-text');
+            if (text) text.textContent = message;
+            if (overlay) {
+                overlay.classList.add('active');
+            }
+        }
+
+        function hideLoading() {
+            const overlay = document.getElementById('loadingOverlay');
+            if (overlay) {
+                overlay.classList.remove('active');
+            }
+        }
+
+        // SKELETON SCREEN FUNCTIONS
+        function showSkeleton(containerId, count = 3) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            
+            container.innerHTML = '';
+            const template = document.getElementById('skeletonTemplate');
+            
+            for (let i = 0; i < count; i++) {
+                const skeleton = template.cloneNode(true);
+                skeleton.style.display = 'block';
+                skeleton.id = '';
+                container.appendChild(skeleton);
+            }
+        }
+
+        function hideSkeleton(containerId) {
+            const container = document.getElementById(containerId);
+            if (container) {
+                container.innerHTML = '';
+            }
+        }
+
+        // EMPTY STATE FUNCTIONS
+        function showEmptyState(containerId, icon, title, message, actionText = null) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+
+            const emptyState = document.createElement('div');
+            emptyState.className = 'empty-state';
+            emptyState.innerHTML = `
+                <div class="empty-state-icon">${icon}</div>
+                <div class="empty-state-title">${title}</div>
+                <div class="empty-state-message">${message}</div>
+                ${actionText ? `<button class="empty-state-action">${actionText}</button>` : ''}
+            `;
+            
+            container.innerHTML = '';
+            container.appendChild(emptyState);
+        }
+
+        // Demo function for loading states
+        function demoLoadingStates() {
+            showLoading('Simulando carga...');
+            setTimeout(() => {
+                hideLoading();
+                showNotification('Simulación completada', 'success');
+            }, 2000);
         }
 
         // NOTIFICATION/TOAST SYSTEM
