@@ -1,0 +1,245 @@
+// ═════════════════════════════════════════════════════════════════════════════
+// BAPP Buttons — Componentes reutilizables
+// ═════════════════════════════════════════════════════════════════════════════
+
+// ── PRIMARY BUTTON (Gradiente Naranja) ─────────────────────────────────────
+.bapp-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--bapp-space-2);
+  min-height: 48px;
+  padding: var(--bapp-space-3) var(--bapp-space-4);
+  border: none;
+  border-radius: var(--bapp-radius-full);
+  background: linear-gradient(135deg, #FFA05C 0%, #F06500 100%);
+  color: #FFFFFF;
+  font-size: var(--bapp-text-sm);
+  font-weight: var(--bapp-font-semibold);
+  cursor: pointer;
+  transition: all var(--bapp-transition-normal);
+  box-shadow: 0 4px 16px rgba(255, 160, 92, 0.3);
+
+  &:hover {
+    background: linear-gradient(135deg, #F06500 0%, #E88742 100%);
+    box-shadow: 0 6px 24px rgba(255, 160, 92, 0.4);
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: scale(0.98);
+    box-shadow: 0 2px 8px rgba(255, 160, 92, 0.3);
+  }
+
+  &:disabled {
+    opacity: 0.48;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  &.full-width {
+    width: 100%;
+  }
+}
+
+// ── SECONDARY BUTTON (Outline Naranja) ─────────────────────────────────────
+.bapp-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--bapp-space-2);
+  min-height: 48px;
+  padding: var(--bapp-space-3) var(--bapp-space-4);
+  border: 2px solid var(--bapp-color-primary);
+  border-radius: var(--bapp-radius-full);
+  background: transparent;
+  color: var(--bapp-color-primary);
+  font-size: var(--bapp-text-sm);
+  font-weight: var(--bapp-font-semibold);
+  cursor: pointer;
+  transition: all var(--bapp-transition-normal);
+
+  &:hover {
+    background: rgba(255, 160, 92, 0.1);
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    background: rgba(255, 160, 92, 0.15);
+    transform: scale(0.98);
+  }
+
+  &:disabled {
+    opacity: 0.48;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  &.full-width {
+    width: 100%;
+  }
+}
+
+// ── TERTIARY BUTTON (Ghost) ────────────────────────────────────────────────
+.bapp-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--bapp-space-2);
+  min-height: 44px;
+  padding: var(--bapp-space-2) var(--bapp-space-3);
+  border: none;
+  border-radius: var(--bapp-radius-full);
+  background: transparent;
+  color: var(--bapp-text-primary);
+  font-size: var(--bapp-text-sm);
+  font-weight: var(--bapp-font-regular);
+  cursor: pointer;
+  transition: all var(--bapp-transition-normal);
+
+  &:hover {
+    background: rgba(255, 160, 92, 0.05);
+    color: var(--bapp-color-primary);
+  }
+
+  &:active {
+    background: rgba(255, 160, 92, 0.1);
+  }
+}
+
+// ── LOGOUT BUTTON (Outline Border Primary) ─────────────────────────────────
+.bapp-btn-logout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--bapp-space-2);
+  min-height: 44px;
+  padding: var(--bapp-space-3) var(--bapp-space-4);
+  border: 1px solid var(--bapp-border-primary);
+  border-radius: var(--bapp-radius-full);
+  background: transparent;
+  color: var(--bapp-text-primary);
+  font-size: var(--bapp-text-sm);
+  font-weight: var(--bapp-font-semibold);
+  cursor: pointer;
+  transition: all var(--bapp-transition-normal);
+
+  ion-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  &:hover {
+    border-color: var(--bapp-color-primary);
+    color: var(--bapp-color-primary);
+    background: rgba(255, 160, 92, 0.05);
+  }
+
+  &:active {
+    background: rgba(255, 160, 92, 0.1);
+    transform: scale(0.98);
+  }
+
+  &:disabled {
+    opacity: 0.48;
+    cursor: not-allowed;
+  }
+}
+
+// ── DANGER BUTTON (Rojo) ───────────────────────────────────────────────────
+.bapp-btn-danger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--bapp-space-2);
+  min-height: 44px;
+  padding: var(--bapp-space-3) var(--bapp-space-4);
+  border: 1px solid var(--bapp-color-danger);
+  border-radius: var(--bapp-radius-full);
+  background: transparent;
+  color: var(--bapp-color-danger);
+  font-size: var(--bapp-text-sm);
+  font-weight: var(--bapp-font-semibold);
+  cursor: pointer;
+  transition: all var(--bapp-transition-normal);
+
+  ion-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  &:hover {
+    border-color: var(--bapp-color-danger);
+    color: #FFFFFF;
+    background: var(--bapp-color-danger);
+  }
+
+  &:active {
+    background: rgb(239, 68, 68);
+    transform: scale(0.98);
+  }
+}
+
+// ── ICON TOGGLE BUTTON (dentro de inputs) ────────────────────────────────
+.bapp-btn-icon-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  border: none;
+  background: transparent;
+  color: var(--bapp-text-secondary);
+  cursor: pointer;
+  padding: 0;
+  margin: 0;
+  transition: color var(--bapp-transition-fast);
+
+  ion-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  &:hover {
+    color: var(--bapp-text-primary);
+  }
+
+  &:active {
+    transform: scale(0.9);
+  }
+
+  // En inputs focusados
+  &.focused {
+    color: var(--bapp-color-primary);
+  }
+}
+
+// ── LINK PRIMARY (forgot password, sign up, etc.) ──────────────────────────
+.bapp-link-primary {
+  color: var(--bapp-color-primary);
+  font-size: var(--bapp-text-sm);
+  font-weight: var(--bapp-font-semibold);
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 0;
+  margin: 0;
+  transition: opacity var(--bapp-transition-fast);
+  display: inline;
+
+  &:hover {
+    opacity: 0.8;
+    text-decoration: underline;
+  }
+
+  &:active {
+    opacity: 0.6;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}

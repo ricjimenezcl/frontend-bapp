@@ -1,0 +1,212 @@
+// ═════════════════════════════════════════════════════════════════════════════
+// BAPP Layout — Patrones de layout reutilizables
+// ═════════════════════════════════════════════════════════════════════════════
+
+// ── PAGE CONTENT (ion-content wrapper) ──────────────────────────────────────
+.bapp-page-content {
+  --background: var(--bapp-bg-page);
+  --color: var(--bapp-text-primary);
+  --padding-top: 32px;
+  --padding-bottom: 32px;
+  --padding-start: var(--bapp-space-4);
+  --padding-end: var(--bapp-space-4);
+}
+
+// ── PAGE WRAPPER (Main flex container) ─────────────────────────────────────
+.bapp-page-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bapp-space-4);
+  padding: var(--bapp-space-4);
+  min-height: auto;
+  background: var(--bapp-bg-page);
+  color: var(--bapp-text-primary);
+}
+
+// ── PAGE HEADER (Centered header section) ──────────────────────────────────
+.bapp-page-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--bapp-space-4);
+  text-align: center;
+
+  h1 {
+    margin: 0;
+    color: var(--bapp-text-primary);
+    font-size: var(--bapp-font-2xl);
+    font-weight: var(--bapp-font-bold);
+    line-height: 1.2;
+    word-break: break-word;
+  }
+
+  p {
+    margin: 0;
+    color: var(--bapp-text-secondary);
+    font-size: var(--bapp-text-sm);
+    line-height: 1.5;
+  }
+}
+
+// ── PAGE SECTION (Grouped content) ─────────────────────────────────────────
+.bapp-page-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bapp-space-4);
+
+  .bapp-section-label {
+    margin: 0;
+    color: var(--bapp-text-secondary);
+    font-size: var(--bapp-text-sm);
+    font-weight: var(--bapp-font-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+}
+
+// ── GRID LAYOUT (Responsive grid) ──────────────────────────────────────────
+.bapp-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--bapp-space-3);
+
+  @media (max-width: 480px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bapp-grid-auto {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: var(--bapp-space-3);
+}
+
+// ── FLEX ROW (Horizontal layout) ───────────────────────────────────────────
+.bapp-flex-row {
+  display: flex;
+  align-items: center;
+  gap: var(--bapp-space-3);
+
+  &.space-between {
+    justify-content: space-between;
+  }
+
+  &.wrap {
+    flex-wrap: wrap;
+  }
+}
+
+// ── FLEX COLUMN (Vertical layout) ──────────────────────────────────────────
+.bapp-flex-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bapp-space-3);
+
+  &.centered {
+    align-items: center;
+    text-align: center;
+  }
+}
+
+// ── HORIZONTAL SPACER ──────────────────────────────────────────────────────
+.bapp-spacer {
+  height: var(--bapp-space-4);
+  flex-shrink: 0;
+
+  &.small {
+    height: var(--bapp-space-2);
+  }
+
+  &.medium {
+    height: var(--bapp-space-6);
+  }
+
+  &.large {
+    height: var(--bapp-space-8);
+  }
+}
+
+// ── CONTENT PADDING (Lateral padding) ──────────────────────────────────────
+.bapp-padding-x {
+  padding-left: var(--bapp-space-4);
+  padding-right: var(--bapp-space-4);
+
+  @media (min-width: 480px) {
+    padding-left: var(--bapp-space-6);
+    padding-right: var(--bapp-space-6);
+  }
+
+  @media (min-width: 768px) {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+// ── MAX WIDTH CONTAINER (Centered para desktop) ────────────────────────────
+.bapp-container-max {
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+
+  @media (max-width: 1024px) {
+    max-width: 100%;
+  }
+}
+
+// ── QUICK ACTION BUTTON GRID (2→3→4→5 cols responsive) ─────────────────────
+.bapp-btn-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--bapp-space-3);
+
+  @media (min-width: 480px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  @media (min-width: 1024px) {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .bapp-btn-quick-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--bapp-space-2);
+    min-height: 60px;
+    padding: var(--bapp-space-2);
+    border-radius: var(--bapp-radius-md);
+    background: var(--bapp-bg-card);
+    border: 1px solid var(--bapp-border);
+    cursor: pointer;
+    transition: all var(--bapp-transition-fast);
+    text-decoration: none;
+    color: inherit;
+
+    &:hover {
+      background: var(--bapp-bg-card-raised);
+      border-color: var(--bapp-color-primary);
+      transform: translateY(-2px);
+    }
+
+    &:active {
+      transform: scale(0.95);
+    }
+
+    > ion-icon {
+      font-size: var(--bapp-text-2xl);
+      color: var(--bapp-color-primary);
+    }
+
+    > span {
+      font-size: var(--bapp-text-xs);
+      font-weight: var(--bapp-font-semibold);
+      text-align: center;
+      line-height: 1.2;
+    }
+  }
+}

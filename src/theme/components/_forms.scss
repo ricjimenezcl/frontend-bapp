@@ -1,0 +1,185 @@
+// ═════════════════════════════════════════════════════════════════════════════
+// BAPP Forms — Componentes de formularios reutilizables
+// ═════════════════════════════════════════════════════════════════════════════
+
+// ── FORM GROUP (Contenedor input + label) ──────────────────────────────────
+.bapp-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bapp-space-2);
+}
+
+// ── FORM LABEL ────────────────────────────────────────────────────────────
+.bapp-form-label {
+  display: block;
+  color: var(--bapp-text-primary);
+  font-size: var(--bapp-text-sm);
+  font-weight: var(--bapp-font-semibold);
+}
+
+// ── INPUT WRAPPER (Con border y focus) ─────────────────────────────────────
+.bapp-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: var(--bapp-space-2);
+  padding: var(--bapp-space-3) var(--bapp-space-4);
+  border: 2px solid var(--bapp-border-primary);
+  border-radius: var(--bapp-radius-lg);
+  background: var(--bapp-bg-input);
+  transition: all var(--bapp-transition-normal);
+
+  > input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: var(--bapp-text-primary);
+    font-size: var(--bapp-text-sm);
+    outline: none;
+
+    &::placeholder {
+      color: var(--bapp-text-tertiary);
+    }
+  }
+
+  &:focus-within {
+    border-color: var(--bapp-color-primary);
+    box-shadow: 0 0 0 3px rgba(255, 160, 92, 0.1);
+  }
+
+  &.error {
+    border-color: var(--bapp-color-danger);
+    background: rgba(239, 68, 68, 0.05);
+
+    &:focus-within {
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+    }
+  }
+
+  &.success {
+    border-color: var(--bapp-color-success);
+    background: rgba(16, 185, 129, 0.05);
+
+    &:focus-within {
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+    }
+  }
+
+  &.disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+
+    > input {
+      cursor: not-allowed;
+    }
+  }
+}
+
+// ── FORM ICON (Dentro del input) ───────────────────────────────────────────
+.bapp-input-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  color: var(--bapp-text-tertiary);
+
+  &.error {
+    color: var(--bapp-color-danger);
+  }
+
+  &.success {
+    color: var(--bapp-color-success);
+  }
+}
+
+// ── FORM ERROR MESSAGE ─────────────────────────────────────────────────────
+.bapp-form-error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--bapp-space-2);
+  color: var(--bapp-color-danger);
+  font-size: var(--bapp-text-xs);
+  font-weight: var(--bapp-font-regular);
+
+  ion-icon {
+    width: 16px;
+    height: 16px;
+    flex: 0 0 16px;
+    margin-top: 2px;
+  }
+}
+
+// ── FORM SUCCESS MESSAGE ───────────────────────────────────────────────────
+.bapp-form-success {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--bapp-space-2);
+  color: var(--bapp-color-success);
+  font-size: var(--bapp-text-xs);
+  font-weight: var(--bapp-font-regular);
+
+  ion-icon {
+    width: 16px;
+    height: 16px;
+    flex: 0 0 16px;
+    margin-top: 2px;
+  }
+}
+
+// ── ALERT BOX (Error, success, warning) ────────────────────────────────────
+.bapp-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--bapp-space-3);
+  padding: var(--bapp-space-3);
+  border-radius: var(--bapp-radius-lg);
+  font-size: var(--bapp-text-sm);
+  line-height: 1.5;
+
+  ion-icon {
+    width: 20px;
+    height: 20px;
+    flex: 0 0 20px;
+    margin-top: 2px;
+  }
+
+  &.error {
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--bapp-color-danger);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+
+    ion-icon {
+      color: var(--bapp-color-danger);
+    }
+  }
+
+  &.success {
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--bapp-color-success);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+
+    ion-icon {
+      color: var(--bapp-color-success);
+    }
+  }
+
+  &.warning {
+    background: rgba(245, 158, 11, 0.1);
+    color: var(--bapp-color-warning);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+
+    ion-icon {
+      color: var(--bapp-color-warning);
+    }
+  }
+
+  &.info {
+    background: rgba(30, 214, 255, 0.1);
+    color: var(--bapp-color-accent);
+    border: 1px solid rgba(30, 214, 255, 0.3);
+
+    ion-icon {
+      color: var(--bapp-color-accent);
+    }
+  }
+}

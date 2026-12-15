@@ -1,0 +1,984 @@
+{
+  "proyecto": "BAPP Frontend - Fitness & Workout App UI Kit",
+  "version": "1.0.0",
+  "fecha_analisis": "2026-12-15",
+  "total_archivos": 8,
+  "paginas": [
+    {
+      "archivo": "Settings.svg",
+      "titulo": "Página de Configuración",
+      "descripcion": "Pantalla de settings con lista de opciones configurable y toggle switches para ajustes de usuario",
+      "dimensiones": "375 x 813",
+      "componentes": [
+        {
+          "tipo": "header",
+          "nombre": "Settings Header",
+          "estilos": "background: #121416; padding: 16px; border-bottom: 1px solid #353A40;",
+          "iconos": [
+            "back-arrow",
+            "settings-icon"
+          ],
+          "variantes": [
+            "con-titulo",
+            "con-descripcion"
+          ]
+        },
+        {
+          "tipo": "list",
+          "nombre": "Settings List",
+          "estilos": "list-style: none; padding: 0; margin: 0; background: #17191C;",
+          "elementos": [
+            "Setting Item with Toggle",
+            "Setting Item with Arrow",
+            "Setting Item with Badge"
+          ],
+          "variantes": [
+            "activo",
+            "inactivo",
+            "deshabilitado"
+          ]
+        },
+        {
+          "tipo": "toggle",
+          "nombre": "Toggle Switch",
+          "estilos": "width: 48px; height: 28px; border-radius: 14px; background: #353A40; transition: all 0.3s;",
+          "variantes": [
+            "encendido (#1ED6FF)",
+            "apagado (#353A40)",
+            "deshabilitado"
+          ]
+        },
+        {
+          "tipo": "button",
+          "nombre": "Settings Action Button",
+          "estilos": "background: #CD5B0A; padding: 12px 20px; border-radius: 8px; color: white;",
+          "iconos": [
+            "action-icon"
+          ],
+          "variantes": [
+            "primario",
+            "secundario",
+            "peligroso"
+          ]
+        }
+      ],
+      "colores": [
+        "#121416",
+        "#17191C",
+        "#1ED6FF",
+        "#32383E",
+        "#353A40",
+        "#505962",
+        "#5F5FFF",
+        "#A1A1AA",
+        "#CD5B0A",
+        "#F12B10",
+        "#FFA05C"
+      ],
+      "tipografia": "Inter / -apple-system; h3: 24px/600; body: 16px/400; caption: 14px/500",
+      "recomendaciones": "Crear componente SettingsItem reutilizable con soporte para toggle, badge, y acciones. Usar animaciones smooth en transiciones. Implementar soporte para múltiples secciones colapsables."
+    },
+    {
+      "archivo": "login.svg",
+      "titulo": "Página de Login",
+      "descripcion": "Pantalla de autenticación con formulario de entrada, campos email/password y opciones de recuperación",
+      "dimensiones": "375 x 812",
+      "componentes": [
+        {
+          "tipo": "logo",
+          "nombre": "App Logo/Branding",
+          "estilos": "width: 120px; height: auto; margin-bottom: 32px; centered;",
+          "variantes": [
+            "logo-completo",
+            "isotipo"
+          ]
+        },
+        {
+          "tipo": "form",
+          "nombre": "Login Form",
+          "estilos": "display: flex; flex-direction: column; gap: 16px; width: 100%;",
+          "elementos": [
+            "email-input",
+            "password-input",
+            "submit-button"
+          ],
+          "variantes": [
+            "con-recordar",
+            "con-enlaces"
+          ]
+        },
+        {
+          "tipo": "input",
+          "nombre": "Form Input Field",
+          "estilos": "background: #121416; border: 1px solid #353A40; padding: 12px 16px; border-radius: 8px; color: #E4E4E7;",
+          "iconos": [
+            "email-icon",
+            "password-icon"
+          ],
+          "variantes": [
+            "focus (#1ED6FF border)",
+            "error (#F12B10 border)",
+            "filled",
+            "empty"
+          ]
+        },
+        {
+          "tipo": "button",
+          "nombre": "Login Primary Button",
+          "estilos": "background: #CD5B0A; padding: 14px 20px; border-radius: 8px; width: 100%; font-weight: 600;",
+          "variantes": [
+            "enabled",
+            "hover (#F06500)",
+            "active",
+            "disabled"
+          ]
+        },
+        {
+          "tipo": "link",
+          "nombre": "Recovery/Signup Link",
+          "estilos": "color: #1ED6FF; text-decoration: underline; font-size: 14px; cursor: pointer;",
+          "variantes": [
+            "forgot-password",
+            "signup",
+            "need-help"
+          ]
+        }
+      ],
+      "colores": [
+        "#121416",
+        "#353A40",
+        "#3F3F46",
+        "#C6C6C6",
+        "#CD5B0A",
+        "#F06500",
+        "#FFA05C",
+        "white"
+      ],
+      "tipografia": "Inter; h2: 28px/700; body: 16px/400; small: 12px/400",
+      "recomendaciones": "Implementar validación en tiempo real. Crear componente FormGroup reutilizable. Agregar animaciones de transición suave. Usar patrones de error/success visual claros."
+    },
+    {
+      "archivo": "profile.svg",
+      "titulo": "Página de Perfil",
+      "descripcion": "Pantalla de perfil de usuario con foto, información personal, estadísticas y opciones de edición",
+      "dimensiones": "375 x 813",
+      "componentes": [
+        {
+          "tipo": "header",
+          "nombre": "Profile Header",
+          "estilos": "background: linear-gradient(135deg, #CD5B0A, #F06500); padding: 32px 16px; border-radius-bottom: 16px;",
+          "elementos": [
+            "avatar",
+            "nombre",
+            "estado",
+            "edit-button"
+          ],
+          "variantes": [
+            "completo",
+            "minimal"
+          ]
+        },
+        {
+          "tipo": "avatar",
+          "nombre": "User Avatar",
+          "estilos": "width: 120px; height: 120px; border-radius: 50%; border: 3px solid #1ED6FF; background: #353A40;",
+          "variantes": [
+            "con-imagen",
+            "placeholder",
+            "online-badge"
+          ]
+        },
+        {
+          "tipo": "card",
+          "nombre": "Stat Card",
+          "estilos": "background: #17191C; border: 1px solid #353A40; border-radius: 12px; padding: 16px; text-align: center;",
+          "elementos": [
+            "value",
+            "label",
+            "icon"
+          ],
+          "variantes": [
+            "con-progreso",
+            "con-cambio",
+            "destacado"
+          ]
+        },
+        {
+          "tipo": "section",
+          "nombre": "Profile Section",
+          "estilos": "padding: 16px; border-top: 1px solid #353A40; background: #121416;",
+          "elementos": [
+            "titulo",
+            "contenido",
+            "acciones"
+          ],
+          "variantes": [
+            "editable",
+            "readonly",
+            "colapsable"
+          ]
+        },
+        {
+          "tipo": "button",
+          "nombre": "Profile Action Button",
+          "estilos": "width: 100%; padding: 14px; border-radius: 8px; font-weight: 600;",
+          "variantes": [
+            "editar",
+            "compartir",
+            "eliminar (#F12B10)"
+          ]
+        }
+      ],
+      "colores": [
+        "#121416",
+        "#17191C",
+        "#32383E",
+        "#353A40",
+        "#71717A",
+        "#A1A1AA",
+        "#CD5B0A",
+        "#D9D9D9",
+        "#F06500",
+        "#FFA05C"
+      ],
+      "tipografia": "Inter; h1: 32px/700; h2: 28px/700; body: 16px/400; caption: 14px/500",
+      "recomendaciones": "Crear componente ProfileHeader reutilizable con avatar. Usar grid para las estadísticas (3 columnas en mobile). Implementar transiciones suaves al editar. Agregar soporte para pull-to-refresh."
+    },
+    {
+      "archivo": "Create plan.svg",
+      "titulo": "Creación de Plan",
+      "descripcion": "Pantalla multipasos para creación de plan de entrenamiento con formularios, selecciones y confirmación",
+      "dimensiones": "375 x 1225",
+      "componentes": [
+        {
+          "tipo": "stepper",
+          "nombre": "Progress Stepper",
+          "estilos": "display: flex; justify-content: space-between; gap: 8px; margin-bottom: 24px; width: 100%;",
+          "elementos": [
+            "step-circle",
+            "step-line",
+            "step-label"
+          ],
+          "variantes": [
+            "completado (#1ED6FF)",
+            "actual (#CD5B0A)",
+            "pendiente (#505962)"
+          ]
+        },
+        {
+          "tipo": "form",
+          "nombre": "Multi-Step Form",
+          "estilos": "display: flex; flex-direction: column; gap: 20px;",
+          "elementos": [
+            "form-section",
+            "input-group",
+            "action-buttons"
+          ],
+          "variantes": [
+            "step-1",
+            "step-2",
+            "step-3",
+            "confirmacion"
+          ]
+        },
+        {
+          "tipo": "selection",
+          "nombre": "Selection Group",
+          "estilos": "display: grid; grid-template-columns: 1fr 1fr; gap: 12px;",
+          "elementos": [
+            "option-card",
+            "radio-button",
+            "checkmark"
+          ],
+          "variantes": [
+            "simple",
+            "con-descripcion",
+            "con-icono"
+          ]
+        },
+        {
+          "tipo": "card",
+          "nombre": "Option Card",
+          "estilos": "background: #17191C; border: 2px solid #353A40; border-radius: 12px; padding: 16px; cursor: pointer;",
+          "variantes": [
+            "selected (#1ED6FF border)",
+            "unselected",
+            "hover",
+            "disabled"
+          ]
+        },
+        {
+          "tipo": "input",
+          "nombre": "Date/Time Picker",
+          "estilos": "background: #121416; border: 1px solid #353A40; padding: 12px 16px; border-radius: 8px;",
+          "variantes": [
+            "fecha",
+            "hora",
+            "rango"
+          ]
+        },
+        {
+          "tipo": "button",
+          "nombre": "Step Navigation Button",
+          "estilos": "padding: 14px 20px; border-radius: 8px; width: 48%;",
+          "variantes": [
+            "siguiente (#CD5B0A)",
+            "anterior (#353A40)",
+            "confirmar"
+          ]
+        }
+      ],
+      "colores": [
+        "#121416",
+        "#161512",
+        "#18181B",
+        "#353A40",
+        "#3F3F46",
+        "#505962",
+        "#71717A",
+        "#A1A1AA",
+        "#1ED6FF",
+        "#CD5B0A",
+        "#F06500"
+      ],
+      "tipografia": "Inter; h2: 28px/700; h3: 24px/600; body: 16px/400; label: 14px/500",
+      "recomendaciones": "Implementar componente Stepper reutilizable. Crear SelectionGroup para opciones. Usar animaciones de transición entre pasos. Guardar estado en localStorage para recuperación. Validar cada paso antes de continuar."
+    },
+    {
+      "archivo": "goals.svg",
+      "titulo": "Metas/Objetivos",
+      "descripcion": "Pantalla de objetivos personales con cards de metas, barras de progreso y logros",
+      "dimensiones": "375 x 813",
+      "componentes": [
+        {
+          "tipo": "header",
+          "nombre": "Goals Header",
+          "estilos": "padding: 20px 16px; background: #121416; border-bottom: 1px solid #353A40;",
+          "elementos": [
+            "titulo",
+            "stat-resumen",
+            "add-button"
+          ],
+          "variantes": [
+            "con-contador",
+            "con-progreso"
+          ]
+        },
+        {
+          "tipo": "card",
+          "nombre": "Goal Card",
+          "estilos": "background: #17191C; border: 1px solid #353A40; border-radius: 12px; padding: 16px; margin-bottom: 12px;",
+          "elementos": [
+            "titulo",
+            "descripcion",
+            "progress-bar",
+            "meta",
+            "acciones"
+          ],
+          "variantes": [
+            "activo",
+            "completado",
+            "pendiente"
+          ]
+        },
+        {
+          "tipo": "progress",
+          "nombre": "Progress Bar",
+          "estilos": "width: 100%; height: 8px; background: #353A40; border-radius: 4px; overflow: hidden;",
+          "elementos": [
+            "progress-fill (#1ED6FF)"
+          ],
+          "variantes": [
+            "con-porcentaje",
+            "sin-porcentaje",
+            "animado"
+          ]
+        },
+        {
+          "tipo": "metric",
+          "nombre": "Metric Display",
+          "estilos": "display: flex; justify-content: space-between; align-items: center; padding: 8px 0;",
+          "elementos": [
+            "label",
+            "valor",
+            "unidad"
+          ],
+          "variantes": [
+            "mejorado",
+            "igual",
+            "reducido"
+          ]
+        },
+        {
+          "tipo": "badge",
+          "nombre": "Achievement Badge",
+          "estilos": "display: inline-block; background: rgba(30, 214, 255, 0.15); color: #1ED6FF; padding: 4px 12px; border-radius: 20px;",
+          "iconos": [
+            "trophy",
+            "star",
+            "checkmark"
+          ],
+          "variantes": [
+            "dorado",
+            "plateado",
+            "bronce"
+          ]
+        }
+      ],
+      "colores": [
+        "#121416",
+        "#161512",
+        "#27272A",
+        "#353A40",
+        "#3F3F46",
+        "#505962",
+        "#71717A",
+        "#A1A1AA",
+        "#1ED6FF",
+        "#5F5FFF",
+        "#CD5B0A"
+      ],
+      "tipografia": "Inter; h2: 28px/700; h3: 24px/600; body: 16px/400; caption: 14px/500",
+      "recomendaciones": "Crear componente GoalCard reutilizable. Implementar animaciones de progreso. Usar transiciones suaves. Agregar gráficos de progreso en tiempo real. Integrar con localStorage para persistencia."
+    },
+    {
+      "archivo": "Homeage.svg",
+      "titulo": "Página de Inicio",
+      "descripcion": "Pantalla principal con resumen de actividad, accesos rápidos, estadísticas y navegación",
+      "dimensiones": "375 x 812",
+      "componentes": [
+        {
+          "tipo": "header",
+          "nombre": "Home Header",
+          "estilos": "background: linear-gradient(135deg, #121416, #17191C); padding: 20px 16px; border-bottom: 1px solid #353A40;",
+          "elementos": [
+            "saludo",
+            "fecha",
+            "notificacion-icon"
+          ],
+          "variantes": [
+            "con-foto",
+            "sin-foto",
+            "con-estado"
+          ]
+        },
+        {
+          "tipo": "banner",
+          "nombre": "Quick Action Banner",
+          "estilos": "background: linear-gradient(135deg, #CD5B0A, #F06500); border-radius: 12px; padding: 20px; margin: 16px; color: white;",
+          "elementos": [
+            "texto",
+            "icono",
+            "boton"
+          ],
+          "variantes": [
+            "completar-entrenamiento",
+            "nuevo-plan",
+            "objetivo"
+          ]
+        },
+        {
+          "tipo": "card",
+          "nombre": "Activity Card",
+          "estilos": "background: #17191C; border: 1px solid #353A40; border-radius: 12px; padding: 16px; margin-bottom: 12px;",
+          "elementos": [
+            "titulo",
+            "descripcion",
+            "tiempo",
+            "acciones"
+          ],
+          "variantes": [
+            "entrenamiento",
+            "nutricion",
+            "descanso"
+          ]
+        },
+        {
+          "tipo": "widget",
+          "nombre": "Stat Widget",
+          "estilos": "background: #17191C; border: 1px solid #353A40; border-radius: 12px; padding: 16px; flex: 1;",
+          "elementos": [
+            "valor",
+            "label",
+            "icono",
+            "cambio"
+          ],
+          "variantes": [
+            "calorias",
+            "pasos",
+            "agua",
+            "dormir"
+          ]
+        },
+        {
+          "tipo": "tab",
+          "nombre": "Navigation Tab",
+          "estilos": "background: #121416; border-top: 1px solid #353A40; padding: 12px; display: flex; justify-content: space-around;",
+          "elementos": [
+            "tab-icon",
+            "tab-label"
+          ],
+          "variantes": [
+            "activo (#1ED6FF)",
+            "inactivo (#71717A)"
+          ]
+        },
+        {
+          "tipo": "button",
+          "nombre": "Quick Action Button",
+          "estilos": "background: #CD5B0A; border-radius: 8px; padding: 12px 20px; color: white; font-weight: 600;",
+          "variantes": [
+            "comenzar-entrenamiento",
+            "nuevo-plan",
+            "ver-mas"
+          ]
+        }
+      ],
+      "colores": [
+        "#121416",
+        "#161512",
+        "#17191C",
+        "#32383E",
+        "#353A40",
+        "#505962",
+        "#71717A",
+        "#A1A1AA",
+        "#1ED6FF",
+        "#CD5B0A",
+        "#F06500",
+        "#FFA05C"
+      ],
+      "tipografia": "Inter; h1: 32px/700; h2: 28px/700; body: 16px/400; caption: 14px/500",
+      "recomendaciones": "Crear Dashboard principal con componentes reutilizables. Usar grid layout para widgets. Implementar scroll vertical con secciones fijas. Agregar pull-to-refresh. Integrar gráficos en tiempo real. Soporte para múltiples temas de widgets."
+    },
+    {
+      "archivo": "workout.svg",
+      "titulo": "Workout/Entrenamiento",
+      "descripcion": "Pantalla de ejecución de entrenamiento con lista de ejercicios, temporizador y controles",
+      "dimensiones": "375 x 813",
+      "componentes": [
+        {
+          "tipo": "header",
+          "nombre": "Workout Header",
+          "estilos": "background: #121416; border-bottom: 1px solid #353A40; padding: 16px; display: flex; justify-content: space-between;",
+          "elementos": [
+            "titulo",
+            "tiempo-total",
+            "cerrar-btn"
+          ],
+          "variantes": [
+            "simple",
+            "con-progreso"
+          ]
+        },
+        {
+          "tipo": "card",
+          "nombre": "Exercise Card",
+          "estilos": "background: #17191C; border: 1px solid #353A40; border-radius: 12px; padding: 16px; margin: 12px 16px;",
+          "elementos": [
+            "numero",
+            "nombre",
+            "descripcion",
+            "series",
+            "reps",
+            "icono"
+          ],
+          "variantes": [
+            "pendiente",
+            "actual (#1ED6FF border)",
+            "completado"
+          ]
+        },
+        {
+          "tipo": "display",
+          "nombre": "Timer Display",
+          "estilos": "font-size: 48px; font-weight: 700; text-align: center; color: #1ED6FF; font-family: 'Monaco' monospace;",
+          "variantes": [
+            "activo",
+            "pausado",
+            "completado"
+          ]
+        },
+        {
+          "tipo": "metric",
+          "nombre": "Exercise Metric",
+          "estilos": "display: flex; justify-content: space-around; padding: 8px; color: #A1A1AA;",
+          "elementos": [
+            "sets",
+            "reps",
+            "descanso"
+          ],
+          "variantes": [
+            "completado",
+            "pendiente"
+          ]
+        },
+        {
+          "tipo": "badge",
+          "nombre": "Difficulty Badge",
+          "estilos": "display: inline-block; background: rgba(205, 91, 10, 0.15); color: #CD5B0A; padding: 4px 12px; border-radius: 20px;",
+          "variantes": [
+            "facil",
+            "medio",
+            "dificil"
+          ]
+        },
+        {
+          "tipo": "button",
+          "nombre": "Workout Control Button",
+          "estilos": "width: 100%; padding: 16px; border-radius: 8px; font-weight: 600; margin: 12px 16px;",
+          "variantes": [
+            "comenzar (#CD5B0A)",
+            "pausar (#FFA05C)",
+            "saltar (#353A40)",
+            "completar"
+          ]
+        }
+      ],
+      "colores": [
+        "#121416",
+        "#161512",
+        "#17191C",
+        "#18181B",
+        "#32383E",
+        "#353A40",
+        "#505962",
+        "#71717A",
+        "#1ED6FF",
+        "#CD5B0A",
+        "#F06500",
+        "#FFA05C"
+      ],
+      "tipografia": "Inter / Monaco; h2: 28px/700; h3: 24px/600; timer: 48px/700; body: 16px/400",
+      "recomendaciones": "Crear componente ExerciseCard reutilizable. Implementar timer con precisión. Usar animaciones de transición entre ejercicios. Agregar sonidos de notificación. Integrar con service worker para background tracking. Implementar pull-to-refresh para actulizar."
+    },
+    {
+      "archivo": "workout complete pop up.svg",
+      "titulo": "Pop-up de Finalización",
+      "descripcion": "Modal de éxito al completar entrenamiento con resumen de estadísticas y opciones de acción",
+      "dimensiones": "375 x 813",
+      "componentes": [
+        {
+          "tipo": "modal",
+          "nombre": "Success Modal",
+          "estilos": "position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.6); display: flex; align-items: center; justify-content: center;",
+          "elementos": [
+            "overlay",
+            "modal-content"
+          ],
+          "variantes": [
+            "con-animacion",
+            "sin-animacion"
+          ]
+        },
+        {
+          "tipo": "card",
+          "nombre": "Success Card",
+          "estilos": "background: #17191C; border: 1px solid #353A40; border-radius: 16px; padding: 24px; max-width: 320px;",
+          "elementos": [
+            "icono-exito",
+            "titulo",
+            "descripcion",
+            "estadisticas",
+            "botones"
+          ],
+          "variantes": [
+            "completado",
+            "new-record",
+            "achievement"
+          ]
+        },
+        {
+          "tipo": "icon",
+          "nombre": "Success Icon",
+          "estilos": "width: 64px; height: 64px; color: #1ED6FF; margin: 0 auto 16px;",
+          "variantes": [
+            "checkmark",
+            "trophy",
+            "star"
+          ]
+        },
+        {
+          "tipo": "section",
+          "nombre": "Stats Summary",
+          "estilos": "background: rgba(30, 214, 255, 0.05); border-radius: 8px; padding: 16px; margin: 16px 0;",
+          "elementos": [
+            "tiempo-total",
+            "calorias",
+            "series",
+            "pr-personal-record"
+          ],
+          "variantes": [
+            "resumen-basico",
+            "resumen-detallado"
+          ]
+        },
+        {
+          "tipo": "achievement",
+          "nombre": "Achievement Unlock",
+          "estilos": "background: linear-gradient(135deg, #FFA05C, #CD5B0A); border-radius: 8px; padding: 12px; color: white;",
+          "elementos": [
+            "insignia",
+            "titulo",
+            "descripcion"
+          ],
+          "variantes": [
+            "new",
+            "milestone",
+            "personal-record"
+          ]
+        },
+        {
+          "tipo": "button",
+          "nombre": "Modal Action Button",
+          "estilos": "width: 100%; padding: 14px; border-radius: 8px; margin-top: 12px; font-weight: 600;",
+          "variantes": [
+            "compartir (#1ED6FF)",
+            "nuevo-entrenamiento (#CD5B0A)",
+            "ir-a-inicio (#353A40)"
+          ]
+        }
+      ],
+      "colores": [
+        "#121416",
+        "#161512",
+        "#17191C",
+        "#18181B",
+        "#27272A",
+        "#353A40",
+        "#505962",
+        "#1ED6FF",
+        "#5F5FFF",
+        "#CD5B0A",
+        "#FFA05C",
+        "white"
+      ],
+      "tipografia": "Inter; h2: 28px/700; h3: 24px/600; body: 16px/400; caption: 14px/500",
+      "recomendaciones": "Crear componente Modal reutilizable. Implementar animaciones de entrada/salida. Usar transiciones suaves. Agregar confeti o animaciones de celebración. Integrar con compartir en redes sociales. Permitir cerrar con ESC o clic fuera."
+    }
+  ],
+  "paleta_colores_global": {
+    "fondos": {
+      "#121416": "Fondo principal oscuro - Usado en paneles, fondos base",
+      "#17191C": "Fondo secundario - Tarjetas, paneles secundarios",
+      "#1A1D23": "Fondo terciario - Variación alternativa",
+      "#18181B": "Fondo cuaternario - Variación sutil"
+    },
+    "primarios": {
+      "#CD5B0A": "Naranja primario - CTAs, acciones principales, branding",
+      "#F06500": "Naranja hover - Estado hover de botones primarios",
+      "#FFA05C": "Naranja light - Estados activos y acentos suaves"
+    },
+    "secundarios": {
+      "#1ED6FF": "Cian - Información, selección, estados activos",
+      "#5F5FFF": "Púrpura - Énfasis, badges especiales"
+    },
+    "peligro": {
+      "#F12B10": "Rojo/Naranja rojo - Acciones destructivas, errores"
+    },
+    "bordes": {
+      "#353A40": "Borde primario - Líneas, divisores, bordes de cards",
+      "#32383E": "Borde secundario - Variación sutil",
+      "#505962": "Borde terciario - Deshabilitado, inactivo"
+    },
+    "texto": {
+      "#E4E4E7": "Texto primario - Texto principal, legible",
+      "#A1A1AA": "Texto secundario - Ayuda, descripciones",
+      "#71717A": "Texto deshabilitado - Estados inactivos",
+      "#3F3F46": "Texto más oscuro - Variación sutil",
+      "white": "Blanco puro - Sobre colores oscuros"
+    }
+  },
+  "sistema_tipografico": {
+    "fuente_principal": "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+    "fuente_monoespaciada": "Monaco, 'Courier New', monospace",
+    "escalas": [
+      {
+        "nombre": "h1",
+        "tamaño_px": 32,
+        "peso": 700,
+        "altura_linea": 1.2,
+        "usos": [
+          "Títulos de pantalla principal"
+        ]
+      },
+      {
+        "nombre": "h2",
+        "tamaño_px": 28,
+        "peso": 700,
+        "altura_linea": 1.3,
+        "usos": [
+          "Subtítulos principales, headers de sección"
+        ]
+      },
+      {
+        "nombre": "h3",
+        "tamaño_px": 24,
+        "peso": 600,
+        "altura_linea": 1.4,
+        "usos": [
+          "Encabezados de subsección"
+        ]
+      },
+      {
+        "nombre": "body",
+        "tamaño_px": 16,
+        "peso": 400,
+        "altura_linea": 1.6,
+        "usos": [
+          "Texto de cuerpo, contenido principal"
+        ]
+      },
+      {
+        "nombre": "caption",
+        "tamaño_px": 14,
+        "peso": 500,
+        "altura_linea": 1.5,
+        "usos": [
+          "Etiquetas, descripciones, metadata"
+        ]
+      },
+      {
+        "nombre": "small",
+        "tamaño_px": 12,
+        "peso": 400,
+        "altura_linea": 1.4,
+        "usos": [
+          "Ayuda, anotaciones, timestamps"
+        ]
+      }
+    ]
+  },
+  "sistema_espaciado": {
+    "xs": "4px",
+    "sm": "8px",
+    "md": "16px",
+    "lg": "24px",
+    "xl": "32px",
+    "2xl": "48px"
+  },
+  "sistema_bordes_redondeados": {
+    "sm": "4px",
+    "md": "8px",
+    "lg": "12px",
+    "xl": "16px",
+    "full": "9999px"
+  },
+  "sistema_sombras": {
+    "sm": "0 2px 4px rgba(0, 0, 0, 0.1)",
+    "md": "0 4px 12px rgba(0, 0, 0, 0.3)",
+    "lg": "0 8px 24px rgba(0, 0, 0, 0.4)",
+    "xl": "0 12px 32px rgba(0, 0, 0, 0.5)"
+  },
+  "componentes_base": [
+    {
+      "nombre": "Button",
+      "variantes": [
+        "primary",
+        "secondary",
+        "danger",
+        "ghost",
+        "disabled"
+      ],
+      "propiedades_css": {
+        "padding": "12px 20px",
+        "border_radius": "8px",
+        "font_weight": "600",
+        "transition": "all 0.3s ease",
+        "border": "none",
+        "cursor": "pointer",
+        "font_family": "Inter"
+      }
+    },
+    {
+      "nombre": "Card",
+      "variantes": [
+        "default",
+        "elevated",
+        "hover"
+      ],
+      "propiedades_css": {
+        "background": "#17191C",
+        "border": "1px solid #353A40",
+        "border_radius": "12px",
+        "padding": "16px",
+        "box_shadow": "0 4px 12px rgba(0, 0, 0, 0.3)"
+      }
+    },
+    {
+      "nombre": "Input",
+      "variantes": [
+        "default",
+        "focus",
+        "error",
+        "disabled"
+      ],
+      "propiedades_css": {
+        "background": "#121416",
+        "border": "1px solid #353A40",
+        "border_radius": "8px",
+        "padding": "12px 16px",
+        "color": "#E4E4E7",
+        "font_size": "14px",
+        "transition": "all 0.3s ease"
+      }
+    },
+    {
+      "nombre": "Badge",
+      "variantes": [
+        "info",
+        "success",
+        "warning",
+        "danger"
+      ],
+      "propiedades_css": {
+        "display": "inline-block",
+        "padding": "4px 12px",
+        "border_radius": "20px",
+        "font_size": "12px",
+        "font_weight": "600"
+      }
+    },
+    {
+      "nombre": "Modal",
+      "variantes": [
+        "default",
+        "fullscreen",
+        "centered"
+      ],
+      "propiedades_css": {
+        "position": "fixed",
+        "top": "0",
+        "left": "0",
+        "right": "0",
+        "bottom": "0",
+        "background": "rgba(0, 0, 0, 0.6)",
+        "display": "flex",
+        "align_items": "center",
+        "justify_content": "center"
+      }
+    }
+  ],
+  "recomendaciones_implementacion": [
+    "Usar CSS custom properties (--bapp-*) para todos los valores de diseño",
+    "Mantener una jerarquía clara de componentes en Angular",
+    "Implementar transiciones suaves (0.3s ease) para interacciones",
+    "Garantizar accesibilidad (ARIA labels, focus states, contrast)",
+    "Usar flexbox/grid para layouts responsivos",
+    "Implementar dark theme por defecto en BAPP",
+    "Crear componentes reutilizables para cada tipo de elemento",
+    "Usar Ionic components como base cuando sea posible",
+    "Validar responsividad en múltiples breakpoints",
+    "Implementar soportepara modo light en el futuro"
+  ],
+  "proximos_pasos": [
+    "Copiar paleta de colores a src/theme/variables.scss",
+    "Crear componentes base en src/app/shared/components/",
+    "Implementar sistema tipográfico en global.scss",
+    "Actualizar FIGMA_STYLES_DEMO.html con esta información",
+    "Crear Design Tokens para sincronización con Figma",
+    "Validar componentes en diferentes dispositivos",
+    "Integrar animaciones y transiciones",
+    "Implementar temas dinámicos (si es requerido)"
+  ]
+}
