@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fitness & Workout App UI Kit - Réplica Exacta 100% Fidelidad Visual</title>
+    <!-- Iconify Icons Library -->
+    <script src="https://code.iconify.design/iconify-icon/1.0.8/iconify-icon.min.js"></script>
     <style>
         /* ===== RESET & VARIABLES CSS ===== */
         :root {
@@ -559,6 +561,37 @@
             transform: scale(1.1);
         }
 
+        /* ICONIFY ICONS STYLING */
+        iconify-icon {
+            width: 24px;
+            height: 24px;
+            color: var(--color-orange-primary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-btn iconify-icon {
+            width: 28px;
+            height: 28px;
+            font-size: 28px;
+        }
+
+        .profile-avatar iconify-icon {
+            width: 48px;
+            height: 48px;
+            font-size: 48px;
+            color: #000;
+        }
+
+        .food-icon iconify-icon,
+        .exercise-icon iconify-icon {
+            width: 32px;
+            height: 32px;
+            font-size: 32px;
+            color: var(--color-orange-primary);
+        }
+
         /* GENERAL */
         .container-padding {
             padding: 0 16px;
@@ -792,7 +825,9 @@
         <!-- PROFILE SCREEN -->
         <div class="screen-container screen-profile hidden" id="screen-profile">
             <div class="profile-header">
-                <div class="profile-avatar">👤</div>
+                <div class="profile-avatar">
+                    <iconify-icon icon="mdi:account-circle"></iconify-icon>
+                </div>
             </div>
 
             <div class="profile-content">
@@ -842,7 +877,9 @@
                 <h3 style="margin-bottom: 16px;">Today's Meals</h3>
 
                 <div class="food-item card">
-                    <div class="food-icon">🍳</div>
+                    <div class="food-icon">
+                        <iconify-icon icon="mdi:egg-fried"></iconify-icon>
+                    </div>
                     <div class="food-info">
                         <div class="food-name">Breakfast</div>
                         <div class="food-desc">Eggs, bacon & toast</div>
@@ -851,7 +888,9 @@
                 </div>
 
                 <div class="food-item card">
-                    <div class="food-icon">🍝</div>
+                    <div class="food-icon">
+                        <iconify-icon icon="mdi:pasta"></iconify-icon>
+                    </div>
                     <div class="food-info">
                         <div class="food-name">Lunch</div>
                         <div class="food-desc">Pasta with chicken</div>
@@ -860,7 +899,9 @@
                 </div>
 
                 <div class="food-item card">
-                    <div class="food-icon">🍎</div>
+                    <div class="food-icon">
+                        <iconify-icon icon="mdi:apple"></iconify-icon>
+                    </div>
                     <div class="food-info">
                         <div class="food-name">Snack</div>
                         <div class="food-desc">Apple & almonds</div>
@@ -882,7 +923,9 @@
                 <h3 style="margin-top: 32px; margin-bottom: 16px;">Today's Exercises</h3>
 
                 <div class="exercise-item">
-                    <div class="exercise-icon">💪</div>
+                    <div class="exercise-icon">
+                        <iconify-icon icon="mdi:dumbbell"></iconify-icon>
+                    </div>
                     <div class="exercise-info">
                         <div class="exercise-name">Bicep Curls</div>
                         <div class="exercise-desc">3 sets • 10 reps</div>
@@ -891,7 +934,9 @@
                 </div>
 
                 <div class="exercise-item">
-                    <div class="exercise-icon">🤸</div>
+                    <div class="exercise-icon">
+                        <iconify-icon icon="mdi:human-handsup"></iconify-icon>
+                    </div>
                     <div class="exercise-info">
                         <div class="exercise-name">Push-ups</div>
                         <div class="exercise-desc">2 sets • 15 reps</div>
@@ -900,7 +945,9 @@
                 </div>
 
                 <div class="exercise-item">
-                    <div class="exercise-icon">🦵</div>
+                    <div class="exercise-icon">
+                        <iconify-icon icon="mdi:human-handsdown"></iconify-icon>
+                    </div>
                     <div class="exercise-info">
                         <div class="exercise-name">Squats</div>
                         <div class="exercise-desc">3 sets • 20 reps</div>
@@ -1209,16 +1256,36 @@
 
     <!-- NAV BAR - EXPANDABLE -->
     <div class="nav-bar" style="justify-content: flex-start; overflow-x: auto; padding: 0 8px 20px;">
-        <button class="nav-btn" onclick="showScreen('screen-login')" style="margin: 0 4px;">🔐</button>
-        <button class="nav-btn" onclick="showScreen('screen-home')" style="margin: 0 4px;">🏠</button>
-        <button class="nav-btn" onclick="showScreen('screen-profile')" style="margin: 0 4px;">👤</button>
-        <button class="nav-btn" onclick="showScreen('screen-calories')" style="margin: 0 4px;">🔥</button>
-        <button class="nav-btn" onclick="showScreen('screen-workout')" style="margin: 0 4px;">🏋️</button>
-        <button class="nav-btn" onclick="showScreen('screen-weight')" style="margin: 0 4px;">⚖️</button>
-        <button class="nav-btn" onclick="showScreen('screen-calendar')" style="margin: 0 4px;">📅</button>
-        <button class="nav-btn" onclick="showScreen('screen-goals')" style="margin: 0 4px;">🎯</button>
-        <button class="nav-btn" onclick="showScreen('screen-history')" style="margin: 0 4px;">📊</button>
-        <button class="nav-btn" onclick="showScreen('screen-settings')" style="margin: 0 4px;">⚙️</button>
+        <button class="nav-btn" onclick="showScreen('screen-login')" style="margin: 0 4px;" title="Login">
+            <iconify-icon icon="mdi:lock-outline"></iconify-icon>
+        </button>
+        <button class="nav-btn" onclick="showScreen('screen-home')" style="margin: 0 4px;" title="Home">
+            <iconify-icon icon="mdi:home-outline"></iconify-icon>
+        </button>
+        <button class="nav-btn" onclick="showScreen('screen-profile')" style="margin: 0 4px;" title="Profile">
+            <iconify-icon icon="mdi:account-outline"></iconify-icon>
+        </button>
+        <button class="nav-btn" onclick="showScreen('screen-calories')" style="margin: 0 4px;" title="Calories">
+            <iconify-icon icon="mdi:fire"></iconify-icon>
+        </button>
+        <button class="nav-btn" onclick="showScreen('screen-workout')" style="margin: 0 4px;" title="Workout">
+            <iconify-icon icon="mdi:dumbbell"></iconify-icon>
+        </button>
+        <button class="nav-btn" onclick="showScreen('screen-weight')" style="margin: 0 4px;" title="Weight">
+            <iconify-icon icon="mdi:scale-bathroom"></iconify-icon>
+        </button>
+        <button class="nav-btn" onclick="showScreen('screen-calendar')" style="margin: 0 4px;" title="Calendar">
+            <iconify-icon icon="mdi:calendar-outline"></iconify-icon>
+        </button>
+        <button class="nav-btn" onclick="showScreen('screen-goals')" style="margin: 0 4px;" title="Goals">
+            <iconify-icon icon="mdi:target-outline"></iconify-icon>
+        </button>
+        <button class="nav-btn" onclick="showScreen('screen-history')" style="margin: 0 4px;" title="History">
+            <iconify-icon icon="mdi:chart-line"></iconify-icon>
+        </button>
+        <button class="nav-btn" onclick="showScreen('screen-settings')" style="margin: 0 4px;" title="Settings">
+            <iconify-icon icon="mdi:cog-outline"></iconify-icon>
+        </button>
     </div>
 
     <script>
