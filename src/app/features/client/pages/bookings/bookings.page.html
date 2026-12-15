@@ -14,7 +14,7 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="bk-content">
+<ion-content class="py-4 px-6">
 
   <ion-refresher slot="fixed" (ionRefresh)="doRefresh($event)">
     <ion-refresher-content pullingIcon="chevron-down-circle-outline" refreshingSpinner="crescent">
@@ -38,7 +38,7 @@
     <div class="booking-card" *ngFor="let booking of filteredBookings">
 
       <!-- Card header: service + status -->
-      <div class="bk-card-head">
+      <div class="py-4 px-6 bg-bapp-bg-card-raised border-b border-bapp-text-tertiary/10">
         <div class="bk-service-icon">
           <ion-icon name="construct-outline"></ion-icon>
         </div>
@@ -56,12 +56,12 @@
       <!-- Details -->
       <div class="bk-details">
 
-        <div class="bk-detail-row" *ngIf="booking.location_address">
+        <div class="py-4 px-6 flex items-center justify-between border-b border-bapp-text-tertiary/10" *ngIf="booking.location_address">
           <ion-icon name="location-outline" class="bk-detail-icon"></ion-icon>
           <span class="bk-detail-text">{{ booking.location_address }}</span>
         </div>
 
-        <div class="bk-detail-row" *ngIf="booking.scheduled_date">
+        <div class="py-4 px-6 flex items-center justify-between border-b border-bapp-text-tertiary/10" *ngIf="booking.scheduled_date">
           <ion-icon name="calendar-outline" class="bk-detail-icon"></ion-icon>
           <span class="bk-detail-text">
             {{ booking.scheduled_date | date:'dd/MM/yyyy' }}
@@ -69,14 +69,14 @@
           </span>
         </div>
 
-        <div class="bk-detail-row" *ngIf="booking.price || booking.total_price">
+        <div class="py-4 px-6 flex items-center justify-between border-b border-bapp-text-tertiary/10" *ngIf="booking.price || booking.total_price">
           <ion-icon name="cash-outline" class="bk-detail-icon"></ion-icon>
           <span class="bk-detail-text bk-price">
             ${{ (booking.price || booking.total_price) | number:'1.0-0' }}
           </span>
         </div>
 
-        <div class="bk-detail-row" *ngIf="booking.description">
+        <div class="py-4 px-6 flex items-center justify-between border-b border-bapp-text-tertiary/10" *ngIf="booking.description">
           <ion-icon name="document-text-outline" class="bk-detail-icon"></ion-icon>
           <span class="bk-detail-text bk-desc">{{ booking.description }}</span>
         </div>

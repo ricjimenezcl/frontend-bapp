@@ -9,11 +9,11 @@
     </div>
 
     <ion-buttons slot="end">
-      <div class="services-chip" *ngIf="selectedServices.length > 0" (click)="changeTab('service-search')">
+      <div class="inline-flex items-center gap-2 px-3 py-1 bg-bapp-primary/20 text-bapp-primary rounded-bapp-pill text-xs font-semibold cursor-pointer hover:bg-bapp-primary/30" *ngIf="selectedServices.length > 0" (click)="changeTab('service-search')">
         <ion-icon name="construct-outline"></ion-icon>
         <span>{{ selectedServices.length }}</span>
       </div>
-      <button class="profile-btn" [class.profile-btn-active]="activeTab === 'client-profile'" (click)="changeTab('client-profile')" type="button">
+      <button class="p-2 hover:bg-bapp-bg-card-raised rounded-full transition-colors" [class.profile-btn-active]="activeTab === 'client-profile'" (click)="changeTab('client-profile')" type="button">
         <ion-icon [name]="activeTab === 'client-profile' ? 'person' : 'person-outline'"></ion-icon>
       </button>
     </ion-buttons>
@@ -26,7 +26,7 @@
 
 <app-access-auth-modal></app-access-auth-modal>
 
-<div class="app-tab-bar-wrap">
+<div class="fixed bottom-0 left-0 right-0 bg-bapp-bg-page">
   <ion-tab-bar class="ion-no-border app-tab-bar">
     <ion-tab-button layout="icon-only" [class.tab-active]="activeTab === 'home'" (click)="changeTab('home')">
       <ion-icon [name]="activeTab === 'home' ? 'home' : 'home-outline'"></ion-icon>
@@ -47,12 +47,12 @@
     </ion-tab-button>
   </ion-tab-bar>
 
-  <div class="fab-slot">
-    <svg class="tab-notch" viewBox="0 0 100 50" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+  <div class="flex items-end justify-center">
+    <svg class="w-full" viewBox="0 0 100 50" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M100 0v50H0V0c.543 27.153 22.72 49 50 49S99.457 27.153 99.99 0h.01z" fill-rule="evenodd"></path>
     </svg>
-    <div class="fab-halo">
-      <ion-fab-button class="center-fab-btn" color="primary" (click)="goToCategories()">
+    <div class="flex items-center justify-center">
+      <ion-fab-button class="w-14 h-14 rounded-full bg-bapp-primary shadow-lg hover:bg-bapp-dark transition-colors" color="primary" (click)="goToCategories()">
         <ion-icon name="search-outline"></ion-icon>
       </ion-fab-button>
     </div>

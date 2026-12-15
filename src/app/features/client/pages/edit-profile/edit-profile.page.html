@@ -1,62 +1,63 @@
-<ion-header class="ion-no-border ep-header">
-  <ion-toolbar class="ep-toolbar">
+<ion-header class="z-20">
+  <ion-toolbar class="bg-bapp-bg-card border-b border-bapp-text-tertiary/10">
     <ion-buttons slot="start">
-      <ion-button (click)="cancel()" class="ep-back-btn">
-        <ion-icon name="arrow-back-outline" slot="icon-only"></ion-icon>
+      <ion-button (click)="cancel()" class="text-bapp-primary">
+        <ion-icon name="arrow-back-outline" slot="icon-only" class="text-2xl"></ion-icon>
       </ion-button>
     </ion-buttons>
-    <ion-title class="ep-title">Editar Perfil</ion-title>
+    <ion-title class="text-lg font-semibold text-bapp-text-primary">Editar Perfil</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="ep-content">
-  <div class="ep-wrapper">
+<ion-content class="bg-bapp-bg-page">
+  <div class="px-4 py-8 max-w-2xl mx-auto">
 
     <!-- ── Avatar ──────────────────────────────────────────────────── -->
-    <div class="ep-avatar-section">
-      <div class="ep-avatar-wrap" [class.ep-avatar-editing]="isEditing">
+    <div class="flex flex-col items-center mb-8">
+      <div class="relative mb-4" [class.opacity-75]="isEditing">
         <img
           [src]="avatar || 'https://res.cloudinary.com/dghwotofx/image/upload/v1769918403/default-avatar_e2c4t0.png'"
-          class="ep-avatar"
+          class="w-24 h-24 rounded-full object-cover border-4 border-bapp-primary/20"
           alt="Avatar"
           (error)="$any($event.target).src='https://res.cloudinary.com/dghwotofx/image/upload/v1769918403/default-avatar_e2c4t0.png'" />
         <button 
-          class="ep-camera-btn" 
+          class="absolute bottom-0 right-0 w-10 h-10 flex items-center justify-center bg-bapp-primary text-white rounded-full shadow-lg hover:bg-bapp-dark transition-colors"
           (click)="changeAvatar()" 
           type="button"
           aria-label="Cambiar foto de perfil">
-          <ion-icon name="camera"></ion-icon>
+          <ion-icon name="camera" class="text-lg"></ion-icon>
         </button>
       </div>
-      <p class="ep-avatar-hint">
-        <ion-icon name="camera-outline"></ion-icon>
+      <p class="flex items-center gap-2 text-xs text-bapp-text-secondary text-center">
+        <ion-icon name="camera-outline" class="text-sm"></ion-icon>
         Toca el ícono para cambiar tu foto
       </p>
     </div>
 
     <!-- ── Form ──────────────────────────────────────────────────── -->
-    <div class="ep-form">
+    <div class="space-y-6">
 
-      <div class="ep-field-group">
-        <label class="ep-label">Nombre Completo</label>
-        <div class="ep-input-wrap" [class.ep-input-disabled]="!isEditing">
+      <div>
+        <label class="block text-sm font-semibold text-bapp-text-primary mb-2">Nombre Completo</label>
+        <div class="flex items-center gap-3 px-4 py-3 bg-bapp-bg-card-raised border rounded-bapp-md focus-within:border-bapp-primary focus-within:ring-2 focus-within:ring-bapp-primary/20 transition-all" [class.opacity-50]="!isEditing">
           <ion-input
             type="text"
             [(ngModel)]="fullName"
             [disabled]="!isEditing"
             placeholder="Tu nombre completo"
-            (ionBlur)="onFieldBlur('fullName')">
+            (ionBlur)="onFieldBlur('fullName')"
+            class="flex-1 text-sm text-bapp-text-primary placeholder-bapp-text-secondary/50">
           </ion-input>
         </div>
-        <div class="ep-error" *ngIf="fieldTouched['fullName'] && fieldErrors['fullName']">
-          <ion-icon name="alert-circle-outline"></ion-icon>
-          {{ fieldErrors['fullName'] }}
+        <div class="flex items-start gap-2 mt-2 text-red-500" *ngIf="fieldTouched['fullName'] && fieldErrors['fullName']">
+          <ion-icon name="alert-circle-outline" class="text-sm flex-shrink-0 mt-0.5"></ion-icon>
+          <span class="text-xs">{{ fieldErrors['fullName'] }}</span>
         </div>
       </div>
 
-      <div class="ep-field-group">
-        <label class="ep-label">Teléfono</label>
-        <div class="ep-input-wrap" [class.ep-input-disabled]="!isEditing">
+      <div>
+        <label class="block text-sm font-semibold text-bapp-text-primary mb-2">Teléfono</label>
+        <div class="flex items-center gap-3 px-4 py-3 bg-bapp-bg-card-raised border rounded-bapp-md focus-within:border-bapp-primary focus-within:ring-2 focus-within:ring-bapp-primary/20 transition-all" [class.opacity-50]="!isEditing">
           <ion-input
             type="tel"
             [(ngModel)]="phone"
@@ -64,73 +65,76 @@
             maxlength="17"
             placeholder="+56 9 1234 5678"
             (ionInput)="formatPhone($event)"
-            (ionBlur)="onPhoneBlur()">
+            (ionBlur)="onPhoneBlur()"
+            class="flex-1 text-sm text-bapp-text-primary placeholder-bapp-text-secondary/50">
           </ion-input>
         </div>
-        <div class="ep-error" *ngIf="fieldTouched['fono'] && fieldErrors['fono']">
-          <ion-icon name="alert-circle-outline"></ion-icon>
-          {{ fieldErrors['fono'] }}
+        <div class="flex items-start gap-2 mt-2 text-red-500" *ngIf="fieldTouched['fono'] && fieldErrors['fono']">
+          <ion-icon name="alert-circle-outline" class="text-sm flex-shrink-0 mt-0.5"></ion-icon>
+          <span class="text-xs">{{ fieldErrors['fono'] }}</span>
         </div>
       </div>
 
-      <div class="ep-field-group">
-        <label class="ep-label">Email</label>
-        <div class="ep-input-wrap ep-input-disabled">
+      <div>
+        <label class="block text-sm font-semibold text-bapp-text-primary mb-2">Email</label>
+        <div class="flex items-center gap-3 px-4 py-3 bg-bapp-bg-card-raised border rounded-bapp-md opacity-50">
           <ion-input
             type="email"
             [value]="email"
             [disabled]="true"
-            placeholder="correo@ejemplo.com">
+            placeholder="correo@ejemplo.com"
+            class="flex-1 text-sm text-bapp-text-secondary">
           </ion-input>
         </div>
       </div>
 
-      <div class="ep-field-group">
-        <label class="ep-label">Sobre mí</label>
-        <div class="ep-input-wrap ep-textarea-wrap" [class.ep-input-disabled]="!isEditing">
+      <div>
+        <label class="block text-sm font-semibold text-bapp-text-primary mb-2">Sobre mí</label>
+        <div class="flex items-start gap-3 px-4 py-3 bg-bapp-bg-card-raised border rounded-bapp-md focus-within:border-bapp-primary focus-within:ring-2 focus-within:ring-bapp-primary/20 transition-all min-h-20" [class.opacity-50]="!isEditing">
           <ion-input
             type="text"
             [(ngModel)]="bio"
             [disabled]="!isEditing"
             placeholder="Cuéntanos algo sobre ti..."
-            (ionBlur)="onFieldBlur('bio')">
+            (ionBlur)="onFieldBlur('bio')"
+            class="flex-1 text-sm text-bapp-text-primary placeholder-bapp-text-secondary/50">
           </ion-input>
         </div>
-        <div class="ep-error" *ngIf="fieldTouched['bio'] && fieldErrors['bio']">
-          <ion-icon name="alert-circle-outline"></ion-icon>
-          {{ fieldErrors['bio'] }}
+        <div class="flex items-start gap-2 mt-2 text-red-500" *ngIf="fieldTouched['bio'] && fieldErrors['bio']">
+          <ion-icon name="alert-circle-outline" class="text-sm flex-shrink-0 mt-0.5"></ion-icon>
+          <span class="text-xs">{{ fieldErrors['bio'] }}</span>
         </div>
-        <div class="ep-error" *ngIf="contentError && !isCheckingContent">
-          <ion-icon name="alert-circle-outline"></ion-icon>
-          {{ contentError }}
+        <div class="flex items-start gap-2 mt-2 text-red-500" *ngIf="contentError && !isCheckingContent">
+          <ion-icon name="alert-circle-outline" class="text-sm flex-shrink-0 mt-0.5"></ion-icon>
+          <span class="text-xs">{{ contentError }}</span>
         </div>
-        <p class="ep-avatar-hint" *ngIf="isCheckingContent">
-          <ion-spinner name="crescent"></ion-spinner>
-          Validando contenido...
-        </p>
+        <div class="flex items-center gap-2 mt-2 text-blue-500" *ngIf="isCheckingContent">
+          <ion-spinner name="crescent" class="w-4 h-4"></ion-spinner>
+          <span class="text-xs">Validando contenido...</span>
+        </div>
       </div>
 
     </div>
 
     <!-- ── Actions ─────────────────────────────────────────────────── -->
-    <div class="ep-actions">
+    <div class="mt-8 space-y-3">
 
-      <button class="ep-btn-primary" *ngIf="!isEditing" (click)="onPin()" type="button">
-        <ion-icon name="create-outline"></ion-icon>
+      <button class="w-full flex items-center justify-center gap-2 px-6 py-3 bg-bapp-primary text-white font-semibold rounded-bapp-md hover:bg-bapp-dark transition-colors" *ngIf="!isEditing" (click)="onPin()" type="button">
+        <ion-icon name="create-outline" class="text-lg"></ion-icon>
         Editar perfil
       </button>
 
-      <div class="ep-btn-row" *ngIf="isEditing">
-        <button class="ep-btn-ghost" (click)="cancelEdit()" type="button">
+      <div class="flex gap-3" *ngIf="isEditing">
+        <button class="flex-1 px-6 py-3 bg-bapp-bg-card text-bapp-text-primary font-semibold rounded-bapp-md border border-bapp-text-tertiary/20 hover:bg-bapp-bg-card-raised transition-colors" (click)="cancelEdit()" type="button">
           Cancelar
         </button>
         <button
-          class="ep-btn-primary"
+          class="flex-1 flex items-center justify-center gap-2 px-6 py-3 bg-bapp-primary text-white font-semibold rounded-bapp-md hover:bg-bapp-dark transition-colors disabled:opacity-50"
           (click)="confirmEdit()"
           [disabled]="!isFormValid || isUpdating || isCheckingContent"
           type="button">
-          <ion-spinner *ngIf="isUpdating || isCheckingContent" name="crescent" class="ep-spinner"></ion-spinner>
-          <ion-icon *ngIf="!isUpdating && !isCheckingContent" name="checkmark-circle-outline"></ion-icon>
+          <ion-spinner *ngIf="isUpdating || isCheckingContent" name="crescent" class="w-4 h-4"></ion-spinner>
+          <ion-icon *ngIf="!isUpdating && !isCheckingContent" name="checkmark-circle-outline" class="text-lg"></ion-icon>
           Guardar Cambios
         </button>
       </div>
