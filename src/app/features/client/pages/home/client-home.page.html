@@ -1,178 +1,172 @@
-<ion-content class="client-home-new-content" [fullscreen]="true">
-  <main class="client-home-new-shell">
+<ion-content class="flex flex-col bg-bapp-bg-page" [fullscreen]="true">
+  <main class="flex-1 overflow-y-auto px-4 py-5">
 
-    <header class="client-home-new-header">
-      <div class="client-home-new-greeting">
-        <span>{{ getGreeting() }}</span>
-        <h1>{{ userName ? 'Hola, ' + userName : '¿Qué necesitas hoy?' }}</h1>
+    <header class="flex items-center justify-between gap-3 mb-6">
+      <div class="flex flex-col gap-1">
+        <span class="text-xs uppercase tracking-wider text-bapp-text-secondary">{{ getGreeting() }}</span>
+        <h1 class="text-lg font-semibold text-bapp-text-primary">{{ userName ? 'Hola, ' + userName : '¿Qué necesitas hoy?' }}</h1>
       </div>
-      <button class="client-home-new-avatar" type="button" (click)="goTo(['/client/tabs/profile'])" [attr.aria-label]="userName ? 'Perfil de ' + userName : 'Perfil'">
+      <button type="button" (click)="goTo(['/client/tabs/profile'])" [attr.aria-label]="userName ? 'Perfil de ' + userName : 'Perfil'" class="w-10 h-10 rounded-full bg-bapp-primary text-white font-bold flex items-center justify-center flex-shrink-0 hover:bg-bapp-dark transition-colors">
         {{ (userName || 'C').charAt(0).toUpperCase() }}
       </button>
     </header>
 
-    <button class="client-home-new-hero" type="button" (click)="goToCategories()">
-      <span class="client-home-new-hero-copy">
-        <small>Bappsearch</small>
-        <strong>Encuentra el servicio que necesitas</strong>
-      </span>
-      <span class="client-home-new-hero-action">
-        <ion-icon name="search-outline"></ion-icon>
-      </span>
-      <span class="client-home-new-hero-orbit"></span>
+    <button type="button" (click)="goToCategories()" class="w-full relative mb-8 overflow-hidden bg-gradient-to-r from-bapp-primary/90 to-bapp-dark rounded-bapp-lg p-6 text-left hover:shadow-lg transition-shadow">
+      <div class="relative z-10 flex items-center justify-between">
+        <div class="flex flex-col gap-1">
+          <span class="text-xs text-bapp-text-secondary opacity-90">Bappsearch</span>
+          <strong class="text-lg text-white">Encuentra el servicio que necesitas</strong>
+        </div>
+        <ion-icon name="search-outline" class="text-2xl text-white flex-shrink-0"></ion-icon>
+      </div>
+      <div class="absolute top-0 right-0 w-24 h-24 bg-white/5 rounded-full blur-2xl -mr-12 -mt-12"></div>
     </button>
 
-    <section class="client-home-new-section" *ngIf="isGuestMode">
-      <article class="client-home-new-card">
-        <div class="client-home-new-card-icon">
-          <ion-icon name="person-add-outline"></ion-icon>
+    <section class="mb-6" *ngIf="isGuestMode">
+      <article class="flex flex-col gap-4 bg-bapp-bg-card-raised border border-bapp-text-tertiary/10 rounded-bapp-lg p-4">
+        <div class="flex gap-3 items-start">
+          <ion-icon name="person-add-outline" class="text-2xl text-bapp-primary flex-shrink-0 mt-0.5"></ion-icon>
+          <div class="flex-1">
+            <h2 class="font-semibold text-bapp-text-primary mb-1">Tu acceso completo</h2>
+            <p class="text-sm text-bapp-text-secondary">Crea tu cuenta para guardar servicios, contactar proveedores y reservar.</p>
+          </div>
         </div>
-        <div>
-          <h2>Tu acceso completo</h2>
-          <p>Crea tu cuenta para guardar servicios, contactar proveedores y reservar.</p>
-        </div>
-        <button type="button" class="client-home-new-primary" (click)="openClientRegisterModal()">
+        <button type="button" class="px-6 py-3 bg-bapp-primary text-white font-semibold rounded-bapp-md hover:bg-bapp-dark transition-colors w-full" (click)="openClientRegisterModal()">
           Crear mi cuenta
         </button>
       </article>
     </section>
 
-    <section class="client-home-new-section">
-      <div class="client-home-new-section-heading">
-        <div>
-          <span>Resumen</span>
-          <h2>Tu actividad</h2>
+    <section class="mb-6">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex flex-col gap-1">
+          <span class="text-xs uppercase tracking-wider text-bapp-text-secondary">Resumen</span>
+          <h2 class="text-lg font-semibold text-bapp-text-primary">Tu actividad</h2>
         </div>
       </div>
 
-      <div class="metrics-grid" *ngIf="!isLoadingStats && !isLoadingSearchStats">
-        <div class="metric-card metric-card-icon" (click)="goTo(['/client/tabs/chats'])" role="button" tabindex="0">
-          <div class="metric-icon">
-            <ion-icon name="chatbubble-outline"></ion-icon>
-          </div>
-          <div class="metric-content">
-            <div class="metric-value">{{ unreadMessages }}</div>
-            <div class="metric-title">Mensajes</div>
-          </div>
-        </div>
+      <div class="grid grid-cols-3 gap-3" *ngIf="!isLoadingStats && !isLoadingSearchStats">
+        <button type="button" (click)="goTo(['/client/tabs/chats'])" class="flex flex-col items-center gap-2 p-4 bg-bapp-bg-card-raised border border-bapp-text-tertiary/10 rounded-bapp-lg hover:bg-bapp-bg-card-raised/80 transition-colors">
+          <ion-icon name="chatbubble-outline" class="text-xl text-bapp-primary"></ion-icon>
+          <strong class="text-sm text-bapp-text-primary">{{ unreadMessages }}</strong>
+          <small class="text-xs text-bapp-text-secondary text-center">Mensajes</small>
+        </button>
 
-        <div class="metric-card metric-card-icon" (click)="goTo(['/client/tabs/bookings'])" role="button" tabindex="0">
-          <div class="metric-icon">
-            <ion-icon name="calendar-outline"></ion-icon>
-          </div>
-          <div class="metric-content">
-            <div class="metric-value">{{ bookingsUpcomingCount }}</div>
-            <div class="metric-title">Reservas</div>
-          </div>
-        </div>
+        <button type="button" (click)="goTo(['/client/tabs/bookings'])" class="flex flex-col items-center gap-2 p-4 bg-bapp-bg-card-raised border border-bapp-text-tertiary/10 rounded-bapp-lg hover:bg-bapp-bg-card-raised/80 transition-colors">
+          <ion-icon name="calendar-outline" class="text-xl text-bapp-primary"></ion-icon>
+          <strong class="text-sm text-bapp-text-primary">{{ bookingsUpcomingCount }}</strong>
+          <small class="text-xs text-bapp-text-secondary text-center">Reservas</small>
+        </button>
 
-        <div class="metric-card metric-card-icon">
-          <div class="metric-icon">
-            <ion-icon name="search-outline"></ion-icon>
-          </div>
-          <div class="metric-content">
-            <div class="metric-value">{{ searchesToday }}</div>
-            <div class="metric-title">Búsquedas hoy</div>
-          </div>
-        </div>
+        <button type="button" class="flex flex-col items-center gap-2 p-4 bg-bapp-bg-card-raised border border-bapp-text-tertiary/10 rounded-bapp-lg hover:bg-bapp-bg-card-raised/80 transition-colors">
+          <ion-icon name="search-outline" class="text-xl text-bapp-primary"></ion-icon>
+          <strong class="text-sm text-bapp-text-primary">{{ searchesToday }}</strong>
+          <small class="text-xs text-bapp-text-secondary text-center">Búsquedas hoy</small>
+        </button>
       </div>
 
-      <div class="metrics-grid" *ngIf="isLoadingStats || isLoadingSearchStats">
+      <div class="grid grid-cols-3 gap-3" *ngIf="isLoadingStats || isLoadingSearchStats">
         <div class="skeleton" *ngFor="let i of [1,2,3]"></div>
       </div>
     </section>
 
-    <section class="client-home-new-section" *ngIf="!isGuestMode">
-      <div class="client-home-new-section-heading">
-        <div>
-          <span>Cuenta</span>
-          <h2>Tu plan</h2>
+    <section class="mb-6" *ngIf="!isGuestMode">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex flex-col gap-1">
+          <span class="text-xs uppercase tracking-wider text-bapp-text-secondary">Cuenta</span>
+          <h2 class="text-lg font-semibold text-bapp-text-primary">Tu plan</h2>
         </div>
       </div>
 
-      <article class="client-home-new-plan" *ngIf="isLoadingPlan">
-        <span class="client-home-new-skeleton-line"></span>
-        <span class="client-home-new-skeleton-line"></span>
+      <article class="bg-bapp-bg-card-raised border border-bapp-text-tertiary/10 rounded-bapp-lg p-6" *ngIf="isLoadingPlan">
+        <div class="space-y-3">
+          <div class="h-4 bg-bapp-text-tertiary/20 rounded animate-pulse"></div>
+          <div class="h-4 bg-bapp-text-tertiary/20 rounded animate-pulse w-3/4"></div>
+        </div>
       </article>
 
-      <article class="client-home-new-plan" *ngIf="!isLoadingPlan && activePlan">
-        <div class="client-home-new-plan-title">
-          <span class="client-home-new-plan-icon"><ion-icon name="shield-checkmark"></ion-icon></span>
+      <article class="bg-bapp-bg-card-raised border border-bapp-text-tertiary/10 rounded-bapp-lg p-6" *ngIf="!isLoadingPlan && activePlan">
+        <div class="flex gap-3 items-start mb-4">
+          <ion-icon name="shield-checkmark" class="text-2xl text-bapp-primary flex-shrink-0"></ion-icon>
           <div>
-            <small>Plan activo</small>
-            <h3>{{ activePlan.product?.name || 'Plan Premium' }}</h3>
+            <small class="text-xs text-bapp-text-secondary">Plan activo</small>
+            <h3 class="text-lg font-semibold text-bapp-text-primary">{{ activePlan.product?.name || 'Plan Premium' }}</h3>
           </div>
         </div>
-        <div class="client-home-new-plan-detail" *ngIf="activePlan.activated_at">
-          <ion-icon name="checkmark-circle"></ion-icon>
-          <span>Inicio: {{ activePlan.activated_at | date:'dd/MM/yyyy' }}</span>
+        <div class="space-y-2 mb-6">
+          <div class="flex gap-3 items-center text-sm" *ngIf="activePlan.activated_at">
+            <ion-icon name="checkmark-circle" class="text-bapp-primary flex-shrink-0"></ion-icon>
+            <span class="text-bapp-text-secondary">Inicio: {{ activePlan.activated_at | date:'dd/MM/yyyy' }}</span>
+          </div>
+          <div class="flex gap-3 items-center text-sm" *ngIf="activePlan.expires_at">
+            <ion-icon name="time-outline" class="text-bapp-primary flex-shrink-0"></ion-icon>
+            <span class="text-bapp-text-secondary">Vence: {{ activePlan.expires_at | date:'dd/MM/yyyy' }} · {{ remainingDays(activePlan.expires_at) }} días</span>
+          </div>
         </div>
-        <div class="client-home-new-plan-detail" *ngIf="activePlan.expires_at">
-          <ion-icon name="time-outline"></ion-icon>
-          <span>Vence: {{ activePlan.expires_at | date:'dd/MM/yyyy' }} · {{ remainingDays(activePlan.expires_at) }} días</span>
-        </div>
-        <button type="button" class="client-home-new-secondary" (click)="goTo(['/client/tabs/profile'])">
+        <button type="button" class="px-6 py-3 bg-bapp-bg-card border border-bapp-text-tertiary/20 text-bapp-text-primary rounded-bapp-md hover:bg-bapp-bg-card/80 transition-colors w-full" (click)="goTo(['/client/tabs/profile'])">
           Gestionar plan
         </button>
       </article>
 
-      <article class="client-home-new-plan" *ngIf="!isLoadingPlan && !activePlan">
-        <div class="client-home-new-plan-title">
-          <span class="client-home-new-plan-icon"><ion-icon name="shield-half-outline"></ion-icon></span>
+      <article class="bg-bapp-bg-card-raised border border-bapp-text-tertiary/10 rounded-bapp-lg p-6" *ngIf="!isLoadingPlan && !activePlan">
+        <div class="flex gap-3 items-start mb-4">
+          <ion-icon name="shield-half-outline" class="text-2xl text-bapp-primary flex-shrink-0"></ion-icon>
           <div>
-            <small>Acceso gratuito</small>
-            <h3>Cuenta Bappsearch</h3>
+            <small class="text-xs text-bapp-text-secondary">Acceso gratuito</small>
+            <h3 class="text-lg font-semibold text-bapp-text-primary">Cuenta Bappsearch</h3>
           </div>
         </div>
-        <div class="client-home-new-plan-detail"><ion-icon name="checkmark-circle"></ion-icon><span>Búsquedas disponibles</span></div>
-        <div class="client-home-new-plan-detail"><ion-icon name="checkmark-circle"></ion-icon><span>Servicios guardados</span></div>
-        <div class="client-home-new-plan-detail"><ion-icon name="checkmark-circle"></ion-icon><span>Contacto directo</span></div>
-        <div class="client-home-new-plan-actions" *ngIf="canPurchase">
-          <button type="button" class="client-home-new-primary" (click)="goToCatalog()">Acceso 7 días</button>
-          <button type="button" class="client-home-new-secondary" (click)="goToCatalog30()">Acceso 30 días</button>
+        <div class="space-y-2 mb-6">
+          <div class="flex gap-3 items-center text-sm"><ion-icon name="checkmark-circle" class="text-bapp-primary flex-shrink-0"></ion-icon><span class="text-bapp-text-secondary">Búsquedas disponibles</span></div>
+          <div class="flex gap-3 items-center text-sm"><ion-icon name="checkmark-circle" class="text-bapp-primary flex-shrink-0"></ion-icon><span class="text-bapp-text-secondary">Servicios guardados</span></div>
+          <div class="flex gap-3 items-center text-sm"><ion-icon name="checkmark-circle" class="text-bapp-primary flex-shrink-0"></ion-icon><span class="text-bapp-text-secondary">Contacto directo</span></div>
+        </div>
+        <div class="flex gap-3" *ngIf="canPurchase">
+          <button type="button" class="flex-1 px-4 py-3 bg-bapp-primary text-white font-semibold rounded-bapp-md hover:bg-bapp-dark transition-colors" (click)="goToCatalog()">Acceso 7 días</button>
+          <button type="button" class="flex-1 px-4 py-3 bg-bapp-bg-card border border-bapp-text-tertiary/20 text-bapp-text-primary rounded-bapp-md hover:bg-bapp-bg-card/80 transition-colors" (click)="goToCatalog30()">Acceso 30 días</button>
         </div>
       </article>
     </section>
 
-    <section class="client-home-new-section" *ngIf="!isGuestMode && !isLoadingStats && stats">
-      <div class="client-home-new-section-heading">
-        <div>
-          <span>Reservas</span>
-          <h2>Estado actual</h2>
+    <section class="mb-6" *ngIf="!isGuestMode && !isLoadingStats && stats">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex flex-col gap-1">
+          <span class="text-xs uppercase tracking-wider text-bapp-text-secondary">Reservas</span>
+          <h2 class="text-lg font-semibold text-bapp-text-primary">Estado actual</h2>
         </div>
-        <button type="button" (click)="goTo(['/client/tabs/bookings'])">Ver todas</button>
+        <button type="button" (click)="goTo(['/client/tabs/bookings'])" class="text-sm text-bapp-primary hover:underline font-medium">Ver todas</button>
       </div>
 
-      <div class="client-home-new-metrics">
-        <div class="client-home-new-metric">
-          <span class="client-home-new-metric-icon"><ion-icon name="time-outline"></ion-icon></span>
-          <strong>{{ stats.pending }}</strong>
-          <small>Pendientes</small>
+      <div class="grid grid-cols-3 gap-3">
+        <div class="text-center p-4 bg-bapp-bg-card-raised border border-bapp-text-tertiary/10 rounded-bapp-lg">
+          <ion-icon name="time-outline" class="text-2xl text-bapp-primary mb-2 block"></ion-icon>
+          <strong class="text-sm text-bapp-text-primary block mb-1">{{ stats.pending }}</strong>
+          <small class="text-xs text-bapp-text-secondary">Pendientes</small>
         </div>
-        <div class="client-home-new-metric">
-          <span class="client-home-new-metric-icon"><ion-icon name="checkmark-circle-outline"></ion-icon></span>
-          <strong>{{ stats.confirmed }}</strong>
-          <small>Confirmadas</small>
+        <div class="text-center p-4 bg-bapp-bg-card-raised border border-bapp-text-tertiary/10 rounded-bapp-lg">
+          <ion-icon name="checkmark-circle-outline" class="text-2xl text-bapp-primary mb-2 block"></ion-icon>
+          <strong class="text-sm text-bapp-text-primary block mb-1">{{ stats.confirmed }}</strong>
+          <small class="text-xs text-bapp-text-secondary">Confirmadas</small>
         </div>
-        <div class="client-home-new-metric">
-          <span class="client-home-new-metric-icon"><ion-icon name="trophy-outline"></ion-icon></span>
-          <strong>{{ stats.completed }}</strong>
-          <small>Completadas</small>
+        <div class="text-center p-4 bg-bapp-bg-card-raised border border-bapp-text-tertiary/10 rounded-bapp-lg">
+          <ion-icon name="trophy-outline" class="text-2xl text-bapp-primary mb-2 block"></ion-icon>
+          <strong class="text-sm text-bapp-text-primary block mb-1">{{ stats.completed }}</strong>
+          <small class="text-xs text-bapp-text-secondary">Completadas</small>
         </div>
       </div>
     </section>
 
-    <section class="client-home-new-section">
-      <div class="client-home-new-section-heading">
-        <div>
-          <span>Acceso rápido</span>
-          <h2>Ir a</h2>
+    <section class="mb-6">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex flex-col gap-1">
+          <span class="text-xs uppercase tracking-wider text-bapp-text-secondary">Acceso rápido</span>
+          <h2 class="text-lg font-semibold text-bapp-text-primary">Ir a</h2>
         </div>
       </div>
-      <div class="client-home-new-quick-grid">
-        <button type="button" *ngFor="let item of quickAccess" (click)="handleQuickAccess(item)">
-          <span><ion-icon [name]="item.icon"></ion-icon></span>
-          <strong>{{ item.label }}</strong>
+      <div class="grid grid-cols-2 gap-3">
+        <button type="button" *ngFor="let item of quickAccess" (click)="handleQuickAccess(item)" class="flex flex-col items-center gap-2 p-4 bg-bapp-bg-card-raised border border-bapp-text-tertiary/10 rounded-bapp-lg hover:bg-bapp-bg-card-raised/80 transition-colors">
+          <ion-icon [name]="item.icon" class="text-2xl text-bapp-primary"></ion-icon>
+          <strong class="text-sm text-bapp-text-primary text-center">{{ item.label }}</strong>
         </button>
       </div>
     </section>
