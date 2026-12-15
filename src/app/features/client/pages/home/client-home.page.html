@@ -45,28 +45,40 @@
         </div>
       </div>
 
-      <div class="client-home-new-metrics" *ngIf="!isLoadingStats && !isLoadingSearchStats">
-        <button type="button" class="client-home-new-metric" (click)="goTo(['/client/tabs/chats'])">
-          <span class="client-home-new-metric-icon"><ion-icon name="chatbubble-outline"></ion-icon></span>
-          <strong>{{ unreadMessages }}</strong>
-          <small>Mensajes</small>
-        </button>
+      <div class="metrics-grid" *ngIf="!isLoadingStats && !isLoadingSearchStats">
+        <div class="metric-card metric-card-icon" (click)="goTo(['/client/tabs/chats'])" role="button" tabindex="0">
+          <div class="metric-icon">
+            <ion-icon name="chatbubble-outline"></ion-icon>
+          </div>
+          <div class="metric-content">
+            <div class="metric-value">{{ unreadMessages }}</div>
+            <div class="metric-title">Mensajes</div>
+          </div>
+        </div>
 
-        <button type="button" class="client-home-new-metric" (click)="goTo(['/client/tabs/bookings'])">
-          <span class="client-home-new-metric-icon"><ion-icon name="calendar-outline"></ion-icon></span>
-          <strong>{{ bookingsUpcomingCount }}</strong>
-          <small>Reservas</small>
-        </button>
+        <div class="metric-card metric-card-icon" (click)="goTo(['/client/tabs/bookings'])" role="button" tabindex="0">
+          <div class="metric-icon">
+            <ion-icon name="calendar-outline"></ion-icon>
+          </div>
+          <div class="metric-content">
+            <div class="metric-value">{{ bookingsUpcomingCount }}</div>
+            <div class="metric-title">Reservas</div>
+          </div>
+        </div>
 
-        <div class="client-home-new-metric">
-          <span class="client-home-new-metric-icon"><ion-icon name="search-outline"></ion-icon></span>
-          <strong>{{ searchesToday }}</strong>
-          <small>Búsquedas hoy</small>
+        <div class="metric-card metric-card-icon">
+          <div class="metric-icon">
+            <ion-icon name="search-outline"></ion-icon>
+          </div>
+          <div class="metric-content">
+            <div class="metric-value">{{ searchesToday }}</div>
+            <div class="metric-title">Búsquedas hoy</div>
+          </div>
         </div>
       </div>
 
-      <div class="client-home-new-metrics" *ngIf="isLoadingStats || isLoadingSearchStats">
-        <div class="client-home-new-metric client-home-new-skeleton" *ngFor="let i of [1,2,3]"></div>
+      <div class="metrics-grid" *ngIf="isLoadingStats || isLoadingSearchStats">
+        <div class="skeleton" *ngFor="let i of [1,2,3]"></div>
       </div>
     </section>
 
