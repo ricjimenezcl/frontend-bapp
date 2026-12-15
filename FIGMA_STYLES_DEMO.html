@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>BAPP Figma Styles - Componentes Disponibles</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <style>
     * {
       margin: 0;
@@ -2236,6 +2237,310 @@ ion-modal {<br>
       </div>
     </section>
 
+    <!-- FITNESS & WORKOUT APP UI KIT SECTION - NEW COMPONENTS -->
+    <section>
+      <h2>⭐ Fitness & Workout App UI Kit - Componentes Nuevos</h2>
+      <p style="color: var(--bapp-text-secondary); margin-bottom: 20px;">
+        Componentes adicionales extraídos del Fitness & Workout App UI Kit con Tailwind CSS
+      </p>
+    </section>
+
+    <!-- WORKOUT CARD SECTION -->
+    <section>
+      <h2>🏋️ Workout Cards (Figma Design)</h2>
+      <p style="color: var(--bapp-text-secondary); margin-bottom: 15px;">
+        Tarjetas para entrenamientos, planes y sesiones con efectos 3D y gradientes
+      </p>
+      
+      <div class="component-grid">
+        <div class="card">
+          <div style="background: linear-gradient(135deg, rgba(255, 160, 92, 0.1), rgba(240, 101, 0, 0.05)); padding: 16px; border-radius: 12px; margin-bottom: 12px;">
+            <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor" style="color: var(--bapp-color-primary);"><path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.3 4 13c0 5.25 3.07 7.8 5.5 7.8s5.5-2.55 5.5-7.8c0-1.74-.35-3.44-.75-4.9.59-1.4 1.1-2.95 1.1-4.4 0-2.15.74-4.8.74-4.8L13.5.67zm0 2.74c.49 1.45.74 2.97.74 4.4 0 2.6-1.68 4.5-3.5 4.5-1.84 0-3.5-1.9-3.5-4.5 0-1.43.25-2.95.74-4.4h5.52z"/></svg>
+          </div>
+          <h3 style="font-size: 16px; font-weight: 600; margin-bottom: 4px;">Warm-up</h3>
+          <p style="font-size: 14px; color: var(--bapp-text-secondary);">5 min prep</p>
+          <div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255, 160, 92, 0.1);">
+            <small style="color: var(--bapp-text-tertiary);">Calienta tus músculos</small>
+          </div>
+        </div>
+        
+        <div class="card">
+          <div style="background: linear-gradient(135deg, rgba(255, 160, 92, 0.15), rgba(240, 101, 0, 0.1)); padding: 16px; border-radius: 12px; margin-bottom: 12px;">
+            <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor" style="color: var(--bapp-color-primary);"><path d="M15.5 1h-8C6.12 1 5 2.12 5 3.5v17C5 21.88 6.12 23 7.5 23h8c1.38 0 2.5-1.12 2.5-2.5v-17C18 2.12 16.88 1 15.5 1m-4 21c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5m4.5-4H7V4h9v14z"/></svg>
+          </div>
+          <h3 style="font-size: 16px; font-weight: 600; margin-bottom: 4px;">Main Workout</h3>
+          <p style="font-size: 14px; color: var(--bapp-text-secondary);">45 min routine</p>
+          <div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255, 160, 92, 0.1);">
+            <small style="color: var(--bapp-text-tertiary);">Entreno intenso</small>
+          </div>
+        </div>
+        
+        <div class="card">
+          <div style="background: linear-gradient(135deg, rgba(255, 160, 92, 0.1), rgba(240, 101, 0, 0.05)); padding: 16px; border-radius: 12px; margin-bottom: 12px;">
+            <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor" style="color: var(--bapp-color-primary);"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+          </div>
+          <h3 style="font-size: 16px; font-weight: 600; margin-bottom: 4px;">Cool-down</h3>
+          <p style="font-size: 14px; color: var(--bapp-text-secondary);">10 min stretch</p>
+          <div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255, 160, 92, 0.1);">
+            <small style="color: var(--bapp-text-tertiary);">Recuperación</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <strong>Uso en Tailwind CSS:</strong><br>
+        <code>bg-gradient-to-br from-orange-900/10 to-orange-900/5</code> — Gradiente naranja sutil<br>
+        <code>border-t border-orange-900/10</code> — Borde naranja oscuro sutil<br>
+        <strong>Colores principales:</strong><br>
+        • Primary: <code>#FFA05C</code> (naranja brillante)<br>
+        • Dark: <code>#F06500</code> (naranja oscuro)<br>
+        • Background: <code>#161512</code> (gris muy oscuro)<br>
+        • Card: <code>#27272A</code> (gris oscuro)
+      </div>
+    </section>
+
+    <!-- PROGRESS TRACKING SECTION -->
+    <section>
+      <h2>📊 Progress Tracking & Stats</h2>
+      <p style="color: var(--bapp-text-secondary); margin-bottom: 15px;">
+        Componentes para seguimiento de progreso y estadísticas de fitness
+      </p>
+      
+      <div class="component-grid" style="grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));">
+        <div class="card" style="text-align: center;">
+          <div style="font-size: 32px; font-weight: 700; color: var(--bapp-color-primary); margin-bottom: 8px;">1,250</div>
+          <div style="font-size: 12px; color: var(--bapp-text-secondary);">Calorías quemadas</div>
+          <div style="margin-top: 10px; font-size: 10px; color: var(--bapp-text-tertiary);">Hoy</div>
+        </div>
+        
+        <div class="card" style="text-align: center;">
+          <div style="font-size: 32px; font-weight: 700; color: var(--bapp-color-primary); margin-bottom: 8px;">75.3kg</div>
+          <div style="font-size: 12px; color: var(--bapp-text-secondary);">Peso actual</div>
+          <div style="margin-top: 10px; font-size: 10px; color: var(--bapp-text-tertiary);">↓ 2.5kg</div>
+        </div>
+        
+        <div class="card" style="text-align: center;">
+          <div style="font-size: 32px; font-weight: 700; color: var(--bapp-color-primary); margin-bottom: 8px;">12.5h</div>
+          <div style="font-size: 12px; color: var(--bapp-text-secondary);">TUT total</div>
+          <div style="margin-top: 10px; font-size: 10px; color: var(--bapp-text-tertiary);">Esta semana</div>
+        </div>
+        
+        <div class="card" style="text-align: center;">
+          <div style="font-size: 32px; font-weight: 700; color: var(--bapp-color-primary); margin-bottom: 8px;">24</div>
+          <div style="font-size: 12px; color: var(--bapp-text-secondary);">Entrenamientos</div>
+          <div style="margin-top: 10px; font-size: 10px; color: var(--bapp-text-tertiary);">Este mes</div>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <strong>Recomendaciones Tailwind:</strong><br>
+        <code>text-3xl font-bold text-orange-500</code> — Número grande naranja<br>
+        <code>text-xs text-zinc-500</code> — Etiqueta pequeña<br>
+        <code>text-center</code> — Centrado<br>
+        <strong>Patrón:</strong> Card + número grande + etiqueta + subtexto
+      </div>
+    </section>
+
+    <!-- GOAL SETTING SECTION -->
+    <section>
+      <h2>🎯 Goal Setting & Plans</h2>
+      <p style="color: var(--bapp-text-secondary); margin-bottom: 15px;">
+        Componentes para establecer objetivos y crear planes de entrenamiento
+      </p>
+      
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+        <div class="card">
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+            <div style="width: 44px; height: 44px; background: linear-gradient(135deg, #FFA05C, #F06500); border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="white"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+            </div>
+            <div>
+              <h3 style="font-size: 14px; font-weight: 600; margin: 0;">Add New Goal</h3>
+              <p style="font-size: 12px; color: var(--bapp-text-secondary); margin: 0;">Crear nuevo objetivo</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+            <div style="width: 44px; height: 44px; background: linear-gradient(135deg, rgba(52, 211, 153, 0.8), #10b981); border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+            </div>
+            <div>
+              <h3 style="font-size: 14px; font-weight: 600; margin: 0;">Completed Goals</h3>
+              <p style="font-size: 12px; color: var(--bapp-text-secondary); margin: 0;">8 objetivos logrados</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <strong>Componentes usados:</strong><br>
+        • Card con gradient icon (naranja primario)<br>
+        • Card con gradient icon (verde éxito)<br>
+        • Flexbox para layout horizontal<br>
+        <strong>Colores adicionales:</strong><br>
+        • Success: <code>#34d399</code> (verde)<br>
+        • Warning: <code>#fbbf24</code> (amarillo)<br>
+        • Danger: <code>#f87171</code> (rojo)
+      </div>
+    </section>
+
+    <!-- EXERCISE LIBRARY SECTION -->
+    <section>
+      <h2>💪 Exercise Library & Reference</h2>
+      <p style="color: var(--bapp-text-secondary); margin-bottom: 15px;">
+        Librería de ejercicios con categorías y niveles de dificultad
+      </p>
+      
+      <div class="component-grid" style="grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));">
+        <div class="card" style="cursor: pointer; transition: all 0.2s;">
+          <div style="background: linear-gradient(135deg, rgba(255, 160, 92, 0.2), rgba(240, 101, 0, 0.1)); padding: 20px; border-radius: 12px; text-align: center; margin-bottom: 12px;">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" style="color: var(--bapp-color-primary); display: inline-block;"><path d="M5 9c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2m0 8c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2m7-15c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2m0 8c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2m7-13c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2m0 8c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2m0 8c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2"/></svg>
+          </div>
+          <h3 style="font-size: 14px; font-weight: 600; margin: 0 0 4px 0;">Cardio</h3>
+          <p style="font-size: 12px; color: var(--bapp-text-secondary); margin: 0;">28 ejercicios</p>
+          <div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255, 160, 92, 0.1);">
+            <small style="color: var(--bapp-color-primary);">Fácil - Avanzado</small>
+          </div>
+        </div>
+
+        <div class="card" style="cursor: pointer; transition: all 0.2s;">
+          <div style="background: linear-gradient(135deg, rgba(255, 160, 92, 0.2), rgba(240, 101, 0, 0.1)); padding: 20px; border-radius: 12px; text-align: center; margin-bottom: 12px;">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" style="color: var(--bapp-color-primary); display: inline-block;"><path d="M14 6l-3.5 5 2.5 3.5-2.5 3.5 3.5 5 5-7.5-5-9z"/></svg>
+          </div>
+          <h3 style="font-size: 14px; font-weight: 600; margin: 0 0 4px 0;">Strength</h3>
+          <p style="font-size: 12px; color: var(--bapp-text-secondary); margin: 0;">42 ejercicios</p>
+          <div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255, 160, 92, 0.1);">
+            <small style="color: var(--bapp-color-primary);">Intermedio - Avanzado</small>
+          </div>
+        </div>
+
+        <div class="card" style="cursor: pointer; transition: all 0.2s;">
+          <div style="background: linear-gradient(135deg, rgba(255, 160, 92, 0.2), rgba(240, 101, 0, 0.1)); padding: 20px; border-radius: 12px; text-align: center; margin-bottom: 12px;">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" style="color: var(--bapp-color-primary); display: inline-block;"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg>
+          </div>
+          <h3 style="font-size: 14px; font-weight: 600; margin: 0 0 4px 0;">Flexibility</h3>
+          <p style="font-size: 12px; color: var(--bapp-text-secondary); margin: 0;">15 ejercicios</p>
+          <div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255, 160, 92, 0.1);">
+            <small style="color: var(--bapp-color-primary);">Fácil - Intermedio</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <strong>Características:</strong>
+        <ul style="margin-top: 10px; margin-left: 20px;">
+          <li>✅ Gradient icon containers</li>
+          <li>✅ Dificultad mostrada en badge</li>
+          <li>✅ Número de ejercicios</li>
+          <li>✅ Hover effect con transición</li>
+          <li>✅ Responsive grid auto-fit</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- TIME TRACKING SECTION -->
+    <section>
+      <h2>⏱️ Time Tracking & Sessions</h2>
+      <p style="color: var(--bapp-text-secondary); margin-bottom: 15px;">
+        Componentes para rastrear tiempo de sesión y under tension (TUT)
+      </p>
+      
+      <div class="card" style="margin-bottom: 20px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+          <h3 style="font-size: 16px; font-weight: 600; margin: 0;">Sesión actual</h3>
+          <span class="badge badge-primary">En progreso</span>
+        </div>
+        
+        <div style="background: rgba(0, 0, 0, 0.3); padding: 20px; border-radius: 12px; text-align: center; margin-bottom: 16px;">
+          <div style="font-size: 48px; font-weight: 700; font-family: 'Monaco', monospace; color: var(--bapp-color-primary); margin-bottom: 8px;">
+            24:35
+          </div>
+          <div style="font-size: 12px; color: var(--bapp-text-secondary);">tiempo transcurrido</div>
+        </div>
+        
+        <div class="progress-container">
+          <div class="progress-fill" style="width: 68%;"></div>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <strong>Componentes:</strong><br>
+        • Monospace font para timer (<code>font-family: 'Monaco'</code>)<br>
+        • Large font size para hora (<code>text-5xl</code>)<br>
+        • Progress bar con gradiente naranja<br>
+        • Background oscuro para contraste<br>
+      </div>
+    </section>
+
+    <!-- PROFILE & ACHIEVEMENTS SECTION -->
+    <section>
+      <h2>🏆 Profile & Achievements</h2>
+      <p style="color: var(--bapp-text-secondary); margin-bottom: 15px;">
+        Componentes de perfil de usuario con logros y medallas
+      </p>
+      
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+        <div class="card">
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+            <div style="width: 56px; height: 56px; background: linear-gradient(135deg, #FFA05C, #F06500); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="white"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66 5.33-4 8-4z"/></svg>
+            </div>
+            <div>
+              <h3 style="font-size: 16px; font-weight: 600; margin: 0;">Alex Johnson</h3>
+              <p style="font-size: 12px; color: var(--bapp-text-secondary); margin: 0;">Fitness Level: Avanzado</p>
+            </div>
+          </div>
+          <div style="border-top: 1px solid rgba(255, 160, 92, 0.1); padding-top: 12px;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+              <span style="font-size: 12px; color: var(--bapp-text-secondary);">Logros</span>
+              <span style="font-size: 12px; font-weight: 600; color: var(--bapp-color-primary);">28</span>
+            </div>
+            <div style="display: flex; justify-content: space-between;">
+              <span style="font-size: 12px; color: var(--bapp-text-secondary);">Racha actual</span>
+              <span style="font-size: 12px; font-weight: 600; color: #34d399;">15 días</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size: 14px; font-weight: 600; margin: 0 0 12px 0;">Medallas desbloqueadas</h3>
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;">
+            <div style="text-align: center;">
+              <div style="width: 48px; height: 48px; background: linear-gradient(135deg, #fbbf24, #f59e0b); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 8px;">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="white"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </div>
+              <small style="color: var(--bapp-text-secondary);">Primera vez</small>
+            </div>
+            <div style="text-align: center;">
+              <div style="width: 48px; height: 48px; background: linear-gradient(135deg, #34d399, #10b981); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 8px;">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="white"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </div>
+              <small style="color: var(--bapp-text-secondary);">Racha 7</small>
+            </div>
+            <div style="text-align: center;">
+              <div style="width: 48px; height: 48px; background: rgba(255, 255, 255, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 8px; border: 2px dashed rgba(255, 160, 92, 0.3);">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" style="color: rgba(255, 160, 92, 0.3);"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+              </div>
+              <small style="color: var(--bapp-text-tertiary);">Próxima</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <strong>Componentes:</strong><br>
+        • Avatar circular con gradient (56x56px)<br>
+        • Stat row con valor naranja o verde<br>
+        • Medal badges (48x48px) con gradientes<br>
+        • Locked medal con borde dashed<br>
+        <strong>Gradientes de medallas:</strong><br>
+        • Gold: <code>from-yellow-400 to-yellow-600</code><br>
+        • Green: <code>from-emerald-400 to-green-600</code>
+      </div>
+    </section>
+
     <style>
       @keyframes spin {
         to { transform: rotate(360deg); }
@@ -2244,11 +2549,11 @@ ion-modal {<br>
 
     <footer>
       <p>✨ Diseño Figma completamente implementado en BAPP Frontend (Ionic v8 + Angular 18)</p>
-      <p>📖 Ver <code>MODALS_DESIGN_REFERENCE.md</code>, <code>FIGMA_STYLES_GUIDE.md</code>, <code>QUICK_REFERENCE.md</code> o <code>METRIC_CARDS_GUIDE.md</code> para documentación completa</p>
+      <p>🏋️ Ahora incluye componentes del Fitness & Workout App UI Kit con Tailwind CSS</p>
       <p style="margin-top: 20px; font-size: 12px;">
-        ✅ Incluye: Botones • Cards • Stats • Badges • Progress • Skeleton • Carousels • <strong>Metric Cards</strong> • <strong>Icon Badges</strong> • <strong>Plan Cards</strong> • <strong>Action Buttons</strong> • <strong>Tab Bar Completo</strong> • <strong>FAB Button</strong> • <strong>Form Inputs</strong> • <strong>10+ Modal Types</strong> ⭐ NUEVO
+        ✅ Incluye: Botones • Cards • Stats • Badges • Progress • Skeleton • Carousels • Metric Cards • Icon Badges • Plan Cards • Action Buttons • Tab Bar Completo • FAB Button • Form Inputs • 10+ Modal Types • <strong>Workout Cards • Progress Tracking • Goal Setting • Exercise Library • Time Tracking • Profile & Achievements</strong> ⭐ NUEVO
       </p>
-      <p style="margin-top: 10px; font-size: 12px;">Última actualización: 15 de Diciembre 2026 — Sistema completo de modales (749 líneas SCSS) con 40+ clases y 10 tipos de modales agregados</p>
+      <p style="margin-top: 10px; font-size: 12px;">Última actualización: 15 de Diciembre 2026 — Componentes Fitness & Workout UI Kit agregados (Tailwind CSS integrado)</p>
     </footer>
   </div>
 </body>
