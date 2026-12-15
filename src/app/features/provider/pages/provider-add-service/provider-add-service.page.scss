@@ -1,8 +1,8 @@
 // ═══ Add Service (Mobile - DNA visual de inbox web) ════════════════
+@import '../../../../../theme/mixins';
 
 :host {
-  display: flex;
-  flex-direction: column;
+  @include flex-column;
   height: 100%;
   background: var(--bapp-bg-page);
   background-image: radial-gradient(circle at 50% 0%, rgba(253, 215, 53, 0.05), transparent 60%);
