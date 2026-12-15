@@ -1,0 +1,444 @@
+[
+  {
+    "archivo": "Settings.svg",
+    "titulo": "Página de Configuración",
+    "dimensiones": "0 0 375 813",
+    "componentes": {
+      "botones": 0,
+      "tarjetas": 0,
+      "campos_entrada": 0,
+      "iconos": 0,
+      "elementos_texto": 0
+    },
+    "detalles": {
+      "botones": [],
+      "tarjetas": [],
+      "campos": [],
+      "iconos": []
+    },
+    "colores_paleta": [
+      "#121416",
+      "#17191C",
+      "#1ED6FF",
+      "#32383E",
+      "#353A40",
+      "#505962",
+      "#5F5FFF",
+      "#A1A1AA",
+      "#CD5B0A",
+      "#F12B10",
+      "#FFA05C"
+    ],
+    "colores_total": 13,
+    "gradientes": [
+      "paint0_linear_234_3813",
+      "paint1_linear_234_3813",
+      "paint2_linear_234_3813",
+      "paint3_linear_234_3813",
+      "paint4_linear_234_3813"
+    ],
+    "filtros_sombra": [],
+    "formas": {
+      "rect_count": 18,
+      "path_count": 42,
+      "circle_count": 28
+    },
+    "textos_encontrados": 0,
+    "recomendaciones_componentes": {
+      "button": "Crear componente con estado hover, active, disabled; soportar variantes primaria, secundaria, peligrosa",
+      "card": "Panel reutilizable con padding, borde, sombra; versiones light/dark",
+      "input": "Campo de entrada con label, placeholder, validación visual; soportar tipos text, password, number",
+      "icon": "Spritesheet o font icon para iconografía; consistencia de tamaño 24x24, 32x32",
+      "typography": "Sistema de escalas tipográficas; h1-h6, body, caption con valores predefinidos"
+    }
+  },
+  {
+    "archivo": "login.svg",
+    "titulo": "Página de Login",
+    "dimensiones": "0 0 375 812",
+    "componentes": {
+      "botones": 0,
+      "tarjetas": 0,
+      "campos_entrada": 0,
+      "iconos": 0,
+      "elementos_texto": 0
+    },
+    "detalles": {
+      "botones": [],
+      "tarjetas": [],
+      "campos": [],
+      "iconos": []
+    },
+    "colores_paleta": [
+      "#121416",
+      "#353A40",
+      "#3F3F46",
+      "#C6C6C6",
+      "#CD5B0A",
+      "#F06500",
+      "#FFA05C"
+    ],
+    "colores_total": 8,
+    "gradientes": [
+      "paint0_linear_234_2483",
+      "paint1_linear_234_2483",
+      "paint2_linear_234_2483",
+      "paint3_linear_234_2483",
+      "paint4_linear_234_2483"
+    ],
+    "filtros_sombra": [],
+    "formas": {
+      "rect_count": 11,
+      "path_count": 34
+    },
+    "textos_encontrados": 0,
+    "recomendaciones_componentes": {
+      "button": "Crear componente con estado hover, active, disabled; soportar variantes primaria, secundaria, peligrosa",
+      "card": "Panel reutilizable con padding, borde, sombra; versiones light/dark",
+      "input": "Campo de entrada con label, placeholder, validación visual; soportar tipos text, password, number",
+      "icon": "Spritesheet o font icon para iconografía; consistencia de tamaño 24x24, 32x32",
+      "typography": "Sistema de escalas tipográficas; h1-h6, body, caption con valores predefinidos"
+    }
+  },
+  {
+    "archivo": "profile.svg",
+    "titulo": "Página de Perfil",
+    "dimensiones": "0 0 375 813",
+    "componentes": {
+      "botones": 0,
+      "tarjetas": 0,
+      "campos_entrada": 0,
+      "iconos": 0,
+      "elementos_texto": 0
+    },
+    "detalles": {
+      "botones": [],
+      "tarjetas": [],
+      "campos": [],
+      "iconos": []
+    },
+    "colores_paleta": [
+      "#121416",
+      "#17191C",
+      "#32383E",
+      "#353A40",
+      "#71717A",
+      "#A1A1AA",
+      "#CD5B0A",
+      "#D9D9D9",
+      "#F06500",
+      "#FFA05C"
+    ],
+    "colores_total": 11,
+    "gradientes": [
+      "paint0_linear_234_3897",
+      "paint1_linear_234_3897",
+      "paint2_linear_234_3897",
+      "paint3_linear_234_3897",
+      "paint4_linear_234_3897"
+    ],
+    "filtros_sombra": [],
+    "formas": {
+      "rect_count": 28,
+      "path_count": 41,
+      "circle_count": 2
+    },
+    "textos_encontrados": 0,
+    "recomendaciones_componentes": {
+      "button": "Crear componente con estado hover, active, disabled; soportar variantes primaria, secundaria, peligrosa",
+      "card": "Panel reutilizable con padding, borde, sombra; versiones light/dark",
+      "input": "Campo de entrada con label, placeholder, validación visual; soportar tipos text, password, number",
+      "icon": "Spritesheet o font icon para iconografía; consistencia de tamaño 24x24, 32x32",
+      "typography": "Sistema de escalas tipográficas; h1-h6, body, caption con valores predefinidos"
+    }
+  },
+  {
+    "archivo": "Create plan.svg",
+    "titulo": "Creación de Plan",
+    "dimensiones": "0 0 375 1225",
+    "componentes": {
+      "botones": 0,
+      "tarjetas": 0,
+      "campos_entrada": 0,
+      "iconos": 0,
+      "elementos_texto": 0
+    },
+    "detalles": {
+      "botones": [],
+      "tarjetas": [],
+      "campos": [],
+      "iconos": []
+    },
+    "colores_paleta": [
+      "#121416",
+      "#161512",
+      "#18181B",
+      "#353A40",
+      "#3F3F46",
+      "#52525B",
+      "#7F7F7F",
+      "#A1A1AA",
+      "#C1CAD0",
+      "#C6C6C6",
+      "#CD5B0A",
+      "#EA8945",
+      "#F06500",
+      "#FFA05C"
+    ],
+    "colores_total": 15,
+    "gradientes": [
+      "paint0_linear_234_3065",
+      "paint2_linear_234_3065",
+      "paint4_linear_234_3065",
+      "paint6_linear_234_3065",
+      "paint8_linear_234_3065"
+    ],
+    "filtros_sombra": [],
+    "formas": {
+      "rect_count": 22,
+      "path_count": 88
+    },
+    "textos_encontrados": 0,
+    "recomendaciones_componentes": {
+      "button": "Crear componente con estado hover, active, disabled; soportar variantes primaria, secundaria, peligrosa",
+      "card": "Panel reutilizable con padding, borde, sombra; versiones light/dark",
+      "input": "Campo de entrada con label, placeholder, validación visual; soportar tipos text, password, number",
+      "icon": "Spritesheet o font icon para iconografía; consistencia de tamaño 24x24, 32x32",
+      "typography": "Sistema de escalas tipográficas; h1-h6, body, caption con valores predefinidos"
+    }
+  },
+  {
+    "archivo": "goals.svg",
+    "titulo": "Metas/Objetivos",
+    "dimensiones": "0 0 375 813",
+    "componentes": {
+      "botones": 0,
+      "tarjetas": 0,
+      "campos_entrada": 0,
+      "iconos": 0,
+      "elementos_texto": 0
+    },
+    "detalles": {
+      "botones": [],
+      "tarjetas": [],
+      "campos": [],
+      "iconos": []
+    },
+    "colores_paleta": [
+      "#121416",
+      "#161512",
+      "#27272A",
+      "#353A40",
+      "#3F3F46",
+      "#505962",
+      "#71717A",
+      "#A1A1AA",
+      "#D4D4D8",
+      "#D9D9D9",
+      "#EA8945",
+      "#F06500",
+      "#FFA05C"
+    ],
+    "colores_total": 14,
+    "gradientes": [
+      "paint0_linear_234_2354",
+      "paint1_linear_234_2354",
+      "paint2_linear_234_2354",
+      "paint4_linear_234_2354",
+      "paint5_linear_234_2354"
+    ],
+    "filtros_sombra": [],
+    "formas": {
+      "rect_count": 33,
+      "path_count": 57,
+      "circle_count": 2
+    },
+    "textos_encontrados": 0,
+    "recomendaciones_componentes": {
+      "button": "Crear componente con estado hover, active, disabled; soportar variantes primaria, secundaria, peligrosa",
+      "card": "Panel reutilizable con padding, borde, sombra; versiones light/dark",
+      "input": "Campo de entrada con label, placeholder, validación visual; soportar tipos text, password, number",
+      "icon": "Spritesheet o font icon para iconografía; consistencia de tamaño 24x24, 32x32",
+      "typography": "Sistema de escalas tipográficas; h1-h6, body, caption con valores predefinidos"
+    }
+  },
+  {
+    "archivo": "Homeage.svg",
+    "titulo": "Página de Inicio",
+    "dimensiones": "0 0 375 812",
+    "componentes": {
+      "botones": 0,
+      "tarjetas": 0,
+      "campos_entrada": 0,
+      "iconos": 0,
+      "elementos_texto": 0
+    },
+    "detalles": {
+      "botones": [],
+      "tarjetas": [],
+      "campos": [],
+      "iconos": []
+    },
+    "colores_paleta": [
+      "#121416",
+      "#161512",
+      "#17191C",
+      "#32383E",
+      "#353A40",
+      "#3F3F46",
+      "#505962",
+      "#71717A",
+      "#A1A1AA",
+      "#CD5B0A",
+      "#D4D4D8",
+      "#D9D9D9",
+      "#EA8945",
+      "#F06500",
+      "#FFA05C"
+    ],
+    "colores_total": 16,
+    "gradientes": [
+      "paint0_linear_234_1978",
+      "paint1_linear_234_1978",
+      "paint2_linear_234_1978",
+      "paint3_linear_234_1978",
+      "paint4_linear_234_1978"
+    ],
+    "filtros_sombra": [],
+    "formas": {
+      "rect_count": 30,
+      "path_count": 102,
+      "circle_count": 2
+    },
+    "textos_encontrados": 0,
+    "recomendaciones_componentes": {
+      "button": "Crear componente con estado hover, active, disabled; soportar variantes primaria, secundaria, peligrosa",
+      "card": "Panel reutilizable con padding, borde, sombra; versiones light/dark",
+      "input": "Campo de entrada con label, placeholder, validación visual; soportar tipos text, password, number",
+      "icon": "Spritesheet o font icon para iconografía; consistencia de tamaño 24x24, 32x32",
+      "typography": "Sistema de escalas tipográficas; h1-h6, body, caption con valores predefinidos"
+    }
+  },
+  {
+    "archivo": "workout.svg",
+    "titulo": "Workout/Entrenamiento",
+    "dimensiones": "0 0 375 813",
+    "componentes": {
+      "botones": 0,
+      "tarjetas": 0,
+      "campos_entrada": 0,
+      "iconos": 0,
+      "elementos_texto": 0
+    },
+    "detalles": {
+      "botones": [],
+      "tarjetas": [],
+      "campos": [],
+      "iconos": []
+    },
+    "colores_paleta": [
+      "#121416",
+      "#161512",
+      "#17191C",
+      "#18181B",
+      "#32383E",
+      "#353A40",
+      "#3F3F46",
+      "#471E00",
+      "#505962",
+      "#71717A",
+      "#A1A1AA",
+      "#D4D4D8",
+      "#D9D9D9",
+      "#EA8945",
+      "#F06500",
+      "#FFA05C"
+    ],
+    "colores_total": 17,
+    "gradientes": [
+      "paint0_linear_234_3190",
+      "paint1_linear_234_3190",
+      "paint2_linear_234_3190",
+      "paint3_linear_234_3190",
+      "paint4_linear_234_3190"
+    ],
+    "filtros_sombra": [],
+    "formas": {
+      "rect_count": 26,
+      "path_count": 61,
+      "circle_count": 3
+    },
+    "textos_encontrados": 0,
+    "recomendaciones_componentes": {
+      "button": "Crear componente con estado hover, active, disabled; soportar variantes primaria, secundaria, peligrosa",
+      "card": "Panel reutilizable con padding, borde, sombra; versiones light/dark",
+      "input": "Campo de entrada con label, placeholder, validación visual; soportar tipos text, password, number",
+      "icon": "Spritesheet o font icon para iconografía; consistencia de tamaño 24x24, 32x32",
+      "typography": "Sistema de escalas tipográficas; h1-h6, body, caption con valores predefinidos"
+    }
+  },
+  {
+    "archivo": "workout complete pop up.svg",
+    "titulo": "Pop-up de Finalización",
+    "dimensiones": "0 0 375 813",
+    "componentes": {
+      "botones": 0,
+      "tarjetas": 0,
+      "campos_entrada": 0,
+      "iconos": 0,
+      "elementos_texto": 0
+    },
+    "detalles": {
+      "botones": [],
+      "tarjetas": [],
+      "campos": [],
+      "iconos": []
+    },
+    "colores_paleta": [
+      "#121416",
+      "#161512",
+      "#17191C",
+      "#18181B",
+      "#27272A",
+      "#32383E",
+      "#353A40",
+      "#434343",
+      "#471E00",
+      "#505962",
+      "#71717A",
+      "#A1A1AA",
+      "#BD7744",
+      "#D4D4D8",
+      "#D9D9D9",
+      "#E5E5E5",
+      "#EA8945",
+      "#F06500",
+      "#FF612F",
+      "#FF8A01",
+      "#FFA05C",
+      "#FFC69E"
+    ],
+    "colores_total": 24,
+    "gradientes": [
+      "paint0_linear_234_3273",
+      "paint1_linear_234_3273",
+      "paint2_linear_234_3273",
+      "paint3_linear_234_3273",
+      "paint4_linear_234_3273"
+    ],
+    "filtros_sombra": [],
+    "formas": {
+      "rect_count": 35,
+      "path_count": 74,
+      "circle_count": 3
+    },
+    "textos_encontrados": 0,
+    "recomendaciones_componentes": {
+      "button": "Crear componente con estado hover, active, disabled; soportar variantes primaria, secundaria, peligrosa",
+      "card": "Panel reutilizable con padding, borde, sombra; versiones light/dark",
+      "input": "Campo de entrada con label, placeholder, validación visual; soportar tipos text, password, number",
+      "icon": "Spritesheet o font icon para iconografía; consistencia de tamaño 24x24, 32x32",
+      "typography": "Sistema de escalas tipográficas; h1-h6, body, caption con valores predefinidos"
+    }
+  }
+]
