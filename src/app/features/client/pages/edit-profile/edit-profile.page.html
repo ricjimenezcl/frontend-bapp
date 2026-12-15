@@ -119,7 +119,7 @@
     <!-- ── Actions ─────────────────────────────────────────────────── -->
     <div class="mt-8 space-y-3">
 
-      <button class="w-full flex items-center justify-center gap-2 px-6 py-3 bg-bapp-primary text-white font-semibold rounded-bapp-md hover:bg-bapp-dark transition-colors" *ngIf="!isEditing" (click)="onPin()" type="button">
+      <button class="w-full flex items-center justify-center gap-2 btn-primary" *ngIf="!isEditing" (click)="onPin()" type="button">
         <ion-icon name="create-outline" class="text-lg"></ion-icon>
         Editar perfil
       </button>
@@ -129,7 +129,7 @@
           Cancelar
         </button>
         <button
-          class="flex-1 flex items-center justify-center gap-2 px-6 py-3 bg-bapp-primary text-white font-semibold rounded-bapp-md hover:bg-bapp-dark transition-colors disabled:opacity-50"
+          class="flex-1 flex items-center justify-center gap-2 btn-primary disabled:opacity-50"
           (click)="confirmEdit()"
           [disabled]="!isFormValid || isUpdating || isCheckingContent"
           type="button">

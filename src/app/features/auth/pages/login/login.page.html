@@ -80,10 +80,10 @@
             <button type="button" class="text-sm text-bapp-primary font-medium hover:underline" (click)="onReset()">¿Olvidaste tu contraseña?</button>
           </div>
 
-          <div *ngIf="loginRolePrompt" class="p-4 bg-bapp-bg-card-raised rounded-bapp-md border border-bapp-text-tertiary/20">
+          <div *ngIf="loginRolePrompt" class="card">
             <p class="text-sm text-bapp-text-primary mb-3 font-medium">Este correo tiene dos perfiles. Elige cómo quieres ingresar:</p>
-            <div class="grid grid-cols-2 gap-2">
-              <button type="button" class="px-4 py-2 bg-bapp-primary text-white font-medium rounded-bapp-md hover:bg-bapp-dark transition-colors" *ngFor="let role of loginRoleOptions" (click)="selectLoginRole(role)">
+            <div class="grid-2">
+              <button type="button" class="btn-primary" *ngFor="let role of loginRoleOptions" (click)="selectLoginRole(role)">
                 {{ role === 'PROVIDER' ? 'Proveedor' : 'Cliente' }}
               </button>
             </div>
@@ -131,7 +131,7 @@
 
         <div *ngIf="socialRolePrompt" class="p-4 mt-4 bg-bapp-bg-card-raised rounded-bapp-md border border-bapp-text-tertiary/20">
           <p class="text-sm text-bapp-text-primary mb-3 font-medium">Este correo social tiene dos perfiles. ¿Cómo quieres entrar?</p>
-          <div class="grid grid-cols-2 gap-2">
+          <div class="grid-2 gap-2">
             <button
               type="button"
               class="px-4 py-2 bg-bapp-primary text-white font-medium rounded-bapp-md hover:bg-bapp-dark transition-colors text-sm"

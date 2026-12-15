@@ -23,15 +23,17 @@
     </button>
 
     <section class="mb-6" *ngIf="isGuestMode">
-      <article class="flex flex-col gap-4 bg-bapp-bg-card-raised border border-bapp-text-tertiary/10 rounded-bapp-lg p-4">
+      <article class="card flex flex-col gap-4">
         <div class="flex gap-3 items-start">
-          <ion-icon name="person-add-outline" class="text-2xl text-bapp-primary flex-shrink-0 mt-0.5"></ion-icon>
+          <div class="icon-badge mt-0.5">
+            <ion-icon name="person-add-outline" class="text-lg"></ion-icon>
+          </div>
           <div class="flex-1">
-            <h2 class="font-semibold text-bapp-text-primary mb-1">Tu acceso completo</h2>
-            <p class="text-sm text-bapp-text-secondary">Crea tu cuenta para guardar servicios, contactar proveedores y reservar.</p>
+            <h2 class="heading-md text-bapp-text-primary mb-1">Tu acceso completo</h2>
+            <p class="text-body">Crea tu cuenta para guardar servicios, contactar proveedores y reservar.</p>
           </div>
         </div>
-        <button type="button" class="px-6 py-3 bg-bapp-primary text-white font-semibold rounded-bapp-md hover:bg-bapp-dark transition-colors w-full" (click)="openClientRegisterModal()">
+        <button type="button" class="btn-primary w-full" (click)="openClientRegisterModal()">
           Crear mi cuenta
         </button>
       </article>
@@ -160,12 +162,14 @@
       <div class="flex items-center justify-between mb-4">
         <div class="flex flex-col gap-1">
           <span class="text-xs uppercase tracking-wider text-bapp-text-secondary">Acceso rápido</span>
-          <h2 class="text-lg font-semibold text-bapp-text-primary">Ir a</h2>
+          <h2 class="heading-md text-bapp-text-primary">Ir a</h2>
         </div>
       </div>
-      <div class="grid grid-cols-2 gap-3">
-        <button type="button" *ngFor="let item of quickAccess" (click)="handleQuickAccess(item)" class="flex flex-col items-center gap-2 p-4 bg-bapp-bg-card-raised border border-bapp-text-tertiary/10 rounded-bapp-lg hover:bg-bapp-bg-card-raised/80 transition-colors">
-          <ion-icon [name]="item.icon" class="text-2xl text-bapp-primary"></ion-icon>
+      <div class="grid-2">
+        <button type="button" *ngFor="let item of quickAccess" (click)="handleQuickAccess(item)" class="card flex flex-col items-center gap-2 justify-center">
+          <div class="icon-badge">
+            <ion-icon [name]="item.icon" class="text-lg"></ion-icon>
+          </div>
           <strong class="text-sm text-bapp-text-primary text-center">{{ item.label }}</strong>
         </button>
       </div>

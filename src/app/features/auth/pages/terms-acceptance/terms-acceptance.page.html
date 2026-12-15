@@ -62,7 +62,7 @@
         <div class="space-y-3">
           <ion-button
             expand="block"
-            class="px-6 py-3 bg-bapp-primary text-white font-semibold rounded-bapp-md hover:bg-bapp-dark transition-colors"
+            class="btn-primary"
             [disabled]="!canContinue || isLoading"
             (click)="onAccept()">
             <ion-spinner *ngIf="isLoading" name="crescent" slot="start"></ion-spinner>
