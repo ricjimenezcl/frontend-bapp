@@ -4398,6 +4398,48 @@ decrementMetric(metricKey: string): void {<br>
       </div>
     </section>
 
+    <!-- DEMO INTERACTIVO: MODALES, SHEETS Y MENSAJES -->
+    <section>
+      <h2>🎮 Demo Interactivo - Modales, Sheets & Mensajes</h2>
+      
+      <p style="color: var(--bapp-text-secondary); margin-bottom: 20px;">
+        Prueba los componentes interactivos: modales, bottom sheets, loading states y notificaciones.
+      </p>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 20px;">
+        <button class="btn-secondary" style="padding: 12px 16px; cursor: pointer; font-weight: 600;" onclick="openModal('confirmModal')">Modal</button>
+        <button class="btn-secondary" style="padding: 12px 16px; cursor: pointer; font-weight: 600;" onclick="openBottomSheet('options')">Sheet</button>
+      </div>
+
+      <button class="btn-secondary" style="width: 100%; padding: 12px 16px; margin-bottom: 8px; cursor: pointer; font-weight: 600;" onclick="demoLoadingStates()">Loading Demo</button>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px;">
+        <button class="btn-secondary" style="padding: 10px 16px; cursor: pointer; font-size: 12px; font-weight: 600;" onclick="showSuccess('¡Operación exitosa!')">Success</button>
+        <button class="btn-secondary" style="padding: 10px 16px; cursor: pointer; font-size: 12px; font-weight: 600;" onclick="showError('Algo salió mal')">Error</button>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+        <button class="btn-secondary" style="padding: 10px 16px; cursor: pointer; font-size: 12px; font-weight: 600;" onclick="showWarning('Ten cuidado')">Warning</button>
+        <button class="btn-secondary" style="padding: 10px 16px; cursor: pointer; font-size: 12px; font-weight: 600;" onclick="showInfo('Para tu información')">Info</button>
+      </div>
+
+      <div class="info-box" style="margin-top: 20px;">
+        <strong>Componentes Interactivos:</strong><br>
+        ✅ Modal de confirmación con animaciones scale<br>
+        ✅ Bottom sheet con opciones y slide animations<br>
+        ✅ Loading overlay con spinner CSS<br>
+        ✅ Toast notifications (Success, Error, Warning, Info)<br>
+        ✅ Backdrops con transitions (opacity 200ms)<br>
+        <br>
+        <strong>Funciones disponibles:</strong><br>
+        <code>openModal(id)</code> • <code>closeModal(id)</code><br>
+        <code>openBottomSheet(id)</code> • <code>closeBottomSheet()</code><br>
+        <code>showLoading(message)</code> • <code>hideLoading()</code><br>
+        <code>showSuccess(message)</code> • <code>showError(message)</code><br>
+        <code>showWarning(message)</code> • <code>showInfo(message)</code>
+      </div>
+    </section>
+
     <footer>
       <p>✨ Diseño Figma completamente implementado en BAPP Frontend (Ionic v8 + Angular 18)</p>
       <p>🏋️ Ahora incluye componentes del Fitness & Workout App UI Kit con Tailwind CSS + Settings & Create Exercise</p>
@@ -4406,6 +4448,77 @@ decrementMetric(metricKey: string): void {<br>
       </p>
       <p style="margin-top: 10px; font-size: 12px;">Última actualización: 15 de Diciembre 2026 — Settings & Create Exercise agregados (Fitness & Workout UI Kit completo)</p>
     </footer>
+  </div>
+
+  <!-- MODALES Y SHEETS ESTRUCTURALES -->
+
+  <!-- MODAL DE CONFIRMACIÓN -->
+  <div class="modal-backdrop" id="confirmModal" onclick="if(event.target.id === 'confirmModal') closeModal('confirmModal')">
+    <div class="modal">
+      <div class="modal-header">Confirmar acción</div>
+      <div class="modal-body">¿Estás seguro de que deseas continuar con esta acción?</div>
+      <div class="modal-footer">
+        <button class="btn-secondary" style="flex: 1;" onclick="closeModal('confirmModal')">Cancelar</button>
+        <button class="btn-primary" style="flex: 1;" onclick="confirmAction()">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ALERT DIALOG -->
+  <div class="modal-backdrop" id="alertModal" onclick="if(event.target.id === 'alertModal') closeModal('alertModal')">
+    <div class="modal">
+      <div class="alert-dialog">
+        <div class="alert-icon">⚠️</div>
+        <div class="alert-title">Atención</div>
+        <div class="alert-message">Este es un mensaje importante que necesitas ver.</div>
+        <div class="alert-actions">
+          <button class="btn-primary" style="flex: 1;" onclick="closeModal('alertModal')">OK</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM SHEET -->
+  <div class="bottom-sheet-backdrop" id="optionsBackdrop" onclick="closeBottomSheet()"></div>
+  <div class="bottom-sheet" id="optionsSheet">
+    <div class="bottom-sheet-handle"></div>
+    <div class="bottom-sheet-title">Opciones</div>
+    <div class="bottom-sheet-content">
+      <div class="card" style="cursor: pointer; margin-bottom: 12px;" onclick="selectOption('option1')">
+        <div style="font-size: 14px; font-weight: 600; color: var(--bapp-text-primary);">Opción 1</div>
+        <div style="font-size: 12px; color: var(--bapp-text-secondary);">Descripción de la opción</div>
+      </div>
+      <div class="card" style="cursor: pointer; margin-bottom: 12px;" onclick="selectOption('option2')">
+        <div style="font-size: 14px; font-weight: 600; color: var(--bapp-text-primary);">Opción 2</div>
+        <div style="font-size: 12px; color: var(--bapp-text-secondary);">Descripción de la opción</div>
+      </div>
+      <div class="card" style="cursor: pointer;" onclick="selectOption('option3')">
+        <div style="font-size: 14px; font-weight: 600; color: var(--bapp-text-primary);">Opción 3</div>
+        <div style="font-size: 12px; color: var(--bapp-text-secondary);">Descripción de la opción</div>
+      </div>
+    </div>
+    <div class="bottom-sheet-actions">
+      <button class="btn-secondary" style="flex: 1;" onclick="closeBottomSheet()">Cancelar</button>
+    </div>
+  </div>
+
+  <!-- LOADING OVERLAY -->
+  <div class="loading-overlay" id="loadingOverlay">
+    <div style="text-align: center;">
+      <div class="loading-spinner"></div>
+      <div class="loading-text">Cargando...</div>
+    </div>
+  </div>
+
+  <!-- SKELETON SCREEN TEMPLATE -->
+  <div id="skeletonTemplate" style="display: none;">
+    <div style="display: flex; gap: 12px; margin-bottom: 20px;">
+      <div class="skeleton" style="width: 60px; height: 60px; border-radius: 50%;"></div>
+      <div style="flex: 1;">
+        <div class="skeleton" style="width: 100%; height: 16px; margin-bottom: 8px;"></div>
+        <div class="skeleton" style="width: 80%; height: 12px;"></div>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -4611,6 +4724,12 @@ decrementMetric(metricKey: string): void {<br>
       
       container.innerHTML = '';
       container.appendChild(emptyState);
+    }
+
+    // ===== HANDLER FUNCTIONS =====
+    function confirmAction() {
+      closeModal('confirmModal');
+      showSuccess('Acción confirmada exitosamente');
     }
 
     // Initialize toast container on load
