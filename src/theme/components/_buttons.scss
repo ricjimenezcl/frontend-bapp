@@ -303,3 +303,96 @@
     flex-direction: row;
   }
 }
+
+// ============================================================================
+// ALTERNATIVE BUTTON NAMING (For compatibility with FIGMA_STYLES_DEMO.html)
+// These styles mirror .bapp-btn-* classes but use shorter class names
+// ============================================================================
+
+.btn-primary {
+  background: var(--bapp-gradient-primary);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: var(--bapp-radius-full);
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(255, 160, 92, 0.3);
+  transition: all var(--bapp-transition-fast);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14px;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(255, 160, 92, 0.4);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--bapp-color-primary);
+  border: 2px solid var(--bapp-color-primary);
+  padding: 10px 22px;
+  border-radius: var(--bapp-radius-full);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--bapp-transition-fast);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14px;
+
+  &:hover {
+    background: rgba(255, 160, 92, 0.1);
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+/* BUTTON WITH ICON */
+.btn-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px 20px;
+}
+
+/* FLOATING ACTION BUTTON (FAB) */
+.fab {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--bapp-gradient-primary);
+  border: none;
+  color: white;
+  font-size: 28px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(255, 160, 92, 0.3);
+  transition: all var(--bapp-transition-fast);
+  flex-shrink: 0;
+
+  &:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 24px rgba(255, 160, 92, 0.4);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
