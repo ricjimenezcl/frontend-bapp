@@ -572,6 +572,191 @@
             display: none !important;
         }
 
+        /* FILTER BUTTONS */
+        .btn-filter {
+            padding: 8px 16px;
+            border: 1px solid rgba(255, 160, 92, 0.3);
+            border-radius: var(--radius-card);
+            background: transparent;
+            color: var(--color-orange-primary);
+            font-size: 12px;
+            font-weight: var(--font-weight-semibold);
+            cursor: pointer;
+            transition: all 200ms ease;
+            white-space: nowrap;
+        }
+
+        .btn-filter:hover {
+            background: rgba(255, 160, 92, 0.1);
+        }
+
+        .btn-filter.active {
+            background: var(--gradient-orange);
+            color: #000;
+            border-color: var(--color-orange-primary);
+        }
+
+        /* STAT CARDS */
+        .stat-card {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 16px;
+            background: rgba(32, 38, 44, 0.8);
+            border: 1px solid rgba(80, 89, 98, 0.4);
+            border-radius: 8px;
+        }
+
+        .stat-number {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--color-orange-primary);
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: var(--color-gray-icon);
+            font-weight: 600;
+        }
+
+        /* WELCOME CARD */
+        .welcome-card {
+            padding: 20px 16px;
+            background: linear-gradient(135deg, #FFA05C, #F06500);
+            color: #000;
+            border-radius: 12px;
+            margin: 16px 16px 0;
+            text-align: center;
+        }
+
+        .welcome-card h2 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #000;
+        }
+
+        /* RECOMMENDED CARDS */
+        .recommended-card {
+            height: 180px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 16px;
+            background: rgba(32, 38, 44, 0.8);
+            border: 1px solid rgba(80, 89, 98, 0.4);
+            border-radius: 8px;
+        }
+
+        .recommended-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #FFFFFF;
+        }
+
+        .recommended-desc {
+            font-size: 12px;
+            color: var(--color-gray-text-secondary);
+        }
+
+        /* WEIGHT & GOAL CARDS */
+        .weight-display {
+            background: var(--gradient-orange);
+            color: #000;
+            border: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .weight-number {
+            font-size: 48px;
+            font-weight: 700;
+            margin: 8px 0;
+        }
+
+        .weight-unit {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        .weight-trend {
+            font-size: 11px;
+            opacity: 0.7;
+            margin-top: 8px;
+        }
+
+        /* CALENDAR STYLES */
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+            text-align: center;
+        }
+
+        .calendar-header {
+            font-size: 10px;
+            color: var(--color-gray-icon);
+            font-weight: 600;
+            padding: 8px;
+        }
+
+        .calendar-day {
+            padding: 12px;
+            font-size: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 200ms ease;
+        }
+
+        .calendar-day.today {
+            background: var(--gradient-orange);
+            color: #000;
+            font-weight: 700;
+        }
+
+        .calendar-day.has-event {
+            background: rgba(255, 160, 92, 0.2);
+            color: var(--color-orange-primary);
+            border: 1px solid rgba(255, 160, 92, 0.3);
+        }
+
+        /* LIST ITEMS */
+        .list-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 12px 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .list-item:last-child {
+            border-bottom: none;
+        }
+
+        .list-item-info {
+            flex: 1;
+        }
+
+        .list-item-primary {
+            font-size: 14px;
+            font-weight: 600;
+            color: #FFFFFF;
+            margin-bottom: 4px;
+        }
+
+        .list-item-secondary {
+            font-size: 12px;
+            color: var(--color-gray-text-secondary);
+        }
+
+        .list-item-action {
+            color: var(--color-orange-primary);
+            font-size: 16px;
+            margin-left: 12px;
+            flex-shrink: 0;
+        }
+
         @media (max-width: 375px) {
             .mobile-frame {
                 width: 100vw;
@@ -726,14 +911,314 @@
                 <button class="btn-secondary" style="width: 100%; margin-top: 24px;">Pause Workout</button>
             </div>
         </div>
+
+        <!-- HOME/DASHBOARD SCREEN -->
+        <div class="screen-container hidden" id="screen-home" style="padding-bottom: 100px;">
+            <div style="padding: 20px 16px; background: linear-gradient(135deg, #FFA05C, #F06500); color: #000; border-radius: 12px; margin: 16px 16px 0; text-align: center;">
+                <div style="font-size: 20px; font-weight: 700; margin-bottom: 8px;">Welcome Back, John!</div>
+                <button class="btn-primary" style="width: 100%; margin-top: 12px; background: rgba(0,0,0,0.3);">Start Workout</button>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 24px 16px 0;">
+                <div class="card">
+                    <div style="font-size: 28px; font-weight: 700; color: #FFA05C; margin-bottom: 4px;">245</div>
+                    <div style="font-size: 11px; color: #71717A;">Calories Burned</div>
+                </div>
+                <div class="card">
+                    <div style="font-size: 28px; font-weight: 700; color: #FFA05C; margin-bottom: 4px;">8,420</div>
+                    <div style="font-size: 11px; color: #71717A;">Steps Today</div>
+                </div>
+            </div>
+
+            <div style="padding: 24px 16px;">
+                <h3 style="margin-bottom: 16px;">Recommended For You</h3>
+                <div class="card" style="height: 180px; display: flex; flex-direction: column; justify-content: space-between;">
+                    <div>
+                        <div style="font-size: 14px; font-weight: 600; color: #FFFFFF;">HIIT Training</div>
+                        <div style="font-size: 12px; color: #A1A1AA; margin-top: 4px;">30 min • Moderate</div>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div style="font-size: 11px; color: #71717A;">⭐ 4.8</div>
+                        <button class="btn-primary" style="padding: 8px 16px; height: auto;">Start</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SETTINGS SCREEN -->
+        <div class="screen-container hidden" id="screen-settings" style="padding-bottom: 100px;">
+            <div class="container-padding" style="margin-top: 20px;">
+                <h2 style="margin-bottom: 20px;">Settings</h2>
+
+                <div style="margin-bottom: 24px;">
+                    <div style="font-size: 12px; font-weight: 600; color: #FFA05C; margin-bottom: 12px;">ACCOUNT</div>
+                    <div class="card" style="padding: 0;">
+                        <div style="padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <div style="font-size: 14px; font-weight: 600;">Email</div>
+                                <div style="font-size: 12px; color: #A1A1AA;">john@example.com</div>
+                            </div>
+                        </div>
+                        <div style="padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,0.08);">
+                            <div style="font-size: 14px; font-weight: 600;">Password</div>
+                            <div style="font-size: 12px; color: #A1A1AA;">Last changed 30 days ago</div>
+                        </div>
+                        <div style="padding: 12px 16px;">
+                            <div style="font-size: 14px; font-weight: 600;">Privacy</div>
+                            <div style="font-size: 12px; color: #A1A1AA;">Manage your data</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 24px;">
+                    <div style="font-size: 12px; font-weight: 600; color: #FFA05C; margin-bottom: 12px;">NOTIFICATIONS</div>
+                    <div class="card" style="padding: 0;">
+                        <div style="padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between;">
+                            <span style="font-size: 14px;">Push Notifications</span>
+                            <input type="checkbox" checked style="cursor: pointer;">
+                        </div>
+                        <div style="padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between;">
+                            <span style="font-size: 14px;">Email Updates</span>
+                            <input type="checkbox" checked style="cursor: pointer;">
+                        </div>
+                        <div style="padding: 12px 16px; display: flex; justify-content: space-between;">
+                            <span style="font-size: 14px;">Workout Reminders</span>
+                            <input type="checkbox" checked style="cursor: pointer;">
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 24px;">
+                    <div style="font-size: 12px; font-weight: 600; color: #FFA05C; margin-bottom: 12px;">ABOUT</div>
+                    <div class="card">
+                        <div style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">App Version</div>
+                        <div style="font-size: 12px; color: #A1A1AA;">v1.2.0</div>
+                    </div>
+                </div>
+
+                <button class="btn-danger" style="width: 100%;">Logout</button>
+            </div>
+        </div>
+
+        <!-- CALENDAR SCREEN -->
+        <div class="screen-container hidden" id="screen-calendar" style="padding-bottom: 100px;">
+            <div class="container-padding" style="margin-top: 20px;">
+                <h2 style="margin-bottom: 20px;">Calendar</h2>
+
+                <div class="card" style="padding: 20px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <button class="btn-secondary" style="width: 32px; height: 32px; padding: 0; display: flex; align-items: center; justify-content: center;">‹</button>
+                        <div style="font-size: 16px; font-weight: 700;">December 2026</div>
+                        <button class="btn-secondary" style="width: 32px; height: 32px; padding: 0; display: flex; align-items: center; justify-content: center;">›</button>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; text-align: center;">
+                        <div style="font-size: 10px; color: #71717A; font-weight: 600; padding: 8px;">Sun</div>
+                        <div style="font-size: 10px; color: #71717A; font-weight: 600; padding: 8px;">Mon</div>
+                        <div style="font-size: 10px; color: #71717A; font-weight: 600; padding: 8px;">Tue</div>
+                        <div style="font-size: 10px; color: #71717A; font-weight: 600; padding: 8px;">Wed</div>
+                        <div style="font-size: 10px; color: #71717A; font-weight: 600; padding: 8px;">Thu</div>
+                        <div style="font-size: 10px; color: #71717A; font-weight: 600; padding: 8px;">Fri</div>
+                        <div style="font-size: 10px; color: #71717A; font-weight: 600; padding: 8px;">Sat</div>
+
+                        <div style="padding: 12px; font-size: 12px; color: #71717A;">1</div>
+                        <div style="padding: 12px; font-size: 12px;">2</div>
+                        <div style="padding: 12px; font-size: 12px; background: rgba(255,160,92,0.2); border-radius: 8px; color: #FFA05C;">3</div>
+                        <div style="padding: 12px; font-size: 12px;">4</div>
+                        <div style="padding: 12px; font-size: 12px; background: rgba(255,160,92,0.2); border-radius: 8px; color: #FFA05C;">5</div>
+                        <div style="padding: 12px; font-size: 12px;">6</div>
+                        <div style="padding: 12px; font-size: 12px;">7</div>
+
+                        <div style="padding: 12px; font-size: 12px;">8</div>
+                        <div style="padding: 12px; font-size: 12px;">9</div>
+                        <div style="padding: 12px; font-size: 12px;">10</div>
+                        <div style="padding: 12px; font-size: 12px;">11</div>
+                        <div style="padding: 12px; font-size: 12px; background: var(--gradient-orange); border-radius: 8px; color: #000; font-weight: 700;">12</div>
+                        <div style="padding: 12px; font-size: 12px;">13</div>
+                        <div style="padding: 12px; font-size: 12px;">14</div>
+                    </div>
+                </div>
+
+                <h3 style="margin: 24px 0 12px;">Upcoming Workouts</h3>
+                <div class="card">
+                    <div style="font-size: 14px; font-weight: 600;">Leg Day</div>
+                    <div style="font-size: 12px; color: #A1A1AA;">Tomorrow • 6:00 PM</div>
+                </div>
+                <div class="card">
+                    <div style="font-size: 14px; font-weight: 600;">Chest & Arms</div>
+                    <div style="font-size: 12px; color: #A1A1AA;">Dec 14 • 7:00 PM</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- GOALS SCREEN -->
+        <div class="screen-container hidden" id="screen-goals" style="padding-bottom: 100px;">
+            <div class="container-padding" style="margin-top: 20px;">
+                <h2 style="margin-bottom: 20px;">Your Goals</h2>
+
+                <div class="card" style="background: var(--gradient-orange); color: #000; border: none;">
+                    <div style="font-size: 12px; opacity: 0.8; margin-bottom: 8px; font-weight: 600;">PRIMARY GOAL</div>
+                    <div style="font-size: 20px; font-weight: 700; margin-bottom: 4px;">Lose 10 lbs</div>
+                    <div style="font-size: 12px; opacity: 0.8;">8 weeks • Progress: 60%</div>
+                    <div class="progress-bar" style="background: rgba(0,0,0,0.2); margin-top: 12px;">
+                        <div class="progress-fill" style="width: 60%; background: rgba(0,0,0,0.3);"></div>
+                    </div>
+                </div>
+
+                <h3 style="margin: 24px 0 12px;">Other Goals</h3>
+
+                <div class="card">
+                    <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 12px;">
+                        <div>
+                            <div style="font-size: 14px; font-weight: 600;">Run 5K in 25min</div>
+                            <div style="font-size: 12px; color: #A1A1AA;">Cardio goal</div>
+                        </div>
+                        <div style="background: rgba(255,160,92,0.2); padding: 4px 8px; border-radius: 4px;">
+                            <div style="font-size: 10px; font-weight: 600; color: #FFA05C;">70%</div>
+                        </div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 70%;"></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 12px;">
+                        <div>
+                            <div style="font-size: 14px; font-weight: 600;">Bench Press 185 lbs</div>
+                            <div style="font-size: 12px; color: #A1A1AA;">Strength training</div>
+                        </div>
+                        <div style="background: rgba(255,160,92,0.2); padding: 4px 8px; border-radius: 4px;">
+                            <div style="font-size: 10px; font-weight: 600; color: #FFA05C;">45%</div>
+                        </div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 45%;"></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 12px;">
+                        <div>
+                            <div style="font-size: 14px; font-weight: 600;">30 Day Streak</div>
+                            <div style="font-size: 12px; color: #A1A1AA;">Consistency goal</div>
+                        </div>
+                        <div style="background: rgba(255,160,92,0.2); padding: 4px 8px; border-radius: 4px;">
+                            <div style="font-size: 10px; font-weight: 600; color: #FFA05C;">100%</div>
+                        </div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 100%;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BODY WEIGHT SCREEN -->
+        <div class="screen-container hidden" id="screen-weight" style="padding-bottom: 100px;">
+            <div class="container-padding" style="margin-top: 20px;">
+                <h2 style="margin-bottom: 20px;">Body Weight</h2>
+
+                <div class="card" style="background: var(--gradient-orange); color: #000; border: none; text-align: center;">
+                    <div style="font-size: 12px; opacity: 0.8;">Current Weight</div>
+                    <div style="font-size: 48px; font-weight: 700; margin: 8px 0;">165</div>
+                    <div style="font-size: 12px; opacity: 0.8;">lbs</div>
+                    <div style="font-size: 11px; opacity: 0.7; margin-top: 8px;">-5 lbs this month</div>
+                </div>
+
+                <h3 style="margin: 24px 0 12px;">Recent Entries</h3>
+
+                <div class="card">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <div style="font-size: 14px; font-weight: 600;">Today</div>
+                            <div style="font-size: 12px; color: #A1A1AA;">2:30 PM</div>
+                        </div>
+                        <div style="font-size: 14px; font-weight: 600;">165 lbs</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <div style="font-size: 14px; font-weight: 600;">Yesterday</div>
+                            <div style="font-size: 12px; color: #A1A1AA;">1:45 PM</div>
+                        </div>
+                        <div style="font-size: 14px; font-weight: 600;">165.5 lbs</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <div style="font-size: 14px; font-weight: 600;">Last Week</div>
+                            <div style="font-size: 12px; color: #A1A1AA;">Dec 8</div>
+                        </div>
+                        <div style="font-size: 14px; font-weight: 600;">170 lbs</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- HISTORY SCREEN -->
+        <div class="screen-container hidden" id="screen-history" style="padding-bottom: 100px;">
+            <div class="container-padding" style="margin-top: 20px;">
+                <h2 style="margin-bottom: 20px;">Workout History</h2>
+
+                <div style="display: flex; gap: 8px; margin-bottom: 20px;">
+                    <button class="btn-filter" style="padding: 8px 16px; background: var(--gradient-orange); color: #000; border: none; cursor: pointer;">All</button>
+                    <button class="btn-filter" style="padding: 8px 16px; cursor: pointer;">This Week</button>
+                    <button class="btn-filter" style="padding: 8px 16px; cursor: pointer;">This Month</button>
+                </div>
+
+                <div class="card">
+                    <div style="display: flex; justify-content: space-between; align-items: start;">
+                        <div>
+                            <div style="font-size: 14px; font-weight: 600;">Chest Day</div>
+                            <div style="font-size: 12px; color: #A1A1AA;">Today • 6:30 PM</div>
+                            <div style="font-size: 11px; color: #71717A; margin-top: 4px;">45 mins • 580 kcal</div>
+                        </div>
+                        <div style="color: #FFA05C; font-size: 16px;">✓</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div style="display: flex; justify-content: space-between; align-items: start;">
+                        <div>
+                            <div style="font-size: 14px; font-weight: 600;">Leg Day</div>
+                            <div style="font-size: 12px; color: #A1A1AA;">Yesterday • 5:00 PM</div>
+                            <div style="font-size: 11px; color: #71717A; margin-top: 4px;">52 mins • 620 kcal</div>
+                        </div>
+                        <div style="color: #FFA05C; font-size: 16px;">✓</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div style="display: flex; justify-content: space-between; align-items: start;">
+                        <div>
+                            <div style="font-size: 14px; font-weight: 600;">Cardio Session</div>
+                            <div style="font-size: 12px; color: #A1A1AA;">2 days ago • 6:00 PM</div>
+                            <div style="font-size: 11px; color: #71717A; margin-top: 4px;">30 mins • 420 kcal</div>
+                        </div>
+                        <div style="color: #FFA05C; font-size: 16px;">✓</div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 
-    <!-- NAV BAR -->
-    <div class="nav-bar">
-        <button class="nav-btn" onclick="showScreen('screen-login')">🏠</button>
-        <button class="nav-btn" onclick="showScreen('screen-profile')">👤</button>
-        <button class="nav-btn" onclick="showScreen('screen-calories')">🔥</button>
-        <button class="nav-btn" onclick="showScreen('screen-workout')">🏋️</button>
+    <!-- NAV BAR - EXPANDABLE -->
+    <div class="nav-bar" style="justify-content: flex-start; overflow-x: auto; padding: 0 8px 20px;">
+        <button class="nav-btn" onclick="showScreen('screen-login')" style="margin: 0 4px;">🔐</button>
+        <button class="nav-btn" onclick="showScreen('screen-home')" style="margin: 0 4px;">🏠</button>
+        <button class="nav-btn" onclick="showScreen('screen-profile')" style="margin: 0 4px;">👤</button>
+        <button class="nav-btn" onclick="showScreen('screen-calories')" style="margin: 0 4px;">🔥</button>
+        <button class="nav-btn" onclick="showScreen('screen-workout')" style="margin: 0 4px;">🏋️</button>
+        <button class="nav-btn" onclick="showScreen('screen-weight')" style="margin: 0 4px;">⚖️</button>
+        <button class="nav-btn" onclick="showScreen('screen-calendar')" style="margin: 0 4px;">📅</button>
+        <button class="nav-btn" onclick="showScreen('screen-goals')" style="margin: 0 4px;">🎯</button>
+        <button class="nav-btn" onclick="showScreen('screen-history')" style="margin: 0 4px;">📊</button>
+        <button class="nav-btn" onclick="showScreen('screen-settings')" style="margin: 0 4px;">⚙️</button>
     </div>
 
     <script>
