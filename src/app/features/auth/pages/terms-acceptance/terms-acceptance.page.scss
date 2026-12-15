@@ -4,7 +4,6 @@
 // ============================================================================
 
 @import '../../../../../theme/variables';
-@import '../../../../../theme/mixins';
 
 :host {
   display: block;
@@ -18,7 +17,6 @@ ion-content {
 
 .terms-bg {
   min-height: 100%;
-  @include flex-column;
   padding: var(--bapp-space-6) var(--bapp-space-4);
 }
 
@@ -26,7 +24,6 @@ ion-content {
   width: 100%;
   max-width: 600px;
   margin: 0 auto;
-  @include flex-column;
   gap: var(--bapp-space-5);
 }
 
@@ -172,7 +169,6 @@ ion-content {
 }
 
 .accept-btn {
-  @include button-primary;
   width: 100%;
   min-height: 48px;
 
@@ -183,7 +179,6 @@ ion-content {
 }
 
 .decline-btn {
-  @include button-primary;
   background: transparent;
   border: 2px solid var(--bapp-color-primary);
   color: var(--bapp-color-primary);

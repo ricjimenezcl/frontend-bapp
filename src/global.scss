@@ -2,12 +2,9 @@
 @tailwind components;
 @tailwind utilities;
 
-@import 'theme/tokens';
 @import 'theme/variables';
-@import 'theme/mixins';
-@import 'theme/components/index';
 
-/* BAPP Design System — Fitness UI Kit inspired */
+/* BAPP Design System — Fitness UI Kit inspired (Tailwind CSS + Variables) */
 :root {
   --bapp-design-bg: #232529;
   --bapp-design-bg-deep: #1b1d20;

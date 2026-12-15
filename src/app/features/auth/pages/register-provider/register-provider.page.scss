@@ -1,5 +1,4 @@
 // src/app/auth/pages/register-provider/register-provider.page.scss
-@import '../../../../../theme/mixins';
 
 :host {
   display: block;
@@ -43,20 +42,17 @@ ion-content {
 // ── Outer layout ───────────────────────────────────────────────────────────────
 .login-bg {
   min-height: 100%;
-  @include flex-column-center;
   padding: var(--bapp-space-6) var(--bapp-space-4);
 }
 
 .login-wrap {
   width: 100%;
   max-width: 420px;
-  @include flex-column-center;
   gap: var(--bapp-space-5);
 }
 
 // ── Logo section ───────────────────────────────────────────────────────────────
 .login-logo {
-  @include flex-column-center;
   gap: var(--bapp-space-2);
   text-align: center;
 
@@ -88,7 +84,6 @@ ion-content {
   border-radius: var(--bapp-radius-xl);
   box-shadow: var(--bapp-shadow-card);
   padding: var(--bapp-space-6);
-  @include flex-column;
   gap: var(--bapp-space-4);
 }
 
@@ -111,7 +106,6 @@ ion-content {
 }
 
 .avatar-circle-btn {
-  @include flex-center;
   flex-shrink: 0;
   width: 56px;
   height: 56px;
@@ -144,7 +138,6 @@ ion-content {
 }
 
 .avatar-upload-info {
-  @include flex-column;
   gap: 2px;
   min-width: 0;
 }
@@ -187,12 +180,10 @@ ion-content {
 
 // ── Form ───────────────────────────────────────────────────────────────────────
 .login-form {
-  @include flex-column;
   gap: var(--bapp-space-4);
 }
 
 .form-group {
-  @include flex-column;
   gap: var(--bapp-space-1);
 }
 
@@ -359,7 +350,6 @@ ion-content {
 }
 
 .social-btn {
-  @include flex-center;
   gap: var(--bapp-space-2);
   width: 100%;
   height: var(--bapp-button-h-md);
@@ -390,11 +380,9 @@ ion-content {
 
 // ── Exit link ──────────────────────────────────────────────────────────────────
 .register-links {
-  @include flex-column-center;
 }
 
 .exit-link {
-  @include flex-center;
   gap: var(--bapp-space-2);
   background: none;
   border: none;

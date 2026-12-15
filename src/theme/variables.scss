@@ -103,22 +103,24 @@ $bp-xl: 1280px;
   --bapp-blue-500:    #3B82F6; // info
   --bapp-blue-600:    #2563EB;
 
-  // ── 3.2 COLORES SEMÁNTICOS ────────────────────────────────────────────────
-  --bapp-color-primary:         #FDE68A;
-  --bapp-color-primary-rgb:     253, 215, 53;
-  --bapp-color-primary-dark:    #E6C22F;
-  --bapp-color-primary-light:   #FFEC6E;
-  --bapp-color-primary-subtle:  rgba(253, 215, 53, 0.12);
-  --bapp-color-primary-glow:    rgba(253, 215, 53, 0.25);
-  --bapp-color-primary-hover:   var(--bapp-color-primary-dark);
-  --bapp-color-primary-active:  #CCB02A;
-  --bapp-color-on-primary:      #141414;
+  // ── 3.2 COLORES SEMÁNTICOS (NUEVO DESIGN SYSTEM) ────────────────────────
+  // NUEVO: Naranja como primario + Dark theme
+  --bapp-color-primary:         #FFA05C;
+  --bapp-color-primary-rgb:     255, 160, 92;
+  --bapp-color-dark:            #F06500;
+  --bapp-color-dark-rgb:        240, 101, 0;
+  --bapp-color-primary-light:   #FFB377;
+  --bapp-color-primary-subtle:  rgba(255, 160, 92, 0.12);
+  --bapp-color-primary-glow:    rgba(255, 160, 92, 0.25);
+  --bapp-color-primary-hover:   var(--bapp-color-dark);
+  --bapp-color-primary-active:  #E05A00;
+  --bapp-color-on-primary:      #FFFFFF;
 
-  --bapp-color-accent:          #0EA5E9;
-  --bapp-color-accent-rgb:      14, 165, 233;
-  --bapp-color-accent-dark:     #0284C7;
-  --bapp-color-accent-light:    #38BDF8;
-  --bapp-color-accent-subtle:   rgba(14, 165, 233, 0.12);
+  --bapp-color-accent:          #3B82F6;
+  --bapp-color-accent-rgb:      59, 130, 246;
+  --bapp-color-accent-dark:     #2563EB;
+  --bapp-color-accent-light:    #60A5FA;
+  --bapp-color-accent-subtle:   rgba(59, 130, 246, 0.12);
 
   --bapp-color-success:         #10B981;
   --bapp-color-success-rgb:     16, 185, 129;
@@ -136,17 +138,17 @@ $bp-xl: 1280px;
   --bapp-color-info-rgb:        59, 130, 246;
   --bapp-color-info-subtle:     rgba(59, 130, 246, 0.12);
 
-  // Roles
+  // Roles (actualizado para nuevo sistema)
   --bapp-color-client:          var(--bapp-color-primary);
   --bapp-color-provider:        var(--bapp-color-accent);
 
-  // ── 3.3 SURFACES (tema oscuro base) ──────────────────────────────────────
-  --bapp-bg-base:         #141414; // contenido page más profundo
-  --bapp-bg-page:         #1A1A1A; // fondo de pages (ion-content)
-  --bapp-bg-card:         #232323; // tarjetas nivel 1
-  --bapp-bg-card-raised:  #2C2C2C; // tarjetas elevadas / modals internos
-  --bapp-bg-input:        #2A2A2A; // inputs, selects
-  --bapp-bg-overlay:      rgba(0, 0, 0, 0.65); // overlays/backdrop
+  // ── 3.3 SURFACES (tema oscuro base - ACTUALIZADO) ───────────────────────
+  --bapp-bg-base:         #0F0D0A; // contenido page más profundo
+  --bapp-bg-page:         #161512; // fondo de pages (ion-content) ← NUEVO
+  --bapp-bg-card:         #1F1E1A; // tarjetas nivel 1 ← NUEVO
+  --bapp-bg-card-raised:  #2A2925; // tarjetas elevadas / modals internos ← NUEVO
+  --bapp-bg-input:        #1F1E1A; // inputs, selects ← NUEVO
+  --bapp-bg-overlay:      rgba(0, 0, 0, 0.75); // overlays/backdrop
 
   // Superficies legacy (retrocompatibilidad)
   --bapp-surface-01: var(--bapp-bg-card);
@@ -171,11 +173,11 @@ $bp-xl: 1280px;
   --bapp-border-focus:      var(--bapp-color-primary);
 
   // ── 3.5 TEXTO ─────────────────────────────────────────────────────────────
-  --bapp-text-primary:    #FFFFFF;
-  --bapp-text-secondary:  rgba(255, 255, 255, 0.62);
-  --bapp-text-tertiary:   rgba(255, 255, 255, 0.38);
+  --bapp-text-primary:    #FFFFFF;              // Blanco ← NUEVO
+  --bapp-text-secondary:  #A1A1AA;              // Gris claro ← NUEVO
+  --bapp-text-tertiary:   #71717A;              // Gris medio ← NUEVO
   --bapp-text-disabled:   rgba(255, 255, 255, 0.24);
-  --bapp-text-inverse:    #141414;
+  --bapp-text-inverse:    #FFFFFF;
   --bapp-text-accent:     var(--bapp-color-primary);
   --bapp-text-link:       var(--bapp-color-accent);
   --bapp-text-success:    var(--bapp-green-400);
@@ -273,8 +275,8 @@ $bp-xl: 1280px;
   --bapp-shadow-card:     0 2px 12px rgba(0, 0, 0, 0.32), 0 0 0 1px rgba(255, 255, 255, 0.04);
   --bapp-shadow-modal:    0 24px 64px rgba(0, 0, 0, 0.64);
   --bapp-shadow-inset:    inset 0 1px 3px rgba(0, 0, 0, 0.4);
-  --bapp-shadow-primary:  0 4px 24px rgba(253, 215, 53, 0.30);
-  --bapp-shadow-accent:   0 4px 24px rgba(14, 165, 233, 0.28);
+  --bapp-shadow-primary:  0 4px 24px rgba(255, 160, 92, 0.30);
+  --bapp-shadow-accent:   0 4px 24px rgba(59, 130, 246, 0.28);
   --bapp-shadow-danger:   0 4px 24px rgba(239, 68, 68, 0.28);
   --bapp-shadow-success:  0 4px 24px rgba(16, 185, 129, 0.28);
 
@@ -353,30 +355,30 @@ $bp-xl: 1280px;
   // Fuente global Ionic
   --ion-font-family: var(--bapp-font-sans);
 
-  // ── 3.14 IONIC COLOR PALETTE ─────────────────────────────────────────────
-  /** primary — Amarillo marca **/
-  --ion-color-primary:              #FDE68A;
-  --ion-color-primary-rgb:          253, 215, 53;
-  --ion-color-primary-contrast:     #141414;
-  --ion-color-primary-contrast-rgb: 20, 20, 20;
-  --ion-color-primary-shade:        #E6C22F;
-  --ion-color-primary-tint:         #FFEC6E;
+  // ── 3.14 IONIC COLOR PALETTE (ACTUALIZADO PARA NUEVO DISEÑO) ───────────────
+  /** primary — Naranja marca (NUEVO) **/
+  --ion-color-primary:              #FFA05C;
+  --ion-color-primary-rgb:          255, 160, 92;
+  --ion-color-primary-contrast:     #FFFFFF;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade:        #F06500;
+  --ion-color-primary-tint:         #FFB377;
 
-  /** secondary — Gris oscuro **/
-  --ion-color-secondary:              #3A3A3A;
-  --ion-color-secondary-rgb:          58, 58, 58;
+  /** secondary — Gris oscuro (actualizado) **/
+  --ion-color-secondary:              #1F1E1A;
+  --ion-color-secondary-rgb:          31, 30, 26;
   --ion-color-secondary-contrast:     #FFFFFF;
   --ion-color-secondary-contrast-rgb: 255, 255, 255;
-  --ion-color-secondary-shade:        #2E2E2E;
-  --ion-color-secondary-tint:         #4A4A4A;
+  --ion-color-secondary-shade:        #161512;
+  --ion-color-secondary-tint:         #2A2925;
 
-  /** tertiary — Azul acento **/
-  --ion-color-tertiary:              #0EA5E9;
-  --ion-color-tertiary-rgb:          14, 165, 233;
+  /** tertiary — Azul acento (actualizado) **/
+  --ion-color-tertiary:              #3B82F6;
+  --ion-color-tertiary-rgb:          59, 130, 246;
   --ion-color-tertiary-contrast:     #FFFFFF;
   --ion-color-tertiary-contrast-rgb: 255, 255, 255;
-  --ion-color-tertiary-shade:        #0284C7;
-  --ion-color-tertiary-tint:         #38BDF8;
+  --ion-color-tertiary-shade:        #2563EB;
+  --ion-color-tertiary-tint:         #60A5FA;
 
   /** success **/
   --ion-color-success:              #10B981;

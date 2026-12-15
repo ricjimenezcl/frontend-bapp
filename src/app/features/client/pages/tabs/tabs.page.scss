@@ -1,5 +1,4 @@
 // tabs.page.scss
-@import '../../../../../theme/mixins';
 
 // ── Host layout ───────────────────────────────────────────────────────────────
 :host {
@@ -15,7 +14,6 @@
 // tab-bar a todo el ancho del iPad (iconos del tab-bar muy separados y mucho
 // espacio "vacío" alrededor), se centra toda la interfaz en una columna de
 // ancho fijo tipo teléfono dentro de la pantalla grande.
-@include md-up {
   :host {
     max-width: 680px;
     margin-inline: auto;
@@ -50,7 +48,6 @@ ion-header.tabs-header {
 
 // Services chip (shows when services selected)
 .services-chip {
-  @include flex-center;
   gap: var(--bapp-space-1);
   height: 28px;
   padding: 0 var(--bapp-space-2);
@@ -76,7 +73,6 @@ ion-header.tabs-header {
   border-radius: var(--bapp-radius-md);
   background: var(--bapp-bg-card-raised);
   border: 1px solid var(--bapp-border);
-  @include flex-center;
   cursor: pointer;
   transition: background var(--bapp-transition-fast);
 

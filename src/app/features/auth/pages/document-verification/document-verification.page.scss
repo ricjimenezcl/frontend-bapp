@@ -4,7 +4,6 @@
 // ============================================================================
 
 @import '../../../../../theme/variables';
-@import '../../../../../theme/mixins';
 
 :host {
   display: block;
@@ -17,14 +16,12 @@ ion-content {
 
 .doc-verification-bg {
   min-height: 100%;
-  @include flex-column-center;
   padding: var(--bapp-space-6) var(--bapp-space-4);
 }
 
 .doc-verification-wrap {
   width: 100%;
   max-width: 420px;
-  @include flex-column-center;
   gap: var(--bapp-space-5);
 }
 
@@ -35,7 +32,6 @@ ion-content {
   border-radius: var(--bapp-radius-xl);
   box-shadow: var(--bapp-shadow-md);
   padding: var(--bapp-space-6);
-  @include flex-column;
   gap: var(--bapp-space-4);
 }
 
@@ -175,12 +171,10 @@ ion-content {
   margin-top: var(--bapp-space-3);
 
   .verify-btn {
-    @include button-primary;
     width: 100%;
   }
 
   .clear-btn {
-    @include button-primary;
     background: transparent;
     border: 2px solid var(--bapp-color-primary);
     color: var(--bapp-color-primary);

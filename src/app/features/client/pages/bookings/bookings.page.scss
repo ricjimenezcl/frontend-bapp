@@ -1,5 +1,4 @@
 // bookings.page.scss
-@import '../../../../../theme/mixins';
 
 :host { display: flex; flex-direction: column; height: 100%; }
 
@@ -41,13 +40,11 @@ ion-content.bk-content { --background: var(--bapp-bg-page); }
 
 // ── Loading skeletons ─────────────────────────────────────────────────────────
 .bk-loading {
-  @include flex-column;
   gap: var(--bapp-space-3);
   padding: var(--bapp-space-4);
 }
 
 .booking-skeleton {
-  @include flex-column;
   gap: var(--bapp-space-3);
   padding: var(--bapp-space-4);
   background: var(--bapp-bg-card);
@@ -55,20 +52,15 @@ ion-content.bk-content { --background: var(--bapp-bg-page); }
   border-radius: var(--bapp-radius-xl);
 
   .skel-row {
-    @include flex-between;
     gap: var(--bapp-space-3);
   }
 
-  .skel-title { height: 16px; width: 45%; border-radius: var(--bapp-radius-sm); @include skeleton; }
-  .skel-badge { height: 20px; width: 80px; border-radius: var(--bapp-radius-full); @include skeleton; }
-  .skel-line  { height: 12px; border-radius: var(--bapp-radius-sm); @include skeleton; }
   .skel-long  { width: 90%; }
   .skel-short { width: 55%; }
 }
 
 // ── Booking list ──────────────────────────────────────────────────────────────
 .bk-list {
-  @include flex-column;
   gap: var(--bapp-space-3);
   padding: var(--bapp-space-4);
 }
@@ -85,7 +77,6 @@ ion-content.bk-content { --background: var(--bapp-bg-page); }
 
 // Card header
 .bk-card-head {
-  @include flex-start;
   gap: var(--bapp-space-3);
   padding: var(--bapp-space-4);
 
@@ -95,14 +86,12 @@ ion-content.bk-content { --background: var(--bapp-bg-page); }
     border-radius: var(--bapp-radius-xl);
     background: var(--bapp-color-primary-subtle);
     border: 1px solid var(--bapp-border-primary);
-    @include flex-center;
     flex-shrink: 0;
 
     ion-icon { font-size: var(--bapp-text-xl); color: var(--bapp-color-primary); }
   }
 
   .bk-service-info {
-    @include flex-column;
     gap: var(--bapp-space-0_5);
     flex: 1;
     min-width: 0;
@@ -111,7 +100,6 @@ ion-content.bk-content { --background: var(--bapp-bg-page); }
       font-size: var(--bapp-text-sm);
       font-weight: var(--bapp-weight-semibold);
       color: var(--bapp-text-primary);
-      @include truncate-text(1);
     }
 
     .bk-service-label {
@@ -147,13 +135,11 @@ ion-content.bk-content { --background: var(--bapp-bg-page); }
 
 // Details
 .bk-details {
-  @include flex-column;
   gap: var(--bapp-space-2);
   padding: var(--bapp-space-3) var(--bapp-space-4);
 }
 
 .bk-detail-row {
-  @include flex-start;
   gap: var(--bapp-space-2);
 
   .bk-detail-icon {
@@ -174,21 +160,18 @@ ion-content.bk-content { --background: var(--bapp-bg-page); }
     }
 
     &.bk-desc {
-      @include truncate-text(2);
     }
   }
 }
 
 // Actions
 .bk-actions {
-  @include flex-start;
   gap: var(--bapp-space-2);
   padding: var(--bapp-space-3) var(--bapp-space-4) var(--bapp-space-4);
   border-top: 1px solid var(--bapp-border-subtle);
 }
 
 .bk-btn {
-  @include flex-center;
   gap: var(--bapp-space-1);
   height: var(--bapp-button-h-sm);
   padding: 0 var(--bapp-space-3);
@@ -226,7 +209,6 @@ ion-content.bk-content { --background: var(--bapp-bg-page); }
 }
 
 .bk-reviewed-badge {
-  @include flex-start;
   gap: var(--bapp-space-2);
   font-size: var(--bapp-text-xs);
   font-weight: var(--bapp-weight-semibold);
@@ -238,7 +220,6 @@ ion-content.bk-content { --background: var(--bapp-bg-page); }
 
 // ── Empty state ───────────────────────────────────────────────────────────────
 .bk-empty {
-  @include flex-column-center;
   gap: var(--bapp-space-3);
   padding: var(--bapp-space-12) var(--bapp-space-6);
   text-align: center;
@@ -248,7 +229,6 @@ ion-content.bk-content { --background: var(--bapp-bg-page); }
     height: 72px;
     border-radius: var(--bapp-radius-full);
     background: var(--bapp-surface-elevated);
-    @include flex-center;
 
     ion-icon { font-size: var(--bapp-text-5xl); color: var(--bapp-text-disabled); opacity: 0.5; }
   }

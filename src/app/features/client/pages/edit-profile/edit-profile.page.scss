@@ -1,5 +1,4 @@
 // edit-profile.page.scss
-@import '../../../../../theme/mixins';
 
 :host { display: block; height: 100%; width: 100%; }
 
@@ -30,7 +29,6 @@
 .ep-content { --background: var(--bapp-bg-page); }
 
 .ep-wrapper {
-  @include flex-column;
   padding: var(--bapp-space-5) var(--bapp-space-4) var(--bapp-space-10);
   max-width: 440px;
   margin: 0 auto;
@@ -38,7 +36,6 @@
 
 // ── Avatar ────────────────────────────────────────────────────────────────────
 .ep-avatar-section {
-  @include flex-column-center;
   gap: var(--bapp-space-2);
   margin-bottom: var(--bapp-space-7);
 }
@@ -76,7 +73,6 @@
   border-radius: var(--bapp-radius-full);
   background: var(--bapp-color-primary);
   border: 3px solid var(--bapp-bg-page);
-  @include flex-center;
   cursor: pointer;
   box-shadow: var(--bapp-shadow-sm);
   transition: all var(--bapp-transition-fast);
@@ -115,7 +111,6 @@
   color: var(--bapp-text-tertiary);
   margin: 0;
   text-align: center;
-  @include flex-center;
   gap: var(--bapp-space-1);
   
   ion-icon {
@@ -125,13 +120,11 @@
 
 // ── Form ──────────────────────────────────────────────────────────────────────
 .ep-form {
-  @include flex-column;
   gap: var(--bapp-space-4);
   margin-bottom: var(--bapp-space-6);
 }
 
 .ep-field-group {
-  @include flex-column;
   gap: var(--bapp-space-1);
 }
 
@@ -182,7 +175,6 @@
 }
 
 .ep-error {
-  @include flex-start;
   gap: var(--bapp-space-1);
   font-size: var(--bapp-text-xs);
   color: var(--bapp-color-danger);
@@ -192,7 +184,6 @@
 }
 
 // ── Actions ───────────────────────────────────────────────────────────────────
-.ep-actions { @include flex-column; gap: var(--bapp-space-3); }
 
 .ep-btn-row {
   display: grid;
@@ -201,7 +192,6 @@
 }
 
 .ep-btn-primary {
-  @include flex-center;
   gap: var(--bapp-space-2);
   width: 100%;
   height: var(--bapp-button-h-md);
@@ -223,7 +213,6 @@
 }
 
 .ep-btn-ghost {
-  @include flex-center;
   gap: var(--bapp-space-2);
   width: 100%;
   height: var(--bapp-button-h-md);

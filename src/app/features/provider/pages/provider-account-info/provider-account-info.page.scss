@@ -1,6 +1,5 @@
 // ─── Provider Account Info ─────────────────────────────────────────────────
 // Estilo basado en edit-profile.page.scss de client
-@import '../../../../../theme/mixins';
 
 :host {
   display: block;
@@ -28,7 +27,6 @@
 .ep-content { --background: var(--bapp-bg-page); }
 
 .ep-wrapper {
-  @include flex-column;
   padding: var(--bapp-space-6) var(--bapp-space-4) var(--bapp-space-8);
   max-width: 480px;
   margin: 0 auto;
@@ -50,7 +48,6 @@ ion-input input {
 
 // ── Avatar section ────────────────────────────────────────────────────────────
 .ep-avatar-section {
-  @include flex-column-center;
   gap: var(--bapp-space-2);
   margin-bottom: var(--bapp-space-6);
 }
@@ -79,7 +76,6 @@ ion-input input {
   border-radius: var(--bapp-radius-full);
   background: var(--bapp-color-primary);
   border: none;
-  @include flex-center;
   cursor: pointer;
   box-shadow: var(--bapp-shadow-sm);
   transition: transform var(--bapp-transition-fast);
@@ -97,18 +93,15 @@ ion-input input {
 
 // ── Form ──────────────────────────────────────────────────────────────────────
 .ep-form {
-  @include flex-column;
   gap: var(--bapp-space-4);
   margin-bottom: var(--bapp-space-6);
 }
 
 .ep-field-group {
-  @include flex-column;
   gap: var(--bapp-space-1);
 }
 
 .ep-label {
-  @include flex-start;
   gap: var(--bapp-space-2);
   font-size: var(--bapp-text-xs);
   font-weight: var(--bapp-weight-semibold);
@@ -148,7 +141,6 @@ ion-input input {
 }
 
 .ep-error {
-  @include flex-start;
   gap: var(--bapp-space-1);
   font-size: var(--bapp-text-xs);
   color: var(--bapp-color-danger);
@@ -158,7 +150,6 @@ ion-input input {
 
 // ── Action buttons ────────────────────────────────────────────────────────────
 .ep-actions {
-  @include flex-column;
   gap: var(--bapp-space-3);
 }
 
@@ -169,7 +160,6 @@ ion-input input {
 }
 
 .ep-btn-primary {
-  @include flex-center;
   gap: var(--bapp-space-2);
   width: 100%;
   height: var(--bapp-button-h-md);
@@ -190,7 +180,6 @@ ion-input input {
 }
 
 .ep-btn-ghost {
-  @include flex-center;
   gap: var(--bapp-space-2);
   width: 100%;
   height: var(--bapp-button-h-md);

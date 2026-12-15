@@ -1,5 +1,4 @@
 // service-search.page.scss
-@import '../../../../../theme/mixins';
 
 :host { display: flex; flex-direction: column; height: 100%; overflow: hidden; }
 
@@ -11,7 +10,6 @@
 }
 
 .view-toggle-btn {
-  @include flex-center;
   flex: 1;
   gap: var(--bapp-space-1);
   background: transparent;
@@ -69,7 +67,6 @@ app-service-map {
 }
 
 .location-bar {
-  @include flex-start;
   gap: var(--bapp-space-2);
   margin-bottom: var(--bapp-space-3);
 
@@ -78,7 +75,6 @@ app-service-map {
     font-size: var(--bapp-text-xs);
     font-weight: var(--bapp-font-medium);
     color: var(--bapp-text-secondary);
-    @include truncate-text(1);
   }
 }
 
@@ -108,7 +104,6 @@ app-service-map {
 }
 
 .results-bar {
-  @include flex-start;
   gap: var(--bapp-space-1);
   padding: var(--bapp-space-2) 0 var(--bapp-space-3);
 
@@ -123,13 +118,11 @@ app-service-map {
 
 // ── Loading skeletons ─────────────────────────────────────────────────────────
 .loading-state {
-  @include flex-column;
   gap: var(--bapp-space-3);
   padding: var(--bapp-space-4);
 }
 
 .provider-skeleton {
-  @include flex-start;
   gap: var(--bapp-space-3);
   padding: var(--bapp-space-4);
   background: var(--bapp-bg-card);
@@ -141,23 +134,17 @@ app-service-map {
     height: var(--bapp-avatar-lg);
     border-radius: var(--bapp-radius-full);
     flex-shrink: 0;
-    @include skeleton;
   }
 
   .skel-body {
-    @include flex-column;
     gap: var(--bapp-space-2);
     flex: 1;
 
-    .skel-name  { height: 16px; width: 60%; border-radius: var(--bapp-radius-sm); @include skeleton; }
-    .skel-desc  { height: 12px; width: 90%; border-radius: var(--bapp-radius-sm); @include skeleton; }
-    .skel-meta  { height: 12px; width: 45%; border-radius: var(--bapp-radius-sm); @include skeleton; }
   }
 }
 
 // ── Provider list ─────────────────────────────────────────────────────────────
 .providers-list {
-  @include flex-column;
   gap: var(--bapp-space-4);  // Aumentado de space-3 a space-4
   padding: var(--bapp-space-4);
 }
@@ -224,12 +211,10 @@ app-service-map {
   inset: 0;
   background: var(--bapp-bg-overlay);
   backdrop-filter: blur(3px);
-  @include flex-center;
   border-radius: inherit;
   z-index: 5;
 
   .lock-content {
-    @include flex-column-center;
     gap: var(--bapp-space-1);
 
     ion-icon { font-size: var(--bapp-text-2xl); color: var(--bapp-color-primary); }
@@ -272,14 +257,12 @@ app-service-map {
 
 // Info column
 .provider-info {
-  @include flex-column;
   gap: 2px;  // 🔥 Reducido para compactar
   flex: 1;
   min-width: 0;
 }
 
 .provider-top {
-  @include flex-between;
   gap: var(--bapp-space-2);
   align-items: flex-start;
   margin-bottom: 2px;  // ✅ Espaciado fino
@@ -298,7 +281,6 @@ app-service-map {
   font-size: var(--bapp-text-md);  // 🔥 AUMENTADO: text-sm → text-md (16px como web)
   font-weight: var(--bapp-font-bold);  // 🔥 CAMBIADO: semibold → bold (700)
   color: var(--bapp-text-primary);
-  @include truncate-text(1);
   line-height: 1.3;
   margin: 0;
   flex: 0 1 auto;  // ✅ Permite que se comprima si es necesario
@@ -367,13 +349,11 @@ app-service-map {
 
 // 🔥 RATING — homologado con web (amarillo, estrella siempre visible)
 .provider-meta {
-  @include flex-start;
   gap: 3px;  // 🔥 Reducido para compactar
   margin: 0;  // Sin margin-top
 }
 
 .meta-item {
-  @include flex-start;
   gap: 4px;
   font-size: var(--bapp-text-xs);
   font-weight: var(--bapp-font-bold);  // ✅ NUEVO: rating en negrita
@@ -413,7 +393,6 @@ app-service-map {
   color: var(--bapp-text-tertiary);
   line-height: 1.5;
   margin: var(--bapp-space-2) 0 0;
-  @include truncate-text(2);
 }
 
 // 🔥 CARD FOOTER (NUEVO) — distancia + chevron (como web)
@@ -447,7 +426,6 @@ app-service-map {
 
 // Service chips (mantener)
 .provider-chips {
-  @include flex-start;
   gap: var(--bapp-space-2);
   flex-wrap: wrap;
   margin-top: var(--bapp-space-2);
@@ -462,13 +440,11 @@ app-service-map {
   border-radius: var(--bapp-radius-full);
   padding: var(--bapp-space-0_5) var(--bapp-space-2);
   white-space: nowrap;
-  @include truncate-text(1);
   max-width: 140px;
 }
 
 // ── Empty state ───────────────────────────────────────────────────────────────
 .empty-state {
-  @include flex-column-center;
   gap: var(--bapp-space-3);
   padding: var(--bapp-space-12) var(--bapp-space-6);
   text-align: center;
@@ -478,7 +454,6 @@ app-service-map {
     height: 72px;
     border-radius: var(--bapp-radius-full);
     background: var(--bapp-surface-hover);
-    @include flex-center;
 
     ion-icon { font-size: var(--bapp-text-5xl); color: var(--bapp-text-disabled); }
   }

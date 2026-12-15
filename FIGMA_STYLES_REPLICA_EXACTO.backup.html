@@ -1,0 +1,3291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness & Workout App UI Kit - Réplica Exacta 100% Fidelidad Visual</title>
+    <!-- Iconify Icons Library -->
+    <script src="https://code.iconify.design/iconify-icon/1.0.8/iconify-icon.min.js"></script>
+    <style>
+        /* ===== RESET & VARIABLES CSS ===== */
+        :root {
+            /* PALETA COLORES - EXACTA */
+            --color-orange-primary: #FFA05C;
+            --color-orange-dark: #F06500;
+            --color-white: #FFFFFF;
+            --color-black-dark: #1A1A1A;
+            --color-gray-bg-1: #353A40;
+            --color-gray-bg-2: #121416;
+            --color-gray-icon: #71717A;
+            --color-gray-text-secondary: #A1A1AA;
+            --color-gray-light: #D4D4D8;
+            --color-gray-alt: #3F3F46;
+            --color-red-logout: #F12B10;
+            
+            /* GRADIENTES */
+            --gradient-bg-main: linear-gradient(243deg, #353A40 22.6%, #121416 69.8%);
+            --gradient-orange: linear-gradient(135deg, #FFA05C, #F06500);
+            
+            /* TIPOGRAFÍA */
+            --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --font-size-h1: 32px;
+            --font-size-h2: 24px;
+            --font-size-h3: 20px;
+            --font-size-body: 14px;
+            --font-size-small: 12px;
+            --font-size-label: 11px;
+            --font-size-large-num: 48px;
+            
+            --font-weight-regular: 400;
+            --font-weight-medium: 500;
+            --font-weight-semibold: 600;
+            --font-weight-bold: 700;
+            
+            /* ESPACIADO */
+            --space-base: 4px;
+            --space-xs: 8px;
+            --space-sm: 12px;
+            --space-md: 16px;
+            --space-lg: 24px;
+            --space-xl: 32px;
+            
+            /* BORDER RADIUS */
+            --radius-btn-primary: 28px;
+            --radius-card: 8px;
+            --radius-input: 12px;
+            --radius-small: 4px;
+            --radius-circle: 50%;
+            
+            /* SOMBRAS */
+            --shadow-btn: 0px 10px 20px rgba(255, 160, 92, 0.3);
+            --shadow-card: 0px 4px 12px rgba(0, 0, 0, 0.3);
+            --shadow-subtle: 0px 2px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            font-family: var(--font-family);
+            background: var(--gradient-bg-main);
+            color: var(--color-white);
+            line-height: 1.5;
+        }
+
+        /* ===== VIEWPORT MÓVIL ===== */
+        .mobile-frame {
+            width: 375px;
+            height: 813px;
+            margin: 20px auto;
+            border: 10px solid #000;
+            border-radius: 40px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+            background: var(--color-gray-bg-2);
+        }
+
+        .screen-container {
+            width: 100%;
+            height: 100%;
+            overflow-y: auto;
+            background: var(--gradient-bg-main);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ===== COMPONENTES BASE ===== */
+        
+        /* BOTONES */
+        .btn-primary {
+            height: 52px;
+            padding: 12px 24px;
+            border: none;
+            border-radius: var(--radius-btn-primary);
+            background: var(--gradient-orange);
+            color: #000;
+            font-size: 16px;
+            font-weight: var(--font-weight-bold);
+            cursor: pointer;
+            box-shadow: var(--shadow-btn);
+            transition: all 200ms ease;
+            text-transform: none;
+        }
+
+        .btn-primary:hover {
+            background: var(--color-orange-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            height: 48px;
+            padding: 12px 20px;
+            border: 2px solid var(--color-orange-primary);
+            border-radius: var(--radius-btn-primary);
+            background: transparent;
+            color: var(--color-orange-primary);
+            font-size: 14px;
+            font-weight: var(--font-weight-semibold);
+            cursor: pointer;
+            transition: all 200ms ease;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 160, 92, 0.1);
+        }
+
+        .btn-danger {
+            height: 44px;
+            padding: 10px 16px;
+            border: none;
+            border-radius: var(--radius-card);
+            background: var(--color-red-logout);
+            color: var(--color-white);
+            font-size: 14px;
+            font-weight: var(--font-weight-semibold);
+            cursor: pointer;
+        }
+
+        /* INPUTS */
+        .input-field {
+            width: 100%;
+            height: 48px;
+            padding: 12px 16px;
+            border: 1px solid rgba(80, 89, 98, 0.4);
+            border-radius: var(--radius-input);
+            background: rgba(42, 45, 51, 0.8);
+            color: var(--color-white);
+            font-size: 14px;
+            font-family: inherit;
+            transition: all 200ms ease;
+        }
+
+        .input-field::placeholder {
+            color: var(--color-gray-icon);
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: var(--color-orange-primary);
+            background: rgba(42, 45, 51, 1);
+            box-shadow: 0 0 0 2px rgba(255, 160, 92, 0.2);
+        }
+
+        /* CARDS */
+        .card {
+            border-radius: var(--radius-card);
+            background: rgba(32, 38, 44, 0.8);
+            border: 1px solid rgba(80, 89, 98, 0.4);
+            padding: var(--space-md);
+            margin-bottom: var(--space-sm);
+            box-shadow: var(--shadow-card);
+        }
+
+        /* TIPOGRAFÍA */
+        h1 {
+            font-size: var(--font-size-h1);
+            font-weight: var(--font-weight-bold);
+            line-height: 1.2;
+            margin-bottom: var(--space-sm);
+        }
+
+        h2 {
+            font-size: var(--font-size-h2);
+            font-weight: var(--font-weight-bold);
+            line-height: 1.3;
+            margin-bottom: var(--space-xs);
+        }
+
+        h3 {
+            font-size: var(--font-size-h3);
+            font-weight: var(--font-weight-semibold);
+            color: var(--color-gray-text-secondary);
+            margin-bottom: var(--space-xs);
+        }
+
+        p {
+            font-size: var(--font-size-body);
+            color: var(--color-gray-text-secondary);
+            line-height: 1.5;
+        }
+
+        .text-small {
+            font-size: var(--font-size-small);
+            color: var(--color-gray-icon);
+        }
+
+        .text-label {
+            font-size: var(--font-size-label);
+            color: var(--color-gray-icon);
+            font-weight: var(--font-weight-semibold);
+        }
+
+        /* LAYOUTS */
+        .container {
+            padding: 0 var(--space-md);
+            margin-top: var(--space-lg);
+        }
+
+        .flex-center {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .flex-between {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .gap-sm {
+            gap: var(--space-xs);
+        }
+
+        .gap-md {
+            gap: var(--space-md);
+        }
+
+        .separator {
+            height: 1px;
+            background: rgba(80, 89, 98, 0.4);
+            margin: var(--space-lg) 0;
+        }
+
+        /* AVATAR */
+        .avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: var(--radius-circle);
+            background: var(--gradient-orange);
+            box-shadow: var(--shadow-card);
+            flex-shrink: 0;
+        }
+
+        /* ICON BADGE */
+        .icon-badge {
+            width: 56px;
+            height: 56px;
+            border-radius: var(--radius-card);
+            background: rgba(255, 160, 92, 0.2);
+            border: 1px solid rgba(255, 160, 92, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            flex-shrink: 0;
+        }
+
+        /* ===== PANTALLAS ===== */
+
+        /* LOGIN SCREEN */
+        .screen-login {
+            padding: 60px 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .login-header h1 {
+            font-size: 36px;
+            margin-bottom: 8px;
+        }
+
+        .login-header p {
+            font-size: 14px;
+            color: var(--color-gray-text-secondary);
+        }
+
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
+            margin-bottom: 40px;
+        }
+
+        .login-form .btn-primary {
+            width: 100%;
+            margin-top: var(--space-md);
+        }
+
+        /* PROFILE SCREEN */
+        .screen-profile {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .profile-header {
+            background: var(--gradient-orange);
+            padding: 40px 0;
+            text-align: center;
+            color: #000;
+            height: 160px;
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: var(--radius-circle);
+            background: rgba(255, 255, 255, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            margin: -50px auto 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+        }
+
+        .profile-content {
+            padding: 50px 16px 100px;
+        }
+
+        .profile-name {
+            font-size: 20px;
+            font-weight: var(--font-weight-bold);
+            text-align: center;
+            margin-bottom: var(--space-lg);
+            color: var(--color-white);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-sm);
+            margin-bottom: var(--space-lg);
+        }
+
+        .stat-card {
+            background: var(--color-gray-alt);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: var(--space-md);
+            border-radius: var(--radius-card);
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: var(--font-weight-bold);
+            color: var(--color-orange-primary);
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 10px;
+            color: var(--color-gray-text-secondary);
+            font-weight: var(--font-weight-semibold);
+        }
+
+        /* CALORIE TRACKING SCREEN */
+        .calorietracking-header {
+            padding: 40px 16px 30px;
+            text-align: center;
+        }
+
+        .calorietracking-header h2 {
+            font-size: 32px;
+            color: var(--color-orange-primary);
+            margin-bottom: 8px;
+        }
+
+        .calorietracking-header p {
+            font-size: 12px;
+            color: var(--color-gray-text-secondary);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 16px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient-orange);
+            width: 83%;
+            border-radius: 4px;
+        }
+
+        .food-item {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-md);
+            margin-bottom: var(--space-md);
+        }
+
+        .food-icon {
+            font-size: 32px;
+            flex-shrink: 0;
+        }
+
+        .food-info {
+            flex: 1;
+        }
+
+        .food-name {
+            font-size: 14px;
+            font-weight: var(--font-weight-semibold);
+            color: var(--color-white);
+            margin-bottom: 4px;
+        }
+
+        .food-desc {
+            font-size: 12px;
+            color: var(--color-gray-text-secondary);
+            margin-bottom: 4px;
+        }
+
+        .food-calories {
+            font-size: 11px;
+            color: var(--color-gray-icon);
+            font-weight: var(--font-weight-semibold);
+        }
+
+        /* WORKOUT SCREEN */
+        .workout-timer {
+            background: var(--gradient-orange);
+            color: #000;
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: var(--radius-card);
+            margin: 24px 16px;
+        }
+
+        .workout-timer-label {
+            font-size: 12px;
+            opacity: 0.8;
+            margin-bottom: 12px;
+            font-weight: var(--font-weight-semibold);
+        }
+
+        .workout-timer-value {
+            font-size: 56px;
+            font-weight: var(--font-weight-bold);
+            font-family: 'Courier New', monospace;
+            margin-bottom: 8px;
+        }
+
+        .workout-timer-name {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .exercise-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            padding: 16px;
+            background: var(--color-gray-alt);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: var(--radius-card);
+            margin-bottom: var(--space-sm);
+        }
+
+        .exercise-icon {
+            font-size: 32px;
+            flex-shrink: 0;
+        }
+
+        .exercise-info {
+            flex: 1;
+        }
+
+        .exercise-name {
+            font-size: 14px;
+            font-weight: var(--font-weight-semibold);
+            color: var(--color-white);
+            margin-bottom: 4px;
+        }
+
+        .exercise-desc {
+            font-size: 12px;
+            color: var(--color-gray-text-secondary);
+        }
+
+        .exercise-status {
+            font-size: 18px;
+            color: var(--color-orange-primary);
+            flex-shrink: 0;
+        }
+
+        /* NAV BAR */
+        .nav-bar {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 375px;
+            height: 90px;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-end;
+            padding: 0 0 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .nav-btn {
+            width: 56px;
+            height: 56px;
+            border-radius: var(--radius-card);
+            border: none;
+            background: rgba(255, 160, 92, 0.2);
+            border: 1px solid rgba(255, 160, 92, 0.3);
+            color: var(--color-orange-primary);
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 200ms ease;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 160, 92, 0.3);
+            transform: scale(1.1);
+        }
+
+        /* ICONIFY ICONS STYLING */
+        iconify-icon {
+            width: 24px;
+            height: 24px;
+            color: var(--color-orange-primary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-btn iconify-icon {
+            width: 28px;
+            height: 28px;
+            font-size: 28px;
+        }
+
+        .profile-avatar iconify-icon {
+            width: 48px;
+            height: 48px;
+            font-size: 48px;
+            color: #000;
+        }
+
+        .food-icon iconify-icon,
+        .exercise-icon iconify-icon {
+            width: 32px;
+            height: 32px;
+            font-size: 32px;
+            color: var(--color-orange-primary);
+        }
+
+        /* GENERAL */
+        .container-padding {
+            padding: 0 16px;
+        }
+
+        .gap-md-block {
+            margin-bottom: var(--space-lg);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* FILTER BUTTONS */
+        .btn-filter {
+            padding: 8px 16px;
+            border: 1px solid rgba(255, 160, 92, 0.3);
+            border-radius: var(--radius-card);
+            background: transparent;
+            color: var(--color-orange-primary);
+            font-size: 12px;
+            font-weight: var(--font-weight-semibold);
+            cursor: pointer;
+            transition: all 200ms ease;
+            white-space: nowrap;
+        }
+
+        .btn-filter:hover {
+            background: rgba(255, 160, 92, 0.1);
+        }
+
+        .btn-filter.active {
+            background: var(--gradient-orange);
+            color: #000;
+            border-color: var(--color-orange-primary);
+        }
+
+        /* STAT CARDS */
+        .stat-card {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 16px;
+            background: rgba(32, 38, 44, 0.8);
+            border: 1px solid rgba(80, 89, 98, 0.4);
+            border-radius: 8px;
+        }
+
+        .stat-number {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--color-orange-primary);
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: var(--color-gray-icon);
+            font-weight: 600;
+        }
+
+        /* WELCOME CARD */
+        .welcome-card {
+            padding: 20px 16px;
+            background: linear-gradient(135deg, #FFA05C, #F06500);
+            color: #000;
+            border-radius: 12px;
+            margin: 16px 16px 0;
+            text-align: center;
+        }
+
+        .welcome-card h2 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #000;
+        }
+
+        /* RECOMMENDED CARDS */
+        .recommended-card {
+            height: 180px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 16px;
+            background: rgba(32, 38, 44, 0.8);
+            border: 1px solid rgba(80, 89, 98, 0.4);
+            border-radius: 8px;
+        }
+
+        .recommended-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #FFFFFF;
+        }
+
+        .recommended-desc {
+            font-size: 12px;
+            color: var(--color-gray-text-secondary);
+        }
+
+        /* WEIGHT & GOAL CARDS */
+        .weight-display {
+            background: var(--gradient-orange);
+            color: #000;
+            border: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .weight-number {
+            font-size: 48px;
+            font-weight: 700;
+            margin: 8px 0;
+        }
+
+        .weight-unit {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        .weight-trend {
+            font-size: 11px;
+            opacity: 0.7;
+            margin-top: 8px;
+        }
+
+        /* CALENDAR STYLES */
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+            text-align: center;
+        }
+
+        .calendar-header {
+            font-size: 10px;
+            color: var(--color-gray-icon);
+            font-weight: 600;
+            padding: 8px;
+        }
+
+        .calendar-day {
+            padding: 12px;
+            font-size: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 200ms ease;
+        }
+
+        .calendar-day.today {
+            background: var(--gradient-orange);
+            color: #000;
+            font-weight: 700;
+        }
+
+        .calendar-day.has-event {
+            background: rgba(255, 160, 92, 0.2);
+            color: var(--color-orange-primary);
+            border: 1px solid rgba(255, 160, 92, 0.3);
+        }
+
+        /* LIST ITEMS */
+        .list-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 12px 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .list-item:last-child {
+            border-bottom: none;
+        }
+
+        .list-item-info {
+            flex: 1;
+        }
+
+        .list-item-primary {
+            font-size: 14px;
+            font-weight: 600;
+            color: #FFFFFF;
+            margin-bottom: 4px;
+        }
+
+        .list-item-secondary {
+            font-size: 12px;
+            color: var(--color-gray-text-secondary);
+        }
+
+        .list-item-action {
+            color: var(--color-orange-primary);
+            font-size: 16px;
+            margin-left: 12px;
+            flex-shrink: 0;
+        }
+
+        /* ===== MODALES, SHEETS Y POPOVERS ===== */
+
+        /* MODAL BACKDROP */
+        .modal-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 200ms ease;
+        }
+
+        .modal-backdrop.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        /* MODAL CONTENT */
+        .modal {
+            background: var(--gradient-bg-main);
+            border-radius: 12px;
+            padding: 24px;
+            max-width: 320px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transform: scale(0.95);
+            transition: transform 200ms ease;
+            z-index: 1001;
+        }
+
+        .modal-backdrop.active .modal {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #FFFFFF;
+        }
+
+        .modal-body {
+            font-size: 14px;
+            color: var(--color-gray-text-secondary);
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+
+        .modal-footer {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+        }
+
+        .modal-footer button {
+            flex: 1;
+        }
+
+        /* BOTTOM SHEET */
+        .bottom-sheet {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--gradient-bg-main);
+            border-radius: 20px 20px 0 0;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: none;
+            transform: translateY(100%);
+            transition: transform 200ms ease;
+            z-index: 1001;
+            max-height: 70vh;
+            overflow-y: auto;
+            left: 50%;
+            transform: translateX(-50%) translateY(100%);
+            width: 375px;
+        }
+
+        .bottom-sheet-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 200ms ease;
+        }
+
+        .bottom-sheet-backdrop.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .bottom-sheet.active {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .bottom-sheet-handle {
+            width: 40px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 2px;
+            margin: 0 auto 16px;
+        }
+
+        .bottom-sheet-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #FFFFFF;
+        }
+
+        .bottom-sheet-content {
+            margin-bottom: 20px;
+        }
+
+        .bottom-sheet-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .bottom-sheet-actions button {
+            flex: 1;
+        }
+
+        /* ALERT DIALOG */
+        .alert-dialog {
+            background: var(--gradient-bg-main);
+            border-radius: 12px;
+            padding: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+
+        .alert-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .alert-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #FFFFFF;
+        }
+
+        .alert-message {
+            font-size: 14px;
+            color: var(--color-gray-text-secondary);
+            margin-bottom: 24px;
+        }
+
+        .alert-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .alert-actions button {
+            flex: 1;
+            min-width: 100px;
+        }
+
+        /* ===== LOADING, SKELETON & EMPTY STATES ===== */
+
+        /* SPINNER/LOADER */
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(255, 160, 92, 0.3);
+            border-top-color: #FFA05C;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        /* ===== BADGES & LABELS (MEJORADO) ===== */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 600;
+            border: 1px solid;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            width: fit-content;
+        }
+
+        .badge-primary {
+            background: rgba(255, 160, 92, 0.15);
+            color: #FFA05C;
+            border-color: rgba(255, 160, 92, 0.3);
+        }
+
+        .badge-success {
+            background: rgba(16, 185, 129, 0.15);
+            color: #10B981;
+            border-color: rgba(16, 185, 129, 0.3);
+        }
+
+        .badge-warning {
+            background: rgba(245, 158, 11, 0.15);
+            color: #F59E0B;
+            border-color: rgba(245, 158, 11, 0.3);
+        }
+
+        .badge-danger {
+            background: rgba(239, 68, 68, 0.15);
+            color: #EF4444;
+            border-color: rgba(239, 68, 68, 0.3);
+        }
+
+        /* ===== ENHANCED CARDS ===== */
+        .card-featured {
+            background: radial-gradient(circle at center, #EA8945 0%, #161512 100%);
+            position: relative;
+            overflow: hidden;
+            min-height: 150px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            box-shadow: 0 8px 32px rgba(234, 137, 69, 0.3);
+            padding: 24px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+
+        .card-featured::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 100% 0%, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .card-featured > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== STAT BOX ===== */
+        .stat-box {
+            background: var(--gradient-bg-main);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            padding: 16px;
+            text-align: center;
+            min-height: 140px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+            margin-bottom: 12px;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: #FFFFFF;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: #A1A1AA;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+
+        /* ===== SKELETON ENHANCED ===== */
+        .skeleton {
+            background: linear-gradient(90deg, #3F3F46 0%, rgba(255, 160, 92, 0.1) 50%, #3F3F46 100%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+            border-radius: 8px;
+            height: 20px;
+            margin: 10px 0;
+        }
+
+        /* ===== CAROUSEL DOTS ===== */
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin: 16px 0;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: var(--gradient-orange);
+            width: 24px;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(255, 160, 92, 0.4);
+        }
+
+        /* ===== METRIC CARDS ===== */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 16px;
+        }
+
+        @media (max-width: 600px) {
+            .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .metric-card {
+            position: relative;
+            background: linear-gradient(135deg, #2A2A2D 0%, #1A1A1D 100%);
+            border: 1px solid rgba(255, 160, 92, 0.15);
+            border-radius: 8px;
+            padding: 16px;
+            min-height: 160px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 160, 92, 0.1);
+            overflow: hidden;
+            transition: all 0.3s;
+            margin-bottom: 12px;
+        }
+
+        .metric-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255, 160, 92, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .metric-card:hover {
+            border-color: rgba(255, 160, 92, 0.3);
+            box-shadow: 0 6px 24px rgba(255, 160, 92, 0.2), inset 0 1px 0 rgba(255, 160, 92, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .metric-title {
+            position: relative;
+            z-index: 2;
+            font-size: 16px;
+            font-weight: 600;
+            color: #FFFFFF;
+            margin: 0;
+            line-height: 1.3;
+        }
+
+        .metric-description {
+            position: relative;
+            z-index: 2;
+            font-size: 13px;
+            color: #A1A1AA;
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        .metric-badge {
+            display: inline-block;
+            background: rgba(255, 160, 92, 0.2);
+            color: #FFA05C;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            position: relative;
+            z-index: 2;
+            width: fit-content;
+        }
+
+        /* ===== ENHANCED ICON BADGE ===== */
+        .icon-badge-sm {
+            width: 40px;
+            height: 40px;
+            font-size: 20px;
+        }
+
+        .icon-badge-lg {
+            width: 72px;
+            height: 72px;
+            font-size: 36px;
+        }
+
+        .icon-badge-success {
+            color: #10B981;
+            border-color: rgba(16, 185, 129, 0.2);
+        }
+
+        .icon-badge-success:hover {
+            border-color: rgba(16, 185, 129, 0.4);
+            box-shadow: 0 6px 16px rgba(16, 185, 129, 0.3);
+        }
+
+        .icon-badge-warning {
+            color: #F59E0B;
+            border-color: rgba(245, 158, 11, 0.2);
+        }
+
+        .icon-badge-warning:hover {
+            border-color: rgba(245, 158, 11, 0.4);
+            box-shadow: 0 6px 16px rgba(245, 158, 11, 0.3);
+        }
+
+        .icon-badge-danger {
+            color: #EF4444;
+            border-color: rgba(239, 68, 68, 0.2);
+        }
+
+        .icon-badge-danger:hover {
+            border-color: rgba(239, 68, 68, 0.4);
+            box-shadow: 0 6px 16px rgba(239, 68, 68, 0.3);
+        }
+
+        /* ===== PLAN CARDS ===== */
+        .plan-card {
+            background: var(--gradient-bg-main);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            padding: 24px 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+            margin-bottom: 12px;
+        }
+
+        .plan-card:hover {
+            border-color: rgba(255, 160, 92, 0.3);
+            box-shadow: 0 6px 24px rgba(255, 160, 92, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .plan-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.5);
+            border: 2.5px solid rgba(255, 255, 255, 0.15);
+            font-size: 28px;
+            flex-shrink: 0;
+            transition: all 0.2s;
+        }
+
+        .plan-card:hover .plan-icon {
+            border-color: rgba(255, 160, 92, 0.4);
+            transform: scale(1.08);
+        }
+
+        .plan-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #FFFFFF;
+            margin: 0;
+        }
+
+        .plan-description {
+            font-size: 13px;
+            color: #A1A1AA;
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        /* ===== ENHANCED TAB BAR ===== */
+        .tab-bar-preview {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            height: 80px;
+            background: rgba(22, 21, 18, 0.95);
+            border-top: 1px solid rgba(255, 160, 92, 0.1);
+            box-shadow: 0 -2px 16px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 160, 92, 0.05);
+            border-radius: 16px 16px 0 0;
+            padding-bottom: 12px;
+            position: relative;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            margin-bottom: 16px;
+        }
+
+        .tab-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            background: none;
+            border: none;
+            color: rgba(161, 161, 170, 0.8);
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 24px;
+            flex: 1;
+        }
+
+        .tab-btn:hover {
+            color: #FFA05C;
+            transform: translateY(-2px);
+        }
+
+        .tab-btn-active {
+            color: #FFA05C !important;
+            font-weight: 600;
+        }
+
+        .fab-tab-center {
+            position: absolute;
+            bottom: 56px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--gradient-orange);
+            border: none;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(255, 160, 92, 0.4), 0 0 20px rgba(255, 160, 92, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            z-index: 20;
+        }
+
+        .fab-tab-center:hover {
+            transform: translateX(-50%) scale(1.08);
+            box-shadow: 0 6px 28px rgba(255, 160, 92, 0.5), 0 0 28px rgba(255, 160, 92, 0.3);
+        }
+
+        .fab-tab-center:active {
+            transform: translateX(-50%) scale(0.96);
+        }
+
+        /* ===== GOAL CARDS (UI KIT) ===== */
+        .goal-card {
+            background: var(--gradient-bg-main);
+            border: 1px solid rgba(255, 160, 92, 0.15);
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            transition: all 0.2s;
+        }
+
+        .goal-card:hover {
+            border-color: rgba(255, 160, 92, 0.3);
+            background: linear-gradient(135deg, #2A2A2D 0%, #1A1A1D 100%);
+        }
+
+        .goal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .goal-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #FFFFFF;
+        }
+
+        .goal-status {
+            font-size: 11px;
+            font-weight: 600;
+            color: #FFA05C;
+            background: rgba(255, 160, 92, 0.2);
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        .goal-info {
+            font-size: 12px;
+            color: #A1A1AA;
+            display: flex;
+            gap: 16px;
+        }
+
+        /* ===== WORKOUT CARDS ===== */
+        .workout-card {
+            background: var(--gradient-bg-main);
+            border: 1px solid rgba(255, 160, 92, 0.1);
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            transition: all 0.2s;
+        }
+
+        .workout-card:hover {
+            background: linear-gradient(135deg, #2A2A2D 0%, #1A1A1D 100%);
+            border-color: rgba(255, 160, 92, 0.3);
+        }
+
+        .workout-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: #FFFFFF;
+        }
+
+        .workout-time {
+            font-size: 12px;
+            color: #A1A1AA;
+        }
+
+        .workout-stats {
+            display: flex;
+            gap: 16px;
+            font-size: 11px;
+            color: #71717A;
+        }
+
+        /* ===== EXERCISE LIST ===== */
+        .exercise-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .exercise-item:last-child {
+            border-bottom: none;
+        }
+
+        .exercise-number {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(255, 160, 92, 0.2);
+            color: #FFA05C;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 12px;
+        }
+
+        .exercise-info {
+            flex: 1;
+        }
+
+        .exercise-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #FFFFFF;
+        }
+
+        .exercise-sets {
+            font-size: 11px;
+            color: #A1A1AA;
+            margin-top: 4px;
+        }
+
+        /* ===== CALORIE TRACKER ===== */
+        .calorie-box {
+            background: var(--gradient-bg-main);
+            border: 1px solid rgba(255, 160, 92, 0.1);
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 12px;
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .calorie-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: rgba(255, 160, 92, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+        }
+
+        .calorie-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .calorie-label {
+            font-size: 12px;
+            color: #A1A1AA;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .calorie-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: #FFA05C;
+        }
+
+        /* ===== PROFILE SECTION ===== */
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .profile-avatar-lg {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--gradient-orange);
+            flex-shrink: 0;
+            box-shadow: 0 8px 24px rgba(255, 160, 92, 0.3);
+        }
+
+        .profile-info {
+            flex: 1;
+        }
+
+        .profile-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: #FFFFFF;
+        }
+
+        .profile-stats {
+            display: flex;
+            gap: 16px;
+            margin-top: 8px;
+            font-size: 11px;
+            color: #A1A1AA;
+        }
+
+        /* ===== HISTORY LIST ===== */
+        .history-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            background: rgba(32, 38, 44, 0.4);
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+
+        .history-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(255, 160, 92, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #FFA05C;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .history-content {
+            flex: 1;
+        }
+
+        .history-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #FFFFFF;
+        }
+
+        .history-date {
+            font-size: 11px;
+            color: #A1A1AA;
+            margin-top: 2px;
+        }
+
+        .history-time {
+            font-size: 11px;
+            color: #71717A;
+            font-weight: 600;
+            text-align: right;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 200ms ease;
+        }
+
+        .loading-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .loading-content {
+            background: var(--gradient-bg-main);
+            border-radius: 12px;
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .loading-text {
+            font-size: 14px;
+            color: var(--color-gray-text-secondary);
+            font-weight: 500;
+        }
+
+        /* SKELETON SCREENS */
+        .skeleton {
+            background: linear-gradient(90deg, 
+                rgba(255, 255, 255, 0.05) 0%,
+                rgba(255, 255, 255, 0.1) 50%,
+                rgba(255, 255, 255, 0.05) 100%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+            border-radius: 8px;
+        }
+
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        .skeleton-text {
+            height: 12px;
+            margin-bottom: 8px;
+            border-radius: 4px;
+        }
+
+        .skeleton-text.large {
+            height: 20px;
+            margin-bottom: 12px;
+        }
+
+        .skeleton-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin-bottom: 12px;
+        }
+
+        .skeleton-card {
+            height: 100px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+        }
+
+        .skeleton-line {
+            height: 1px;
+            background: rgba(255, 255, 255, 0.08);
+            margin: 12px 0;
+        }
+
+        /* EMPTY STATE */
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px;
+            text-align: center;
+            min-height: 300px;
+        }
+
+        .empty-state-icon {
+            font-size: 64px;
+            margin-bottom: 16px;
+            opacity: 0.6;
+        }
+
+        .empty-state-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #FFFFFF;
+        }
+
+        .empty-state-message {
+            font-size: 14px;
+            color: var(--color-gray-text-secondary);
+            margin-bottom: 24px;
+            max-width: 250px;
+        }
+
+        .empty-state-action {
+            padding: 10px 20px;
+            border-radius: 20px;
+            background: var(--gradient-orange);
+            color: #000;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 200ms ease;
+        }
+
+        .empty-state-action:hover {
+            transform: translateY(-2px);
+            box-shadow: 0px 10px 20px rgba(255, 160, 92, 0.3);
+        }
+
+        /* PROGRESS INDICATOR */
+        .progress-circular {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: conic-gradient(
+                #FFA05C 0deg,
+                #FFA05C var(--progress, 180deg),
+                rgba(255, 255, 255, 0.1) 180deg
+            );
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 700;
+            color: #FFFFFF;
+            position: relative;
+        }
+
+        .progress-circular::after {
+            content: '';
+            position: absolute;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--gradient-bg-main);
+            top: 6px;
+            left: 6px;
+        }
+
+        /* ===== ALERTS, TOASTS & NOTIFICATIONS ===== */
+
+        .toast-container {
+            position: fixed;
+            bottom: 110px;
+            right: 20px;
+            width: 300px;
+            z-index: 2000;
+            pointer-events: none;
+        }
+
+        .toast {
+            background: var(--gradient-bg-main);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 12px;
+            color: #FFFFFF;
+            font-size: 14px;
+            font-weight: 500;
+            box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            pointer-events: all;
+            animation: slideInUp 300ms ease;
+        }
+
+        .toast-icon {
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .toast-success {
+            border-left: 4px solid #4CAF50;
+        }
+
+        .toast-success .toast-icon {
+            color: #4CAF50;
+        }
+
+        .toast-error {
+            border-left: 4px solid #F12B10;
+        }
+
+        .toast-error .toast-icon {
+            color: #F12B10;
+        }
+
+        .toast-warning {
+            border-left: 4px solid #FFA05C;
+        }
+
+        .toast-warning .toast-icon {
+            color: #FFA05C;
+        }
+
+        .toast-info {
+            border-left: 4px solid #71717A;
+        }
+
+        .toast-info .toast-icon {
+            color: #71717A;
+        }
+
+        .toast-close {
+            margin-left: auto;
+            font-size: 18px;
+            cursor: pointer;
+            opacity: 0.6;
+            transition: opacity 200ms ease;
+            flex-shrink: 0;
+        }
+
+        .toast-close:hover {
+            opacity: 1;
+        }
+
+        /* ALERT BOX (In-page notification) */
+        .alert-box {
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            border-left: 4px solid;
+        }
+
+        .alert-box-icon {
+            font-size: 20px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .alert-box-content {
+            flex: 1;
+        }
+
+        .alert-box-title {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: #FFFFFF;
+        }
+
+        .alert-box-message {
+            font-size: 12px;
+            color: var(--color-gray-text-secondary);
+            line-height: 1.4;
+        }
+
+        .alert-box-close {
+            font-size: 18px;
+            cursor: pointer;
+            opacity: 0.6;
+            transition: opacity 200ms ease;
+            flex-shrink: 0;
+        }
+
+        .alert-box-close:hover {
+            opacity: 1;
+        }
+
+        /* ALERT BOX VARIANTS */
+        .alert-success {
+            background: rgba(76, 175, 80, 0.1);
+            border-left-color: #4CAF50;
+        }
+
+        .alert-success .alert-box-icon {
+            color: #4CAF50;
+        }
+
+        .alert-error {
+            background: rgba(241, 43, 16, 0.1);
+            border-left-color: #F12B10;
+        }
+
+        .alert-error .alert-box-icon {
+            color: #F12B10;
+        }
+
+        .alert-warning {
+            background: rgba(255, 160, 92, 0.1);
+            border-left-color: #FFA05C;
+        }
+
+        .alert-warning .alert-box-icon {
+            color: #FFA05C;
+        }
+
+        .alert-info {
+            background: rgba(113, 113, 122, 0.1);
+            border-left-color: #71717A;
+        }
+
+        .alert-info .alert-box-icon {
+            color: #71717A;
+        }
+
+        @media (max-width: 375px) {
+            .mobile-frame {
+                width: 100vw;
+                height: 100vh;
+                border: none;
+                border-radius: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- MOBILE FRAME CONTAINER -->
+    <div class="mobile-frame">
+        <!-- LOGIN SCREEN -->
+        <div class="screen-container screen-login hidden" id="screen-login">
+            <div class="login-header">
+                <h1>Welcome</h1>
+                <p>Let's get you started on your fitness journey</p>
+            </div>
+
+            <form class="login-form container-padding">
+                <input type="email" class="input-field" placeholder="Email Address" required>
+                <input type="password" class="input-field" placeholder="Password" required>
+                <button type="submit" class="btn-primary">Sign In</button>
+                <button type="button" class="btn-secondary">Create Account</button>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px;">
+                    <button type="button" class="btn-secondary" style="font-size: 11px; height: 40px;" onclick="openModal('confirmModal')">Modal</button>
+                    <button type="button" class="btn-secondary" style="font-size: 11px; height: 40px;" onclick="openBottomSheet()">Sheet</button>
+                </div>
+                <button type="button" class="btn-secondary" style="width: 100%; margin-top: 8px; height: 40px; font-size: 11px;" onclick="demoLoadingStates()">Loading Demo</button>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px;">
+                    <button type="button" class="btn-secondary" style="font-size: 10px; height: 36px;" onclick="showSuccess('¡Operación exitosa!')">Success</button>
+                    <button type="button" class="btn-secondary" style="font-size: 10px; height: 36px;" onclick="showError('Algo salió mal')">Error</button>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px;">
+                    <button type="button" class="btn-secondary" style="font-size: 10px; height: 36px;" onclick="showWarning('Ten cuidado')">Warning</button>
+                    <button type="button" class="btn-secondary" style="font-size: 10px; height: 36px;" onclick="showInfo('Para tu información')">Info</button>
+                </div>
+            </form>
+
+            <div style="text-align: center; padding-bottom: 60px;">
+                <p style="font-size: 12px; margin-bottom: 8px;"><a href="#" style="color: #FFA05C; text-decoration: none;">Forgot Password?</a></p>
+            </div>
+        </div>
+
+        <!-- PROFILE SCREEN -->
+        <div class="screen-container screen-profile hidden" id="screen-profile">
+            <div class="profile-header">
+                <div class="profile-avatar">
+                    <iconify-icon icon="mdi:account-circle"></iconify-icon>
+                </div>
+            </div>
+
+            <div class="profile-content">
+                <div class="profile-name">John Doe</div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value">245</div>
+                        <div class="stat-label">Workouts</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">1.2K</div>
+                        <div class="stat-label">Calories</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">98%</div>
+                        <div class="stat-label">Complete</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div style="font-size: 12px; color: #A1A1AA; margin-bottom: 8px;">TOTAL WORKOUTS THIS MONTH</div>
+                    <div style="font-size: 28px; font-weight: 700; color: #FFFFFF; margin-bottom: 12px;">24</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 75%;"></div>
+                    </div>
+                    <div style="font-size: 11px; color: #71717A; margin-top: 8px;">Target: 32 workouts</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CALORIE TRACKING SCREEN -->
+        <div class="screen-container hidden" id="screen-calories" style="padding-bottom: 100px;">
+            <div class="calorietracking-header">
+                <h2>1,245</h2>
+                <p>kcal consumed today</p>
+            </div>
+
+            <div class="container-padding">
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 83%;"></div>
+                </div>
+                <div style="text-align: center; font-size: 11px; color: #71717A; margin-bottom: 32px;">
+                    1,500 kcal goal
+                </div>
+
+                <h3 style="margin-bottom: 16px;">Today's Meals</h3>
+
+                <div class="food-item card">
+                    <div class="food-icon">
+                        <iconify-icon icon="mdi:egg-fried"></iconify-icon>
+                    </div>
+                    <div class="food-info">
+                        <div class="food-name">Breakfast</div>
+                        <div class="food-desc">Eggs, bacon & toast</div>
+                        <div class="food-calories">450 kcal</div>
+                    </div>
+                </div>
+
+                <div class="food-item card">
+                    <div class="food-icon">
+                        <iconify-icon icon="mdi:pasta"></iconify-icon>
+                    </div>
+                    <div class="food-info">
+                        <div class="food-name">Lunch</div>
+                        <div class="food-desc">Pasta with chicken</div>
+                        <div class="food-calories">650 kcal</div>
+                    </div>
+                </div>
+
+                <div class="food-item card">
+                    <div class="food-icon">
+                        <iconify-icon icon="mdi:apple"></iconify-icon>
+                    </div>
+                    <div class="food-info">
+                        <div class="food-name">Snack</div>
+                        <div class="food-desc">Apple & almonds</div>
+                        <div class="food-calories">145 kcal</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- WORKOUT SCREEN -->
+        <div class="screen-container hidden" id="screen-workout" style="padding-bottom: 100px;">
+            <div class="container-padding">
+                <div class="workout-timer">
+                    <div class="workout-timer-label">ACTIVE SESSION</div>
+                    <div class="workout-timer-value">12:45</div>
+                    <div class="workout-timer-name">Push Day - Upper Body</div>
+                </div>
+
+                <h3 style="margin-top: 32px; margin-bottom: 16px;">Today's Exercises</h3>
+
+                <div class="exercise-item">
+                    <div class="exercise-icon">
+                        <iconify-icon icon="mdi:dumbbell"></iconify-icon>
+                    </div>
+                    <div class="exercise-info">
+                        <div class="exercise-name">Bicep Curls</div>
+                        <div class="exercise-desc">3 sets • 10 reps</div>
+                    </div>
+                    <div class="exercise-status">✓</div>
+                </div>
+
+                <div class="exercise-item">
+                    <div class="exercise-icon">
+                        <iconify-icon icon="mdi:human-handsup"></iconify-icon>
+                    </div>
+                    <div class="exercise-info">
+                        <div class="exercise-name">Push-ups</div>
+                        <div class="exercise-desc">2 sets • 15 reps</div>
+                    </div>
+                    <div class="exercise-status">●</div>
+                </div>
+
+                <div class="exercise-item">
+                    <div class="exercise-icon">
+                        <iconify-icon icon="mdi:human-handsdown"></iconify-icon>
+                    </div>
+                    <div class="exercise-info">
+                        <div class="exercise-name">Squats</div>
+                        <div class="exercise-desc">3 sets • 20 reps</div>
+                    </div>
+                    <div class="exercise-status">●</div>
+                </div>
+
+                <button class="btn-secondary" style="width: 100%; margin-top: 24px;">Pause Workout</button>
+            </div>
+        </div>
+
+        <!-- HOME/DASHBOARD SCREEN -->
+        <div class="screen-container hidden" id="screen-home" style="padding-bottom: 100px;">
+            <div style="padding: 20px 16px; background: linear-gradient(135deg, #FFA05C, #F06500); color: #000; border-radius: 12px; margin: 16px 16px 0; text-align: center;">
+                <div style="font-size: 20px; font-weight: 700; margin-bottom: 8px;">Welcome Back, John!</div>
+                <button class="btn-primary" style="width: 100%; margin-top: 12px; background: rgba(0,0,0,0.3);">Start Workout</button>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 24px 16px 0;">
+                <div class="card">
+                    <div style="font-size: 28px; font-weight: 700; color: #FFA05C; margin-bottom: 4px;">245</div>
+                    <div style="font-size: 11px; color: #71717A;">Calories Burned</div>
+                </div>
+                <div class="card">
+                    <div style="font-size: 28px; font-weight: 700; color: #FFA05C; margin-bottom: 4px;">8,420</div>
+                    <div style="font-size: 11px; color: #71717A;">Steps Today</div>
+                </div>
+            </div>
+
+            <div style="padding: 24px 16px;">
+                <h3 style="margin-bottom: 16px;">Recommended For You</h3>
+                <div class="card" style="height: 180px; display: flex; flex-direction: column; justify-content: space-between;">
+                    <div>
+                        <div style="font-size: 14px; font-weight: 600; color: #FFFFFF;">HIIT Training</div>
+                        <div style="font-size: 12px; color: #A1A1AA; margin-top: 4px;">30 min • Moderate</div>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div style="font-size: 11px; color: #71717A;">⭐ 4.8</div>
+                        <button class="btn-primary" style="padding: 8px 16px; height: auto;">Start</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SETTINGS SCREEN -->
+        <div class="screen-container hidden" id="screen-settings" style="padding-bottom: 100px;">
+            <div class="container-padding" style="margin-top: 20px;">
+                <h2 style="margin-bottom: 20px;">Settings</h2>
+
+                <div style="margin-bottom: 24px;">
+                    <div style="font-size: 12px; font-weight: 600; color: #FFA05C; margin-bottom: 12px;">ACCOUNT</div>
+                    <div class="card" style="padding: 0;">
+                        <div style="padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <div style="font-size: 14px; font-weight: 600;">Email</div>
+                                <div style="font-size: 12px; color: #A1A1AA;">john@example.com</div>
+                            </div>
+                        </div>
+                        <div style="padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,0.08);">
+                            <div style="font-size: 14px; font-weight: 600;">Password</div>
+                            <div style="font-size: 12px; color: #A1A1AA;">Last changed 30 days ago</div>
+                        </div>
+                        <div style="padding: 12px 16px;">
+                            <div style="font-size: 14px; font-weight: 600;">Privacy</div>
+                            <div style="font-size: 12px; color: #A1A1AA;">Manage your data</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 24px;">
+                    <div style="font-size: 12px; font-weight: 600; color: #FFA05C; margin-bottom: 12px;">NOTIFICATIONS</div>
+                    <div class="card" style="padding: 0;">
+                        <div style="padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between;">
+                            <span style="font-size: 14px;">Push Notifications</span>
+                            <input type="checkbox" checked style="cursor: pointer;">
+                        </div>
+                        <div style="padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between;">
+                            <span style="font-size: 14px;">Email Updates</span>
+                            <input type="checkbox" checked style="cursor: pointer;">
+                        </div>
+                        <div style="padding: 12px 16px; display: flex; justify-content: space-between;">
+                            <span style="font-size: 14px;">Workout Reminders</span>
+                            <input type="checkbox" checked style="cursor: pointer;">
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 24px;">
+                    <div style="font-size: 12px; font-weight: 600; color: #FFA05C; margin-bottom: 12px;">ABOUT</div>
+                    <div class="card">
+                        <div style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">App Version</div>
+                        <div style="font-size: 12px; color: #A1A1AA;">v1.2.0</div>
+                    </div>
+                </div>
+
+                <button class="btn-danger" style="width: 100%;">Logout</button>
+            </div>
+        </div>
+
+        <!-- CALENDAR SCREEN -->
+        <div class="screen-container hidden" id="screen-calendar" style="padding-bottom: 100px;">
+            <div class="container-padding" style="margin-top: 20px;">
+                <h2 style="margin-bottom: 20px;">Calendar</h2>
+
+                <div class="card" style="padding: 20px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <button class="btn-secondary" style="width: 32px; height: 32px; padding: 0; display: flex; align-items: center; justify-content: center;">‹</button>
+                        <div style="font-size: 16px; font-weight: 700;">December 2026</div>
+                        <button class="btn-secondary" style="width: 32px; height: 32px; padding: 0; display: flex; align-items: center; justify-content: center;">›</button>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; text-align: center;">
+                        <div style="font-size: 10px; color: #71717A; font-weight: 600; padding: 8px;">Sun</div>
+                        <div style="font-size: 10px; color: #71717A; font-weight: 600; padding: 8px;">Mon</div>
+                        <div style="font-size: 10px; color: #71717A; font-weight: 600; padding: 8px;">Tue</div>
+                        <div style="font-size: 10px; color: #71717A; font-weight: 600; padding: 8px;">Wed</div>
+                        <div style="font-size: 10px; color: #71717A; font-weight: 600; padding: 8px;">Thu</div>
+                        <div style="font-size: 10px; color: #71717A; font-weight: 600; padding: 8px;">Fri</div>
+                        <div style="font-size: 10px; color: #71717A; font-weight: 600; padding: 8px;">Sat</div>
+
+                        <div style="padding: 12px; font-size: 12px; color: #71717A;">1</div>
+                        <div style="padding: 12px; font-size: 12px;">2</div>
+                        <div style="padding: 12px; font-size: 12px; background: rgba(255,160,92,0.2); border-radius: 8px; color: #FFA05C;">3</div>
+                        <div style="padding: 12px; font-size: 12px;">4</div>
+                        <div style="padding: 12px; font-size: 12px; background: rgba(255,160,92,0.2); border-radius: 8px; color: #FFA05C;">5</div>
+                        <div style="padding: 12px; font-size: 12px;">6</div>
+                        <div style="padding: 12px; font-size: 12px;">7</div>
+
+                        <div style="padding: 12px; font-size: 12px;">8</div>
+                        <div style="padding: 12px; font-size: 12px;">9</div>
+                        <div style="padding: 12px; font-size: 12px;">10</div>
+                        <div style="padding: 12px; font-size: 12px;">11</div>
+                        <div style="padding: 12px; font-size: 12px; background: var(--gradient-orange); border-radius: 8px; color: #000; font-weight: 700;">12</div>
+                        <div style="padding: 12px; font-size: 12px;">13</div>
+                        <div style="padding: 12px; font-size: 12px;">14</div>
+                    </div>
+                </div>
+
+                <h3 style="margin: 24px 0 12px;">Upcoming Workouts</h3>
+                <div class="card">
+                    <div style="font-size: 14px; font-weight: 600;">Leg Day</div>
+                    <div style="font-size: 12px; color: #A1A1AA;">Tomorrow • 6:00 PM</div>
+                </div>
+                <div class="card">
+                    <div style="font-size: 14px; font-weight: 600;">Chest & Arms</div>
+                    <div style="font-size: 12px; color: #A1A1AA;">Dec 14 • 7:00 PM</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- GOALS SCREEN -->
+        <div class="screen-container hidden" id="screen-goals" style="padding-bottom: 100px;">
+            <div class="container-padding" style="margin-top: 20px;">
+                <h2 style="margin-bottom: 20px;">Your Goals</h2>
+
+                <div class="card" style="background: var(--gradient-orange); color: #000; border: none;">
+                    <div style="font-size: 12px; opacity: 0.8; margin-bottom: 8px; font-weight: 600;">PRIMARY GOAL</div>
+                    <div style="font-size: 20px; font-weight: 700; margin-bottom: 4px;">Lose 10 lbs</div>
+                    <div style="font-size: 12px; opacity: 0.8;">8 weeks • Progress: 60%</div>
+                    <div class="progress-bar" style="background: rgba(0,0,0,0.2); margin-top: 12px;">
+                        <div class="progress-fill" style="width: 60%; background: rgba(0,0,0,0.3);"></div>
+                    </div>
+                </div>
+
+                <h3 style="margin: 24px 0 12px;">Other Goals</h3>
+
+                <div class="card">
+                    <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 12px;">
+                        <div>
+                            <div style="font-size: 14px; font-weight: 600;">Run 5K in 25min</div>
+                            <div style="font-size: 12px; color: #A1A1AA;">Cardio goal</div>
+                        </div>
+                        <div style="background: rgba(255,160,92,0.2); padding: 4px 8px; border-radius: 4px;">
+                            <div style="font-size: 10px; font-weight: 600; color: #FFA05C;">70%</div>
+                        </div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 70%;"></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 12px;">
+                        <div>
+                            <div style="font-size: 14px; font-weight: 600;">Bench Press 185 lbs</div>
+                            <div style="font-size: 12px; color: #A1A1AA;">Strength training</div>
+                        </div>
+                        <div style="background: rgba(255,160,92,0.2); padding: 4px 8px; border-radius: 4px;">
+                            <div style="font-size: 10px; font-weight: 600; color: #FFA05C;">45%</div>
+                        </div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 45%;"></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 12px;">
+                        <div>
+                            <div style="font-size: 14px; font-weight: 600;">30 Day Streak</div>
+                            <div style="font-size: 12px; color: #A1A1AA;">Consistency goal</div>
+                        </div>
+                        <div style="background: rgba(255,160,92,0.2); padding: 4px 8px; border-radius: 4px;">
+                            <div style="font-size: 10px; font-weight: 600; color: #FFA05C;">100%</div>
+                        </div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 100%;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BODY WEIGHT SCREEN -->
+        <div class="screen-container hidden" id="screen-weight" style="padding-bottom: 100px;">
+            <div class="container-padding" style="margin-top: 20px;">
+                <h2 style="margin-bottom: 20px;">Body Weight</h2>
+
+                <div class="card" style="background: var(--gradient-orange); color: #000; border: none; text-align: center;">
+                    <div style="font-size: 12px; opacity: 0.8;">Current Weight</div>
+                    <div style="font-size: 48px; font-weight: 700; margin: 8px 0;">165</div>
+                    <div style="font-size: 12px; opacity: 0.8;">lbs</div>
+                    <div style="font-size: 11px; opacity: 0.7; margin-top: 8px;">-5 lbs this month</div>
+                </div>
+
+                <h3 style="margin: 24px 0 12px;">Recent Entries</h3>
+
+                <div class="card">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <div style="font-size: 14px; font-weight: 600;">Today</div>
+                            <div style="font-size: 12px; color: #A1A1AA;">2:30 PM</div>
+                        </div>
+                        <div style="font-size: 14px; font-weight: 600;">165 lbs</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <div style="font-size: 14px; font-weight: 600;">Yesterday</div>
+                            <div style="font-size: 12px; color: #A1A1AA;">1:45 PM</div>
+                        </div>
+                        <div style="font-size: 14px; font-weight: 600;">165.5 lbs</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <div style="font-size: 14px; font-weight: 600;">Last Week</div>
+                            <div style="font-size: 12px; color: #A1A1AA;">Dec 8</div>
+                        </div>
+                        <div style="font-size: 14px; font-weight: 600;">170 lbs</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- HISTORY SCREEN -->
+        <div class="screen-container hidden" id="screen-history" style="padding-bottom: 100px;">
+            <div class="container-padding" style="margin-top: 20px;">
+                <h2 style="margin-bottom: 20px;">Workout History</h2>
+
+                <div style="display: flex; gap: 8px; margin-bottom: 20px;">
+                    <button class="btn-filter" style="padding: 8px 16px; background: var(--gradient-orange); color: #000; border: none; cursor: pointer;">All</button>
+                    <button class="btn-filter" style="padding: 8px 16px; cursor: pointer;">This Week</button>
+                    <button class="btn-filter" style="padding: 8px 16px; cursor: pointer;">This Month</button>
+                </div>
+
+                <div class="card">
+                    <div style="display: flex; justify-content: space-between; align-items: start;">
+                        <div>
+                            <div style="font-size: 14px; font-weight: 600;">Chest Day</div>
+                            <div style="font-size: 12px; color: #A1A1AA;">Today • 6:30 PM</div>
+                            <div style="font-size: 11px; color: #71717A; margin-top: 4px;">45 mins • 580 kcal</div>
+                        </div>
+                        <div style="color: #FFA05C; font-size: 16px;">✓</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div style="display: flex; justify-content: space-between; align-items: start;">
+                        <div>
+                            <div style="font-size: 14px; font-weight: 600;">Leg Day</div>
+                            <div style="font-size: 12px; color: #A1A1AA;">Yesterday • 5:00 PM</div>
+                            <div style="font-size: 11px; color: #71717A; margin-top: 4px;">52 mins • 620 kcal</div>
+                        </div>
+                        <div style="color: #FFA05C; font-size: 16px;">✓</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div style="display: flex; justify-content: space-between; align-items: start;">
+                        <div>
+                            <div style="font-size: 14px; font-weight: 600;">Cardio Session</div>
+                            <div style="font-size: 12px; color: #A1A1AA;">2 days ago • 6:00 PM</div>
+                            <div style="font-size: 11px; color: #71717A; margin-top: 4px;">30 mins • 420 kcal</div>
+                        </div>
+                        <div style="color: #FFA05C; font-size: 16px;">✓</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SPLASH SCREEN -->
+    <div class="screen-container" id="screen-splash" style="background: var(--gradient-bg-main); display: flex; align-items: center; justify-content: center; padding-bottom: 100px;">
+        <div style="text-align: center;">
+            <div style="font-size: 64px; margin-bottom: 20px;">💪</div>
+            <h1 style="font-size: 32px; font-weight: 700; margin-bottom: 8px; color: #FFFFFF;">BAPP</h1>
+            <p style="font-size: 14px; color: var(--color-gray-text-secondary); margin-bottom: 40px;">Your Fitness Companion</p>
+            <button class="btn-primary" onclick="showScreen('screen-login')" style="width: 200px;">Get Started</button>
+        </div>
+    </div>
+
+    <!-- CREATE PLAN SCREEN -->
+    <div class="screen-container hidden" id="screen-create-plan" style="padding-bottom: 100px;">
+        <div class="container-padding" style="margin-top: 20px;">
+            <h2 style="margin-bottom: 20px;">Create Your Plan</h2>
+            
+            <div class="card">
+                <label style="display: block; font-size: 12px; color: #A1A1AA; margin-bottom: 8px; font-weight: 600;">PLAN NAME</label>
+                <input type="text" class="input-field" placeholder="Enter plan name" value="My Workout Plan">
+            </div>
+
+            <div class="card">
+                <label style="display: block; font-size: 12px; color: #A1A1AA; margin-bottom: 8px; font-weight: 600;">GOAL</label>
+                <select class="input-field" style="background: var(--color-input-bg); color: #FFFFFF; cursor: pointer;">
+                    <option>Build Muscle</option>
+                    <option selected>Lose Weight</option>
+                    <option>Get Fit</option>
+                </select>
+            </div>
+
+            <div class="card">
+                <label style="display: block; font-size: 12px; color: #A1A1AA; margin-bottom: 8px; font-weight: 600;">DIFFICULTY</label>
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px;">
+                    <button class="btn-secondary" style="height: 36px;">Beginner</button>
+                    <button class="btn-secondary" style="height: 36px; background: var(--gradient-orange); color: #000; border: none;">Intermediate</button>
+                    <button class="btn-secondary" style="height: 36px;">Advanced</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <label style="display: block; font-size: 12px; color: #A1A1AA; margin-bottom: 8px; font-weight: 600;">DAYS PER WEEK</label>
+                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;">
+                    <button class="btn-secondary" style="height: 36px;">3</button>
+                    <button class="btn-secondary" style="height: 36px; background: var(--gradient-orange); color: #000; border: none;">4</button>
+                    <button class="btn-secondary" style="height: 36px;">5</button>
+                    <button class="btn-secondary" style="height: 36px;">6</button>
+                </div>
+            </div>
+
+            <button class="btn-primary" style="width: 100%; margin-top: 20px;">Create Plan</button>
+        </div>
+    </div>
+
+    <!-- SCHEDULE PLAN SCREEN -->
+    <div class="screen-container hidden" id="screen-schedule" style="padding-bottom: 100px;">
+        <div class="container-padding" style="margin-top: 20px;">
+            <h2 style="margin-bottom: 20px;">Schedule Workouts</h2>
+            
+            <div class="card">
+                <div style="font-size: 12px; color: #A1A1AA; font-weight: 600; margin-bottom: 12px;">MONDAY</div>
+                <div style="display: flex; gap: 8px;">
+                    <input type="text" class="input-field" placeholder="Workout type" style="flex: 1;">
+                    <input type="time" class="input-field" value="06:00" style="flex: 0.6;">
+                </div>
+            </div>
+
+            <div class="card">
+                <div style="font-size: 12px; color: #A1A1AA; font-weight: 600; margin-bottom: 12px;">WEDNESDAY</div>
+                <div style="display: flex; gap: 8px;">
+                    <input type="text" class="input-field" placeholder="Workout type" style="flex: 1;">
+                    <input type="time" class="input-field" value="07:00" style="flex: 0.6;">
+                </div>
+            </div>
+
+            <div class="card">
+                <div style="font-size: 12px; color: #A1A1AA; font-weight: 600; margin-bottom: 12px;">FRIDAY</div>
+                <div style="display: flex; gap: 8px;">
+                    <input type="text" class="input-field" placeholder="Workout type" style="flex: 1;">
+                    <input type="time" class="input-field" value="06:30" style="flex: 0.6;">
+                </div>
+            </div>
+
+            <button class="btn-primary" style="width: 100%; margin-top: 20px;">Save Schedule</button>
+        </div>
+    </div>
+
+    <!-- WORKOUT SUMMARY SCREEN -->
+    <div class="screen-container hidden" id="screen-workout-summary" style="padding-bottom: 100px;">
+        <div class="container-padding" style="margin-top: 20px;">
+            <h2 style="margin-bottom: 20px;">Workout Summary</h2>
+            
+            <div class="card" style="background: var(--gradient-orange); color: #000; border: none; text-align: center;">
+                <div style="font-size: 12px; opacity: 0.8;">Total Duration</div>
+                <div style="font-size: 48px; font-weight: 700; margin: 8px 0;">52</div>
+                <div style="font-size: 12px; opacity: 0.8;">minutes</div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px;">
+                <div class="card" style="text-align: center;">
+                    <div style="font-size: 12px; color: #A1A1AA; margin-bottom: 8px;">CALORIES</div>
+                    <div style="font-size: 28px; font-weight: 700; color: #FFA05C;">620</div>
+                    <div style="font-size: 11px; color: #71717A;">kcal</div>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <div style="font-size: 12px; color: #A1A1AA; margin-bottom: 8px;">EXERCISES</div>
+                    <div style="font-size: 28px; font-weight: 700; color: #FFA05C;">12</div>
+                    <div style="font-size: 11px; color: #71717A;">completed</div>
+                </div>
+            </div>
+
+            <h3 style="margin: 24px 0 12px; font-size: 16px;">Exercises Completed</h3>
+            <div class="card"><div style="font-weight: 600;">Bench Press</div><div style="font-size: 12px; color: #A1A1AA;">4 sets × 8 reps</div></div>
+            <div class="card"><div style="font-weight: 600;">Incline Dumbbell Press</div><div style="font-size: 12px; color: #A1A1AA;">3 sets × 10 reps</div></div>
+            <div class="card"><div style="font-weight: 600;">Cable Flyes</div><div style="font-size: 12px; color: #A1A1AA;">3 sets × 12 reps</div></div>
+
+            <button class="btn-primary" style="width: 100%; margin-top: 20px;">Done</button>
+        </div>
+    </div>
+
+    <!-- WORKOUT COMPLETE SCREEN -->
+    <div class="screen-container hidden" id="screen-workout-complete" style="padding-bottom: 100px;">
+        <div class="container-padding" style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; gap: 20px;">
+            <div style="font-size: 80px;">🎉</div>
+            <h2 style="font-size: 28px; font-weight: 700; text-align: center;">Great Job!</h2>
+            <p style="font-size: 14px; color: var(--color-gray-text-secondary); text-align: center;">You completed your workout</p>
+            
+            <div class="card" style="width: 100%; text-align: center; background: rgba(255,160,92,0.1); border: 2px solid #FFA05C;">
+                <div style="font-size: 12px; color: #A1A1AA; margin-bottom: 8px;">STREAK</div>
+                <div style="font-size: 48px; font-weight: 700; color: #FFA05C;">7</div>
+                <div style="font-size: 12px; color: #A1A1AA;">days in a row</div>
+            </div>
+
+            <button class="btn-primary" style="width: 100%;">Continue</button>
+            <button class="btn-secondary" style="width: 100%;">Share</button>
+        </div>
+    </div>
+
+    <!-- TIME UNDER TENSION SCREEN -->
+    <div class="screen-container hidden" id="screen-tut" style="padding-bottom: 100px;">
+        <div class="container-padding" style="margin-top: 20px;">
+            <h2 style="margin-bottom: 20px;">Time Under Tension</h2>
+            
+            <div class="card" style="background: var(--gradient-bg-main); border: 2px solid #FFA05C;">
+                <div style="text-align: center; padding: 20px 0;">
+                    <div style="font-size: 48px; font-weight: 700; color: #FFA05C; font-family: monospace;">45:32</div>
+                    <div style="font-size: 12px; color: #A1A1AA; margin-top: 8px;">Total Time</div>
+                </div>
+            </div>
+
+            <h3 style="margin: 24px 0 12px;">Exercise Breakdown</h3>
+            
+            <div class="card">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 12px;">
+                    <div>
+                        <div style="font-weight: 600;">Bench Press</div>
+                        <div style="font-size: 12px; color: #A1A1AA;">4 sets</div>
+                    </div>
+                    <div style="text-align: right; color: #FFA05C; font-weight: 700;">12:00</div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 26%;"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 12px;">
+                    <div>
+                        <div style="font-weight: 600;">Incline Dumbbell Press</div>
+                        <div style="font-size: 12px; color: #A1A1AA;">3 sets</div>
+                    </div>
+                    <div style="text-align: right; color: #FFA05C; font-weight: 700;">10:30</div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 23%;"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 12px;">
+                    <div>
+                        <div style="font-weight: 600;">Cable Flyes</div>
+                        <div style="font-size: 12px; color: #A1A1AA;">3 sets</div>
+                    </div>
+                    <div style="text-align: right; color: #FFA05C; font-weight: 700;">9:45</div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 21%;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PROGRESS PHOTOS SCREEN -->
+    <div class="screen-container hidden" id="screen-progress-photos" style="padding-bottom: 100px;">
+        <div class="container-padding" style="margin-top: 20px;">
+            <h2 style="margin-bottom: 20px;">Progress Photos</h2>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px;">
+                <div class="card" style="aspect-ratio: 9/12; background: linear-gradient(135deg, #FFA05C, #F06500); display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer;">
+                    <div style="text-align: center; color: #000;">
+                        <div style="font-size: 32px; margin-bottom: 8px;">📷</div>
+                        <div style="font-size: 11px; font-weight: 600;">Front</div>
+                        <div style="font-size: 10px;">Dec 1</div>
+                    </div>
+                </div>
+                <div class="card" style="aspect-ratio: 9/12; background: linear-gradient(135deg, #FFA05C, #F06500); display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer;">
+                    <div style="text-align: center; color: #000;">
+                        <div style="font-size: 32px; margin-bottom: 8px;">📷</div>
+                        <div style="font-size: 11px; font-weight: 600;">Back</div>
+                        <div style="font-size: 10px;">Dec 1</div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn-primary" style="width: 100%; margin-bottom: 12px;">Take New Photo</button>
+            <button class="btn-secondary" style="width: 100%;">View Comparison</button>
+        </div>
+    </div>
+
+    <!-- MEAL PLANNING SCREEN -->
+    <div class="screen-container hidden" id="screen-meal-plan" style="padding-bottom: 100px;">
+        <div class="container-padding" style="margin-top: 20px;">
+            <h2 style="margin-bottom: 20px;">Meal Plan</h2>
+            
+            <div class="card">
+                <div style="font-size: 12px; color: #A1A1AA; font-weight: 600; margin-bottom: 12px;">TODAY - 2,450 / 2,500 kcal</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 98%; background: #4CAF50;"></div>
+                </div>
+            </div>
+
+            <h3 style="margin: 20px 0 12px; font-size: 14px;">Breakfast</h3>
+            <div class="card">
+                <div style="display: flex; justify-content: space-between;">
+                    <div><div style="font-weight: 600;">Oatmeal</div><div style="font-size: 12px; color: #A1A1AA;">with berries</div></div>
+                    <div style="text-align: right; color: #FFA05C;"><div style="font-weight: 600;">380</div><div style="font-size: 11px;">kcal</div></div>
+                </div>
+            </div>
+
+            <h3 style="margin: 20px 0 12px; font-size: 14px;">Lunch</h3>
+            <div class="card">
+                <div style="display: flex; justify-content: space-between;">
+                    <div><div style="font-weight: 600;">Chicken Breast</div><div style="font-size: 12px; color: #A1A1AA;">with rice & veggies</div></div>
+                    <div style="text-align: right; color: #FFA05C;"><div style="font-weight: 600;">520</div><div style="font-size: 11px;">kcal</div></div>
+                </div>
+            </div>
+
+            <h3 style="margin: 20px 0 12px; font-size: 14px;">Dinner</h3>
+            <div class="card">
+                <div style="display: flex; justify-content: space-between;">
+                    <div><div style="font-weight: 600;">Salmon</div><div style="font-size: 12px; color: #A1A1AA;">with sweet potato</div></div>
+                    <div style="text-align: right; color: #FFA05C;"><div style="font-weight: 600;">480</div><div style="font-size: 11px;">kcal</div></div>
+                </div>
+            </div>
+
+            <button class="btn-primary" style="width: 100%; margin-top: 20px;">Edit Plan</button>
+        </div>
+    </div>
+
+    <!-- SOCIAL/FRIENDS SCREEN -->
+    <div class="screen-container hidden" id="screen-social" style="padding-bottom: 100px;">
+        <div class="container-padding" style="margin-top: 20px;">
+            <h2 style="margin-bottom: 20px;">Friends</h2>
+            
+            <div class="card" style="display: flex; gap: 12px;">
+                <div style="width: 50px; height: 50px; border-radius: 50%; background: var(--gradient-orange); display: flex; align-items: center; justify-content: center; color: #000; font-size: 24px; flex-shrink: 0;">👨</div>
+                <div style="flex: 1;">
+                    <div style="font-weight: 600;">John Smith</div>
+                    <div style="font-size: 12px; color: #A1A1AA;">Working out • 2 mins ago</div>
+                </div>
+                <div style="width: 32px; height: 32px; border-radius: 8px; background: rgba(255,160,92,0.2); display: flex; align-items: center; justify-content: center; cursor: pointer; color: #FFA05C; font-size: 16px;">👍</div>
+            </div>
+
+            <div class="card" style="display: flex; gap: 12px;">
+                <div style="width: 50px; height: 50px; border-radius: 50%; background: var(--gradient-orange); display: flex; align-items: center; justify-content: center; color: #000; font-size: 24px; flex-shrink: 0;">👩</div>
+                <div style="flex: 1;">
+                    <div style="font-weight: 600;">Sarah Johnson</div>
+                    <div style="font-size: 12px; color: #A1A1AA;">Completed arm day • 1 hour ago</div>
+                </div>
+                <div style="width: 32px; height: 32px; border-radius: 8px; background: rgba(255,160,92,0.2); display: flex; align-items: center; justify-content: center; cursor: pointer; color: #FFA05C; font-size: 16px;">👍</div>
+            </div>
+
+            <div class="card" style="display: flex; gap: 12px;">
+                <div style="width: 50px; height: 50px; border-radius: 50%; background: var(--gradient-orange); display: flex; align-items: center; justify-content: center; color: #000; font-size: 24px; flex-shrink: 0;">👨</div>
+                <div style="flex: 1;">
+                    <div style="font-weight: 600;">Mike Davis</div>
+                    <div style="font-size: 12px; color: #A1A1AA;">Reached 500 calorie burn • 3 hours ago</div>
+                </div>
+                <div style="width: 32px; height: 32px; border-radius: 8px; background: rgba(255,160,92,0.2); display: flex; align-items: center; justify-content: center; cursor: pointer; color: #FFA05C; font-size: 16px;">👍</div>
+            </div>
+
+            <button class="btn-primary" style="width: 100%; margin-top: 20px;">Add Friend</button>
+        </div>
+    </div>
+
+    <!-- BODY WEIGHT ADVANCED SCREEN -->
+    <div class="screen-container hidden" id="screen-weight-advanced" style="padding-bottom: 100px;">
+        <div class="container-padding" style="margin-top: 20px;">
+            <h2 style="margin-bottom: 20px;">Weight Tracking</h2>
+            
+            <div class="card" style="background: var(--gradient-orange); color: #000; border: none;">
+                <div style="display: flex; justify-content: space-between; align-items: start;">
+                    <div>
+                        <div style="font-size: 12px; opacity: 0.8;">Current Weight</div>
+                        <div style="font-size: 48px; font-weight: 700; margin: 8px 0;">165</div>
+                        <div style="font-size: 12px; opacity: 0.8;">lbs</div>
+                    </div>
+                    <div style="text-align: right;">
+                        <div style="font-size: 12px; opacity: 0.8;">Trend</div>
+                        <div style="font-size: 28px; font-weight: 700;">-5</div>
+                        <div style="font-size: 11px; opacity: 0.8;">lbs</div>
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="margin: 24px 0 12px; font-size: 14px;">Chart (Last 30 Days)</h3>
+            <div class="card" style="height: 180px; display: flex; align-items: flex-end; justify-content: space-around; padding: 20px;">
+                <div style="width: 6px; height: 60%; background: #FFA05C; border-radius: 3px;"></div>
+                <div style="width: 6px; height: 70%; background: #FFA05C; border-radius: 3px;"></div>
+                <div style="width: 6px; height: 65%; background: #FFA05C; border-radius: 3px;"></div>
+                <div style="width: 6px; height: 75%; background: #FFA05C; border-radius: 3px;"></div>
+                <div style="width: 6px; height: 72%; background: #FFA05C; border-radius: 3px;"></div>
+                <div style="width: 6px; height: 85%; background: #FFA05C; border-radius: 3px;"></div>
+                <div style="width: 6px; height: 80%; background: #FFA05C; border-radius: 3px;"></div>
+            </div>
+
+            <h3 style="margin: 24px 0 12px; font-size: 14px;">Recent Entries</h3>
+            <div class="card">
+                <div style="display: flex; justify-content: space-between;">
+                    <div><div style="font-size: 12px; color: #A1A1AA;">Today</div><div style="font-weight: 600;">165.2 lbs</div></div>
+                    <div style="color: #FFA05C;">↓ 0.3</div>
+                </div>
+            </div>
+            <div class="card">
+                <div style="display: flex; justify-content: space-between;">
+                    <div><div style="font-size: 12px; color: #A1A1AA;">Yesterday</div><div style="font-weight: 600;">165.5 lbs</div></div>
+                    <div style="color: #FFA05C;">↓ 0.2</div>
+                </div>
+            </div>
+            <div class="card">
+                <div style="display: flex; justify-content: space-between;">
+                    <div><div style="font-size: 12px; color: #A1A1AA;">2 days ago</div><div style="font-weight: 600;">165.7 lbs</div></div>
+                    <div style="color: #FFA05C;">↓ 1.0</div>
+                </div>
+            </div>
+
+            <button class="btn-primary" style="width: 100%; margin-top: 20px;">Log Weight</button>
+        </div>
+    </div>
+
+    <!-- IPHONE FRAME MOCKUP SCREEN -->
+    <div class="screen-container hidden" id="screen-iphone-frame" style="padding-bottom: 100px;">
+        <div style="display: flex; align-items: center; justify-content: center; padding: 20px; min-height: 100vh;">
+            <div style="
+                width: 280px;
+                height: 560px;
+                border: 12px solid #000;
+                border-radius: 40px;
+                overflow: hidden;
+                box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+                position: relative;
+                background: var(--gradient-bg-main);
+            ">
+                <div style="
+                    position: absolute;
+                    top: 0;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    width: 150px;
+                    height: 25px;
+                    background: #000;
+                    border-radius: 0 0 20px 20px;
+                    z-index: 10;
+                "></div>
+                
+                <div style="
+                    padding: 60px 20px 20px;
+                    height: 100%;
+                    overflow-y: auto;
+                    text-align: center;
+                ">
+                    <div style="font-size: 48px; margin: 20px 0;">💪</div>
+                    <h1 style="font-size: 24px; font-weight: 700; margin-bottom: 8px; color: #FFFFFF;">BAPP</h1>
+                    <p style="font-size: 12px; color: #A1A1AA; margin-bottom: 30px;">Your Fitness Companion</p>
+                    
+                    <div style="
+                        background: linear-gradient(135deg, #FFA05C, #F06500);
+                        color: #000;
+                        padding: 12px 20px;
+                        border-radius: 28px;
+                        font-weight: 600;
+                        font-size: 14px;
+                        cursor: pointer;
+                        margin-bottom: 10px;
+                        display: inline-block;
+                        width: 150px;
+                    ">Get Started</div>
+                    
+                    <div style="font-size: 11px; color: #71717A; margin-top: 20px;">375 × 812</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ONBOARDING CAROUSEL SCREEN -->
+    <div class="screen-container hidden" id="screen-onboarding" style="padding-bottom: 100px;">
+        <div class="container-padding" style="margin-top: 20px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h2 style="margin: 0;">Get Started</h2>
+                <button class="btn-secondary" style="height: 32px; padding: 0 12px; font-size: 12px;">Skip</button>
+            </div>
+            
+            <div class="card" style="background: linear-gradient(135deg, #FFA05C, #F06500); color: #000; text-align: center; padding: 40px 20px; border-radius: 12px; margin-bottom: 20px;">
+                <div style="font-size: 64px; margin-bottom: 20px;">🏃</div>
+                <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 8px;">Track Your Workouts</h3>
+                <p style="font-size: 12px; opacity: 0.8;">Log every workout and monitor your progress in real-time</p>
+            </div>
+
+            <div class="card" style="background: rgba(255,160,92,0.1); border: 2px solid #FFA05C; text-align: center; padding: 40px 20px; border-radius: 12px; margin-bottom: 20px;">
+                <div style="font-size: 64px; margin-bottom: 20px;">🎯</div>
+                <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 8px;">Set Your Goals</h3>
+                <p style="font-size: 12px; color: #A1A1AA;">Create personalized fitness goals and track achievements</p>
+            </div>
+
+            <div class="card" style="background: rgba(255,160,92,0.1); text-align: center; padding: 40px 20px; border-radius: 12px;">
+                <div style="font-size: 64px; margin-bottom: 20px;">📊</div>
+                <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 8px;">View Analytics</h3>
+                <p style="font-size: 12px; color: #A1A1AA;">Get detailed insights about your fitness journey</p>
+            </div>
+
+            <div style="display: flex; gap: 8px; margin-top: 20px; justify-content: center;">
+                <div style="width: 8px; height: 8px; border-radius: 50%; background: #FFA05C;"></div>
+                <div style="width: 8px; height: 8px; border-radius: 50%; background: rgba(255,160,92,0.3);"></div>
+                <div style="width: 8px; height: 8px; border-radius: 50%; background: rgba(255,160,92,0.3);"></div>
+            </div>
+
+            <button class="btn-primary" style="width: 100%; margin-top: 20px;">Next</button>
+        </div>
+    </div>
+
+    <!-- PASSWORD RESET SCREEN -->
+    <div class="screen-container hidden" id="screen-password-reset" style="padding-bottom: 100px;">
+        <div class="container-padding" style="margin-top: 60px;">
+            <h2 style="margin-bottom: 20px;">Reset Password</h2>
+            
+            <div class="card" style="text-align: center; margin-bottom: 20px;">
+                <div style="font-size: 48px; margin-bottom: 12px;">🔐</div>
+                <p style="font-size: 12px; color: #A1A1AA;">Enter your email to receive password reset instructions</p>
+            </div>
+
+            <div class="card">
+                <label style="display: block; font-size: 11px; color: #A1A1AA; margin-bottom: 8px; font-weight: 600;">EMAIL ADDRESS</label>
+                <input type="email" class="input-field" placeholder="your@email.com" style="margin: 0;">
+            </div>
+
+            <button class="btn-primary" style="width: 100%; margin-top: 20px;">Send Reset Link</button>
+            <button class="btn-secondary" style="width: 100%; margin-top: 12px;">Back to Login</button>
+        </div>
+    </div>
+
+    <!-- TWO-FACTOR AUTH SCREEN -->
+    <div class="screen-container hidden" id="screen-2fa" style="padding-bottom: 100px;">
+        <div class="container-padding" style="margin-top: 60px;">
+            <h2 style="margin-bottom: 20px;">Two-Factor Auth</h2>
+            
+            <div class="card" style="text-align: center; margin-bottom: 20px;">
+                <div style="font-size: 48px; margin-bottom: 12px;">📱</div>
+                <p style="font-size: 12px; color: #A1A1AA;">Enter the 6-digit code from your authenticator app</p>
+            </div>
+
+            <div class="card">
+                <label style="display: block; font-size: 11px; color: #A1A1AA; margin-bottom: 12px; font-weight: 600;">AUTHENTICATION CODE</label>
+                <div style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px;">
+                    <input type="text" maxlength="1" class="input-field" placeholder="0" style="text-align: center; font-size: 20px; font-weight: 700; padding: 12px; margin: 0;">
+                    <input type="text" maxlength="1" class="input-field" placeholder="0" style="text-align: center; font-size: 20px; font-weight: 700; padding: 12px; margin: 0;">
+                    <input type="text" maxlength="1" class="input-field" placeholder="0" style="text-align: center; font-size: 20px; font-weight: 700; padding: 12px; margin: 0;">
+                    <input type="text" maxlength="1" class="input-field" placeholder="0" style="text-align: center; font-size: 20px; font-weight: 700; padding: 12px; margin: 0;">
+                    <input type="text" maxlength="1" class="input-field" placeholder="0" style="text-align: center; font-size: 20px; font-weight: 700; padding: 12px; margin: 0;">
+                    <input type="text" maxlength="1" class="input-field" placeholder="0" style="text-align: center; font-size: 20px; font-weight: 700; padding: 12px; margin: 0;">
+                </div>
+            </div>
+
+            <button class="btn-primary" style="width: 100%; margin-top: 20px;">Verify Code</button>
+            
+            <div style="text-align: center; margin-top: 20px;">
+                <p style="font-size: 11px; color: #A1A1AA; margin-bottom: 8px;">Don't have your code?</p>
+                <button class="btn-secondary" style="width: 100%;">Use Backup Code</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODALES Y SHEETS -->
+
+    <!-- MODAL DE CONFIRMACIÓN -->
+    <div class="modal-backdrop" id="confirmModal">
+        <div class="modal">
+            <div class="modal-header">Confirmar acción</div>
+            <div class="modal-body">¿Estás seguro de que deseas continuar con esta acción?</div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeModal('confirmModal')">Cancelar</button>
+                <button class="btn-primary" onclick="confirmAction()">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ALERT DIALOG -->
+    <div class="modal-backdrop" id="alertModal">
+        <div class="modal">
+            <div class="alert-dialog">
+                <div class="alert-icon">⚠️</div>
+                <div class="alert-title">Atención</div>
+                <div class="alert-message">Este es un mensaje importante que necesitas ver.</div>
+                <div class="alert-actions">
+                    <button class="btn-primary" onclick="closeModal('alertModal')" style="flex: 1;">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BOTTOM SHEET -->
+    <div class="bottom-sheet-backdrop" id="bottomSheetBackdrop" onclick="closeBottomSheet()"></div>
+    <div class="bottom-sheet" id="optionsSheet">
+        <div class="bottom-sheet-handle"></div>
+        <div class="bottom-sheet-title">Opciones</div>
+        <div class="bottom-sheet-content">
+            <div class="card" style="cursor: pointer; margin-bottom: 12px;" onclick="selectOption('option1')">
+                <div style="font-size: 14px; font-weight: 600;">Opción 1</div>
+                <div style="font-size: 12px; color: #A1A1AA;">Descripción de la opción</div>
+            </div>
+            <div class="card" style="cursor: pointer; margin-bottom: 12px;" onclick="selectOption('option2')">
+                <div style="font-size: 14px; font-weight: 600;">Opción 2</div>
+                <div style="font-size: 12px; color: #A1A1AA;">Descripción de la opción</div>
+            </div>
+            <div class="card" style="cursor: pointer;" onclick="selectOption('option3')">
+                <div style="font-size: 14px; font-weight: 600;">Opción 3</div>
+                <div style="font-size: 12px; color: #A1A1AA;">Descripción de la opción</div>
+            </div>
+        </div>
+        <div class="bottom-sheet-actions">
+            <button class="btn-secondary" onclick="closeBottomSheet()" style="flex: 1;">Cancelar</button>
+        </div>
+    </div>
+
+    <!-- LOADING OVERLAY -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <div class="loading-text">Cargando...</div>
+        </div>
+    </div>
+
+    <!-- SKELETON SCREEN TEMPLATE -->
+    <div id="skeletonTemplate" style="display: none;">
+        <div style="display: flex; gap: 12px; margin-bottom: 20px;">
+            <div class="skeleton skeleton-avatar"></div>
+            <div style="flex: 1;">
+                <div class="skeleton skeleton-text large"></div>
+                <div class="skeleton skeleton-text"></div>
+            </div>
+        </div>
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+    </div>
+
+    <!-- NAV BAR - EXPANDABLE -->
+    <div class="nav-bar" style="justify-content: flex-start; overflow-x: auto; padding: 0 8px 20px;">
+        <button class="nav-btn" onclick="showScreen('screen-login')" style="margin: 0 4px;" title="Login">
+            <iconify-icon icon="mdi:lock-outline"></iconify-icon>
+        </button>
+        <button class="nav-btn" onclick="showScreen('screen-home')" style="margin: 0 4px;" title="Home">
+            <iconify-icon icon="mdi:home-outline"></iconify-icon>
+        </button>
+        <button class="nav-btn" onclick="showScreen('screen-profile')" style="margin: 0 4px;" title="Profile">
+            <iconify-icon icon="mdi:account-outline"></iconify-icon>
+        </button>
+        <button class="nav-btn" onclick="showScreen('screen-calories')" style="margin: 0 4px;" title="Calories">
+            <iconify-icon icon="mdi:fire"></iconify-icon>
+        </button>
+        <button class="nav-btn" onclick="showScreen('screen-workout')" style="margin: 0 4px;" title="Workout">
+            <iconify-icon icon="mdi:dumbbell"></iconify-icon>
+        </button>
+        <button class="nav-btn" onclick="showScreen('screen-weight')" style="margin: 0 4px;" title="Weight">
+            <iconify-icon icon="mdi:scale-bathroom"></iconify-icon>
+        </button>
+        <button class="nav-btn" onclick="showScreen('screen-calendar')" style="margin: 0 4px;" title="Calendar">
+            <iconify-icon icon="mdi:calendar-outline"></iconify-icon>
+        </button>
+        <button class="nav-btn" onclick="showScreen('screen-goals')" style="margin: 0 4px;" title="Goals">
+            <iconify-icon icon="mdi:target-outline"></iconify-icon>
+        </button>
+        <button class="nav-btn" onclick="showScreen('screen-history')" style="margin: 0 4px;" title="History">
+            <iconify-icon icon="mdi:chart-line"></iconify-icon>
+        </button>
+        <button class="nav-btn" onclick="showScreen('screen-settings')" style="margin: 0 4px;" title="Settings">
+            <iconify-icon icon="mdi:cog-outline"></iconify-icon>
+        </button>
+        <button class="nav-btn" onclick="showScreen('screen-splash')" style="margin: 0 4px;" title="Splash">
+            <iconify-icon icon="mdi:play-circle-outline"></iconify-icon>
+        </button>
+        <button class="nav-btn" onclick="showScreen('screen-create-plan')" style="margin: 0 4px;" title="Create Plan">
+            <iconify-icon icon="mdi:plus-circle-outline"></iconify-icon>
+        </button>
+        <button class="nav-btn" onclick="showScreen('screen-schedule')" style="margin: 0 4px;" title="Schedule">
+            <iconify-icon icon="mdi:clock-outline"></iconify-icon>
+        </button>
+        <button class="nav-btn" onclick="showScreen('screen-workout-summary')" style="margin: 0 4px;" title="Summary">
+            <iconify-icon icon="mdi:check-circle-outline"></iconify-icon>
+        </button>
+        <button class="nav-btn" onclick="showScreen('screen-workout-complete')" style="margin: 0 4px;" title="Complete">
+            <iconify-icon icon="mdi:trophy-outline"></iconify-icon>
+        </button>
+        <button class="nav-btn" onclick="showScreen('screen-tut')" style="margin: 0 4px;" title="TUT">
+            <iconify-icon icon="mdi:timer-outline"></iconify-icon>
+        </button>
+        <button class="nav-btn" onclick="showScreen('screen-progress-photos')" style="margin: 0 4px;" title="Photos">
+            <iconify-icon icon="mdi:camera-outline"></iconify-icon>
+        </button>
+        <button class="nav-btn" onclick="showScreen('screen-meal-plan')" style="margin: 0 4px;" title="Meals">
+            <iconify-icon icon="mdi:silverware-fork-knife"></iconify-icon>
+        </button>
+        <button class="nav-btn" onclick="showScreen('screen-social')" style="margin: 0 4px;" title="Friends">
+            <iconify-icon icon="mdi:account-multiple-outline"></iconify-icon>
+        </button>
+        <button class="nav-btn" onclick="showScreen('screen-weight-advanced')" style="margin: 0 4px;" title="Weight Adv">
+            <iconify-icon icon="mdi:chart-box-outline"></iconify-icon>
+        </button>
+        <button class="nav-btn" onclick="showScreen('screen-iphone-frame')" style="margin: 0 4px;" title="iPhone">
+            <iconify-icon icon="mdi:apple"></iconify-icon>
+        </button>
+        <button class="nav-btn" onclick="showScreen('screen-onboarding')" style="margin: 0 4px;" title="Onboarding">
+            <iconify-icon icon="mdi:lightbulb-outline"></iconify-icon>
+        </button>
+        <button class="nav-btn" onclick="showScreen('screen-password-reset')" style="margin: 0 4px;" title="Reset">
+            <iconify-icon icon="mdi:lock-reset"></iconify-icon>
+        </button>
+        <button class="nav-btn" onclick="showScreen('screen-2fa')" style="margin: 0 4px;" title="2FA">
+            <iconify-icon icon="mdi:shield-account"></iconify-icon>
+        </button>
+    </div>
+
+    <script>
+        // SCREEN NAVIGATION
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen-container').forEach(screen => {
+                screen.classList.add('hidden');
+            });
+            document.getElementById(screenId).classList.remove('hidden');
+        }
+
+        // MODAL FUNCTIONS
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.add('active');
+            }
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.remove('active');
+            }
+        }
+
+        function confirmAction() {
+            console.log('Action confirmed');
+            closeModal('confirmModal');
+            showSuccess('Acción completada exitosamente');
+        }
+
+        // BOTTOM SHEET FUNCTIONS
+        function openBottomSheet() {
+            const backdrop = document.getElementById('bottomSheetBackdrop');
+            const sheet = document.getElementById('optionsSheet');
+            if (backdrop && sheet) {
+                backdrop.classList.add('active');
+                sheet.classList.add('active');
+            }
+        }
+
+        function closeBottomSheet() {
+            const backdrop = document.getElementById('bottomSheetBackdrop');
+            const sheet = document.getElementById('optionsSheet');
+            if (backdrop && sheet) {
+                backdrop.classList.remove('active');
+                sheet.classList.remove('active');
+            }
+        }
+
+        function selectOption(option) {
+            console.log('Selected:', option);
+            closeBottomSheet();
+            showSuccess('Opción ' + option.replace('option', '') + ' seleccionada');
+        }
+
+        // LOADING STATE FUNCTIONS
+        function showLoading(message = 'Cargando...') {
+            const overlay = document.getElementById('loadingOverlay');
+            const text = overlay.querySelector('.loading-text');
+            if (text) text.textContent = message;
+            if (overlay) {
+                overlay.classList.add('active');
+            }
+        }
+
+        function hideLoading() {
+            const overlay = document.getElementById('loadingOverlay');
+            if (overlay) {
+                overlay.classList.remove('active');
+            }
+        }
+
+        // SKELETON SCREEN FUNCTIONS
+        function showSkeleton(containerId, count = 3) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            
+            container.innerHTML = '';
+            const template = document.getElementById('skeletonTemplate');
+            
+            for (let i = 0; i < count; i++) {
+                const skeleton = template.cloneNode(true);
+                skeleton.style.display = 'block';
+                skeleton.id = '';
+                container.appendChild(skeleton);
+            }
+        }
+
+        function hideSkeleton(containerId) {
+            const container = document.getElementById(containerId);
+            if (container) {
+                container.innerHTML = '';
+            }
+        }
+
+        // EMPTY STATE FUNCTIONS
+        function showEmptyState(containerId, icon, title, message, actionText = null) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+
+            const emptyState = document.createElement('div');
+            emptyState.className = 'empty-state';
+            emptyState.innerHTML = `
+                <div class="empty-state-icon">${icon}</div>
+                <div class="empty-state-title">${title}</div>
+                <div class="empty-state-message">${message}</div>
+                ${actionText ? `<button class="empty-state-action">${actionText}</button>` : ''}
+            `;
+            
+            container.innerHTML = '';
+            container.appendChild(emptyState);
+        }
+
+        // Demo function for loading states
+        function demoLoadingStates() {
+            showLoading('Simulando carga...');
+            setTimeout(() => {
+                hideLoading();
+                showSuccess('Simulación completada');
+            }, 2000);
+        }
+
+        // NOTIFICATION/TOAST SYSTEM
+        function showNotification(message, type = 'info') {
+            const container = document.getElementById('toast-container') || createToastContainer();
+            
+            const toast = document.createElement('div');
+            const icons = {
+                success: '✓',
+                error: '✗',
+                warning: '⚠',
+                info: 'ℹ'
+            };
+            
+            toast.className = `toast toast-${type}`;
+            toast.innerHTML = `
+                <div class="toast-icon">${icons[type] || icons.info}</div>
+                <div>${message}</div>
+                <div class="toast-close" onclick="this.parentElement.remove()">×</div>
+            `;
+            
+            container.appendChild(toast);
+            
+            setTimeout(() => {
+                if (toast.parentElement) {
+                    toast.style.opacity = '0';
+                    toast.style.transition = 'opacity 300ms ease';
+                    setTimeout(() => toast.remove(), 300);
+                }
+            }, 3500);
+        }
+
+        function createToastContainer() {
+            const container = document.createElement('div');
+            container.id = 'toast-container';
+            container.className = 'toast-container';
+            document.body.appendChild(container);
+            return container;
+        }
+
+        // Alert box in-page notifications
+        function showAlert(message, type = 'info', title = null) {
+            const alertBox = document.createElement('div');
+            const icons = {
+                success: '✓',
+                error: '✗',
+                warning: '⚠',
+                info: 'ℹ'
+            };
+
+            alertBox.className = `alert-box alert-${type}`;
+            alertBox.innerHTML = `
+                <div class="alert-box-icon">${icons[type] || icons.info}</div>
+                <div class="alert-box-content">
+                    ${title ? `<div class="alert-box-title">${title}</div>` : ''}
+                    <div class="alert-box-message">${message}</div>
+                </div>
+                <div class="alert-box-close" onclick="this.parentElement.remove()">×</div>
+            `;
+
+            // Insert at the top of the first visible screen
+            const activeScreen = document.querySelector('.screen-container:not(.hidden)');
+            if (activeScreen) {
+                const container = activeScreen.querySelector('.container-padding') || activeScreen;
+                container.insertBefore(alertBox, container.firstChild);
+            }
+
+            setTimeout(() => {
+                if (alertBox.parentElement) {
+                    alertBox.style.opacity = '0';
+                    alertBox.style.transition = 'opacity 300ms ease';
+                    setTimeout(() => alertBox.remove(), 300);
+                }
+            }, 5000);
+        }
+
+        // Convenience functions
+        function showSuccess(message, title = 'Éxito') {
+            showNotification(message, 'success');
+        }
+
+        function showError(message, title = 'Error') {
+            showNotification(message, 'error');
+        }
+
+        function showWarning(message, title = 'Advertencia') {
+            showNotification(message, 'warning');
+        }
+
+        function showInfo(message, title = 'Información') {
+            showNotification(message, 'info');
+        }
+
+        // Add animation keyframes
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideInUp {
+                from {
+                    transform: translateY(100%);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateY(0);
+                    opacity: 1;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
