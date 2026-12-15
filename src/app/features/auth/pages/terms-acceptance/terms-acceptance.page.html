@@ -1,37 +1,37 @@
 <ion-content>
-  <div class="login-bg">
-    <div class="login-wrap">
+  <div class="flex flex-col min-h-screen bg-bapp-bg-page">
+    <div class="flex flex-col flex-1 items-center justify-center px-4 py-8">
 
       <!-- Logo -->
-      <div class="login-logo">
-        <img src="assets/imgs/logo.png" alt="logo" class="logo-img">
-        <img src="assets/imgs/titulo.png" alt="titulo" class="titulo-img">
+      <div class="flex flex-col items-center gap-4 mb-8">
+        <img src="assets/imgs/logo.png" alt="logo" class="w-16 h-16">
+        <img src="assets/imgs/titulo.png" alt="titulo" class="w-24 h-auto">
       </div>
 
       <!-- Card -->
-      <div class="login-card">
+      <div class="w-full max-w-sm bg-bapp-card rounded-bapp-lg p-6 shadow-lg border border-bapp-text-tertiary/10">
 
         <!-- Header de la card -->
-        <div class="ta-header">
-          <div class="ta-icon-wrap">
-            <ion-icon name="shield-checkmark-outline"></ion-icon>
+        <div class="flex flex-col items-center gap-3 mb-6">
+          <div class="w-10 h-10 flex items-center justify-center">
+            <ion-icon name="shield-checkmark-outline" class="text-2xl text-bapp-primary"></ion-icon>
           </div>
-          <h2 class="ta-title">{{ i18n.translate('termsAcceptance.title') }}</h2>
-          <p class="ta-subtitle">{{ i18n.translate('termsAcceptance.subtitle') }}</p>
+          <h2 class="text-lg font-semibold text-bapp-text-primary text-center">{{ i18n.translate('termsAcceptance.title') }}</h2>
+          <p class="text-sm text-bapp-text-secondary text-center">{{ i18n.translate('termsAcceptance.subtitle') }}</p>
         </div>
 
         <!-- Resumen scrollable -->
-        <div class="ta-terms-box">
-          <p class="ta-terms-heading">{{ i18n.translate('termsAcceptance.summaryTitle') }}</p>
-          <p class="ta-terms-text">{{ i18n.translate('termsAcceptance.summaryBody1') }}</p>
-          <p class="ta-terms-text">{{ i18n.translate('termsAcceptance.summaryBody2') }}</p>
-          <p class="ta-terms-text">{{ i18n.translate('termsAcceptance.summaryBody3') }}</p>
-          <div class="ta-terms-links">
-            <ion-button fill="clear" size="small" routerLink="/terms" class="ta-link-btn">
+        <div class="bg-bapp-bg-card-raised rounded-bapp-md p-4 mb-6 max-h-40 overflow-y-auto">
+          <p class="text-sm font-semibold text-bapp-text-primary mb-2">{{ i18n.translate('termsAcceptance.summaryTitle') }}</p>
+          <p class="text-xs text-bapp-text-secondary mb-3">{{ i18n.translate('termsAcceptance.summaryBody1') }}</p>
+          <p class="text-xs text-bapp-text-secondary mb-3">{{ i18n.translate('termsAcceptance.summaryBody2') }}</p>
+          <p class="text-xs text-bapp-text-secondary mb-4">{{ i18n.translate('termsAcceptance.summaryBody3') }}</p>
+          <div class="flex gap-2">
+            <ion-button fill="clear" size="small" routerLink="/terms" class="text-xs text-bapp-primary">
               <ion-icon name="document-text-outline" slot="start"></ion-icon>
               {{ i18n.translate('termsAcceptance.termsLink') }}
             </ion-button>
-            <ion-button fill="clear" size="small" routerLink="/privacy" class="ta-link-btn">
+            <ion-button fill="clear" size="small" routerLink="/privacy" class="text-xs text-bapp-primary">
               <ion-icon name="lock-closed-outline" slot="start"></ion-icon>
               {{ i18n.translate('termsAcceptance.privacyLink') }}
             </ion-button>
@@ -39,30 +39,30 @@
         </div>
 
         <!-- Checkboxes -->
-        <div class="ta-checks">
-          <ion-item lines="none" class="ta-check-item">
+        <div class="space-y-3 mb-6">
+          <ion-item lines="none" class="bg-bapp-bg-card-raised rounded-bapp-md px-3 py-2">
             <ion-checkbox slot="start" [(ngModel)]="termsAccepted"></ion-checkbox>
-            <ion-label class="ion-text-wrap ta-check-label">
+            <ion-label class="ion-text-wrap text-xs text-bapp-text-primary">
               {{ i18n.translate('termsAcceptance.checkPrefix') }}
-              <a routerLink="/terms" class="ta-link">{{ i18n.translate('terms.pageTitle') }}</a>
+              <a routerLink="/terms" class="text-bapp-primary hover:underline">{{ i18n.translate('terms.pageTitle') }}</a>
               {{ i18n.translate('termsAcceptance.checkConnector') }}
-              <a routerLink="/privacy" class="ta-link">{{ i18n.translate('privacy.pageTitle') }}</a> *
+              <a routerLink="/privacy" class="text-bapp-primary hover:underline">{{ i18n.translate('privacy.pageTitle') }}</a> *
             </ion-label>
           </ion-item>
 
-          <ion-item lines="none" class="ta-check-item">
+          <ion-item lines="none" class="bg-bapp-bg-card-raised rounded-bapp-md px-3 py-2">
             <ion-checkbox slot="start" [(ngModel)]="emailOptIn"></ion-checkbox>
-            <ion-label class="ion-text-wrap ta-check-label ta-check-optional">
-              {{ i18n.translate('termsAcceptance.emailOptIn') }} <span class="ta-optional">{{ i18n.translate('termsAcceptance.optional') }}</span>
+            <ion-label class="ion-text-wrap text-xs text-bapp-text-primary">
+              {{ i18n.translate('termsAcceptance.emailOptIn') }} <span class="text-bapp-text-secondary text-xs">{{ i18n.translate('termsAcceptance.optional') }}</span>
             </ion-label>
           </ion-item>
         </div>
 
         <!-- Acciones -->
-        <div class="ta-actions">
+        <div class="space-y-3">
           <ion-button
             expand="block"
-            class="submit-btn"
+            class="px-6 py-3 bg-bapp-primary text-white font-semibold rounded-bapp-md hover:bg-bapp-dark transition-colors"
             [disabled]="!canContinue || isLoading"
             (click)="onAccept()">
             <ion-spinner *ngIf="isLoading" name="crescent" slot="start"></ion-spinner>
@@ -70,7 +70,7 @@
             {{ isLoading ? i18n.translate('termsAcceptance.loading') : i18n.translate('termsAcceptance.accept') }}
           </ion-button>
 
-          <button type="button" class="ta-decline-btn" (click)="onDecline()" [disabled]="isLoading">
+          <button type="button" class="w-full px-6 py-3 border border-bapp-primary text-bapp-primary font-semibold rounded-bapp-md hover:bg-bapp-primary/10 transition-colors" (click)="onDecline()" [disabled]="isLoading">
             {{ i18n.translate('termsAcceptance.decline') }}
           </button>
         </div>

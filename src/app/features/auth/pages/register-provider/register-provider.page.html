@@ -166,9 +166,9 @@
           <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" novalidate class="login-form">
 
             <!-- Nombre Completo -->
-            <div class="form-group">
-              <label class="form-label">Nombre completo</label>
-              <div class="input-wrap" [class.input-wrap-error]="registerForm.get('fullName')?.invalid && registerForm.get('fullName')?.touched">
+            <div class="flex flex-col">
+              <label class="text-sm font-medium text-bapp-text-primary mb-2">Nombre completo</label>
+              <div class="flex items-center gap-3 bg-bapp-bg-card-raised border rounded-bapp-md px-4 py-3 focus-within:border-bapp-primary focus-within:ring-2 focus-within:ring-bapp-primary/20" [class.input-wrap-error]="registerForm.get('fullName')?.invalid && registerForm.get('fullName')?.touched">
                 <ion-icon name="person-outline" class="input-icon"></ion-icon>
                 <ion-input
                   type="text"
@@ -183,9 +183,9 @@
             </div>
 
             <!-- RUT -->
-            <div class="form-group">
-              <label class="form-label">RUT</label>
-              <div class="input-wrap" [class.input-wrap-error]="registerForm.get('run')?.invalid && registerForm.get('run')?.touched">
+            <div class="flex flex-col">
+              <label class="text-sm font-medium text-bapp-text-primary mb-2">RUT</label>
+              <div class="flex items-center gap-3 bg-bapp-bg-card-raised border rounded-bapp-md px-4 py-3 focus-within:border-bapp-primary focus-within:ring-2 focus-within:ring-bapp-primary/20" [class.input-wrap-error]="registerForm.get('run')?.invalid && registerForm.get('run')?.touched">
                 <ion-icon name="finger-print-outline" class="input-icon"></ion-icon>
                 <ion-input
                   type="text"
@@ -202,9 +202,9 @@
             </div>
 
             <!-- Teléfono -->
-            <div class="form-group">
-              <label class="form-label">Teléfono</label>
-              <div class="input-wrap" [class.input-wrap-error]="registerForm.get('phone')?.invalid && registerForm.get('phone')?.touched">
+            <div class="flex flex-col">
+              <label class="text-sm font-medium text-bapp-text-primary mb-2">Teléfono</label>
+              <div class="flex items-center gap-3 bg-bapp-bg-card-raised border rounded-bapp-md px-4 py-3 focus-within:border-bapp-primary focus-within:ring-2 focus-within:ring-bapp-primary/20" [class.input-wrap-error]="registerForm.get('phone')?.invalid && registerForm.get('phone')?.touched">
                 <ion-icon name="call-outline" class="input-icon"></ion-icon>
                 <ion-input
                   type="tel"
@@ -221,9 +221,9 @@
             </div>
 
             <!-- Email -->
-            <div class="form-group">
-              <label class="form-label">Correo electrónico</label>
-              <div class="input-wrap" [class.input-wrap-error]="registerForm.get('email')?.invalid && registerForm.get('email')?.touched">
+            <div class="flex flex-col">
+              <label class="text-sm font-medium text-bapp-text-primary mb-2">Correo electrónico</label>
+              <div class="flex items-center gap-3 bg-bapp-bg-card-raised border rounded-bapp-md px-4 py-3 focus-within:border-bapp-primary focus-within:ring-2 focus-within:ring-bapp-primary/20" [class.input-wrap-error]="registerForm.get('email')?.invalid && registerForm.get('email')?.touched">
                 <ion-icon name="mail-outline" class="input-icon"></ion-icon>
                 <ion-input
                   type="email"
@@ -237,9 +237,9 @@
             </div>
 
             <!-- Contraseña -->
-            <div class="form-group">
-              <label class="form-label">Contraseña</label>
-              <div class="input-wrap" [class.input-wrap-error]="registerForm.get('password')?.invalid && registerForm.get('password')?.touched">
+            <div class="flex flex-col">
+              <label class="text-sm font-medium text-bapp-text-primary mb-2">Contraseña</label>
+              <div class="flex items-center gap-3 bg-bapp-bg-card-raised border rounded-bapp-md px-4 py-3 focus-within:border-bapp-primary focus-within:ring-2 focus-within:ring-bapp-primary/20" [class.input-wrap-error]="registerForm.get('password')?.invalid && registerForm.get('password')?.touched">
                 <ion-icon name="lock-closed-outline" class="input-icon"></ion-icon>
                 <ion-input
                   [type]="showPassword ? 'text' : 'password'"
@@ -257,9 +257,9 @@
             </div>
 
             <!-- Confirmar Contraseña -->
-            <div class="form-group">
-              <label class="form-label">Confirmar contraseña</label>
-              <div class="input-wrap" [class.input-wrap-error]="registerForm.get('confirmPassword')?.invalid && registerForm.get('confirmPassword')?.touched">
+            <div class="flex flex-col">
+              <label class="text-sm font-medium text-bapp-text-primary mb-2">Confirmar contraseña</label>
+              <div class="flex items-center gap-3 bg-bapp-bg-card-raised border rounded-bapp-md px-4 py-3 focus-within:border-bapp-primary focus-within:ring-2 focus-within:ring-bapp-primary/20" [class.input-wrap-error]="registerForm.get('confirmPassword')?.invalid && registerForm.get('confirmPassword')?.touched">
                 <ion-icon name="lock-closed-outline" class="input-icon"></ion-icon>
                 <ion-input
                   [type]="showConfirmPassword ? 'text' : 'password'"
