@@ -82,9 +82,9 @@
               [value]="service.id"
               [checked]="selectedService?.id === service.id">
             </ion-checkbox>
-            <div class="service-info">
+            <div class="flex-1">
               <span class="service-name">{{ service.name }}</span>
-              <span *ngIf="service.description" class="service-desc">{{ service.description }}</span>
+              <span *ngIf="service.description" class="text-sm text-bapp-text-secondary mt-1">{{ service.description }}</span>
             </div>
           </div>
         </div>
