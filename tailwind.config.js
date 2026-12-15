@@ -117,8 +117,25 @@ module.exports = {
       
       /* ── GRADIENTES ── */
       backgroundImage: {
-        'gradient-primary': 'radial-gradient(circle at 100% 0%, var(--bapp-color-primary) 0%, var(--bapp-color-dark) 100%)',
-        'gradient-dark': 'linear-gradient(135deg, var(--bapp-bg-page) 0%, var(--bapp-bg-card) 100%)',
+        'gradient-primary': 'linear-gradient(135deg, #FFA05C 0%, #F06500 100%)',
+        'gradient-primary-radial': 'radial-gradient(circle at center, #EA8945 0%, #161512 100%)',
+        'gradient-dark': 'linear-gradient(135deg, #353A40 0%, #121416 100%)',
+        'gradient-hero': 'linear-gradient(135deg, #FFA05C 0%, #F06500 100%)',
+      },
+      
+      /* ── SOMBRAS ENHANCED ── */
+      boxShadow: {
+        'bapp-sm': 'var(--bapp-shadow-sm)',
+        'bapp-md': 'var(--bapp-shadow-md)',
+        'bapp-lg': 'var(--bapp-shadow-lg)',
+        'bapp-xl': 'var(--bapp-shadow-xl)',
+        'bapp-card': 'var(--bapp-shadow-card)',
+        'bapp-modal': 'var(--bapp-shadow-modal)',
+        'bapp-primary': '0 4px 16px rgba(255, 160, 92, 0.3)',
+        'bapp-primary-lg': '0 6px 24px rgba(255, 160, 92, 0.4)',
+        'bapp-primary-xl': '0 8px 32px rgba(234, 137, 69, 0.3)',
+        'bapp-inset': 'inset 0 1px 0 rgba(255, 255, 255, 0.06)',
+        'bapp-inset-strong': 'inset 0 1px 0 rgba(255, 255, 255, 0.08)',
       },
       
       /* ── Z-INDEX ── */

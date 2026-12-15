@@ -1,20 +1,20 @@
 <ion-header class="flex-shrink-0 z-30">
-  <ion-toolbar class="flex items-center justify-between px-4 py-4 bg-bapp-bg-card border-b border-bapp-text-tertiary/10">
-    <div slot="start" class="flex-1">
-      <span class="text-lg font-semibold text-bapp-text-primary" *ngIf="activeTab === 'home'">Inicio</span>
-      <span class="text-lg font-semibold text-bapp-text-primary" *ngIf="activeTab === 'service-search'">Proveedores</span>
-      <span class="text-lg font-semibold text-bapp-text-primary" *ngIf="activeTab === 'bookings'">Mis Reservas</span>
-      <span class="text-lg font-semibold text-bapp-text-primary" *ngIf="activeTab === 'chats'">Mensajes</span>
-      <span class="text-lg font-semibold text-bapp-text-primary" *ngIf="activeTab === 'client-profile'">Mi Perfil</span>
+  <ion-toolbar class="flex items-center justify-between gap-2 px-3 sm:px-4 py-3 sm:py-4 bg-gradient-dark border-b border-white/8">
+    <div slot="start" class="flex-1 min-w-0">
+      <span class="text-xs sm:text-sm font-semibold text-bapp-text-primary truncate" *ngIf="activeTab === 'home'">Inicio</span>
+      <span class="text-xs sm:text-sm font-semibold text-bapp-text-primary truncate" *ngIf="activeTab === 'service-search'">Proveedores</span>
+      <span class="text-xs sm:text-sm font-semibold text-bapp-text-primary truncate" *ngIf="activeTab === 'bookings'">Mis Reservas</span>
+      <span class="text-xs sm:text-sm font-semibold text-bapp-text-primary truncate" *ngIf="activeTab === 'chats'">Mensajes</span>
+      <span class="text-xs sm:text-sm font-semibold text-bapp-text-primary truncate" *ngIf="activeTab === 'client-profile'">Mi Perfil</span>
     </div>
 
-    <ion-buttons slot="end">
-      <div class="inline-flex items-center gap-2 px-3 py-1 bg-bapp-primary/20 text-bapp-primary rounded-bapp-pill text-xs font-semibold cursor-pointer hover:bg-bapp-primary/30" *ngIf="selectedServices.length > 0" (click)="changeTab('service-search')">
-        <ion-icon name="construct-outline"></ion-icon>
+    <ion-buttons slot="end" class="gap-1 sm:gap-2">
+      <div class="inline-flex items-center gap-1 sm:gap-2 px-2 sm:px-3 py-1 bg-bapp-primary/20 text-bapp-primary rounded-bapp-pill text-xs font-semibold cursor-pointer hover:bg-bapp-primary/30 transition-colors" *ngIf="selectedServices.length > 0" (click)="changeTab('service-search')">
+        <ion-icon name="construct-outline" class="text-xs sm:text-sm"></ion-icon>
         <span>{{ selectedServices.length }}</span>
       </div>
-      <button class="p-2 hover:bg-bapp-bg-card-raised rounded-full transition-colors" [class.profile-btn-active]="activeTab === 'client-profile'" (click)="changeTab('client-profile')" type="button">
-        <ion-icon [name]="activeTab === 'client-profile' ? 'person' : 'person-outline'"></ion-icon>
+      <button class="p-1.5 sm:p-2 hover:bg-white/10 rounded-full transition-colors" [class.text-bapp-primary]="activeTab === 'client-profile'" [class.text-bapp-text-secondary]="activeTab !== 'client-profile'" type="button" (click)="changeTab('client-profile')">
+        <ion-icon [name]="activeTab === 'client-profile' ? 'person' : 'person-outline'" class="text-lg sm:text-xl"></ion-icon>
       </button>
     </ion-buttons>
   </ion-toolbar>
@@ -27,36 +27,44 @@
 <app-access-auth-modal></app-access-auth-modal>
 
 <div class="fixed bottom-0 left-0 right-0 bg-bapp-bg-page">
-  <ion-tab-bar class="ion-no-border app-tab-bar">
-    <ion-tab-button layout="icon-only" [class.tab-active]="activeTab === 'home'" (click)="changeTab('home')">
-      <ion-icon [name]="activeTab === 'home' ? 'home' : 'home-outline'"></ion-icon>
+  <ion-tab-bar class="ion-no-border flex items-center justify-between gap-1 px-2 py-2 sm:gap-2 sm:px-4 sm:py-3 bg-gradient-dark border-t border-white/8">
+    <ion-tab-button layout="icon-only" class="flex-1 py-2 text-bapp-text-secondary hover:text-bapp-primary transition-colors" [class.text-bapp-primary]="activeTab === 'home'" (click)="changeTab('home')" [attr.aria-label]="'Ir a Inicio'">
+      <ion-icon [name]="activeTab === 'home' ? 'home' : 'home-outline'" class="text-lg sm:text-2xl"></ion-icon>
     </ion-tab-button>
 
-    <ion-tab-button layout="icon-only" [class.tab-active]="activeTab === 'service-search'" (click)="changeTab('service-search')">
-      <ion-icon [name]="activeTab === 'service-search' ? 'list' : 'list-outline'"></ion-icon>
+    <ion-tab-button layout="icon-only" class="flex-1 py-2 text-bapp-text-secondary hover:text-bapp-primary transition-colors" [class.text-bapp-primary]="activeTab === 'service-search'" (click)="changeTab('service-search')" [attr.aria-label]="'Ir a Proveedores'">
+      <ion-icon [name]="activeTab === 'service-search' ? 'list' : 'list-outline'" class="text-lg sm:text-2xl"></ion-icon>
     </ion-tab-button>
 
-    <div class="fab-spacer"></div>
+    <div class="flex-1"></div>
 
-    <ion-tab-button layout="icon-only" [class.tab-active]="activeTab === 'bookings'" (click)="changeTab('bookings')">
-      <ion-icon [name]="activeTab === 'bookings' ? 'calendar' : 'calendar-outline'"></ion-icon>
+    <ion-tab-button layout="icon-only" class="flex-1 py-2 text-bapp-text-secondary hover:text-bapp-primary transition-colors" [class.text-bapp-primary]="activeTab === 'bookings'" (click)="changeTab('bookings')" [attr.aria-label]="'Ir a Reservas'">
+      <ion-icon [name]="activeTab === 'bookings' ? 'calendar' : 'calendar-outline'" class="text-lg sm:text-2xl"></ion-icon>
     </ion-tab-button>
 
-    <ion-tab-button layout="icon-only" [class.tab-active]="activeTab === 'chats'" (click)="changeTab('chats')">
-      <ion-icon [name]="activeTab === 'chats' ? 'chatbubbles' : 'chatbubbles-outline'"></ion-icon>
+    <ion-tab-button layout="icon-only" class="flex-1 py-2 text-bapp-text-secondary hover:text-bapp-primary transition-colors" [class.text-bapp-primary]="activeTab === 'chats'" (click)="changeTab('chats')" [attr.aria-label]="'Ir a Mensajes'">
+      <ion-icon [name]="activeTab === 'chats' ? 'chatbubbles' : 'chatbubbles-outline'" class="text-lg sm:text-2xl"></ion-icon>
     </ion-tab-button>
   </ion-tab-bar>
 
-  <div class="flex items-end justify-center">
-    <svg class="w-full" viewBox="0 0 100 50" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M100 0v50H0V0c.543 27.153 22.72 49 50 49S99.457 27.153 99.99 0h.01z" fill-rule="evenodd"></path>
+  <div class="relative flex items-end justify-center h-16 sm:h-20">
+    <svg class="absolute inset-0 w-full h-full" viewBox="0 0 100 50" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="notchGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" style="stop-color:#161512;stop-opacity:1" />
+          <stop offset="30%" style="stop-color:#FFA05C;stop-opacity:0.1" />
+          <stop offset="50%" style="stop-color:#FFA05C;stop-opacity:0.15" />
+          <stop offset="70%" style="stop-color:#FFA05C;stop-opacity:0.1" />
+          <stop offset="100%" style="stop-color:#161512;stop-opacity:1" />
+        </linearGradient>
+      </defs>
+      <path d="M100 0v50H0V0c.543 27.153 22.72 49 50 49S99.457 27.153 99.99 0h.01z" fill="url(#notchGradient)" fill-rule="evenodd"></path>
     </svg>
-    <div class="flex items-center justify-center">
-      <ion-fab-button class="w-14 h-14 rounded-full bg-bapp-primary shadow-lg hover:bg-bapp-dark transition-colors" color="primary" (click)="goToCategories()">
-        <ion-icon name="search-outline"></ion-icon>
-      </ion-fab-button>
-    </div>
+    <button class="fab-figma absolute bottom-2 sm:bottom-3" (click)="goToCategories()" type="button" [attr.aria-label]="'Buscar servicios'">
+      <ion-icon name="search-outline"></ion-icon>
+    </button>
   </div>
 </div>
+
 
 
