@@ -1,0 +1,2255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BAPP Figma Styles - Componentes Disponibles</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bapp-bg-base:         #161512;
+      --bapp-bg-page:         #161512;
+      --bapp-bg-card:         #27272A;
+      --bapp-bg-card-raised:  #3F3F46;
+      --bapp-bg-input:        #27272A;
+      
+      --bapp-text-primary:    #FFFFFF;
+      --bapp-text-secondary:  #A1A1AA;
+      --bapp-text-tertiary:   #71717A;
+      
+      --bapp-color-primary:   #FFA05C;
+      --bapp-color-primary-dark: #E88742;
+      
+      --bapp-gradient-primary: linear-gradient(135deg, #FFA05C 0%, #F06500 100%);
+      --bapp-gradient-bg-dark: linear-gradient(135deg, #353A40 0%, #121416 100%);
+      --bapp-gradient-primary-radial: radial-gradient(circle at center, #EA8945 0%, #161512 100%);
+      
+      --bapp-space-2: 8px;
+      --bapp-space-3: 12px;
+      --bapp-space-4: 16px;
+      --bapp-space-6: 24px;
+      
+      --bapp-radius-md: 12px;
+      --bapp-radius-lg: 16px;
+      --bapp-radius-xl: 20px;
+      --bapp-radius-full: 9999px;
+    }
+
+    body {
+      background: var(--bapp-bg-page);
+      color: var(--bapp-text-primary);
+      font-family: -apple-system, 'Segoe UI', system-ui, sans-serif;
+      line-height: 1.5;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    header {
+      margin-bottom: 40px;
+      border-bottom: 2px solid var(--bapp-gradient-primary);
+      padding-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 32px;
+      margin-bottom: 10px;
+      background: var(--bapp-gradient-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      color: var(--bapp-text-secondary);
+      font-size: 16px;
+    }
+
+    section {
+      margin-bottom: 50px;
+      padding: 30px;
+      background: var(--bapp-gradient-bg-dark);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--bapp-radius-xl);
+    }
+
+    section h2 {
+      font-size: 24px;
+      margin-bottom: 25px;
+      color: var(--bapp-color-primary);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .component-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .component-box {
+      background: rgba(0, 0, 0, 0.3);
+      padding: 20px;
+      border-radius: var(--bapp-radius-lg);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .component-box:hover {
+      border-color: var(--bapp-color-primary);
+      box-shadow: 0 0 20px rgba(255, 160, 92, 0.3);
+    }
+
+    .component-box p {
+      color: var(--bapp-text-secondary);
+      font-size: 12px;
+      margin-top: 10px;
+      font-weight: 500;
+    }
+
+    /* BUTTONS */
+    .btn-primary {
+      background: var(--bapp-gradient-primary);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: var(--bapp-radius-full);
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(255, 160, 92, 0.3);
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(255, 160, 92, 0.4);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--bapp-color-primary);
+      border: 2px solid var(--bapp-color-primary);
+      padding: 10px 22px;
+      border-radius: var(--bapp-radius-full);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 160, 92, 0.1);
+      transform: translateY(-1px);
+    }
+
+    .btn-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 14px 20px;
+    }
+
+    /* PLAN CARDS */
+    .plan-card {
+      background: var(--bapp-gradient-bg-dark);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--bapp-radius-lg);
+      padding: 24px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    }
+
+    .plan-card:hover {
+      border-color: rgba(255, 160, 92, 0.3);
+      box-shadow: 0 6px 24px rgba(255, 160, 92, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .plan-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.5);
+      border: 2.5px solid rgba(255, 255, 255, 0.15);
+      font-size: 28px;
+      flex-shrink: 0;
+      transition: all 0.2s;
+    }
+
+    .plan-card:hover .plan-icon {
+      border-color: rgba(255, 160, 92, 0.4);
+      transform: scale(1.08);
+    }
+
+    .plan-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--bapp-text-primary);
+      margin: 0;
+    }
+
+    .plan-description {
+      font-size: 13px;
+      color: var(--bapp-text-secondary);
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    .fab {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--bapp-gradient-primary);
+      border: none;
+      color: white;
+      font-size: 28px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 16px rgba(255, 160, 92, 0.3);
+      transition: all 0.2s ease;
+    }
+
+    .fab:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 24px rgba(255, 160, 92, 0.4);
+    }
+
+    /* TAB BAR ACTIVE STATE */
+    .tab-btn-active {
+      color: var(--bapp-color-primary) !important;
+      font-weight: 600;
+    }
+
+    /* CARDS */
+    .card {
+      background: var(--bapp-gradient-bg-dark);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--bapp-radius-lg);
+      padding: 20px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 160, 92, 0.3);
+      box-shadow: 0 6px 24px rgba(255, 160, 92, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .card-featured {
+      background: var(--bapp-gradient-primary-radial);
+      position: relative;
+      overflow: hidden;
+      min-height: 150px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      box-shadow: 0 8px 32px rgba(234, 137, 69, 0.3);
+    }
+
+    .card-featured::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 100% 0%, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .card-featured > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* STAT BOX */
+    .stat-box {
+      background: var(--bapp-gradient-bg-dark);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--bapp-radius-lg);
+      padding: 20px;
+      text-align: center;
+      min-height: 140px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    }
+
+    .stat-value {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--bapp-text-primary);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--bapp-text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 600;
+    }
+
+    /* BADGES */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 12px;
+      border-radius: var(--bapp-radius-full);
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid;
+    }
+
+    .badge-primary {
+      background: rgba(255, 160, 92, 0.15);
+      color: var(--bapp-color-primary);
+      border-color: rgba(255, 160, 92, 0.3);
+    }
+
+    .badge-success {
+      background: rgba(16, 185, 129, 0.15);
+      color: #10B981;
+      border-color: rgba(16, 185, 129, 0.3);
+    }
+
+    .badge-warning {
+      background: rgba(245, 158, 11, 0.15);
+      color: #F59E0B;
+      border-color: rgba(245, 158, 11, 0.3);
+    }
+
+    .badge-danger {
+      background: rgba(239, 68, 68, 0.15);
+      color: #EF4444;
+      border-color: rgba(239, 68, 68, 0.3);
+    }
+
+    /* PROGRESS BAR */
+    .progress-container {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: var(--bapp-radius-full);
+      overflow: hidden;
+      margin: 20px 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--bapp-gradient-primary);
+      width: 70%;
+      border-radius: var(--bapp-radius-full);
+    }
+
+    /* SKELETON */
+    .skeleton {
+      background: linear-gradient(90deg, var(--bapp-bg-card) 0%, rgba(255, 160, 92, 0.1) 50%, var(--bapp-bg-card) 100%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite;
+      border-radius: var(--bapp-radius-lg);
+      height: 20px;
+      margin: 10px 0;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+
+    /* CAROUSEL DOTS */
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin: 20px 0;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .dot.active {
+      background: var(--bapp-gradient-primary);
+      width: 24px;
+      border-radius: 4px;
+      box-shadow: 0 2px 8px rgba(255, 160, 92, 0.4);
+    }
+
+    .demo-row {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin: 20px 0;
+    }
+
+    .info-box {
+      background: rgba(255, 160, 92, 0.1);
+      border-left: 4px solid var(--bapp-color-primary);
+      padding: 15px;
+      border-radius: 4px;
+      margin: 20px 0;
+      color: var(--bapp-text-secondary);
+      font-size: 14px;
+    }
+
+    code {
+      background: rgba(0, 0, 0, 0.3);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      color: var(--bapp-color-primary);
+    }
+
+    /* METRIC CARDS */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .metrics-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .metric-card {
+      position: relative;
+      background: linear-gradient(135deg, #2A2A2D 0%, #1A1A1D 100%);
+      border: 1px solid rgba(255, 160, 92, 0.15);
+      border-radius: var(--bapp-radius-lg);
+      padding: 16px;
+      min-height: 160px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 160, 92, 0.1);
+      overflow: hidden;
+      transition: all 0.3s;
+    }
+
+    .metric-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(255, 160, 92, 0.15) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .metric-card:hover {
+      border-color: rgba(255, 160, 92, 0.3);
+      box-shadow: 0 6px 24px rgba(255, 160, 92, 0.2), inset 0 1px 0 rgba(255, 160, 92, 0.15);
+      transform: translateY(-2px);
+    }
+
+    .metric-title {
+      position: relative;
+      z-index: 2;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--bapp-text-primary);
+      margin: 0;
+      line-height: 1.3;
+    }
+
+    .metric-description {
+      position: relative;
+      z-index: 2;
+      font-size: 13px;
+      color: var(--bapp-text-secondary);
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    .metric-badge {
+      display: inline-block;
+      background: rgba(255, 160, 92, 0.2);
+      color: var(--bapp-color-primary);
+      padding: 2px 8px;
+      border-radius: 9999px;
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      position: relative;
+      z-index: 2;
+      width: fit-content;
+    }
+
+    /* ICON BADGE */
+    .icon-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.5);
+      border: 2px solid rgba(255, 160, 92, 0.2);
+      font-size: 28px;
+      color: var(--bapp-color-primary);
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(255, 160, 92, 0.2);
+      position: relative;
+      z-index: 2;
+      transition: all 0.2s;
+    }
+
+    .icon-badge:hover {
+      border-color: rgba(255, 160, 92, 0.4);
+      box-shadow: 0 6px 16px rgba(255, 160, 92, 0.3);
+      transform: scale(1.05);
+    }
+
+    .icon-badge-sm {
+      width: 40px;
+      height: 40px;
+      font-size: 20px;
+    }
+
+    .icon-badge-lg {
+      width: 72px;
+      height: 72px;
+      font-size: 36px;
+    }
+
+    .icon-badge-success {
+      color: #10B981;
+      border-color: rgba(16, 185, 129, 0.2);
+    }
+
+    .icon-badge-success:hover {
+      border-color: rgba(16, 185, 129, 0.4);
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.3);
+    }
+
+    .icon-badge-warning {
+      color: #F59E0B;
+      border-color: rgba(245, 158, 11, 0.2);
+    }
+
+    .icon-badge-warning:hover {
+      border-color: rgba(245, 158, 11, 0.4);
+      box-shadow: 0 6px 16px rgba(245, 158, 11, 0.3);
+    }
+
+    .icon-badge-danger {
+      color: #EF4444;
+      border-color: rgba(239, 68, 68, 0.2);
+    }
+
+    .icon-badge-danger:hover {
+      border-color: rgba(239, 68, 68, 0.4);
+      box-shadow: 0 6px 16px rgba(239, 68, 68, 0.3);
+    }
+
+    /* TAB BAR DEMO */
+    .tab-bar-preview {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-around;
+      height: 80px;
+      background: rgba(22, 21, 18, 0.95);
+      border-top: 1px solid rgba(255, 160, 92, 0.1);
+      box-shadow: 0 -2px 16px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 160, 92, 0.05);
+      border-radius: 16px 16px 0 0;
+      padding-bottom: 12px;
+      position: relative;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+
+    .tab-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background: none;
+      border: none;
+      color: rgba(161, 161, 170, 0.8);
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 24px;
+      flex: 1;
+    }
+
+    .tab-btn:hover {
+      color: var(--bapp-color-primary);
+      transform: translateY(-2px);
+    }
+
+    .fab-tab-center {
+      position: absolute;
+      bottom: 56px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--bapp-gradient-primary);
+      border: none;
+      color: white;
+      font-size: 28px;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(255, 160, 92, 0.4), 0 0 20px rgba(255, 160, 92, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+      z-index: 20;
+    }
+
+    .fab-tab-center:hover {
+      transform: translateX(-50%) scale(1.08);
+      box-shadow: 0 6px 28px rgba(255, 160, 92, 0.5), 0 0 28px rgba(255, 160, 92, 0.3);
+    }
+
+    .fab-tab-center:active {
+      transform: translateX(-50%) scale(0.96);
+    }
+
+    .color-swatch {
+      width: 60px;
+      height: 60px;
+      border-radius: 8px;
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 600;
+      text-align: center;
+      padding: 4px;
+      color: var(--bapp-text-secondary);
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: var(--bapp-text-tertiary);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      margin-top: 50px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🎨 BAPP Figma Styles</h1>
+      <p class="subtitle">Todos los estilos, gradientes y componentes del diseño Figma implementados en el proyecto</p>
+    </header>
+
+    <!-- BUTTONS SECTION -->
+    <section>
+      <h2>✨ Botones con Gradientes</h2>
+      
+      <div class="demo-row">
+        <button class="btn-primary">Botón Primario</button>
+        <button class="btn-secondary">Botón Secundario</button>
+        <button class="fab">+</button>
+      </div>
+
+      <div class="info-box">
+        <strong>Clases disponibles:</strong><br>
+        <code>.btn-primary</code> — Botón naranja con gradiente<br>
+        <code>.btn-secondary</code> — Botón borde naranja<br>
+        <code>.fab</code> — Botón circular FAB (60x60px)
+      </div>
+    </section>
+
+    <!-- CARDS SECTION -->
+    <section>
+      <h2>📦 Cards y Containers</h2>
+      
+      <div class="component-grid">
+        <div class="card">
+          <strong>Card Regular</strong>
+          <p>Con gradiente gris oscuro y efecto hover</p>
+        </div>
+        
+        <div class="card-featured">
+          <strong>Card Featured</strong>
+          <small>Efecto radial 3D</small>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <strong>Clases disponibles:</strong><br>
+        <code>.card</code> — Card con gradiente oscuro<br>
+        <code>.card-featured</code> — Card hero con efecto radial 3D
+      </div>
+    </section>
+
+    <!-- STAT BOXES SECTION -->
+    <section>
+      <h2>📊 Estadísticas y Métricas</h2>
+      
+      <div class="component-grid">
+        <div class="stat-box">
+          <div class="stat-value">42</div>
+          <div class="stat-label">Búsquedas</div>
+        </div>
+        
+        <div class="stat-box">
+          <div class="stat-value">20</div>
+          <div class="stat-label">Mensajes</div>
+        </div>
+        
+        <div class="stat-box">
+          <div class="stat-value">3</div>
+          <div class="stat-label">Hoy</div>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <strong>Clase disponible:</strong><br>
+        <code>.stat-box</code> — Box para mostrar estadísticas
+      </div>
+    </section>
+
+    <!-- BADGES SECTION -->
+    <section>
+      <h2>🏷️ Badges y Etiquetas</h2>
+      
+      <div class="demo-row">
+        <span class="badge badge-primary">Destacado</span>
+        <span class="badge badge-success">Verificado</span>
+        <span class="badge badge-warning">Próximamente</span>
+        <span class="badge badge-danger">Cancelado</span>
+      </div>
+
+      <div class="info-box">
+        <strong>Clases disponibles:</strong><br>
+        <code>.badge-primary</code> • <code>.badge-success</code> • <code>.badge-warning</code> • <code>.badge-danger</code>
+      </div>
+    </section>
+
+    <!-- PROGRESS SECTION -->
+    <section>
+      <h2>📈 Barra de Progreso</h2>
+      
+      <div class="progress-container">
+        <div class="progress-fill"></div>
+      </div>
+
+      <div class="info-box">
+        <strong>Clase disponible:</strong><br>
+        <code>.progress-container</code> + <code>.progress-fill</code> — Barra con gradiente naranja
+      </div>
+    </section>
+
+    <!-- SKELETON SECTION -->
+    <section>
+      <h2>⏳ Loading States (Skeleton)</h2>
+      
+      <div class="skeleton" style="width: 100%; height: 40px; border-radius: 8px;"></div>
+      <div class="skeleton" style="width: 80%; height: 20px; border-radius: 6px;"></div>
+      <div class="skeleton" style="width: 90%; height: 20px; border-radius: 6px;"></div>
+
+      <div class="info-box">
+        <strong>Clase disponible:</strong><br>
+        <code>.skeleton</code> — Efecto shimmer para loading states
+      </div>
+    </section>
+
+    <!-- CAROUSEL DOTS SECTION -->
+    <section>
+      <h2>🔘 Carousel/Slider Dots</h2>
+      
+      <div class="carousel-dots">
+        <div class="dot active"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+      </div>
+
+      <div class="info-box">
+        <strong>Clases disponibles:</strong><br>
+        <code>.carousel-dots</code> — Contenedor<br>
+        <code>.dot.active</code> — Dot activo con gradiente
+      </div>
+    </section>
+
+    <!-- METRIC CARDS SECTION -->
+    <section>
+      <h2>📊 Metric Cards (Figma Design) ⭐ NUEVO</h2>
+      
+      <p style="color: var(--bapp-text-secondary); margin-bottom: 15px;">
+        Tarjetas métricas con iconos desde Iconify, título y descripción.
+      </p>
+      
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="icon-badge">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.3 4 13c0 5.25 3.07 7.8 5.5 7.8s5.5-2.55 5.5-7.8c0-1.74-.35-3.44-.75-4.9.59-1.4 1.1-2.95 1.1-4.4 0-2.15.74-4.8.74-4.8L13.5.67zm0 2.74c.49 1.45.74 2.97.74 4.4 0 2.6-1.68 4.5-3.5 4.5-1.84 0-3.5-1.9-3.5-4.5 0-1.43.25-2.95.74-4.4h5.52z"/></svg>
+          </div>
+          <h3 class="metric-title">Body weight</h3>
+          <p class="metric-description">Input weight weekly to track progress.</p>
+        </div>
+
+        <div class="metric-card">
+          <div class="icon-badge">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.3 4 13c0 5.25 3.07 7.8 5.5 7.8s5.5-2.55 5.5-7.8c0-1.74-.35-3.44-.75-4.9.59-1.4 1.1-2.95 1.1-4.4 0-2.15.74-4.8.74-4.8L13.5.67zm0 2.74c.49 1.45.74 2.97.74 4.4 0 2.6-1.68 4.5-3.5 4.5-1.84 0-3.5-1.9-3.5-4.5 0-1.43.25-2.95.74-4.4h5.52z"/></svg>
+          </div>
+          <h3 class="metric-title">Calories burned</h3>
+          <p class="metric-description">Based on distance and weight.</p>
+        </div>
+
+        <div class="metric-card">
+          <div class="icon-badge">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12 15.5c3.59 0 6.5-1.6 6.5-3.5V7h2V5h-2V3h-2v2h-8V3H8v2H6v2h2v5c0 1.9 2.91 3.5 6.5 3.5m0-2c-2 0-3.5-1-3.5-2.25V7h7v4.25c0 1.25-1.5 2.25-3.5 2.25M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2m0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg>
+          </div>
+          <h3 class="metric-title">Goals</h3>
+          <p class="metric-description">List of all goals created.</p>
+        </div>
+
+        <div class="metric-card">
+          <div class="icon-badge">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+          </div>
+          <h3 class="metric-title">T.U.T</h3>
+          <p class="metric-description">Time under tension.</p>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <strong>Clases disponibles:</strong><br>
+        <code>.metric-card</code> — Card con gradiente naranja oscuro<br>
+        <code>.metrics-grid</code> — Grid responsive (auto-wrap en mobile)<br>
+        <code>.metric-title</code> — Título<br>
+        <code>.metric-description</code> — Descripción<br>
+        <code>.metric-badge</code> — Badge "coming soon"<br>
+        <br>
+        <strong>⭐ Iconos desde Iconify (MDI):</strong><br>
+        • <code>mdi:fire</code> — Body weight, Calories burned<br>
+        • <code>mdi:trophy-outline</code> — Goals<br>
+        • <code>mdi:plus</code> — T.U.T
+      </div>
+    </section>
+
+    <!-- ICON BADGE SECTION -->
+    <section>
+      <h2>🎯 Icon Badges (Círculos Naranja/Negro) ⭐ NUEVO</h2>
+      
+      <p style="color: var(--bapp-text-secondary); margin-bottom: 15px;">
+        Badges circulares con iconos desde Iconify MDI en diferentes tamaños y colores.
+      </p>
+      
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 20px; align-items: center; justify-items: center;">
+        <div>
+          <div class="icon-badge">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.3 4 13c0 5.25 3.07 7.8 5.5 7.8s5.5-2.55 5.5-7.8c0-1.74-.35-3.44-.75-4.9.59-1.4 1.1-2.95 1.1-4.4 0-2.15.74-4.8.74-4.8L13.5.67zm0 2.74c.49 1.45.74 2.97.74 4.4 0 2.6-1.68 4.5-3.5 4.5-1.84 0-3.5-1.9-3.5-4.5 0-1.43.25-2.95.74-4.4h5.52z"/></svg>
+          </div>
+          <small style="color: var(--bapp-text-secondary); display: block; text-align: center; margin-top: 8px;">Regular (56x56)<br><code>mdi:fire</code></small>
+        </div>
+        
+        <div>
+          <div class="icon-badge icon-badge-sm">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.3 4 13c0 5.25 3.07 7.8 5.5 7.8s5.5-2.55 5.5-7.8c0-1.74-.35-3.44-.75-4.9.59-1.4 1.1-2.95 1.1-4.4 0-2.15.74-4.8.74-4.8L13.5.67zm0 2.74c.49 1.45.74 2.97.74 4.4 0 2.6-1.68 4.5-3.5 4.5-1.84 0-3.5-1.9-3.5-4.5 0-1.43.25-2.95.74-4.4h5.52z"/></svg>
+          </div>
+          <small style="color: var(--bapp-text-secondary); display: block; text-align: center; margin-top: 8px;">Small (40x40)</small>
+        </div>
+        
+        <div>
+          <div class="icon-badge icon-badge-lg">
+            <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor"><path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.3 4 13c0 5.25 3.07 7.8 5.5 7.8s5.5-2.55 5.5-7.8c0-1.74-.35-3.44-.75-4.9.59-1.4 1.1-2.95 1.1-4.4 0-2.15.74-4.8.74-4.8L13.5.67zm0 2.74c.49 1.45.74 2.97.74 4.4 0 2.6-1.68 4.5-3.5 4.5-1.84 0-3.5-1.9-3.5-4.5 0-1.43.25-2.95.74-4.4h5.52z"/></svg>
+          </div>
+          <small style="color: var(--bapp-text-secondary); display: block; text-align: center; margin-top: 8px;">Large (72x72)</small>
+        </div>
+
+        <div>
+          <div class="icon-badge icon-badge-success">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+          </div>
+          <small style="color: var(--bapp-text-secondary); display: block; text-align: center; margin-top: 8px;">Success<br><code>mdi:check</code></small>
+        </div>
+
+        <div>
+          <div class="icon-badge icon-badge-warning">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m1 15h-2v-2h2v2m0-4h-2V7h2v6z"/></svg>
+          </div>
+          <small style="color: var(--bapp-text-secondary); display: block; text-align: center; margin-top: 8px;">Warning<br><code>mdi:alert-circle</code></small>
+        </div>
+
+        <div>
+          <div class="icon-badge icon-badge-danger">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41z"/></svg>
+          </div>
+          <small style="color: var(--bapp-text-secondary); display: block; text-align: center; margin-top: 8px;">Danger<br><code>mdi:close</code></small>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <strong>Clases disponibles:</strong><br>
+        <code>.icon-badge</code> — Badge circular naranja (56x56px)<br>
+        <code>.icon-badge-sm</code> — Pequeño (40x40px)<br>
+        <code>.icon-badge-lg</code> — Grande (72x72px)<br>
+        <code>.icon-badge-success</code> • <code>.icon-badge-warning</code> • <code>.icon-badge-danger</code> — Variantes de color<br>
+        <br>
+        <strong>⭐ Iconos desde Iconify (MDI):</strong><br>
+        • <code>mdi:fire</code> — Icono de fuego<br>
+        • <code>mdi:check</code> — Check/éxito<br>
+        • <code>mdi:alert-circle</code> — Alerta/advertencia<br>
+        • <code>mdi:close</code> — Cerrar/peligro
+      </div>
+    </section>
+
+    <!-- TAB BAR SECTION -->
+    <section>
+      <h2>📱 Tab Bar Mejorado (Figma Design) ⭐ NUEVO</h2>
+      
+      <p style="color: var(--bapp-text-secondary); margin-bottom: 20px;">
+        Barra de pestañas inferior con iconos desde Iconify, efecto blur/glassmorphism y FAB circular centrado
+      </p>
+
+      <div class="tab-bar-preview">
+        <button class="tab-btn">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+        </button>
+        <button class="tab-btn">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M19.43 12.98c.04-.32.07-.64.07-.98s-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.3-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65C14.46 2.18 14.25 2 14 2h-4c-.25 0-.46.18-.49.52l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1c-.23-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.65-.07.98s.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.03.34.24.52.49.52h4c.25 0 .46-.18.49-.52l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.23.09.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.65zM12 15.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5z"/></svg>
+        </button>
+        <button class="tab-btn">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg>
+        </button>
+        <button class="tab-btn">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+        </button>
+        <button class="fab-tab-center">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+        </button>
+      </div>
+
+      <div class="info-box">
+        <strong>Características:</strong>
+        <ul style="margin-top: 10px; margin-left: 20px;">
+          <li>✅ Efecto blur/glassmorphism</li>
+          <li>✅ Borde naranja sutil superior</li>
+          <li>✅ FAB button circular centrado (60x60px)</li>
+          <li>✅ Iconos con animación hover</li>
+          <li>✅ Sombra mejorada con inset</li>
+          <li>✅ Z-index: 710 (FAB) y 10 (tab-bar)</li>
+        </ul>
+        <br>
+        <strong>Clases:</strong><br>
+        <code>.tab-btn</code> — Botón de pestaña<br>
+        <code>.fab-tab-center</code> — FAB button flotante centrado<br>
+        <br>
+        <strong>⭐ Iconos desde Iconify (MDI):</strong><br>
+        • <code>mdi:home</code> — Home<br>
+        • <code>mdi:tools</code> — Tools/Settings<br>
+        • <code>mdi:calendar-outline</code> — Calendar<br>
+        • <code>mdi:account</code> — User Profile<br>
+        • <code>mdi:plus</code> — FAB Button
+      </div>
+    </section>
+
+    <!-- PLAN CARDS SECTION (Nueva) -->
+    <section>
+      <h2>🏋️ Plan Cards (Warm-up, Main, Cool-down) ⭐ NUEVO</h2>
+      
+      <p style="color: var(--bapp-text-secondary); margin-bottom: 20px;">
+        Cards con icono circular (desde Iconify), título y descripción. Perfectas para planes de entrenamiento o actividades.
+      </p>
+
+      <div class="component-grid">
+        <!-- Warm Up Card -->
+        <div class="plan-card">
+          <div class="plan-icon" style="border-color: var(--bapp-color-primary); color: var(--bapp-color-primary);">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.3 4 13c0 5.25 3.07 7.8 5.5 7.8s5.5-2.55 5.5-7.8c0-1.74-.35-3.44-.75-4.9.59-1.4 1.1-2.95 1.1-4.4 0-2.15.74-4.8.74-4.8L13.5.67zm0 2.74c.49 1.45.74 2.97.74 4.4 0 2.6-1.68 4.5-3.5 4.5-1.84 0-3.5-1.9-3.5-4.5 0-1.43.25-2.95.74-4.4h5.52z"/></svg>
+          </div>
+          <h3 class="plan-title">Warm up</h3>
+          <p class="plan-description">Prepárate para el entrenamiento</p>
+        </div>
+
+        <!-- Main Card -->
+        <div class="plan-card">
+          <div class="plan-icon">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2m0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8m.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+          </div>
+          <h3 class="plan-title">Main</h3>
+          <p class="plan-description">Entrena con intensidad</p>
+        </div>
+
+        <!-- Cool Down Card -->
+        <div class="plan-card">
+          <div class="plan-icon">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m7 7h-5.5V3.5c2.49.3 4.75 1.92 6.02 4.1-.45.26-.95.4-1.52.4zm-12 10c-2.18-1.27-3.8-3.53-4.1-6.02H9.5v5.5c-.6.05-1.18-.05-1.72-.48z"/></svg>
+          </div>
+          <h3 class="plan-title">Cool Down</h3>
+          <p class="plan-description">Recuperación y estiramientos</p>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <strong>Clases disponibles:</strong><br>
+        <code>.plan-card</code> — Card con icono circular<br>
+        <code>.plan-icon</code> — Icono circular 56x56px<br>
+        <code>.plan-title</code> — Título del plan<br>
+        <code>.plan-description</code> — Descripción corta<br>
+        <br>
+        <strong>⭐ Iconos desde Iconify:</strong><br>
+        • <code>mdi:fire</code> — Warm up<br>
+        • <code>mdi:clock-outline</code> — Main<br>
+        • <code>mdi:chart-pie</code> — Cool Down
+      </div>
+    </section>
+
+    <!-- ACTION BUTTONS SECTION (Nueva) -->
+    <section>
+      <h2>🔘 Action Buttons (Primario + Secundario) ⭐ NUEVO</h2>
+      
+      <p style="color: var(--bapp-text-secondary); margin-bottom: 20px;">
+        Botones con iconos Iconify para acciones principales y secundarias.
+      </p>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-bottom: 30px;">
+        <!-- Primary Action Button -->
+        <div style="display: flex; flex-direction: column; gap: 15px; align-items: stretch;">
+          <button class="btn-primary btn-icon">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+            <span>Create new plan</span>
+          </button>
+          <small style="color: var(--bapp-text-secondary); text-align: center;">Botón Primario<br><code>mdi:plus</code></small>
+        </div>
+
+        <!-- Secondary Action Button -->
+        <div style="display: flex; flex-direction: column; gap: 15px; align-items: stretch;">
+          <button class="btn-secondary btn-icon">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m7 7h-5.5V3.5c2.49.3 4.75 1.92 6.02 4.1-.45.26-.95.4-1.52.4zm-12 10c-2.18-1.27-3.8-3.53-4.1-6.02H9.5v5.5c-.6.05-1.18-.05-1.72-.48z"/></svg>
+            <span>See metrics</span>
+          </button>
+          <small style="color: var(--bapp-text-secondary); text-align: center;">Botón Secundario<br><code>mdi:chart-pie</code></small>
+        </div>
+      </div>
+
+      <!-- Full Width Buttons -->
+      <div style="display: flex; flex-direction: column; gap: 15px; margin-bottom: 30px;">
+        <button class="btn-primary" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px;">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+          <span>Create new plan</span>
+        </button>
+        <button class="btn-secondary" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px;">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m7 7h-5.5V3.5c2.49.3 4.75 1.92 6.02 4.1-.45.26-.95.4-1.52.4zm-12 10c-2.18-1.27-3.8-3.53-4.1-6.02H9.5v5.5c-.6.05-1.18-.05-1.72-.48z"/></svg>
+          <span>See metrics</span>
+        </button>
+      </div>
+
+      <div class="info-box">
+        <strong>Clases disponibles:</strong><br>
+        <code>.btn-primary</code> — Botón primario naranja<br>
+        <code>.btn-secondary</code> — Botón outline naranja<br>
+        <code>.btn-icon</code> — Modifier para botones con iconos<br>
+        <br>
+        <strong>Características:</strong>
+        <ul style="margin-top: 10px; margin-left: 20px;">
+          <li>✅ Display flex con gap para icono + texto</li>
+          <li>✅ Gradiente naranja primario</li>
+          <li>✅ Hover effects mejorados</li>
+          <li>✅ Responsive a full-width</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ENHANCED TAB BAR SECTION -->
+    <section>
+      <h2>📱 Tab Bar Completo (Con Home Activo) ⭐ MEJORADO</h2>
+      
+      <p style="color: var(--bapp-text-secondary); margin-bottom: 20px;">
+        Barra de navegación inferior con FAB centrado, estado activo e iconos desde Iconify
+      </p>
+
+      <div class="tab-bar-preview">
+        <button class="tab-btn tab-btn-active">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+        </button>
+        <button class="tab-btn">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M19.43 12.98c.04-.32.07-.64.07-.98s-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.3-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65C14.46 2.18 14.25 2 14 2h-4c-.25 0-.46.18-.49.52l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1c-.23-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.65-.07.98s.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.03.34.24.52.49.52h4c.25 0 .46-.18.49-.52l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.23.09.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.65zM12 15.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5z"/></svg>
+        </button>
+        <button class="tab-btn">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg>
+        </button>
+        <button class="tab-btn">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+        </button>
+        <button class="fab-tab-center">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+        </button>
+      </div>
+
+      <div class="info-box">
+        <strong>Características Mejoradas:</strong>
+        <ul style="margin-top: 10px; margin-left: 20px;">
+          <li>✅ 5 botones de navegación + FAB centrado</li>
+          <li>✅ Estado activo con color naranja</li>
+          <li>✅ Efecto glassmorphism/blur</li>
+          <li>✅ Animaciones suaves en hover</li>
+          <li>✅ FAB siempre visible sobre la barra</li>
+          <li>✅ Altura adaptable (80px + safe area)</li>
+          <li>✅ Iconos desde Iconify MDI</li>
+        </ul>
+        <br>
+        <strong>Clases:</strong><br>
+        <code>.tab-btn</code> — Botón de navegación<br>
+        <code>.tab-btn-active</code> — Estado activo (naranja)<br>
+        <code>.fab-tab-center</code> — FAB flotante<br>
+        <br>
+        <strong>⭐ Iconos desde Iconify (MDI):</strong><br>
+        • <code>mdi:home</code> — Home (con .tab-btn-active)<br>
+        • <code>mdi:tools</code> — Tools/Settings<br>
+        • <code>mdi:calendar-outline</code> — Calendar<br>
+        • <code>mdi:account</code> — User Profile<br>
+        • <code>mdi:plus</code> — FAB Button
+      </div>
+    </section>
+
+    <!-- SETTINGS MENU ITEMS SECTION -->
+    <section>
+      <h2>⚙️ Settings Menu Items (UI Kit) ⭐ NUEVO</h2>
+      
+      <p style="color: var(--bapp-text-secondary); margin-bottom: 20px;">
+        Elementos de menú de configuración con icono badge circular, título y navegación. Incluye items con toggles opcionales.
+      </p>
+
+      <div style="display: flex; flex-direction: column; gap: 0; max-width: 600px;">
+        <!-- Account Item -->
+        <div style="display: flex; align-items: center; gap: 16px; padding: 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); background: rgba(0, 0, 0, 0.2); transition: all 0.2s;">
+          <div class="icon-badge" style="width: 48px; height: 48px;">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+          </div>
+          <div style="flex: 1;">
+            <div style="font-size: 16px; font-weight: 600; color: var(--bapp-text-primary); margin-bottom: 4px;">Account</div>
+            <div style="font-size: 13px; color: var(--bapp-text-secondary);">Manage your profile</div>
+          </div>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="var(--bapp-text-secondary)"><path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z"/></svg>
+        </div>
+
+        <!-- Password Item -->
+        <div style="display: flex; align-items: center; gap: 16px; padding: 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); background: rgba(0, 0, 0, 0.2); transition: all 0.2s;">
+          <div class="icon-badge" style="width: 48px; height: 48px;">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5s-5 2.24-5 5v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM9 6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9V6zm9 14H6V10h12v10zm-6-3c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"/></svg>
+          </div>
+          <div style="flex: 1;">
+            <div style="font-size: 16px; font-weight: 600; color: var(--bapp-text-primary); margin-bottom: 4px;">Password</div>
+            <div style="font-size: 13px; color: var(--bapp-text-secondary);">Change password</div>
+          </div>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="var(--bapp-text-secondary)"><path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z"/></svg>
+        </div>
+
+        <!-- Notifications Item with Toggle -->
+        <div style="display: flex; align-items: center; gap: 16px; padding: 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); background: rgba(0, 0, 0, 0.2); transition: all 0.2s;">
+          <div class="icon-badge" style="width: 48px; height: 48px;">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+          </div>
+          <div style="flex: 1;">
+            <div style="font-size: 16px; font-weight: 600; color: var(--bapp-text-primary); margin-bottom: 4px;">Notifications</div>
+            <div style="font-size: 13px; color: var(--bapp-text-secondary);">Push notifications</div>
+          </div>
+          <!-- Toggle Switch -->
+          <div style="width: 44px; height: 24px; background: rgba(255, 160, 92, 0.3); border-radius: 12px; position: relative; border: 1px solid rgba(255, 160, 92, 0.2);">
+            <div style="position: absolute; right: 2px; top: 2px; width: 20px; height: 20px; background: var(--bapp-color-primary); border-radius: 50%; transition: all 0.3s;"></div>
+          </div>
+        </div>
+
+        <!-- Feedback Item -->
+        <div style="display: flex; align-items: center; gap: 16px; padding: 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); background: rgba(0, 0, 0, 0.2); transition: all 0.2s;">
+          <div class="icon-badge" style="width: 48px; height: 48px;">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+          </div>
+          <div style="flex: 1;">
+            <div style="font-size: 16px; font-weight: 600; color: var(--bapp-text-primary); margin-bottom: 4px;">Feedback</div>
+            <div style="font-size: 13px; color: var(--bapp-text-secondary);">Send us your feedback</div>
+          </div>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="var(--bapp-text-secondary)"><path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z"/></svg>
+        </div>
+
+        <!-- Logout Item (Red) -->
+        <div style="display: flex; align-items: center; gap: 16px; padding: 16px; background: rgba(0, 0, 0, 0.2); transition: all 0.2s;">
+          <div class="icon-badge icon-badge-danger" style="width: 48px; height: 48px;">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+          </div>
+          <div style="flex: 1;">
+            <div style="font-size: 16px; font-weight: 600; color: #EF4444; margin-bottom: 4px;">Logout</div>
+            <div style="font-size: 13px; color: var(--bapp-text-secondary);">Sign out of your account</div>
+          </div>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="#EF4444"><path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z"/></svg>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <strong>Componentes usados:</strong><br>
+        <code>.icon-badge</code> — Icono circular pequeño (48x48px)<br>
+        <code>.icon-badge-danger</code> — Icono rojo para logout<br>
+        <br>
+        <strong>Patrón:</strong><br>
+        • Flex row con icono, texto y action<br>
+        • Divisor entre items (border-bottom)<br>
+        • Toggle switch para opciones on/off<br>
+        • Colores semánticos: rojo para logout
+      </div>
+    </section>
+
+    <!-- LOGIN FORM SECTION -->
+    <section>
+      <h2>🔐 Login Form (UI Kit) ⭐ NUEVO</h2>
+      
+      <p style="color: var(--bapp-text-secondary); margin-bottom: 20px;">
+        Formulario de inicio de sesión con inputs, botones principales y opciones de login social.
+      </p>
+
+      <div style="max-width: 400px; margin: 0 auto;">
+        <!-- Form Container -->
+        <div style="background: var(--bapp-gradient-bg-dark); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 20px;">
+          
+          <!-- Header -->
+          <div style="text-align: center; margin-bottom: 10px;">
+            <h3 style="color: var(--bapp-text-primary); font-size: 20px; margin: 0 0 8px 0;">Login to your Account</h3>
+            <p style="color: var(--bapp-text-secondary); font-size: 14px; margin: 0;">Enter your credentials to continue</p>
+          </div>
+
+          <!-- Email Input -->
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <label style="color: var(--bapp-text-secondary); font-size: 12px; font-weight: 600; text-transform: uppercase;">Email</label>
+            <div style="display: flex; align-items: center; gap: 12px; background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 12px 16px;">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="var(--bapp-text-secondary)"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+              <input type="email" placeholder="Enter your email address" style="background: none; border: none; color: var(--bapp-text-primary); font-size: 14px; flex: 1; outline: none;" />
+            </div>
+          </div>
+
+          <!-- Password Input -->
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <label style="color: var(--bapp-text-secondary); font-size: 12px; font-weight: 600; text-transform: uppercase;">Password</label>
+            <div style="display: flex; align-items: center; gap: 12px; background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 12px 16px;">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="var(--bapp-text-secondary)"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5s-5 2.24-5 5v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM9 6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9V6zm9 14H6V10h12v10zm-6-3c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"/></svg>
+              <input type="password" placeholder="Enter password" style="background: none; border: none; color: var(--bapp-text-primary); font-size: 14px; flex: 1; outline: none;" />
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="var(--bapp-text-secondary)"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+            </div>
+          </div>
+
+          <!-- Remember & Forgot Password -->
+          <div style="display: flex; justify-content: space-between; align-items: center; font-size: 13px;">
+            <label style="display: flex; align-items: center; gap: 8px; color: var(--bapp-text-secondary); cursor: pointer;">
+              <input type="checkbox" style="width: 18px; height: 18px; accent-color: var(--bapp-color-primary);" />
+              Remember me
+            </label>
+            <a href="#" style="color: var(--bapp-color-primary); text-decoration: none;">Forgot password?</a>
+          </div>
+
+          <!-- Login Button -->
+          <button class="btn-primary" style="width: 100%; padding: 14px; font-size: 16px;">Login</button>
+
+          <!-- Divider -->
+          <div style="display: flex; align-items: center; gap: 12px; color: var(--bapp-text-secondary);">
+            <div style="flex: 1; height: 1px; background: rgba(255, 255, 255, 0.1);"></div>
+            <span style="font-size: 12px;">OR</span>
+            <div style="flex: 1; height: 1px; background: rgba(255, 255, 255, 0.1);"></div>
+          </div>
+
+          <!-- Social Buttons -->
+          <button style="display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; padding: 12px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; color: var(--bapp-text-primary); font-weight: 600; cursor: pointer; transition: all 0.2s;">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.08 2.29.74 3.08.8.95-.15 1.93-.8 3.12-.72 1.63.09 2.86.56 3.59 1.5-3.44 2.04-2.84 6.37.48 7.46-.48 1.45-1.69 2.66-2.9 3.44l-1.37-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
+            Apple ID
+          </button>
+
+          <button style="display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; padding: 12px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; color: var(--bapp-text-primary); font-weight: 600; cursor: pointer; transition: all 0.2s;">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+            Google
+          </button>
+
+          <!-- Sign Up Link -->
+          <p style="text-align: center; color: var(--bapp-text-secondary); font-size: 13px; margin: 0;">
+            Don't have an account? <a href="#" style="color: var(--bapp-color-primary); text-decoration: none; font-weight: 600;">Sign up</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <strong>Componentes usados:</strong><br>
+        <code>.btn-primary</code> — Botón principal de login<br>
+        <br>
+        <strong>Patrón:</strong><br>
+        • Inputs con icono a la izquierda<br>
+        • Social buttons (Apple, Google)<br>
+        • Checkbox remember me<br>
+        • Link forget password<br>
+        • Divider con texto OR<br>
+        • Sign up link al final
+      </div>
+    </section>
+
+    <!-- AVATAR COMPONENT SECTION -->
+    <section>
+      <h2>👤 Avatar Component (UI Kit) ⭐ NUEVO</h2>
+      
+      <p style="color: var(--bapp-text-secondary); margin-bottom: 20px;">
+        Componente Avatar en múltiples tamaños con soporte para imágenes y placeholders.
+      </p>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 30px; align-items: flex-end; justify-items: center;">
+        
+        <!-- XS Avatar -->
+        <div style="display: flex; flex-direction: column; gap: 12px; align-items: center;">
+          <div style="width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #FFA05C 0%, #F06500 100%); display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 14px; border: 2px solid rgba(255, 255, 255, 0.1);">
+            JD
+          </div>
+          <small style="color: var(--bapp-text-secondary); text-align: center;">XS (32px)<br><code>avatar-xs</code></small>
+        </div>
+
+        <!-- S Avatar -->
+        <div style="display: flex; flex-direction: column; gap: 12px; align-items: center;">
+          <div style="width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, #FFA05C 0%, #F06500 100%); display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 16px; border: 2px solid rgba(255, 255, 255, 0.1);">
+            JD
+          </div>
+          <small style="color: var(--bapp-text-secondary); text-align: center;">S (48px)<br><code>avatar-sm</code></small>
+        </div>
+
+        <!-- M Avatar -->
+        <div style="display: flex; flex-direction: column; gap: 12px; align-items: center;">
+          <div style="width: 64px; height: 64px; border-radius: 50%; background: linear-gradient(135deg, #FFA05C 0%, #F06500 100%); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 20px; border: 3px solid rgba(255, 255, 255, 0.1);">
+            JD
+          </div>
+          <small style="color: var(--bapp-text-secondary); text-align: center;">M (64px)<br><code>avatar-md</code></small>
+        </div>
+
+        <!-- L Avatar -->
+        <div style="display: flex; flex-direction: column; gap: 12px; align-items: center;">
+          <div style="width: 96px; height: 96px; border-radius: 50%; background: linear-gradient(135deg, #FFA05C 0%, #F06500 100%); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 32px; border: 4px solid rgba(255, 255, 255, 0.1); box-shadow: 0 8px 24px rgba(255, 160, 92, 0.3);">
+            JD
+          </div>
+          <small style="color: var(--bapp-text-secondary); text-align: center;">L (96px)<br><code>avatar-lg</code></small>
+        </div>
+
+        <!-- Avatar with Badge -->
+        <div style="display: flex; flex-direction: column; gap: 12px; align-items: center;">
+          <div style="position: relative; width: 64px; height: 64px;">
+            <div style="width: 64px; height: 64px; border-radius: 50%; background: linear-gradient(135deg, #FFA05C 0%, #F06500 100%); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 20px; border: 3px solid rgba(255, 255, 255, 0.1);">
+              JD
+            </div>
+            <div style="position: absolute; bottom: -4px; right: -4px; width: 24px; height: 24px; border-radius: 50%; background: #10B981; border: 3px solid #161512; display: flex; align-items: center; justify-content: center; color: white; font-size: 12px;">
+              ✓
+            </div>
+          </div>
+          <small style="color: var(--bapp-text-secondary); text-align: center;">With Badge<br><code>avatar-badge</code></small>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <strong>Tamaños disponibles:</strong><br>
+        <code>.avatar-xs</code> — 32px (comments, lists)<br>
+        <code>.avatar-sm</code> — 48px (standard)<br>
+        <code>.avatar-md</code> — 64px (default)<br>
+        <code>.avatar-lg</code> — 96px (profile header)<br>
+        <br>
+        <strong>Variantes:</strong><br>
+        • Avatar con gradiente (placeholder)<br>
+        • Avatar con badge (status indicator)<br>
+        • Border y shadow adaptable por tamaño<br>
+        • Iniciales del nombre como fallback
+      </div>
+    </section>
+
+    <!-- GOAL CARDS SECTION -->
+    <section>
+      <h2>🎯 Goal Cards (UI Kit) ⭐ NUEVO</h2>
+      
+      <p style="color: var(--bapp-text-secondary); margin-bottom: 20px;">
+        Cards para mostrar metas con progreso, descripción y estado visual.
+      </p>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+        
+        <!-- Goal Card 1 -->
+        <div class="card" style="display: flex; flex-direction: column; gap: 12px;">
+          <div style="display: flex; justify-content: space-between; align-items: start;">
+            <div>
+              <h4 style="margin: 0 0 4px 0; color: var(--bapp-text-primary); font-size: 16px; font-weight: 600;">Run 10K</h4>
+              <p style="margin: 0; color: var(--bapp-text-secondary); font-size: 12px;">Get to 10 kilometers</p>
+            </div>
+            <span class="badge badge-primary">Active</span>
+          </div>
+          <div style="background: rgba(0, 0, 0, 0.3); border-radius: 8px; padding: 12px;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+              <span style="color: var(--bapp-text-secondary); font-size: 12px;">Progress</span>
+              <span style="color: var(--bapp-color-primary); font-weight: 600;">75%</span>
+            </div>
+            <div class="progress-container">
+              <div class="progress-fill" style="width: 75%;"></div>
+            </div>
+          </div>
+          <div style="display: flex; gap: 8px; justify-content: space-between; font-size: 12px; color: var(--bapp-text-secondary);">
+            <span>7.5 / 10 km</span>
+            <span>+3 days</span>
+          </div>
+        </div>
+
+        <!-- Goal Card 2 -->
+        <div class="card" style="display: flex; flex-direction: column; gap: 12px;">
+          <div style="display: flex; justify-content: space-between; align-items: start;">
+            <div>
+              <h4 style="margin: 0 0 4px 0; color: var(--bapp-text-primary); font-size: 16px; font-weight: 600;">Lose Weight</h4>
+              <p style="margin: 0; color: var(--bapp-text-secondary); font-size: 12px;">Reach target weight</p>
+            </div>
+            <span class="badge badge-warning">In Progress</span>
+          </div>
+          <div style="background: rgba(0, 0, 0, 0.3); border-radius: 8px; padding: 12px;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+              <span style="color: var(--bapp-text-secondary); font-size: 12px;">Progress</span>
+              <span style="color: #F59E0B; font-weight: 600;">45%</span>
+            </div>
+            <div class="progress-container">
+              <div class="progress-fill" style="width: 45%; background: linear-gradient(90deg, #F59E0B 0%, #FBBF24 100%);"></div>
+            </div>
+          </div>
+          <div style="display: flex; gap: 8px; justify-content: space-between; font-size: 12px; color: var(--bapp-text-secondary);">
+            <span>-4.5 / 10 kg</span>
+            <span>+15 days</span>
+          </div>
+        </div>
+
+        <!-- Goal Card 3 (Completed) -->
+        <div class="card" style="display: flex; flex-direction: column; gap: 12px; opacity: 0.7;">
+          <div style="display: flex; justify-content: space-between; align-items: start;">
+            <div>
+              <h4 style="margin: 0 0 4px 0; color: var(--bapp-text-primary); font-size: 16px; font-weight: 600;">100 Push-ups</h4>
+              <p style="margin: 0; color: var(--bapp-text-secondary); font-size: 12px;">Complete 100 reps</p>
+            </div>
+            <span class="badge badge-success">Completed</span>
+          </div>
+          <div style="background: rgba(0, 0, 0, 0.3); border-radius: 8px; padding: 12px;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+              <span style="color: var(--bapp-text-secondary); font-size: 12px;">Progress</span>
+              <span style="color: #10B981; font-weight: 600;">100%</span>
+            </div>
+            <div class="progress-container">
+              <div class="progress-fill" style="width: 100%; background: linear-gradient(90deg, #10B981 0%, #34D399 100%);"></div>
+            </div>
+          </div>
+          <div style="display: flex; gap: 8px; justify-content: space-between; font-size: 12px; color: var(--bapp-text-secondary);">
+            <span>100 / 100 reps</span>
+            <span>Completed</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <strong>Componentes usados:</strong><br>
+        <code>.card</code> — Card base<br>
+        <code>.progress-container</code> + <code>.progress-fill</code> — Progress bar<br>
+        <code>.badge badge-primary/warning/success</code> — Status badges<br>
+        <br>
+        <strong>Patrón:</strong><br>
+        • Título + descripción<br>
+        • Badge de estado<br>
+        • Barra de progreso con porcentaje<br>
+        • Métrica actual / meta<br>
+        • Días restantes o fecha de completado
+      </div>
+    </section>
+
+    <!-- ACHIEVEMENT BADGES SECTION -->
+    <section>
+      <h2>🏆 Achievement & Unlock Badges (UI Kit) ⭐ NUEVO</h2>
+      
+      <p style="color: var(--bapp-text-secondary); margin-bottom: 20px;">
+        Badges de logros y desbloqueos con efecto radial y animaciones.
+      </p>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 30px; align-items: center; justify-items: center;">
+        
+        <!-- Unlocked Badge -->
+        <div style="display: flex; flex-direction: column; gap: 12px; align-items: center;">
+          <div style="position: relative; width: 100px; height: 100px; display: flex; align-items: center; justify-content: center;">
+            <div style="position: absolute; inset: 0; background: radial-gradient(circle at 30% 30%, rgba(255, 160, 92, 0.3) 0%, transparent 70%); border-radius: 50%;"></div>
+            <div style="width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, #FFA05C 0%, #F06500 100%); display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(255, 160, 92, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.2); border: 2px solid rgba(255, 255, 255, 0.2); position: relative; z-index: 2;">
+              <svg viewBox="0 0 24 24" width="40" height="40" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+            </div>
+          </div>
+          <div style="text-align: center;">
+            <h4 style="margin: 0 0 4px 0; color: var(--bapp-text-primary); font-size: 14px; font-weight: 600;">First Workout</h4>
+            <p style="margin: 0; color: var(--bapp-text-secondary); font-size: 11px;">Complete your first workout</p>
+            <span class="badge badge-success" style="margin-top: 8px;">UNLOCKED</span>
+          </div>
+        </div>
+
+        <!-- Locked Badge -->
+        <div style="display: flex; flex-direction: column; gap: 12px; align-items: center;">
+          <div style="position: relative; width: 100px; height: 100px; display: flex; align-items: center; justify-content: center;">
+            <div style="position: absolute; inset: 0; background: radial-gradient(circle at 30% 30%, rgba(161, 161, 170, 0.1) 0%, transparent 70%); border-radius: 50%;"></div>
+            <div style="width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, #353A40 0%, #252829 100%); display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05); border: 2px solid rgba(255, 255, 255, 0.1); position: relative; z-index: 2;">
+              <svg viewBox="0 0 24 24" width="40" height="40" fill="#A1A1AA"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5s-5 2.24-5 5v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM9 6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9V6zm9 14H6V10h12v10z"/></svg>
+            </div>
+          </div>
+          <div style="text-align: center;">
+            <h4 style="margin: 0 0 4px 0; color: var(--bapp-text-primary); font-size: 14px; font-weight: 600;">1000 Calories</h4>
+            <p style="margin: 0; color: var(--bapp-text-secondary); font-size: 11px;">Burn 1000 total calories</p>
+            <span class="badge badge-warning" style="margin-top: 8px;">LOCKED</span>
+          </div>
+        </div>
+
+        <!-- Progress Badge -->
+        <div style="display: flex; flex-direction: column; gap: 12px; align-items: center;">
+          <div style="position: relative; width: 100px; height: 100px; display: flex; align-items: center; justify-content: center;">
+            <!-- Circular Progress -->
+            <svg style="position: absolute; width: 100%; height: 100%; transform: rotate(-90deg);" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="45" fill="none" stroke="rgba(255, 255, 255, 0.1)" stroke-width="4"/>
+              <circle cx="50" cy="50" r="45" fill="none" stroke="#FFA05C" stroke-width="4" stroke-dasharray="141.4" stroke-dashoffset="94.3" stroke-linecap="round"/>
+            </svg>
+            <div style="width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, #FFA05C 0%, #F06500 100%); display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(255, 160, 92, 0.3); border: none; position: relative; z-index: 2;">
+              <div style="text-align: center; color: white;">
+                <div style="font-size: 20px; font-weight: 700;">66%</div>
+                <div style="font-size: 10px;">Progress</div>
+              </div>
+            </div>
+          </div>
+          <div style="text-align: center;">
+            <h4 style="margin: 0 0 4px 0; color: var(--bapp-text-primary); font-size: 14px; font-weight: 600;">Week Warrior</h4>
+            <p style="margin: 0; color: var(--bapp-text-secondary); font-size: 11px;">5 workouts this week</p>
+            <span class="badge badge-primary" style="margin-top: 8px;">IN PROGRESS</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <strong>Variantes:</strong><br>
+        • <strong>Unlocked</strong> — Badge completado (gradiente naranja, check icon)<br>
+        • <strong>Locked</strong> — Badge bloqueado (gradiente gris, lock icon)<br>
+        • <strong>In Progress</strong> — Badge en progreso (circular progress, porcentaje)<br>
+        <br>
+        <strong>Patrón:</strong><br>
+        • Círculo radial con efecto glow<br>
+        • Icono o progreso en centro<br>
+        • Nombre + descripción<br>
+        • Badge de estado (unlock/locked/progress)<br>
+        • Puede usarse en modales o grillas
+      </div>
+    </section>
+
+    <!-- FORM INPUTS SECTION -->
+    <section>
+      <h2>⌨️ Form Input Fields (UI Kit) ⭐ NUEVO</h2>
+      
+      <p style="color: var(--bapp-text-secondary); margin-bottom: 20px;">
+        Diversos tipos de inputs con estados, iconos y validación.
+      </p>
+
+      <div style="max-width: 500px; display: flex; flex-direction: column; gap: 20px;">
+        
+        <!-- Text Input -->
+        <div>
+          <label style="display: block; color: var(--bapp-text-secondary); font-size: 12px; font-weight: 600; text-transform: uppercase; margin-bottom: 8px;">Text Input</label>
+          <input type="text" placeholder="Enter text" style="width: 100%; background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 12px 16px; color: var(--bapp-text-primary); font-size: 14px; transition: all 0.2s;" />
+        </div>
+
+        <!-- Email Input -->
+        <div>
+          <label style="display: block; color: var(--bapp-text-secondary); font-size: 12px; font-weight: 600; text-transform: uppercase; margin-bottom: 8px;">Email Input</label>
+          <div style="display: flex; align-items: center; gap: 12px; background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 160, 92, 0.2); border-radius: 12px; padding: 12px 16px; transition: all 0.2s;">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="var(--bapp-color-primary)"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            <input type="email" placeholder="email@example.com" style="background: none; border: none; color: var(--bapp-text-primary); font-size: 14px; flex: 1; outline: none;" />
+          </div>
+        </div>
+
+        <!-- Password Input (Focused) -->
+        <div>
+          <label style="display: block; color: var(--bapp-text-secondary); font-size: 12px; font-weight: 600; text-transform: uppercase; margin-bottom: 8px;">Password Input</label>
+          <div style="display: flex; align-items: center; gap: 12px; background: rgba(255, 160, 92, 0.1); border: 1px solid rgba(255, 160, 92, 0.3); border-radius: 12px; padding: 12px 16px; box-shadow: 0 0 0 3px rgba(255, 160, 92, 0.1);">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="var(--bapp-color-primary)"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5s-5 2.24-5 5v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM9 6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9V6zm9 14H6V10h12v10z"/></svg>
+            <input type="password" placeholder="••••••••" style="background: none; border: none; color: var(--bapp-text-primary); font-size: 14px; flex: 1; outline: none;" />
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="var(--bapp-color-primary)"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+          </div>
+          <small style="color: #FFA05C; font-size: 11px; margin-top: 6px; display: block;">✓ Input focused (orange border)</small>
+        </div>
+
+        <!-- Error State Input -->
+        <div>
+          <label style="display: block; color: var(--bapp-text-secondary); font-size: 12px; font-weight: 600; text-transform: uppercase; margin-bottom: 8px;">Input with Error</label>
+          <input type="text" placeholder="Invalid value" value="test@" style="width: 100%; background: rgba(239, 68, 68, 0.1); border: 1px solid #EF4444; border-radius: 12px; padding: 12px 16px; color: var(--bapp-text-primary); font-size: 14px; transition: all 0.2s; box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);" />
+          <small style="color: #EF4444; font-size: 11px; margin-top: 6px; display: block;">✗ Invalid email format</small>
+        </div>
+
+        <!-- Success State Input -->
+        <div>
+          <label style="display: block; color: var(--bapp-text-secondary); font-size: 12px; font-weight: 600; text-transform: uppercase; margin-bottom: 8px;">Input with Success</label>
+          <div style="display: flex; align-items: center; gap: 12px; background: rgba(16, 185, 129, 0.1); border: 1px solid #10B981; border-radius: 12px; padding: 12px 16px; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);">
+            <input type="text" placeholder="email@example.com" value="john@example.com" style="background: none; border: none; color: var(--bapp-text-primary); font-size: 14px; flex: 1; outline: none;" />
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="#10B981"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+          </div>
+          <small style="color: #10B981; font-size: 11px; margin-top: 6px; display: block;">✓ Email verified</small>
+        </div>
+
+        <!-- Disabled State Input -->
+        <div>
+          <label style="display: block; color: var(--bapp-text-secondary); font-size: 12px; font-weight: 600; text-transform: uppercase; margin-bottom: 8px; opacity: 0.5;">Disabled Input</label>
+          <input type="text" placeholder="This field is disabled" disabled style="width: 100%; background: rgba(0, 0, 0, 0.1); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 12px; padding: 12px 16px; color: var(--bapp-text-tertiary); font-size: 14px; opacity: 0.5; cursor: not-allowed;" />
+        </div>
+
+        <!-- Number/Spinner Input -->
+        <div>
+          <label style="display: block; color: var(--bapp-text-secondary); font-size: 12px; font-weight: 600; text-transform: uppercase; margin-bottom: 8px;">Number Input</label>
+          <div style="display: flex; align-items: center; gap: 8px; background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; overflow: hidden;">
+            <button style="background: none; border: none; padding: 10px 12px; color: var(--bapp-color-primary); font-size: 18px; cursor: pointer;">−</button>
+            <input type="number" placeholder="0" value="5" style="background: none; border-left: 1px solid rgba(255, 255, 255, 0.1); border-right: 1px solid rgba(255, 255, 255, 0.1); flex: 1; padding: 10px; color: var(--bapp-text-primary); font-size: 14px; text-align: center; outline: none; -moz-appearance: textfield;" />
+            <button style="background: none; border: none; padding: 10px 12px; color: var(--bapp-color-primary); font-size: 18px; cursor: pointer;">+</button>
+          </div>
+        </div>
+
+        <!-- Textarea -->
+        <div>
+          <label style="display: block; color: var(--bapp-text-secondary); font-size: 12px; font-weight: 600; text-transform: uppercase; margin-bottom: 8px;">Textarea</label>
+          <textarea placeholder="Enter your message here..." style="width: 100%; background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 12px 16px; color: var(--bapp-text-primary); font-size: 14px; font-family: inherit; min-height: 100px; resize: vertical; outline: none;" />
+        </div>
+      </div>
+
+      <div class="info-box">
+        <strong>Estados disponibles:</strong><br>
+        • <strong>Default</strong> — Input vacío<br>
+        • <strong>Focused</strong> — Border naranja, shadow naranja<br>
+        • <strong>Success</strong> — Border verde, check icon<br>
+        • <strong>Error</strong> — Border rojo, shadow rojo<br>
+        • <strong>Disabled</strong> — Opacidad reducida, cursor not-allowed<br>
+        <br>
+        <strong>Tipos de input:</strong><br>
+        • Text, Email, Password (con icono)<br>
+        • Number (con +/- buttons)<br>
+        • Textarea (multi-line)<br>
+        • Todos con placeholder y validación visual
+      </div>
+    </section>
+
+    <!-- BOTTOM NAVIGATION SECTION -->
+    <section>
+      <h2>🗺️ Bottom Navigation (UI Kit) ⭐ NUEVO</h2>
+      
+      <p style="color: var(--bapp-text-secondary); margin-bottom: 20px;">
+        Navegación principal inferior con iconos y etiquetas, tipos de layout: icons-only, icons-with-labels, text-only.
+      </p>
+
+      <!-- Icons Only -->
+      <div style="margin-bottom: 30px;">
+        <h4 style="color: var(--bapp-text-primary); margin-bottom: 15px; font-size: 14px;">Icons Only (Compact)</h4>
+        <div style="display: flex; justify-content: space-around; align-items: center; height: 60px; background: rgba(22, 21, 18, 0.95); border-top: 1px solid rgba(255, 160, 92, 0.1); border-radius: 16px 16px 0 0; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);">
+          <button style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: none; border: none; color: rgba(161, 161, 170, 0.8); cursor: pointer; transition: all 0.2s; flex: 1;">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+          </button>
+          <button style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: none; border: none; color: rgba(161, 161, 170, 0.8); cursor: pointer; transition: all 0.2s; flex: 1;">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+          </button>
+          <button style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: none; border: none; color: var(--bapp-color-primary); cursor: pointer; transition: all 0.2s; flex: 1; font-weight: 600;">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg>
+          </button>
+          <button style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: none; border: none; color: rgba(161, 161, 170, 0.8); cursor: pointer; transition: all 0.2s; flex: 1;">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Icons with Labels -->
+      <div style="margin-bottom: 30px;">
+        <h4 style="color: var(--bapp-text-primary); margin-bottom: 15px; font-size: 14px;">Icons + Labels (Standard)</h4>
+        <div style="display: flex; justify-content: space-around; align-items: flex-end; height: 80px; background: rgba(22, 21, 18, 0.95); border-top: 1px solid rgba(255, 160, 92, 0.1); border-radius: 16px 16px 0 0; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); padding-bottom: 8px;">
+          <button style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; background: none; border: none; color: rgba(161, 161, 170, 0.8); cursor: pointer; transition: all 0.2s; flex: 1; font-size: 11px;">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+            <span>Home</span>
+          </button>
+          <button style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; background: none; border: none; color: rgba(161, 161, 170, 0.8); cursor: pointer; transition: all 0.2s; flex: 1; font-size: 11px;">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M19.43 12.98c.04-.32.07-.64.07-.98s-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.3-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65C14.46 2.18 14.25 2 14 2h-4c-.25 0-.46.18-.49.52l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1c-.23-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.65-.07.98s.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.03.34.24.52.49.52h4c.25 0 .46-.18.49-.52l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.23.09.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.65zM12 15.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5z"/></svg>
+            <span>Workout</span>
+          </button>
+          <button style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; background: none; border: none; color: var(--bapp-color-primary); cursor: pointer; transition: all 0.2s; flex: 1; font-size: 11px; font-weight: 600;">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg>
+            <span>Goals</span>
+          </button>
+          <button style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; background: none; border: none; color: rgba(161, 161, 170, 0.8); cursor: pointer; transition: all 0.2s; flex: 1; font-size: 11px;">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+            <span>Profile</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Text Only -->
+      <div style="margin-bottom: 30px;">
+        <h4 style="color: var(--bapp-text-primary); margin-bottom: 15px; font-size: 14px;">Text Only</h4>
+        <div style="display: flex; justify-content: space-around; align-items: center; height: 60px; background: rgba(22, 21, 18, 0.95); border-top: 1px solid rgba(255, 160, 92, 0.1); border-radius: 16px 16px 0 0; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); padding: 0 12px;">
+          <button style="background: none; border: none; color: rgba(161, 161, 170, 0.8); cursor: pointer; transition: all 0.2s; font-size: 13px; font-weight: 600; flex: 1;">HOME</button>
+          <button style="background: none; border: none; color: rgba(161, 161, 170, 0.8); cursor: pointer; transition: all 0.2s; font-size: 13px; font-weight: 600; flex: 1;">WORKOUT</button>
+          <button style="background: none; border: none; color: var(--bapp-color-primary); cursor: pointer; transition: all 0.2s; font-size: 13px; font-weight: 600; flex: 1;">GOALS</button>
+          <button style="background: none; border: none; color: rgba(161, 161, 170, 0.8); cursor: pointer; transition: all 0.2s; font-size: 13px; font-weight: 600; flex: 1;">PROFILE</button>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <strong>Layouts disponibles:</strong><br>
+        • <strong>Icons Only</strong> — Compacto, 60px altura<br>
+        • <strong>Icons + Labels</strong> — Estándar, 80px altura<br>
+        • <strong>Text Only</strong> — Alternativa minimalista<br>
+        <br>
+        <strong>Características:</strong><br>
+        • Glassmorphism (blur + backdrop-filter)<br>
+        • Icono activo en color naranja<br>
+        • Separador superior naranja sutil<br>
+        • Efecto hover con color naranja<br>
+        • Safe area consideration (mobile)
+      </div>
+    </section>
+
+    <!-- TOGGLE SWITCH SECTION -->
+    <section>
+      <h2>🔀 Toggle Switch (UI Kit) ⭐ NUEVO</h2>
+      
+      <p style="color: var(--bapp-text-secondary); margin-bottom: 20px;">
+        Componente toggle con estados on/off y animaciones.
+      </p>
+
+      <div style="display: flex; flex-direction: column; gap: 20px; max-width: 400px;">
+        
+        <!-- Toggle ON -->
+        <div style="display: flex; align-items: center; justify-content: space-between; padding: 16px; background: rgba(0, 0, 0, 0.2); border-radius: 12px;">
+          <div>
+            <div style="color: var(--bapp-text-primary); font-weight: 600; margin-bottom: 4px;">Push Notifications</div>
+            <small style="color: var(--bapp-text-secondary); font-size: 12px;">Recibir notificaciones</small>
+          </div>
+          <div style="width: 52px; height: 32px; background: linear-gradient(90deg, #FFA05C 0%, #F06500 100%); border-radius: 16px; position: relative; cursor: pointer; box-shadow: 0 2px 8px rgba(255, 160, 92, 0.3); transition: all 0.3s;">
+            <div style="position: absolute; right: 4px; top: 4px; width: 24px; height: 24px; background: white; border-radius: 50%; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); transition: all 0.3s;"></div>
+          </div>
+        </div>
+
+        <!-- Toggle OFF -->
+        <div style="display: flex; align-items: center; justify-content: space-between; padding: 16px; background: rgba(0, 0, 0, 0.2); border-radius: 12px;">
+          <div>
+            <div style="color: var(--bapp-text-primary); font-weight: 600; margin-bottom: 4px;">Dark Mode</div>
+            <small style="color: var(--bapp-text-secondary); font-size: 12px;">Usar tema oscuro</small>
+          </div>
+          <div style="width: 52px; height: 32px; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 16px; position: relative; cursor: pointer; transition: all 0.3s;">
+            <div style="position: absolute; left: 4px; top: 4px; width: 24px; height: 24px; background: white; border-radius: 50%; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); transition: all 0.3s;"></div>
+          </div>
+        </div>
+
+        <!-- Toggle Disabled -->
+        <div style="display: flex; align-items: center; justify-content: space-between; padding: 16px; background: rgba(0, 0, 0, 0.1); border-radius: 12px; opacity: 0.5;">
+          <div>
+            <div style="color: var(--bapp-text-primary); font-weight: 600; margin-bottom: 4px;">Location Access</div>
+            <small style="color: var(--bapp-text-secondary); font-size: 12px;">Acceso a ubicación (Premium)</small>
+          </div>
+          <div style="width: 52px; height: 32px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 16px; position: relative; cursor: not-allowed;">
+            <div style="position: absolute; left: 4px; top: 4px; width: 24px; height: 24px; background: rgba(255, 255, 255, 0.3); border-radius: 50%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <strong>Estados disponibles:</strong><br>
+        • <strong>ON</strong> — Gradiente naranja, thumb a la derecha<br>
+        • <strong>OFF</strong> — Fondo gris, thumb a la izquierda<br>
+        • <strong>DISABLED</strong> — Opacidad reducida, cursor not-allowed<br>
+        <br>
+        <strong>Patrón:</strong><br>
+        • 52px ancho × 32px altura<br>
+        • Thumb 24px circular blanco<br>
+        • Animación suave de 0.3s<br>
+        • Shadow en thumb cuando está ON<br>
+        • Generalmente usado en rows con label
+      </div>
+    </section>
+
+    <!-- COLORS SECTION -->
+    <section>
+      <h2>🎯 Paleta de Colores Figma</h2>
+      
+      <div class="component-grid">
+        <div>
+          <div class="color-swatch" style="background: #FFA05C;">#FFA05C</div>
+          <p>Primary</p>
+        </div>
+        <div>
+          <div class="color-swatch" style="background: #F06500;">#F06500</div>
+          <p>Primary Dark</p>
+        </div>
+        <div>
+          <div class="color-swatch" style="background: #161512;">#161512</div>
+          <p>Base</p>
+        </div>
+        <div>
+          <div class="color-swatch" style="background: #27272A;">#27272A</div>
+          <p>Card</p>
+        </div>
+        <div>
+          <div class="color-swatch" style="background: #353A40;">#353A40</div>
+          <p>Gradient Start</p>
+        </div>
+        <div>
+          <div class="color-swatch" style="background: #121416;">#121416</div>
+          <p>Gradient End</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GRADIENTS SECTION -->
+    <section>
+      <h2>✨ Gradientes Disponibles</h2>
+      
+      <div class="component-grid">
+        <div style="
+          background: linear-gradient(135deg, #FFA05C 0%, #F06500 100%);
+          border-radius: 12px;
+          height: 100px;
+          display: flex;
+          align-items: flex-end;
+          justify-content: center;
+          padding: 10px;
+        ">
+          <small style="color: white; font-weight: 600;">Gradient Primary</small>
+        </div>
+        
+        <div style="
+          background: linear-gradient(135deg, #353A40 0%, #121416 100%);
+          border: 1px solid rgba(255,255,255,0.1);
+          border-radius: 12px;
+          height: 100px;
+          display: flex;
+          align-items: flex-end;
+          justify-content: center;
+          padding: 10px;
+        ">
+          <small style="color: white; font-weight: 600;">Gradient Dark</small>
+        </div>
+
+        <div style="
+          background: radial-gradient(circle at center, #EA8945 0%, #161512 100%);
+          border-radius: 12px;
+          height: 100px;
+          display: flex;
+          align-items: flex-end;
+          justify-content: center;
+          padding: 10px;
+        ">
+          <small style="color: white; font-weight: 600;">Gradient Radial</small>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <strong>Variables SCSS disponibles:</strong><br>
+        <code>--bapp-gradient-primary</code> • <code>--bapp-gradient-bg-dark</code> • <code>--bapp-gradient-primary-radial</code>
+      </div>
+    </section>
+
+    <!-- USAGE SECTION -->
+    <section>
+      <h2>💡 Cómo Usarlos</h2>
+      
+      <h3 style="color: var(--bapp-color-primary); margin: 20px 0 10px 0; font-size: 16px;">En HTML - Plan Cards:</h3>
+      <div style="background: rgba(0,0,0,0.3); padding: 15px; border-radius: 8px; overflow-x: auto;">
+        <code style="color: #FFB78A;">
+&lt;div class="component-grid"&gt;<br>
+&nbsp;&nbsp;&lt;div class="plan-card"&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;div class="plan-icon"&gt;🔄&lt;/div&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;h3 class="plan-title"&gt;Warm up&lt;/h3&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;p class="plan-description"&gt;Prepárate para el entrenamiento&lt;/p&gt;<br>
+&nbsp;&nbsp;&lt;/div&gt;<br>
+&lt;/div&gt;
+        </code>
+      </div>
+
+      <h3 style="color: var(--bapp-color-primary); margin: 20px 0 10px 0; font-size: 16px;">En HTML - Action Buttons:</h3>
+      <div style="background: rgba(0,0,0,0.3); padding: 15px; border-radius: 8px; overflow-x: auto;">
+        <code style="color: #FFB78A;">
+&lt;!-- Primary Button --&gt;<br>
+&lt;button class="btn-primary btn-icon"&gt;<br>
+&nbsp;&nbsp;&lt;span&gt;+&lt;/span&gt;<br>
+&nbsp;&nbsp;&lt;span&gt;Create new plan&lt;/span&gt;<br>
+&lt;/button&gt;<br>
+<br>
+&lt;!-- Secondary Button --&gt;<br>
+&lt;button class="btn-secondary btn-icon"&gt;<br>
+&nbsp;&nbsp;&lt;span&gt;📊&lt;/span&gt;<br>
+&nbsp;&nbsp;&lt;span&gt;See metrics&lt;/span&gt;<br>
+&lt;/button&gt;
+        </code>
+      </div>
+
+      <h3 style="color: var(--bapp-color-primary); margin: 20px 0 10px 0; font-size: 16px;">En HTML - Metric Cards:</h3>
+      <div style="background: rgba(0,0,0,0.3); padding: 15px; border-radius: 8px; overflow-x: auto;">
+        <code style="color: #FFB78A;">
+&lt;div class="metrics-grid"&gt;<br>
+&nbsp;&nbsp;&lt;div class="metric-card"&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;div class="icon-badge"&gt;🔥&lt;/div&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;h3 class="metric-title"&gt;Body weight&lt;/h3&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;p class="metric-description"&gt;Input weight weekly...&lt;/p&gt;<br>
+&nbsp;&nbsp;&lt;/div&gt;<br>
+&lt;/div&gt;
+        </code>
+      </div>
+
+      <h3 style="color: var(--bapp-color-primary); margin: 20px 0 10px 0; font-size: 16px;">En HTML - Icon Badge:</h3>
+      <div style="background: rgba(0,0,0,0.3); padding: 15px; border-radius: 8px; overflow-x: auto;">
+        <code style="color: #FFB78A;">
+&lt;div class="icon-badge"&gt;🔥&lt;/div&gt;<br>
+&lt;div class="icon-badge icon-badge-sm"&gt;🔥&lt;/div&gt;<br>
+&lt;div class="icon-badge icon-badge-success"&gt;✓&lt;/div&gt;
+        </code>
+      </div>
+
+      <h3 style="color: var(--bapp-color-primary); margin: 20px 0 10px 0; font-size: 16px;">En HTML - Tab Bar Completo:</h3>
+      <div style="background: rgba(0,0,0,0.3); padding: 15px; border-radius: 8px; overflow-x: auto;">
+        <code style="color: #FFB78A;">
+&lt;div class="tab-bar-preview"&gt;<br>
+&nbsp;&nbsp;&lt;button class="tab-btn tab-btn-active"&gt;🏠&lt;/button&gt;<br>
+&nbsp;&nbsp;&lt;button class="tab-btn"&gt;🔧&lt;/button&gt;<br>
+&nbsp;&nbsp;&lt;button class="tab-btn"&gt;📅&lt;/button&gt;<br>
+&nbsp;&nbsp;&lt;button class="tab-btn"&gt;👤&lt;/button&gt;<br>
+&nbsp;&nbsp;&lt;button class="fab-tab-center"&gt;+&lt;/button&gt;<br>
+&lt;/div&gt;
+        </code>
+      </div>
+
+      <h3 style="color: var(--bapp-color-primary); margin: 20px 0 10px 0; font-size: 16px;">En SCSS:</h3>
+      <div style="background: rgba(0,0,0,0.3); padding: 15px; border-radius: 8px; overflow-x: auto;">
+        <code style="color: #FFB78A;">
+@import 'theme/variables';<br>
+@import 'theme/mixins';<br>
+<br>
+.my-button {<br>
+&nbsp;&nbsp;@include btn-gradient-primary;<br>
+}<br>
+<br>
+.my-card {<br>
+&nbsp;&nbsp;@include card-gradient-dark;<br>
+}
+        </code>
+      </div>
+    </section>
+
+    <!-- MODAL COMPONENTS SECTION -->
+    <section>
+      <h2>🎯 Modal Components (UI Kit) ⭐ NUEVO</h2>
+      
+      <p style="color: var(--bapp-text-secondary); margin-bottom: 20px;">
+        10+ tipos de modales especializados para diferentes casos de uso. Totalmente centralizados en <code style="background: rgba(255, 160, 92, 0.1); padding: 2px 6px; border-radius: 3px;">_modals.scss</code> (749 líneas).
+      </p>
+
+      <!-- Base Modal Example -->
+      <div style="background: rgba(0, 0, 0, 0.3); padding: 30px; border-radius: 16px; margin-bottom: 30px; border: 1px solid rgba(255, 160, 92, 0.1);">
+        <h3 style="color: var(--bapp-color-primary); margin: 0 0 15px 0; font-size: 16px;">1️⃣ Base Modal</h3>
+        <div style="background: rgba(0, 0, 0, 0.5); border-radius: 12px; padding: 0; overflow: hidden; max-width: 400px; margin: 0 auto; border: 1px solid rgba(255, 160, 92, 0.2); box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);">
+          <!-- Modal Header -->
+          <div style="background: var(--bapp-gradient-primary); padding: 16px; display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-weight: 600; color: white; font-size: 14px;">Modal Title</span>
+            <span style="cursor: pointer; color: white; font-size: 20px;">✕</span>
+          </div>
+          <!-- Modal Body -->
+          <div style="padding: 20px; color: var(--bapp-text-secondary); font-size: 13px;">
+            Este es el contenido principal del modal con header, body y footer centralizados.
+          </div>
+          <!-- Modal Footer -->
+          <div style="padding: 16px; display: flex; gap: 12px; border-top: 1px solid rgba(255, 255, 255, 0.1);">
+            <button class="btn-secondary" style="flex: 1; padding: 10px;">Cancel</button>
+            <button class="btn-primary" style="flex: 1; padding: 10px;">Accept</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Confirmation Modals Grid -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 30px;">
+        
+        <!-- Success Confirmation -->
+        <div style="background: rgba(0, 0, 0, 0.3); padding: 20px; border-radius: 12px; border: 1px solid rgba(34, 197, 94, 0.2); text-align: center;">
+          <h4 style="margin: 0 0 15px 0; color: var(--bapp-text-primary); font-size: 14px;">✅ Success Modal</h4>
+          <div style="background: rgba(34, 197, 94, 0.1); width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; font-size: 28px; border: 2px solid rgba(34, 197, 94, 0.3);">✓</div>
+          <p style="color: var(--bapp-text-secondary); font-size: 12px; margin: 0;">Booking confirmed successfully!</p>
+        </div>
+
+        <!-- Error Confirmation -->
+        <div style="background: rgba(0, 0, 0, 0.3); padding: 20px; border-radius: 12px; border: 1px solid rgba(239, 68, 68, 0.2); text-align: center;">
+          <h4 style="margin: 0 0 15px 0; color: var(--bapp-text-primary); font-size: 14px;">❌ Error Modal</h4>
+          <div style="background: rgba(239, 68, 68, 0.1); width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; font-size: 28px; border: 2px solid rgba(239, 68, 68, 0.3);">✕</div>
+          <p style="color: var(--bapp-text-secondary); font-size: 12px; margin: 0;">Please check your details and try again.</p>
+        </div>
+
+        <!-- Warning Confirmation -->
+        <div style="background: rgba(0, 0, 0, 0.3); padding: 20px; border-radius: 12px; border: 1px solid rgba(245, 158, 11, 0.2); text-align: center;">
+          <h4 style="margin: 0 0 15px 0; color: var(--bapp-text-primary); font-size: 14px;">⚠️ Warning Modal</h4>
+          <div style="background: rgba(245, 158, 11, 0.1); width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; font-size: 28px; border: 2px solid rgba(245, 158, 11, 0.3);">!</div>
+          <p style="color: var(--bapp-text-secondary); font-size: 12px; margin: 0;">Cancelación dentro de 24h = sin reembolso.</p>
+        </div>
+
+        <!-- Info Confirmation -->
+        <div style="background: rgba(0, 0, 0, 0.3); padding: 20px; border-radius: 12px; border: 1px solid rgba(14, 165, 233, 0.2); text-align: center;">
+          <h4 style="margin: 0 0 15px 0; color: var(--bapp-text-primary); font-size: 14px;">ℹ️ Info Modal</h4>
+          <div style="background: rgba(14, 165, 233, 0.1); width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; font-size: 28px; border: 2px solid rgba(14, 165, 233, 0.3);">i</div>
+          <p style="color: var(--bapp-text-secondary); font-size: 12px; margin: 0;">Requiere 24h de anticipación.</p>
+        </div>
+      </div>
+
+      <!-- Form Modal -->
+      <div style="background: rgba(0, 0, 0, 0.3); padding: 30px; border-radius: 16px; margin-bottom: 30px; border: 1px solid rgba(255, 160, 92, 0.1);">
+        <h3 style="color: var(--bapp-color-primary); margin: 0 0 15px 0; font-size: 16px;">📝 Form Modal</h3>
+        <div style="max-width: 400px; margin: 0 auto;">
+          <div style="margin-bottom: 15px;">
+            <label style="display: block; color: var(--bapp-text-secondary); font-size: 12px; font-weight: 600; margin-bottom: 6px;">Full Name</label>
+            <input type="text" placeholder="John Doe" style="width: 100%; background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px; padding: 10px 12px; color: var(--bapp-text-primary); font-size: 13px;" />
+          </div>
+          <div style="margin-bottom: 15px;">
+            <label style="display: block; color: var(--bapp-text-secondary); font-size: 12px; font-weight: 600; margin-bottom: 6px;">Email</label>
+            <input type="email" placeholder="john@example.com" style="width: 100%; background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 160, 92, 0.3); border-radius: 8px; padding: 10px 12px; color: var(--bapp-text-primary); font-size: 13px; box-shadow: 0 0 0 3px rgba(255, 160, 92, 0.1);" />
+            <span style="color: var(--bapp-text-secondary); font-size: 10px; margin-top: 4px; display: block;">Your email for contact</span>
+          </div>
+          <div style="display: flex; gap: 10px; margin-top: 20px;">
+            <button class="btn-secondary" style="flex: 1; padding: 10px;">Cancel</button>
+            <button class="btn-primary" style="flex: 1; padding: 10px;">Save</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Booking Modal -->
+      <div style="background: rgba(0, 0, 0, 0.3); padding: 30px; border-radius: 16px; margin-bottom: 30px; border: 1px solid rgba(255, 160, 92, 0.1);">
+        <h3 style="color: var(--bapp-color-primary); margin: 0 0 15px 0; font-size: 16px;">🗓️ Booking Modal</h3>
+        <div style="max-width: 400px; margin: 0 auto; background: rgba(0, 0, 0, 0.5); border-radius: 12px; padding: 15px; border: 1px solid rgba(255, 160, 92, 0.2);">
+          <!-- Provider Summary -->
+          <div style="display: flex; gap: 10px; margin-bottom: 15px; padding: 12px; background: rgba(255, 160, 92, 0.1); border-radius: 8px; align-items: center;">
+            <div style="width: 40px; height: 40px; border-radius: 50%; background: var(--bapp-gradient-primary); display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; flex-shrink: 0;">JD</div>
+            <div style="flex: 1; font-size: 13px;">
+              <div style="color: var(--bapp-text-primary); font-weight: 600;">John Doe</div>
+              <div style="color: var(--bapp-color-primary); font-size: 11px;">⭐ 4.8 (248 reviews)</div>
+            </div>
+          </div>
+          <!-- Booking Fields -->
+          <div style="margin-bottom: 12px;">
+            <label style="display: block; color: var(--bapp-text-secondary); font-size: 12px; font-weight: 600; margin-bottom: 6px;">📅 Select Date</label>
+            <input type="date" style="width: 100%; background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px; padding: 10px; color: var(--bapp-text-primary); font-size: 12px;" />
+          </div>
+          <div style="margin-bottom: 15px;">
+            <label style="display: block; color: var(--bapp-text-secondary); font-size: 12px; font-weight: 600; margin-bottom: 6px;">⏰ Time Slot</label>
+            <select style="width: 100%; background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px; padding: 10px; color: var(--bapp-text-primary); font-size: 12px;">
+              <option>10:00 AM - 11:00 AM</option>
+              <option>11:00 AM - 12:00 PM</option>
+              <option>2:00 PM - 3:00 PM</option>
+            </select>
+          </div>
+          <div style="display: flex; gap: 10px;">
+            <button class="btn-secondary" style="flex: 1; padding: 10px;">Cancel</button>
+            <button class="btn-primary" style="flex: 1; padding: 10px;">Book Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review Modal -->
+      <div style="background: rgba(0, 0, 0, 0.3); padding: 30px; border-radius: 16px; margin-bottom: 30px; border: 1px solid rgba(255, 160, 92, 0.1);">
+        <h3 style="color: var(--bapp-color-primary); margin: 0 0 15px 0; font-size: 16px;">⭐ Review Modal</h3>
+        <div style="max-width: 400px; margin: 0 auto;">
+          <!-- Provider Info -->
+          <div style="display: flex; gap: 10px; margin-bottom: 15px; padding: 12px; background: rgba(255, 160, 92, 0.1); border-radius: 8px; align-items: center;">
+            <div style="width: 40px; height: 40px; border-radius: 50%; background: var(--bapp-gradient-primary); flex-shrink: 0;"></div>
+            <div style="flex: 1; font-size: 13px;">
+              <div style="color: var(--bapp-text-primary); font-weight: 600;">John Doe</div>
+              <div style="color: var(--bapp-text-secondary); font-size: 11px;">Service Provider</div>
+            </div>
+          </div>
+          <!-- Rating Stars -->
+          <div style="text-align: center; margin: 15px 0; display: flex; justify-content: center; gap: 8px;">
+            <span style="font-size: 28px; cursor: pointer; opacity: 1;">⭐</span>
+            <span style="font-size: 28px; cursor: pointer; opacity: 1;">⭐</span>
+            <span style="font-size: 28px; cursor: pointer; opacity: 1;">⭐</span>
+            <span style="font-size: 28px; cursor: pointer; opacity: 1;">⭐</span>
+            <span style="font-size: 28px; cursor: pointer; opacity: 0.3;">⭐</span>
+          </div>
+          <!-- Comment -->
+          <div style="margin-bottom: 15px;">
+            <label style="display: block; color: var(--bapp-text-secondary); font-size: 12px; font-weight: 600; margin-bottom: 6px;">Your Experience</label>
+            <textarea placeholder="Share your feedback..." style="width: 100%; background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px; padding: 10px; color: var(--bapp-text-primary); font-size: 12px; resize: none; min-height: 80px; font-family: inherit;"></textarea>
+          </div>
+          <div style="display: flex; gap: 10px;">
+            <button class="btn-secondary" style="flex: 1; padding: 10px;">Cancel</button>
+            <button class="btn-primary" style="flex: 1; padding: 10px;">Submit</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter Modal -->
+      <div style="background: rgba(0, 0, 0, 0.3); padding: 30px; border-radius: 16px; margin-bottom: 30px; border: 1px solid rgba(255, 160, 92, 0.1);">
+        <h3 style="color: var(--bapp-color-primary); margin: 0 0 15px 0; font-size: 16px;">🔍 Filter Modal</h3>
+        <div style="max-width: 400px; margin: 0 auto;">
+          <div style="margin-bottom: 20px;">
+            <h4 style="color: var(--bapp-text-primary); margin: 0 0 10px 0; font-size: 13px; font-weight: 600;">Price Range</h4>
+            <label style="display: flex; align-items: center; gap: 8px; margin: 8px 0; cursor: pointer; font-size: 12px;">
+              <input type="checkbox" checked style="width: 16px; height: 16px; cursor: pointer; accent-color: var(--bapp-color-primary);" />
+              <span>$0 - $25</span>
+            </label>
+            <label style="display: flex; align-items: center; gap: 8px; margin: 8px 0; cursor: pointer; font-size: 12px;">
+              <input type="checkbox" style="width: 16px; height: 16px; cursor: pointer; accent-color: var(--bapp-color-primary);" />
+              <span>$25 - $50</span>
+            </label>
+          </div>
+          <div style="margin-bottom: 20px;">
+            <h4 style="color: var(--bapp-text-primary); margin: 0 0 10px 0; font-size: 13px; font-weight: 600;">Rating</h4>
+            <label style="display: flex; align-items: center; gap: 8px; margin: 8px 0; cursor: pointer; font-size: 12px;">
+              <input type="radio" name="rating" style="width: 16px; height: 16px; cursor: pointer; accent-color: var(--bapp-color-primary);" />
+              <span>4.5+ Stars</span>
+            </label>
+          </div>
+          <div style="display: flex; gap: 10px;">
+            <button class="btn-secondary" style="flex: 1; padding: 10px;">Reset</button>
+            <button class="btn-primary" style="flex: 1; padding: 10px;">Apply</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Sheet Modal -->
+      <div style="background: rgba(0, 0, 0, 0.3); padding: 30px; border-radius: 16px; margin-bottom: 30px; border: 1px solid rgba(255, 160, 92, 0.1);">
+        <h3 style="color: var(--bapp-color-primary); margin: 0 0 15px 0; font-size: 16px;">📲 Bottom Sheet Modal</h3>
+        <div style="max-width: 400px; margin: 0 auto; background: rgba(0, 0, 0, 0.5); border-radius: 12px 12px 0 0; overflow: hidden; border: 1px solid rgba(255, 160, 92, 0.2); border-bottom: none;">
+          <div style="text-align: center; padding: 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.1);">
+            <div style="width: 40px; height: 4px; background: rgba(255, 255, 255, 0.3); border-radius: 2px; margin: 0 auto;"></div>
+          </div>
+          <div style="padding: 20px;">
+            <div style="padding: 12px; cursor: pointer; border-bottom: 1px solid rgba(255, 255, 255, 0.1); font-size: 13px; transition: all 0.2s;">📸 Take Photo</div>
+            <div style="padding: 12px; cursor: pointer; border-bottom: 1px solid rgba(255, 255, 255, 0.1); font-size: 13px; transition: all 0.2s;">🖼️ Choose from Gallery</div>
+            <div style="padding: 12px; cursor: pointer; font-size: 13px; color: #ef4444;">❌ Cancel</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Loading Modal -->
+      <div style="background: rgba(0, 0, 0, 0.3); padding: 30px; border-radius: 16px; margin-bottom: 30px; border: 1px solid rgba(255, 160, 92, 0.1);">
+        <h3 style="color: var(--bapp-color-primary); margin: 0 0 15px 0; font-size: 16px;">⏳ Loading Modal</h3>
+        <div style="max-width: 300px; margin: 0 auto; text-align: center; padding: 40px 20px;">
+          <div style="font-size: 48px; display: inline-block; animation: spin 2s linear infinite; margin-bottom: 15px;">⟳</div>
+          <p style="color: var(--bapp-text-secondary); font-size: 13px; margin: 0;">Processing your booking...</p>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <strong>Modales Implementados (10 tipos):</strong><br>
+        • Base Modal — Header/Body/Footer structure<br>
+        • Confirmation Modals — 4 variantes (success/error/warning/info)<br>
+        • Form Modal — Con validación visual<br>
+        • Booking Modal — Resumen de proveedor integrado<br>
+        • Review Modal — Rating estrellas + comentarios<br>
+        • Filter Modal — Checkboxes y radios<br>
+        • Bottom Sheet Modal — iOS-style desde abajo<br>
+        • Loading Modal — Spinner + loading text<br>
+        • List Modal — Listas seleccionables<br>
+        • Alert Modal — Alertas contextuales<br>
+        <br>
+        <strong>Archivo SCSS:</strong> <code style="background: rgba(255, 160, 92, 0.1); padding: 2px 6px; border-radius: 3px;">src/theme/components/_modals.scss</code> (749 líneas)<br>
+        <strong>Total clases:</strong> 40+ clases reutilizables para modales<br>
+        <strong>Tokens usados:</strong> Colores, espaciado y efectos desde <code style="background: rgba(255, 160, 92, 0.1); padding: 2px 6px; border-radius: 3px;">variables.scss</code>
+      </div>
+
+      <h3 style="color: var(--bapp-color-primary); margin: 20px 0 10px 0; font-size: 16px;">En TypeScript - Abrir Modal:</h3>
+      <div style="background: rgba(0,0,0,0.3); padding: 15px; border-radius: 8px; overflow-x: auto;">
+        <code style="color: #FFB78A;">
+import { ModalController } from '@ionic/angular';<br>
+<br>
+constructor(private modalCtrl: ModalController) {}<br>
+<br>
+async openBookingModal() {<br>
+&nbsp;&nbsp;const modal = await this.modalCtrl.create({<br>
+&nbsp;&nbsp;&nbsp;&nbsp;component: BookingModalComponent,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;cssClass: 'bapp-modal bapp-modal-booking'<br>
+&nbsp;&nbsp;});<br>
+&nbsp;&nbsp;return await modal.present();<br>
+}
+        </code>
+      </div>
+
+      <h3 style="color: var(--bapp-color-primary); margin: 20px 0 10px 0; font-size: 16px;">En HTML - Base Modal:</h3>
+      <div style="background: rgba(0,0,0,0.3); padding: 15px; border-radius: 8px; overflow-x: auto;">
+        <code style="color: #FFB78A;">
+&lt;ion-modal class="bapp-modal" [isOpen]="isOpen"&gt;<br>
+&nbsp;&nbsp;&lt;div class="bapp-modal-header"&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;h2 class="bapp-modal-header-title"&gt;Title&lt;/h2&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;button class="bapp-modal-header-close" (click)="dismiss()"&gt;✕&lt;/button&gt;<br>
+&nbsp;&nbsp;&lt;/div&gt;<br>
+&nbsp;&nbsp;&lt;div class="bapp-modal-body"&gt;Content&lt;/div&gt;<br>
+&nbsp;&nbsp;&lt;div class="bapp-modal-footer"&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;button class="bapp-modal-footer-btn"&gt;Cancel&lt;/button&gt;<br>
+&nbsp;&nbsp;&lt;/div&gt;<br>
+&lt;/ion-modal&gt;
+        </code>
+      </div>
+
+      <h3 style="color: var(--bapp-color-primary); margin: 20px 0 10px 0; font-size: 16px;">En SCSS - Usar Modales:</h3>
+      <div style="background: rgba(0,0,0,0.3); padding: 15px; border-radius: 8px; overflow-x: auto;">
+        <code style="color: #FFB78A;">
+/* Import modales automáticamente */<br>
+@import 'theme/components';<br>
+<br>
+/* Ahora usa las clases */<br>
+ion-modal {<br>
+&nbsp;&nbsp;@include bapp-modal;<br>
+}<br>
+<br>
+/* O específicas */<br>
+.my-booking-modal {<br>
+&nbsp;&nbsp;@extend .bapp-modal-booking;<br>
+}
+        </code>
+      </div>
+    </section>
+
+    <style>
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+    </style>
+
+    <footer>
+      <p>✨ Diseño Figma completamente implementado en BAPP Frontend (Ionic v8 + Angular 18)</p>
+      <p>📖 Ver <code>MODALS_DESIGN_REFERENCE.md</code>, <code>FIGMA_STYLES_GUIDE.md</code>, <code>QUICK_REFERENCE.md</code> o <code>METRIC_CARDS_GUIDE.md</code> para documentación completa</p>
+      <p style="margin-top: 20px; font-size: 12px;">
+        ✅ Incluye: Botones • Cards • Stats • Badges • Progress • Skeleton • Carousels • <strong>Metric Cards</strong> • <strong>Icon Badges</strong> • <strong>Plan Cards</strong> • <strong>Action Buttons</strong> • <strong>Tab Bar Completo</strong> • <strong>FAB Button</strong> • <strong>Form Inputs</strong> • <strong>10+ Modal Types</strong> ⭐ NUEVO
+      </p>
+      <p style="margin-top: 10px; font-size: 12px;">Última actualización: 15 de Diciembre 2026 — Sistema completo de modales (749 líneas SCSS) con 40+ clases y 10 tipos de modales agregados</p>
+    </footer>
+  </div>
+</body>
+</html>

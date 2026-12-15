@@ -1,0 +1,207 @@
+// ============================================================================
+// METRIC CARDS
+// Compact card styles for displaying key metrics and statistics
+// ============================================================================
+
+@import '../mixins';
+
+/* METRIC CARD */
+.metric-card {
+  background: var(--bapp-gradient-bg-dark);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--bapp-radius-lg);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: all var(--bapp-transition-fast);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+
+  &:hover {
+    border-color: rgba(255, 160, 92, 0.2);
+    box-shadow: 0 4px 12px rgba(255, 160, 92, 0.15);
+    transform: translateY(-1px);
+  }
+}
+
+/* METRIC CARD WITH ICON */
+.metric-card-icon {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  .metric-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1.5px solid rgba(255, 160, 92, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    color: var(--bapp-color-primary);
+    flex-shrink: 0;
+  }
+
+  .metric-content {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+/* METRIC CONTENT */
+.metric-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* METRIC TITLE */
+.metric-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--bapp-text-primary);
+  margin: 0;
+  white-space: nowrap;
+  overflow: text-overflow;
+  text-overflow: ellipsis;
+}
+
+/* METRIC VALUE */
+.metric-value {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--bapp-color-primary);
+  margin: 0;
+  line-height: 1;
+}
+
+/* METRIC DESCRIPTION */
+.metric-description {
+  font-size: 12px;
+  color: var(--bapp-text-secondary);
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* METRIC BADGE (Optional tag/label) */
+.metric-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  background: rgba(255, 160, 92, 0.15);
+  color: var(--bapp-color-primary);
+  border-radius: var(--bapp-radius-full);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  width: fit-content;
+}
+
+/* METRICS GRID LAYOUT */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+  margin: 20px 0;
+
+  @media (max-width: 768px) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  @media (max-width: 480px) {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+/* METRICS HORIZONTAL (Row layout) */
+.metrics-row {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  scroll-behavior: smooth;
+
+  &::-webkit-scrollbar {
+    height: 4px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 2px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: rgba(255, 160, 92, 0.3);
+    border-radius: 2px;
+
+    &:hover {
+      background: rgba(255, 160, 92, 0.5);
+    }
+  }
+
+  .metric-card {
+    min-width: 180px;
+    flex-shrink: 0;
+  }
+}
+
+/* METRIC CARD WITH TREND */
+.metric-card-trend {
+  position: relative;
+
+  .metric-trend {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 4px;
+
+    &.up {
+      color: #10B981;
+
+      &::before {
+        content: '↑';
+      }
+    }
+
+    &.down {
+      color: #EF4444;
+
+      &::before {
+        content: '↓';
+      }
+    }
+
+    &.stable {
+      color: var(--bapp-text-secondary);
+
+      &::before {
+        content: '→';
+      }
+    }
+  }
+}
+
+/* COMPACT METRIC (Smaller variant) */
+.metric-card-compact {
+  padding: 12px;
+
+  .metric-title {
+    font-size: 12px;
+  }
+
+  .metric-value {
+    font-size: 20px;
+  }
+
+  .metric-description {
+    font-size: 10px;
+  }
+}

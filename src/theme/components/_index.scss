@@ -3,10 +3,16 @@
 // Central import point for all reusable component styles
 // ============================================================================
 
-@import 'buttons';     // .bapp-btn-* classes
-@import 'cards';       // .bapp-card-* classes
-@import 'forms';       // .bapp-form-* classes
-@import 'layout';      // .bapp-layout-* and grid utilities
-@import 'menu';        // .bapp-menu-* classes
-@import 'modals';      // .bapp-modal-* classes and ion-modal styles
-@import 'onboarding';  // .bapp-onboarding-* classes (page-specific)
+@import 'buttons';          // .bapp-btn-* classes
+@import 'cards';            // .bapp-card-* classes
+@import 'forms';            // .bapp-form-* classes
+@import 'layout';           // .bapp-layout-* and grid utilities
+@import 'menu';             // .bapp-menu-* classes
+@import 'modals';           // .bapp-modal-* classes and ion-modal styles
+@import 'onboarding';       // .bapp-onboarding-* classes (page-specific)
+@import 'badges';           // .badge, .badge-* variants
+@import 'icon-badges';      // .icon-badge, .icon-badge-* variants
+@import 'utilities';        // .skeleton, .progress-*, .carousel-dots, .stat-box, etc
+@import 'metric-cards';     // .metric-card, .metrics-grid
+@import 'tab-bar';          // .tab-btn, .tab-bar-preview, .fab-tab-center
+@import 'plan-cards';       // .plan-card, .plan-* classes
