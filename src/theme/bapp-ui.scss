@@ -1,0 +1,10 @@
+// ============================================================================
+// BAPP UI STYLES
+// Theme-wide UI overrides and customizations
+// ============================================================================
+
+@import 'mixins';
+@import 'variables';
+
+// UI overrides are now in components/ folder and global.scss
+// This file is kept for backward compatibility with the build system
