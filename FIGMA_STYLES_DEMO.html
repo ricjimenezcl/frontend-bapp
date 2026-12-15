@@ -2297,6 +2297,66 @@ ion-modal {<br>
         • Background: <code>#161512</code> (gris muy oscuro)<br>
         • Card: <code>#27272A</code> (gris oscuro)
       </div>
+
+      <div class="info-box" style="background: rgba(255, 160, 92, 0.1); border-left: 3px solid var(--bapp-color-primary);">
+        <strong style="color: var(--bapp-color-primary);">Variables CSS utilizadas:</strong>
+        <div style="margin-top: 15px; font-family: 'Monaco', monospace; font-size: 12px;">
+          <div style="margin-bottom: 10px;">
+            <span style="color: #FFB78A;">--bapp-color-primary</span>: <span style="color: #A1A1AA;">#FFA05C</span> <small>(Icono)</small>
+          </div>
+          <div style="margin-bottom: 10px;">
+            <span style="color: #FFB78A;">--bapp-text-secondary</span>: <span style="color: #A1A1AA;">#A1A1AA</span> <small>(Descripción)</small>
+          </div>
+          <div style="margin-bottom: 10px;">
+            <span style="color: #FFB78A;">--bapp-text-tertiary</span>: <span style="color: #A1A1AA;">#71717A</span> <small>(Texto tenue)</small>
+          </div>
+          <div>
+            <span style="color: #FFB78A;">rgba(255, 160, 92, 0.1)</span> <small>(Border top divider)</small>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="color: var(--bapp-color-primary); margin: 20px 0 10px 0; font-size: 16px;">Tailwind CSS Equivalentes:</h3>
+      <div style="background: rgba(0,0,0,0.3); padding: 15px; border-radius: 8px; overflow-x: auto;">
+        <code style="color: #FFB78A;">
+/* Workout Card Container */<br>
+.workout-card {<br>
+&nbsp;&nbsp;@extend .card;<br>
+&nbsp;&nbsp;display: flex;<br>
+&nbsp;&nbsp;flex-direction: column;<br>
+}<br>
+<br>
+/* Icon Container Gradient */<br>
+.workout-icon {<br>
+&nbsp;&nbsp;background: linear-gradient(135deg, <br>
+&nbsp;&nbsp;&nbsp;&nbsp;rgba(255, 160, 92, 0.1), <br>
+&nbsp;&nbsp;&nbsp;&nbsp;rgba(240, 101, 0, 0.05));<br>
+&nbsp;&nbsp;padding: 16px;<br>
+&nbsp;&nbsp;border-radius: 12px;<br>
+&nbsp;&nbsp;margin-bottom: 12px;<br>
+&nbsp;&nbsp;text-align: center;<br>
+}<br>
+<br>
+/* Title & Description */<br>
+.workout-title {<br>
+&nbsp;&nbsp;font-size: 16px;<br>
+&nbsp;&nbsp;font-weight: 600;<br>
+&nbsp;&nbsp;margin-bottom: 4px;<br>
+}<br>
+<br>
+.workout-description {<br>
+&nbsp;&nbsp;font-size: 14px;<br>
+&nbsp;&nbsp;color: var(--bapp-text-secondary);<br>
+}<br>
+<br>
+/* Border Divider */<br>
+.workout-footer {<br>
+&nbsp;&nbsp;margin-top: 12px;<br>
+&nbsp;&nbsp;padding-top: 12px;<br>
+&nbsp;&nbsp;border-top: 1px solid rgba(255, 160, 92, 0.1);<br>
+}
+        </code>
+      </div>
     </section>
 
     <!-- PROGRESS TRACKING SECTION -->
@@ -2338,6 +2398,63 @@ ion-modal {<br>
         <code>text-xs text-zinc-500</code> — Etiqueta pequeña<br>
         <code>text-center</code> — Centrado<br>
         <strong>Patrón:</strong> Card + número grande + etiqueta + subtexto
+      </div>
+
+      <div class="info-box" style="background: rgba(255, 160, 92, 0.1); border-left: 3px solid var(--bapp-color-primary);">
+        <strong style="color: var(--bapp-color-primary);">Variables CSS utilizadas:</strong>
+        <div style="margin-top: 15px; font-family: 'Monaco', monospace; font-size: 12px;">
+          <div style="margin-bottom: 10px;">
+            <span style="color: #FFB78A;">--bapp-color-primary</span>: <span style="color: #A1A1AA;">#FFA05C</span> <small>(Número)</small>
+          </div>
+          <div style="margin-bottom: 10px;">
+            <span style="color: #FFB78A;">--bapp-text-secondary</span>: <span style="color: #A1A1AA;">#A1A1AA</span> <small>(Etiqueta)</small>
+          </div>
+          <div>
+            <span style="color: #FFB78A;">--bapp-text-tertiary</span>: <span style="color: #A1A1AA;">#71717A</span> <small>(Subtexto)</small>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="color: var(--bapp-color-primary); margin: 20px 0 10px 0; font-size: 16px;">Tailwind CSS Equivalentes:</h3>
+      <div style="background: rgba(0,0,0,0.3); padding: 15px; border-radius: 8px; overflow-x: auto;">
+        <code style="color: #FFB78A;">
+/* Stat Card Container */<br>
+.stat-card {<br>
+&nbsp;&nbsp;@extend .card;<br>
+&nbsp;&nbsp;text-align: center;<br>
+&nbsp;&nbsp;display: flex;<br>
+&nbsp;&nbsp;flex-direction: column;<br>
+&nbsp;&nbsp;justify-content: center;<br>
+}<br>
+<br>
+/* Large Metric Number */<br>
+.stat-value {<br>
+&nbsp;&nbsp;font-size: 32px;<br>
+&nbsp;&nbsp;font-weight: 700;<br>
+&nbsp;&nbsp;color: var(--bapp-color-primary);<br>
+&nbsp;&nbsp;margin-bottom: 8px;<br>
+}<br>
+<br>
+/* Stat Label */<br>
+.stat-label {<br>
+&nbsp;&nbsp;font-size: 12px;<br>
+&nbsp;&nbsp;color: var(--bapp-text-secondary);<br>
+}<br>
+<br>
+/* Stat Sublabel */<br>
+.stat-sublabel {<br>
+&nbsp;&nbsp;margin-top: 10px;<br>
+&nbsp;&nbsp;font-size: 10px;<br>
+&nbsp;&nbsp;color: var(--bapp-text-tertiary);<br>
+}<br>
+<br>
+/* Responsive Grid */<br>
+.stats-grid {<br>
+&nbsp;&nbsp;display: grid;<br>
+&nbsp;&nbsp;grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));<br>
+&nbsp;&nbsp;gap: 20px;<br>
+}
+        </code>
       </div>
     </section>
 
@@ -2383,6 +2500,74 @@ ion-modal {<br>
         • Success: <code>#34d399</code> (verde)<br>
         • Warning: <code>#fbbf24</code> (amarillo)<br>
         • Danger: <code>#f87171</code> (rojo)
+      </div>
+
+      <div class="info-box" style="background: rgba(255, 160, 92, 0.1); border-left: 3px solid var(--bapp-color-primary);">
+        <strong style="color: var(--bapp-color-primary);">Variables CSS utilizadas:</strong>
+        <div style="margin-top: 15px; font-family: 'Monaco', monospace; font-size: 12px;">
+          <div style="margin-bottom: 10px;">
+            <span style="color: #FFB78A;">--bapp-color-primary</span>: <span style="color: #A1A1AA;">#FFA05C</span> <small>(Gradient naranja)</small>
+          </div>
+          <div style="margin-bottom: 10px;">
+            <span style="color: #FFB78A;">#34d399 / #10b981</span> <small>(Gradient verde éxito)</small>
+          </div>
+          <div style="margin-bottom: 10px;">
+            <span style="color: #FFB78A;">--bapp-text-secondary</span>: <span style="color: #A1A1AA;">#A1A1AA</span> <small>(Descripción)</small>
+          </div>
+          <div>
+            <span style="color: #FFB78A;">rgba(52, 211, 153, 0.8)</span> <small>(Gradient success bg)</small>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="color: var(--bapp-color-primary); margin: 20px 0 10px 0; font-size: 16px;">Tailwind CSS Equivalentes:</h3>
+      <div style="background: rgba(0,0,0,0.3); padding: 15px; border-radius: 8px; overflow-x: auto;">
+        <code style="color: #FFB78A;">
+/* Goal Card Container */<br>
+.goal-card {<br>
+&nbsp;&nbsp;@extend .card;<br>
+&nbsp;&nbsp;display: flex;<br>
+&nbsp;&nbsp;align-items: center;<br>
+&nbsp;&nbsp;gap: 12px;<br>
+}<br>
+<br>
+/* Primary Goal Icon Container (Orange) */<br>
+.goal-icon-primary {<br>
+&nbsp;&nbsp;width: 44px;<br>
+&nbsp;&nbsp;height: 44px;<br>
+&nbsp;&nbsp;background: linear-gradient(135deg, #FFA05C, #F06500);<br>
+&nbsp;&nbsp;border-radius: 12px;<br>
+&nbsp;&nbsp;display: flex;<br>
+&nbsp;&nbsp;align-items: center;<br>
+&nbsp;&nbsp;justify-content: center;<br>
+&nbsp;&nbsp;flex-shrink: 0;<br>
+}<br>
+<br>
+/* Success Goal Icon Container (Green) */<br>
+.goal-icon-success {<br>
+&nbsp;&nbsp;width: 44px;<br>
+&nbsp;&nbsp;height: 44px;<br>
+&nbsp;&nbsp;background: linear-gradient(135deg, rgba(52, 211, 153, 0.8), #10b981);<br>
+&nbsp;&nbsp;border-radius: 12px;<br>
+&nbsp;&nbsp;display: flex;<br>
+&nbsp;&nbsp;align-items: center;<br>
+&nbsp;&nbsp;justify-content: center;<br>
+&nbsp;&nbsp;flex-shrink: 0;<br>
+}<br>
+<br>
+/* Goal Title & Description */<br>
+.goal-title {<br>
+&nbsp;&nbsp;font-size: 14px;<br>
+&nbsp;&nbsp;font-weight: 600;<br>
+&nbsp;&nbsp;margin: 0;<br>
+}<br>
+<br>
+.goal-description {<br>
+&nbsp;&nbsp;font-size: 12px;<br>
+&nbsp;&nbsp;color: var(--bapp-text-secondary);<br>
+&nbsp;&nbsp;margin: 0;<br>
+}
+        </code>
       </div>
     </section>
 
@@ -2526,6 +2711,58 @@ ion-modal {<br>
         • Progress bar con gradiente naranja<br>
         • Background oscuro para contraste<br>
       </div>
+
+      <div class="info-box" style="background: rgba(255, 160, 92, 0.1); border-left: 3px solid var(--bapp-color-primary);">
+        <strong style="color: var(--bapp-color-primary);">Variables CSS utilizadas:</strong>
+        <div style="margin-top: 15px; font-family: 'Monaco', monospace; font-size: 12px;">
+          <div style="margin-bottom: 10px;">
+            <span style="color: #FFB78A;">--bapp-color-primary</span>: <span style="color: #A1A1AA;">#FFA05C</span> <small>(Timer color)</small>
+          </div>
+          <div style="margin-bottom: 10px;">
+            <span style="color: #FFB78A;">--bapp-text-secondary</span>: <span style="color: #A1A1AA;">#A1A1AA</span> <small>(Subtitle text)</small>
+          </div>
+          <div>
+            <span style="color: #FFB78A;">rgba(0, 0, 0, 0.3)</span> <small>(Background container)</small>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="color: var(--bapp-color-primary); margin: 20px 0 10px 0; font-size: 16px;">Tailwind CSS Equivalentes:</h3>
+      <div style="background: rgba(0,0,0,0.3); padding: 15px; border-radius: 8px; overflow-x: auto;">
+        <code style="color: #FFB78A;">
+/* Timer Container */<br>
+.session-timer {<br>
+&nbsp;&nbsp;background: rgba(0, 0, 0, 0.3);<br>
+&nbsp;&nbsp;padding: 20px;<br>
+&nbsp;&nbsp;border-radius: 12px;<br>
+&nbsp;&nbsp;text-align: center;<br>
+}<br>
+<br>
+/* Timer Display */<br>
+.timer-display {<br>
+&nbsp;&nbsp;font-size: 48px;<br>
+&nbsp;&nbsp;font-weight: 700;<br>
+&nbsp;&nbsp;font-family: 'Monaco', monospace;<br>
+&nbsp;&nbsp;color: var(--bapp-color-primary);<br>
+}<br>
+<br>
+/* Progress Bar */<br>
+.progress-container {<br>
+&nbsp;&nbsp;width: 100%;<br>
+&nbsp;&nbsp;height: 8px;<br>
+&nbsp;&nbsp;background: rgba(255, 255, 255, 0.1);<br>
+&nbsp;&nbsp;border-radius: 4px;<br>
+&nbsp;&nbsp;overflow: hidden;<br>
+}<br>
+<br>
+.progress-fill {<br>
+&nbsp;&nbsp;background: linear-gradient(90deg, #FFA05C, #F06500);<br>
+&nbsp;&nbsp;height: 100%;<br>
+&nbsp;&nbsp;border-radius: 4px;<br>
+&nbsp;&nbsp;transition: width 0.3s ease;<br>
+}
+        </code>
+      </div>
     </section>
 
     <!-- PROFILE & ACHIEVEMENTS SECTION -->
@@ -2592,6 +2829,94 @@ ion-modal {<br>
         <strong>Gradientes de medallas:</strong><br>
         • Gold: <code>from-yellow-400 to-yellow-600</code><br>
         • Green: <code>from-emerald-400 to-green-600</code>
+      </div>
+
+      <div class="info-box" style="background: rgba(255, 160, 92, 0.1); border-left: 3px solid var(--bapp-color-primary);">
+        <strong style="color: var(--bapp-color-primary);">Variables CSS utilizadas:</strong>
+        <div style="margin-top: 15px; font-family: 'Monaco', monospace; font-size: 12px;">
+          <div style="margin-bottom: 10px;">
+            <span style="color: #FFB78A;">--bapp-color-primary</span>: <span style="color: #A1A1AA;">#FFA05C</span> <small>(Avatar gradient + stat value)</small>
+          </div>
+          <div style="margin-bottom: 10px;">
+            <span style="color: #FFB78A;">--bapp-text-secondary</span>: <span style="color: #A1A1AA;">#A1A1AA</span> <small>(Stat label)</small>
+          </div>
+          <div style="margin-bottom: 10px;">
+            <span style="color: #FFB78A;">#34d399</span> <small>(Emerald success - racha color)</small>
+          </div>
+          <div style="margin-bottom: 10px;">
+            <span style="color: #FFB78A;">#fbbf24</span> <small>(Yellow warning - gold medal)</small>
+          </div>
+          <div>
+            <span style="color: #FFB78A;">rgba(255, 160, 92, 0.3)</span> <small>(Locked medal border dashed)</small>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="color: var(--bapp-color-primary); margin: 20px 0 10px 0; font-size: 16px;">Tailwind CSS Equivalentes:</h3>
+      <div style="background: rgba(0,0,0,0.3); padding: 15px; border-radius: 8px; overflow-x: auto;">
+        <code style="color: #FFB78A;">
+/* Avatar Container */<br>
+.user-avatar {<br>
+&nbsp;&nbsp;width: 56px;<br>
+&nbsp;&nbsp;height: 56px;<br>
+&nbsp;&nbsp;background: linear-gradient(135deg, #FFA05C, #F06500);<br>
+&nbsp;&nbsp;border-radius: 50%;<br>
+&nbsp;&nbsp;display: flex;<br>
+&nbsp;&nbsp;align-items: center;<br>
+&nbsp;&nbsp;justify-content: center;<br>
+&nbsp;&nbsp;flex-shrink: 0;<br>
+}<br>
+<br>
+/* Profile Stats Grid */<br>
+.stats-grid {<br>
+&nbsp;&nbsp;display: grid;<br>
+&nbsp;&nbsp;grid-template-columns: 1fr 1fr;<br>
+&nbsp;&nbsp;gap: 12px;<br>
+&nbsp;&nbsp;border-top: 1px solid rgba(255, 160, 92, 0.1);<br>
+&nbsp;&nbsp;padding-top: 12px;<br>
+}<br>
+<br>
+/* Medal Badges Container */<br>
+.medals-grid {<br>
+&nbsp;&nbsp;display: grid;<br>
+&nbsp;&nbsp;grid-template-columns: repeat(3, 1fr);<br>
+&nbsp;&nbsp;gap: 12px;<br>
+}<br>
+<br>
+/* Individual Medal (Unlocked - Gold) */<br>
+.medal-gold {<br>
+&nbsp;&nbsp;width: 48px;<br>
+&nbsp;&nbsp;height: 48px;<br>
+&nbsp;&nbsp;background: linear-gradient(135deg, #fbbf24, #f59e0b);<br>
+&nbsp;&nbsp;border-radius: 50%;<br>
+&nbsp;&nbsp;display: flex;<br>
+&nbsp;&nbsp;align-items: center;<br>
+&nbsp;&nbsp;justify-content: center;<br>
+}<br>
+<br>
+/* Individual Medal (Unlocked - Green) */<br>
+.medal-green {<br>
+&nbsp;&nbsp;width: 48px;<br>
+&nbsp;&nbsp;height: 48px;<br>
+&nbsp;&nbsp;background: linear-gradient(135deg, #34d399, #10b981);<br>
+&nbsp;&nbsp;border-radius: 50%;<br>
+&nbsp;&nbsp;display: flex;<br>
+&nbsp;&nbsp;align-items: center;<br>
+&nbsp;&nbsp;justify-content: center;<br>
+}<br>
+<br>
+/* Individual Medal (Locked) */<br>
+.medal-locked {<br>
+&nbsp;&nbsp;width: 48px;<br>
+&nbsp;&nbsp;height: 48px;<br>
+&nbsp;&nbsp;background: rgba(255, 255, 255, 0.1);<br>
+&nbsp;&nbsp;border: 2px dashed rgba(255, 160, 92, 0.3);<br>
+&nbsp;&nbsp;border-radius: 50%;<br>
+&nbsp;&nbsp;display: flex;<br>
+&nbsp;&nbsp;align-items: center;<br>
+&nbsp;&nbsp;justify-content: center;<br>
+}
+        </code>
       </div>
     </section>
 
