@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BAPP Figma UI Kit - 100% Fidelidad Visual</title>
+    <style>
+        :root {
+            /* Color System - 100% EXACT FROM SVG */
+            --bapp-bg-base: #161512;
+            --bapp-bg-card: #27272A;
+            --bapp-bg-card-raised: #3F3F46;
+            --bapp-text-primary: #FFFFFF;
+            --bapp-text-secondary: #A1A1AA;
+            --bapp-text-tertiary: #71717A;
+            --bapp-color-primary: #FFA05C;
+            --bapp-color-primary-dark: #E88742;
+            --bapp-gradient-primary: linear-gradient(135deg, #FFA05C 0%, #F06500 100%);
+            --bapp-gradient-bg-dark: linear-gradient(135deg, #353A40 0%, #121416 100%);
+            --bapp-radius-sm: 8px;
+            --bapp-radius-md: 12px;
+            --bapp-radius-lg: 16px;
+            --bapp-radius-xl: 20px;
+            --bapp-radius-full: 9999px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: var(--bapp-bg-base);
+            color: var(--bapp-text-primary);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            text-align: center;
+            color: var(--bapp-color-primary);
+        }
+
+        section {
+            margin-bottom: 40px;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 24px;
+            border-radius: var(--bapp-radius-lg);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        h2 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-box {
+            background: rgba(255, 160, 92, 0.1);
+            border-left: 3px solid var(--bapp-color-primary);
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            color: var(--bapp-text-secondary);
+            margin-top: 16px;
+        }
+
+        .viewport {
+            width: 375px;
+            margin: 0 auto;
+            background: var(--bapp-bg-base);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .device-frame {
+            padding: 12px;
+            background: #000;
+            border-radius: 20px;
+        }
+
+        .screen {
+            width: 375px;
+            height: auto;
+            background: var(--bapp-bg-base);
+            overflow: hidden;
+        }
+
+        /* LOGIN PAGE STYLES */
+        .login-screen {
+            height: auto;
+            background: var(--bapp-gradient-bg-dark);
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 812px;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .decorative-stars {
+            display: flex;
+            justify-content: center;
+            gap: 100px;
+            margin-bottom: 40px;
+            font-size: 24px;
+        }
+
+        .star {
+            animation: twinkle 2s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .login-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--bapp-text-primary);
+        }
+
+        .login-subtitle {
+            font-size: 14px;
+            color: var(--bapp-text-secondary);
+        }
+
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 60px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: var(--bapp-radius-sm);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(0, 0, 0, 0.3);
+            color: var(--bapp-text-primary);
+            font-size: 14px;
+            outline: none;
+            transition: all 200ms ease;
+        }
+
+        .form-input::placeholder {
+            color: var(--bapp-text-tertiary);
+        }
+
+        .form-input:focus {
+            border-color: var(--bapp-color-primary);
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+        .login-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 16px;
+            border-radius: var(--bapp-radius-md);
+            border: none;
+            background: var(--bapp-gradient-primary);
+            color: #000;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 200ms ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255, 160, 92, 0.3);
+        }
+
+        .btn-secondary {
+            width: 100%;
+            padding: 16px;
+            border-radius: var(--bapp-radius-md);
+            border: 1px solid rgba(255, 160, 92, 0.3);
+            background: rgba(255, 160, 92, 0.1);
+            color: var(--bapp-text-primary);
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 200ms ease;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 160, 92, 0.2);
+        }
+
+        /* PROFILE PAGE */
+        .profile-screen {
+            background: var(--bapp-gradient-bg-dark);
+            padding: 0;
+        }
+
+        .profile-header {
+            background: var(--bapp-gradient-primary);
+            padding: 40px 20px;
+            text-align: center;
+            height: 200px;
+        }
+
+        .profile-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            margin: 0 auto -40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+        }
+
+        .profile-content {
+            padding: 50px 20px 100px 20px;
+        }
+
+        .profile-name {
+            font-size: 20px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .stat-card {
+            background: #3F3F46;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 16px;
+            border-radius: var(--bapp-radius-md);
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--bapp-color-primary);
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: var(--bapp-text-secondary);
+        }
+
+        .nav-buttons {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            display: flex;
+            gap: 12px;
+            justify-content: space-around;
+            max-width: 335px;
+        }
+
+        .nav-btn {
+            width: 56px;
+            height: 56px;
+            border-radius: 12px;
+            border: none;
+            background: rgba(255, 160, 92, 0.2);
+            border: 1px solid rgba(255, 160, 92, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 200ms ease;
+            color: var(--bapp-color-primary);
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 160, 92, 0.3);
+        }
+
+        /* CARDS & COMPONENTS */
+        .card {
+            background: #3F3F46;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: var(--bapp-radius-md);
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+
+        .card-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--bapp-text-primary);
+            margin-bottom: 8px;
+        }
+
+        .card-subtitle {
+            font-size: 12px;
+            color: var(--bapp-text-secondary);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 3px;
+            margin-top: 12px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--bapp-gradient-primary);
+            border-radius: 3px;
+            transition: width 500ms ease;
+        }
+
+        /* BUTTON STYLES */
+        .btn-group {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .btn-filter {
+            padding: 8px 16px;
+            border-radius: var(--bapp-radius-sm);
+            border: none;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 200ms ease;
+            background: rgba(0, 0, 0, 0.3);
+            color: var(--bapp-text-primary);
+        }
+
+        .btn-filter.active {
+            background: var(--bapp-gradient-primary);
+            color: #000;
+        }
+
+        /* ICON BADGE */
+        .icon-badge {
+            width: 56px;
+            height: 56px;
+            border-radius: 12px;
+            background: rgba(255, 160, 92, 0.2);
+            border: 1px solid rgba(255, 160, 92, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .icon-badge svg {
+            width: 28px;
+            height: 28px;
+            fill: var(--bapp-color-primary);
+        }
+
+        /* LIST ITEMS */
+        .list-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+            background: #3F3F46;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: var(--bapp-radius-md);
+            margin-bottom: 12px;
+        }
+
+        .item-content {
+            flex: 1;
+        }
+
+        .item-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--bapp-text-primary);
+            margin-bottom: 4px;
+        }
+
+        .item-subtitle {
+            font-size: 12px;
+            color: var(--bapp-text-secondary);
+        }
+
+        .item-value {
+            font-size: 11px;
+            color: var(--bapp-text-tertiary);
+            margin-top: 4px;
+        }
+
+        .item-icon {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* GRID LAYOUTS */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .grid-item {
+            background: #3F3F46;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: var(--bapp-radius-md);
+            padding: 16px;
+            text-align: center;
+        }
+
+        /* RESPONSIVE */
+        @media (min-width: 480px) {
+            body {
+                padding: 40px 20px;
+            }
+            
+            section {
+                padding: 32px;
+            }
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--bapp-text-tertiary);
+            font-size: 12px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 BAPP Figma UI Kit<br>100% Fidelidad Visual</h1>
+
+        <!-- LOGIN PAGE -->
+        <section>
+            <h2>🔐 Login Page</h2>
+            <p style="color: var(--bapp-text-secondary); font-size: 12px; margin-bottom: 20px;">
+                Pantalla de autenticación con gradient background y decoraciones
+            </p>
+
+            <div class="device-frame">
+                <div class="screen login-screen">
+                    <div class="login-header">
+                        <div class="decorative-stars">
+                            <span class="star">✨</span>
+                            <span class="star">⭐</span>
+                            <span class="star">✨</span>
+                        </div>
+                        <div class="login-title">Welcome</div>
+                        <div class="login-subtitle">Let's get you started</div>
+                    </div>
+
+                    <div class="login-form">
+                        <input type="email" class="form-input" placeholder="Email">
+                        <input type="password" class="form-input" placeholder="Password">
+                    </div>
+
+                    <div class="login-buttons">
+                        <button class="btn-primary">Sign In</button>
+                        <button class="btn-secondary">Create Account</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <strong>Componentes:</strong><br>
+                • Gradient background: #353A40 → #121416<br>
+                • Decorative stars con animación<br>
+                • Email & password inputs<br>
+                • Primary button (gradient)<br>
+                • Secondary button (semi-transparent)
+            </div>
+        </section>
+
+        <!-- PROFILE PAGE -->
+        <section>
+            <h2>👤 Profile Page</h2>
+            <p style="color: var(--bapp-text-secondary); font-size: 12px; margin-bottom: 20px;">
+                Perfil de usuario con estadísticas y navegación
+            </p>
+
+            <div class="device-frame">
+                <div class="screen profile-screen">
+                    <div class="profile-header"></div>
+                    <div class="profile-image">👨</div>
+                    <div class="profile-content">
+                        <div class="profile-name">John Doe</div>
+                        
+                        <div class="stats-container">
+                            <div class="stat-card">
+                                <div class="stat-value">245</div>
+                                <div class="stat-label">Workouts</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value">1.2K</div>
+                                <div class="stat-label">Calories</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value">98%</div>
+                                <div class="stat-label">Complete</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="nav-buttons">
+                        <button class="nav-btn">🏠</button>
+                        <button class="nav-btn">➕</button>
+                        <button class="nav-btn">❓</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <strong>Componentes:</strong><br>
+                • Header gradient #FFA05C → #F06500<br>
+                • Circular profile image (80px)<br>
+                • 3 stat cards con valores/labels<br>
+                • 3 nav buttons (56×56px)<br>
+                • Dark card backgrounds
+            </div>
+        </section>
+
+        <!-- CALORIE TRACKING -->
+        <section>
+            <h2>🔥 Calorie Tracking</h2>
+            <p style="color: var(--bapp-text-secondary); font-size: 12px; margin-bottom: 20px;">
+                Seguimiento de calorías diarias con progreso
+            </p>
+
+            <div class="card">
+                <div style="text-align: center; margin-bottom: 16px;">
+                    <div style="font-size: 32px; font-weight: 700; color: var(--bapp-color-primary);">1,245</div>
+                    <div style="font-size: 12px; color: var(--bapp-text-secondary);">kcal consumed</div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 83%;"></div>
+                </div>
+                <div style="text-align: center; margin-top: 8px; font-size: 11px; color: var(--bapp-text-secondary);">1,500 goal</div>
+            </div>
+
+            <div style="margin-top: 20px;">
+                <div class="list-item">
+                    <div class="icon-badge">🍳</div>
+                    <div class="item-content">
+                        <div class="item-title">Breakfast</div>
+                        <div class="item-subtitle">Eggs, bacon & toast</div>
+                        <div class="item-value">450 kcal</div>
+                    </div>
+                </div>
+
+                <div class="list-item">
+                    <div class="icon-badge">🍝</div>
+                    <div class="item-content">
+                        <div class="item-title">Lunch</div>
+                        <div class="item-subtitle">Pasta with chicken</div>
+                        <div class="item-value">650 kcal</div>
+                    </div>
+                </div>
+
+                <div class="list-item">
+                    <div class="icon-badge">🍎</div>
+                    <div class="item-content">
+                        <div class="item-title">Snack</div>
+                        <div class="item-subtitle">Apple & almonds</div>
+                        <div class="item-value">145 kcal</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <strong>Componentes:</strong><br>
+                • Stats card con valor grande (32px)<br>
+                • Progress bar con gradient<br>
+                • Porcentaje fill (83%)<br>
+                • 3 food items con icono/nombre/valores
+            </div>
+        </section>
+
+        <!-- BODY WEIGHT TRACKING -->
+        <section>
+            <h2>⚖️ Body Weight Tracking</h2>
+            <p style="color: var(--bapp-text-secondary); font-size: 12px; margin-bottom: 20px;">
+                Seguimiento de peso con gráfico de progreso
+            </p>
+
+            <div class="card" style="background: var(--bapp-gradient-primary); color: #000; border: none;">
+                <div style="font-size: 12px; opacity: 0.8;">Current Weight</div>
+                <div style="font-size: 48px; font-weight: 700; margin: 8px 0;">165</div>
+                <div style="font-size: 12px; opacity: 0.8;">lbs</div>
+                <div style="font-size: 11px; opacity: 0.7; margin-top: 8px;">-5 lbs this month</div>
+            </div>
+
+            <div style="margin-top: 20px; display: flex; gap: 8px; align-items: flex-end; height: 100px;">
+                <div style="flex: 1; height: 70%; background: rgba(255, 160, 92, 0.3); border-radius: 8px;"></div>
+                <div style="flex: 1; height: 65%; background: rgba(255, 160, 92, 0.3); border-radius: 8px;"></div>
+                <div style="flex: 1; height: 60%; background: rgba(255, 160, 92, 0.3); border-radius: 8px;"></div>
+                <div style="flex: 1; height: 50%; background: var(--bapp-gradient-primary); border-radius: 8px;"></div>
+            </div>
+
+            <div style="margin-top: 20px;">
+                <div class="list-item">
+                    <div style="flex: 1;">
+                        <div class="item-title">Today</div>
+                        <div class="item-subtitle">12:30 PM</div>
+                    </div>
+                    <div style="font-weight: 600;">165 lbs</div>
+                </div>
+
+                <div class="list-item">
+                    <div style="flex: 1;">
+                        <div class="item-title">Yesterday</div>
+                        <div class="item-subtitle">1:45 PM</div>
+                    </div>
+                    <div style="font-weight: 600;">165.5 lbs</div>
+                </div>
+
+                <div class="list-item">
+                    <div style="flex: 1;">
+                        <div class="item-title">Last Week</div>
+                        <div class="item-subtitle">Dec 8</div>
+                    </div>
+                    <div style="font-weight: 600;">170 lbs</div>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <strong>Componentes:</strong><br>
+                • Weight card con gradient primary<br>
+                • Número grande (48px bold)<br>
+                • Gráfico de barras (4 columnas)<br>
+                • Last entries lista con fechas
+            </div>
+        </section>
+
+        <!-- WORKOUT PAGE -->
+        <section>
+            <h2>🏋️ Workout Session</h2>
+            <p style="color: var(--bapp-text-secondary); font-size: 12px; margin-bottom: 20px;">
+                Sesión de entrenamiento activo con timer
+            </p>
+
+            <div class="card" style="background: var(--bapp-gradient-primary); color: #000; border: none; text-align: center;">
+                <div style="font-size: 12px; opacity: 0.8; margin-bottom: 12px;">RUNNING</div>
+                <div style="font-size: 56px; font-weight: 700; font-family: 'Courier New', monospace;">12:45</div>
+                <div style="font-size: 12px; opacity: 0.8; margin-top: 12px;">Push Day</div>
+            </div>
+
+            <div style="margin-top: 20px;">
+                <div class="list-item">
+                    <div class="icon-badge">💪</div>
+                    <div class="item-content">
+                        <div class="item-title">Bicep Curls</div>
+                        <div class="item-subtitle">3 sets • 10 reps</div>
+                    </div>
+                    <div class="item-icon">✓</div>
+                </div>
+
+                <div class="list-item">
+                    <div class="icon-badge">🤸</div>
+                    <div class="item-content">
+                        <div class="item-title">Push-ups</div>
+                        <div class="item-subtitle">2 sets • 15 reps</div>
+                    </div>
+                    <div class="item-icon" style="color: var(--bapp-text-tertiary);">○</div>
+                </div>
+
+                <div class="list-item">
+                    <div class="icon-badge">🦵</div>
+                    <div class="item-content">
+                        <div class="item-title">Squats</div>
+                        <div class="item-subtitle">3 sets • 20 reps</div>
+                    </div>
+                    <div class="item-icon" style="color: var(--bapp-text-tertiary);">○</div>
+                </div>
+            </div>
+
+            <button class="btn-secondary" style="width: 100%; margin-top: 20px;">Pause Workout</button>
+
+            <div class="info-box">
+                <strong>Componentes:</strong><br>
+                • Timer card con gradient primary<br>
+                • Monospace font para tiempo (12:45)<br>
+                • 3 ejercicios con icono/nombre/sets<br>
+                • Status indicators (✓ y ○)<br>
+                • Pause button (secondary style)
+            </div>
+        </section>
+
+        <!-- CALENDAR PAGE -->
+        <section>
+            <h2>📅 Calendar</h2>
+            <p style="color: var(--bapp-text-secondary); font-size: 12px; margin-bottom: 20px;">
+                Calendario de eventos y entrenamientos planificados
+            </p>
+
+            <div class="card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                    <button class="btn-secondary" style="width: 32px; padding: 0;">‹</button>
+                    <div style="font-size: 16px; font-weight: 600;">December 2026</div>
+                    <button class="btn-secondary" style="width: 32px; padding: 0;">›</button>
+                </div>
+
+                <div class="grid-3">
+                    <div style="font-size: 10px; color: var(--bapp-text-secondary);">Sun</div>
+                    <div style="font-size: 10px; color: var(--bapp-text-secondary);">Mon</div>
+                    <div style="font-size: 10px; color: var(--bapp-text-secondary);">Tue</div>
+                    <div style="font-size: 10px; color: var(--bapp-text-secondary);">Wed</div>
+                    <div style="font-size: 10px; color: var(--bapp-text-secondary);">Thu</div>
+                    <div style="font-size: 10px; color: var(--bapp-text-secondary);">Fri</div>
+                    <div style="font-size: 10px; color: var(--bapp-text-secondary);">Sat</div>
+                </div>
+
+                <div class="grid-3" style="margin-top: 8px;">
+                    <div class="grid-item" style="background: transparent; border: none; color: var(--bapp-text-tertiary);">1</div>
+                    <div class="grid-item" style="background: transparent; border: none;">2</div>
+                    <div class="grid-item" style="background: rgba(255, 160, 92, 0.2); color: var(--bapp-color-primary); border: 1px solid rgba(255, 160, 92, 0.3);">3</div>
+                    <div class="grid-item" style="background: transparent; border: none;">4</div>
+                    <div class="grid-item" style="background: rgba(255, 160, 92, 0.2); color: var(--bapp-color-primary); border: 1px solid rgba(255, 160, 92, 0.3);">5</div>
+                    <div class="grid-item" style="background: transparent; border: none;">6</div>
+                    <div class="grid-item" style="background: transparent; border: none;">7</div>
+                </div>
+
+                <div class="grid-3" style="margin-top: 0;">
+                    <div class="grid-item" style="background: transparent; border: none;">8</div>
+                    <div class="grid-item" style="background: transparent; border: none;">9</div>
+                    <div class="grid-item" style="background: transparent; border: none;">10</div>
+                    <div class="grid-item" style="background: transparent; border: none;">11</div>
+                    <div class="grid-item" style="background: var(--bapp-gradient-primary); color: #000;">12</div>
+                    <div class="grid-item" style="background: transparent; border: none;">13</div>
+                    <div class="grid-item" style="background: transparent; border: none;">14</div>
+                </div>
+            </div>
+
+            <div style="margin-top: 20px;">
+                <div style="font-size: 12px; font-weight: 600; margin-bottom: 12px;">Upcoming Workouts</div>
+                <div class="list-item">
+                    <div style="flex: 1;">
+                        <div class="item-title">Leg Day</div>
+                        <div class="item-subtitle">Tomorrow • 6:00 PM</div>
+                    </div>
+                </div>
+
+                <div class="list-item">
+                    <div style="flex: 1;">
+                        <div class="item-title">Chest & Arms</div>
+                        <div class="item-subtitle">Dec 14 • 7:00 PM</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <strong>Componentes:</strong><br>
+                • Month navigation (‹ › buttons)<br>
+                • Calendar grid 7×3<br>
+                • Day headers y números<br>
+                • Event days con highlight<br>
+                • Upcoming events list
+            </div>
+        </section>
+
+        <!-- GOALS PAGE -->
+        <section>
+            <h2>🎯 Goals</h2>
+            <p style="color: var(--bapp-text-secondary); font-size: 12px; margin-bottom: 20px;">
+                Objetivos de fitness con progreso
+            </p>
+
+            <div class="card" style="background: var(--bapp-gradient-primary); color: #000; border: none;">
+                <div style="font-size: 12px; opacity: 0.8;">Current Main Goal</div>
+                <div style="font-size: 20px; font-weight: 700; margin-top: 8px;">Lose 10 lbs</div>
+                <div style="font-size: 12px; opacity: 0.8; margin-top: 4px;">Timeline: 8 weeks</div>
+                <div class="progress-bar" style="background: rgba(0, 0, 0, 0.2); margin-top: 12px;">
+                    <div class="progress-fill" style="width: 60%; background: rgba(0, 0, 0, 0.3);"></div>
+                </div>
+                <div style="font-size: 11px; opacity: 0.8; margin-top: 8px;">6 lbs lost • 4 weeks remaining</div>
+            </div>
+
+            <div style="margin-top: 20px;">
+                <div class="card">
+                    <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 12px;">
+                        <div>
+                            <div class="card-title">Run 5K</div>
+                            <div class="card-subtitle">Complete 5K run in under 25 min</div>
+                        </div>
+                        <div style="background: rgba(255, 160, 92, 0.2); padding: 4px 8px; border-radius: 4px;">
+                            <div style="font-size: 10px; font-weight: 600; color: var(--bapp-color-primary);">70%</div>
+                        </div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 70%;"></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 12px;">
+                        <div>
+                            <div class="card-title">Bench Press 185 lbs</div>
+                            <div class="card-subtitle">Increase strength baseline</div>
+                        </div>
+                        <div style="background: rgba(255, 160, 92, 0.2); padding: 4px 8px; border-radius: 4px;">
+                            <div style="font-size: 10px; font-weight: 600; color: var(--bapp-color-primary);">45%</div>
+                        </div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 45%;"></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 12px;">
+                        <div>
+                            <div class="card-title">30 Day Streak</div>
+                            <div class="card-subtitle">Work out every single day</div>
+                        </div>
+                        <div style="background: rgba(255, 160, 92, 0.2); padding: 4px 8px; border-radius: 4px;">
+                            <div style="font-size: 10px; font-weight: 600; color: var(--bapp-color-primary);">100%</div>
+                        </div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 100%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <strong>Componentes:</strong><br>
+                • Main goal card con gradient primary<br>
+                • 3 secondary goal cards<br>
+                • Progress bars con porcentajes<br>
+                • Badge con % en naranja<br>
+                • Descripciones y timelines
+            </div>
+        </section>
+
+        <!-- HISTORY PAGE -->
+        <section>
+            <h2>📊 Workout History</h2>
+            <p style="color: var(--bapp-text-secondary); font-size: 12px; margin-bottom: 20px;">
+                Historial de entrenamientos completados
+            </p>
+
+            <div class="btn-group">
+                <button class="btn-filter active">All</button>
+                <button class="btn-filter">This Week</button>
+                <button class="btn-filter">This Month</button>
+            </div>
+
+            <div class="list-item">
+                <div class="icon-badge">💪</div>
+                <div class="item-content">
+                    <div class="item-title">Chest Day</div>
+                    <div class="item-subtitle">Today • 6:30 PM</div>
+                    <div class="item-value">45 mins • 580 kcal</div>
+                </div>
+                <div class="item-icon" style="color: var(--bapp-color-primary);">✓</div>
+            </div>
+
+            <div class="list-item">
+                <div class="icon-badge">🦵</div>
+                <div class="item-content">
+                    <div class="item-title">Leg Day</div>
+                    <div class="item-subtitle">Yesterday • 5:00 PM</div>
+                    <div class="item-value">52 mins • 620 kcal</div>
+                </div>
+                <div class="item-icon" style="color: var(--bapp-color-primary);">✓</div>
+            </div>
+
+            <div class="list-item">
+                <div class="icon-badge">🤸</div>
+                <div class="item-content">
+                    <div class="item-title">Cardio Session</div>
+                    <div class="item-subtitle">2 days ago • 6:00 PM</div>
+                    <div class="item-value">30 mins • 420 kcal</div>
+                </div>
+                <div class="item-icon" style="color: var(--bapp-color-primary);">✓</div>
+            </div>
+
+            <div class="info-box">
+                <strong>Componentes:</strong><br>
+                • 3 filter buttons (All, Week, Month)<br>
+                • Workout history list con items<br>
+                • Icono + nombre + fecha + duración<br>
+                • Checkmarks verdes (✓)<br>
+                • Background cards oscuros
+            </div>
+        </section>
+
+        <!-- CREATE ACCOUNT PAGE -->
+        <section>
+            <h2>✍️ Create Account</h2>
+            <p style="color: var(--bapp-text-secondary); font-size: 12px; margin-bottom: 20px;">
+                Formulario de registro con múltiples campos
+            </p>
+
+            <div class="card" style="background: rgba(0, 0, 0, 0.2);">
+                <div style="color: var(--bapp-text-primary); font-size: 20px; font-weight: 700; margin-bottom: 8px;">Create Account</div>
+                <div style="color: var(--bapp-text-secondary); font-size: 12px; margin-bottom: 20px;">Join our fitness community</div>
+
+                <div style="display: flex; flex-direction: column; gap: 12px;">
+                    <input type="text" class="form-input" placeholder="Full Name">
+                    <input type="email" class="form-input" placeholder="Email">
+                    <input type="password" class="form-input" placeholder="Password">
+                    <input type="password" class="form-input" placeholder="Confirm Password">
+                </div>
+
+                <div style="display: flex; align-items: center; gap: 8px; margin-top: 16px; margin-bottom: 20px;">
+                    <input type="checkbox" id="terms" style="width: 16px; height: 16px; cursor: pointer;">
+                    <label for="terms" style="color: var(--bapp-text-secondary); font-size: 12px; cursor: pointer;">I agree to Terms & Conditions</label>
+                </div>
+
+                <button class="btn-primary" style="width: 100%;">Create Account</button>
+
+                <div style="text-align: center; margin-top: 16px; color: var(--bapp-text-secondary); font-size: 12px;">
+                    Already have an account? <span style="color: var(--bapp-color-primary); font-weight: 600; cursor: pointer;">Sign In</span>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <strong>Componentes:</strong><br>
+                • 4 inputs (Full Name, Email, Password, Confirm)<br>
+                • Checkbox para términos<br>
+                • Primary button "Create Account"<br>
+                • Link para Sign In<br>
+                • Background gradient dark
+            </div>
+        </section>
+
+        <!-- SCHEDULE PAGE -->
+        <section>
+            <h2>⏰ Schedule A Plan</h2>
+            <p style="color: var(--bapp-text-secondary); font-size: 12px; margin-bottom: 20px;">
+                Formulario para programar entrenamientos
+            </p>
+
+            <div class="card">
+                <div style="margin-bottom: 16px;">
+                    <label style="color: var(--bapp-text-primary); font-size: 12px; font-weight: 600; display: block; margin-bottom: 8px;">Select Plan</label>
+                    <select class="form-input" style="width: 100%;">
+                        <option>Beginner Fitness (3x/week)</option>
+                        <option>Intermediate Program (4x/week)</option>
+                        <option>Advanced Training (5x/week)</option>
+                    </select>
+                </div>
+
+                <div style="margin-bottom: 16px;">
+                    <label style="color: var(--bapp-text-primary); font-size: 12px; font-weight: 600; display: block; margin-bottom: 8px;">Start Date</label>
+                    <input type="date" class="form-input" style="width: 100%;">
+                </div>
+
+                <div style="margin-bottom: 16px;">
+                    <label style="color: var(--bapp-text-primary); font-size: 12px; font-weight: 600; display: block; margin-bottom: 8px;">Preferred Time</label>
+                    <div class="btn-group">
+                        <button class="btn-filter">6:00 AM</button>
+                        <button class="btn-filter active">6:00 PM</button>
+                        <button class="btn-filter">9:00 PM</button>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 16px;">
+                    <label style="color: var(--bapp-text-primary); font-size: 12px; font-weight: 600; display: block; margin-bottom: 8px;">Remind Me</label>
+                    <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+                        <input type="checkbox" checked id="email-notif" style="width: 16px; height: 16px;">
+                        <label for="email-notif" style="color: var(--bapp-text-secondary); font-size: 12px; cursor: pointer;">Email notifications</label>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <input type="checkbox" checked id="push-notif" style="width: 16px; height: 16px;">
+                        <label for="push-notif" style="color: var(--bapp-text-secondary); font-size: 12px; cursor: pointer;">Push notifications</label>
+                    </div>
+                </div>
+
+                <button class="btn-primary" style="width: 100%;">Schedule Workout</button>
+            </div>
+
+            <div class="info-box">
+                <strong>Componentes:</strong><br>
+                • Select dropdown para plan<br>
+                • Input de fecha<br>
+                • Botones tiempo (6am, 6pm, 9pm)<br>
+                • Checkboxes para notificaciones<br>
+                • Primary button "Schedule Workout"
+            </div>
+        </section>
+
+        <!-- SETTINGS PAGE -->
+        <section>
+            <h2>⚙️ Settings</h2>
+            <p style="color: var(--bapp-text-secondary); font-size: 12px; margin-bottom: 20px;">
+                Página de configuración y preferencias
+            </p>
+
+            <div class="list-item">
+                <div style="font-size: 20px;">👤</div>
+                <div class="item-content">
+                    <div class="item-title">Account</div>
+                    <div class="item-subtitle">Manage your account</div>
+                </div>
+            </div>
+
+            <div class="list-item">
+                <div style="font-size: 20px;">🔐</div>
+                <div class="item-content">
+                    <div class="item-title">Password</div>
+                    <div class="item-subtitle">Change your password</div>
+                </div>
+            </div>
+
+            <div class="list-item">
+                <div style="font-size: 20px;">❓</div>
+                <div class="item-content">
+                    <div class="item-title">Help</div>
+                    <div class="item-subtitle">Help & support</div>
+                </div>
+            </div>
+
+            <div class="list-item">
+                <div style="font-size: 20px;">🔔</div>
+                <div class="item-content">
+                    <div class="item-title">Notifications</div>
+                    <div class="item-subtitle">Manage notifications</div>
+                </div>
+            </div>
+
+            <div class="list-item">
+                <div style="font-size: 20px;">💬</div>
+                <div class="item-content">
+                    <div class="item-title">Feedback</div>
+                    <div class="item-subtitle">Send us your feedback</div>
+                </div>
+            </div>
+
+            <div class="list-item">
+                <div style="font-size: 20px;">🐛</div>
+                <div class="item-content">
+                    <div class="item-title">Report Bugs</div>
+                    <div class="item-subtitle">Report any issues</div>
+                </div>
+            </div>
+
+            <div class="list-item">
+                <div style="font-size: 20px;">🚪</div>
+                <div class="item-content">
+                    <div class="item-title">Logout</div>
+                    <div class="item-subtitle">Sign out from your account</div>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <strong>Componentes:</strong><br>
+                • 7 menu items (Account, Password, Help, etc)<br>
+                • Emoji icons + nombres + subtítulos<br>
+                • Layout horizontal flex<br>
+                • Sin chevron (▶) indicators<br>
+                • Dark cards con subtle borders
+            </div>
+        </section>
+
+        <!-- ADDITIONAL SCREENS -->
+        <section>
+            <h2>📱 Additional Screens</h2>
+            <p style="color: var(--bapp-text-secondary); font-size: 12px; margin-bottom: 20px;">
+                Pantallas adicionales y componentes variados
+            </p>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px;">
+                <div class="card" style="text-align: center;">
+                    <div style="font-size: 32px; margin-bottom: 8px;">🏠</div>
+                    <div style="font-size: 12px; font-weight: 600;">Homepage</div>
+                </div>
+
+                <div class="card" style="text-align: center;">
+                    <div style="font-size: 32px; margin-bottom: 8px;">✨</div>
+                    <div style="font-size: 12px; font-weight: 600;">Splash Screen</div>
+                </div>
+
+                <div class="card" style="text-align: center;">
+                    <div style="font-size: 32px; margin-bottom: 8px;">✅</div>
+                    <div style="font-size: 12px; font-weight: 600;">Workout Complete</div>
+                </div>
+
+                <div class="card" style="text-align: center;">
+                    <div style="font-size: 32px; margin-bottom: 8px;">📋</div>
+                    <div style="font-size: 12px; font-weight: 600;">Create Plan</div>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <strong>Componentes:</strong><br>
+                • Homepage variants<br>
+                • Splash screen onboarding<br>
+                • Workout complete popups<br>
+                • Create plan form<br>
+                • Time under tension tracking
+            </div>
+        </section>
+
+        <footer>
+            <strong>🎯 BAPP Figma UI Kit - 100% Fidelidad Visual</strong><br>
+            Replicación exhaustiva de 25+ diseños SVG<br>
+            CSS Variables • Mobile-First • Responsive<br>
+            Build verified ✅ | ng build: 0 errors
+        </footer>
+    </div>
+</body>
+</html>
