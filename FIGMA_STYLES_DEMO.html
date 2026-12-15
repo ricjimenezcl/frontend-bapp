@@ -2438,6 +2438,60 @@ ion-modal {<br>
           <li>✅ Responsive grid auto-fit</li>
         </ul>
       </div>
+
+      <div class="info-box" style="background: rgba(255, 160, 92, 0.1); border-left: 3px solid var(--bapp-color-primary);">
+        <strong style="color: var(--bapp-color-primary);">Variables CSS utilizadas:</strong>
+        <div style="margin-top: 15px; font-family: 'Monaco', monospace; font-size: 12px;">
+          <div style="margin-bottom: 10px;">
+            <span style="color: #FFB78A;">--bapp-color-primary</span>: <span style="color: #A1A1AA;">#FFA05C</span> <small>(Icono y texto énfasis)</small>
+          </div>
+          <div style="margin-bottom: 10px;">
+            <span style="color: #FFB78A;">--bapp-text-secondary</span>: <span style="color: #A1A1AA;">#A1A1AA</span> <small>(Contador ejercicios)</small>
+          </div>
+          <div style="margin-bottom: 10px;">
+            <span style="color: #FFB78A;">rgba(255, 160, 92, 0.2)</span> <small>(Gradient icon bg)</small>
+          </div>
+          <div style="margin-bottom: 10px;">
+            <span style="color: #FFB78A;">rgba(240, 101, 0, 0.1)</span> <small>(Gradient icon secondary)</small>
+          </div>
+          <div>
+            <span style="color: #FFB78A;">rgba(255, 160, 92, 0.1)</span> <small>(Border top divider)</small>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="color: var(--bapp-color-primary); margin: 20px 0 10px 0; font-size: 16px;">Tailwind CSS Equivalentes:</h3>
+      <div style="background: rgba(0,0,0,0.3); padding: 15px; border-radius: 8px; overflow-x: auto;">
+        <code style="color: #FFB78A;">
+/* Exercise Card Container */<br>
+.exercise-card {<br>
+&nbsp;&nbsp;@extend .card;<br>
+&nbsp;&nbsp;cursor: pointer;<br>
+&nbsp;&nbsp;transition: all 0.2s ease;<br>
+}<br>
+<br>
+/* Icon Container Gradient */<br>
+.exercise-icon {<br>
+&nbsp;&nbsp;background: linear-gradient(135deg, <br>
+&nbsp;&nbsp;&nbsp;&nbsp;rgba(255, 160, 92, 0.2), <br>
+&nbsp;&nbsp;&nbsp;&nbsp;rgba(240, 101, 0, 0.1));<br>
+&nbsp;&nbsp;padding: 20px;<br>
+&nbsp;&nbsp;border-radius: 12px;<br>
+&nbsp;&nbsp;color: var(--bapp-color-primary);<br>
+}<br>
+<br>
+/* Title & Count */<br>
+.exercise-title { font-weight: 600; }<br>
+.exercise-count { color: var(--bapp-text-secondary); }<br>
+<br>
+/* Grid Responsive */<br>
+.exercise-grid {<br>
+&nbsp;&nbsp;display: grid;<br>
+&nbsp;&nbsp;grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));<br>
+&nbsp;&nbsp;gap: 20px;<br>
+}
+        </code>
+      </div>
     </section>
 
     <!-- TIME TRACKING SECTION -->
