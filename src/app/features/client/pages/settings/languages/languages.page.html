@@ -10,18 +10,18 @@
 </ion-header>
 
 <ion-content class="ion-padding">
-  <div class="language-card">
-    <p class="language-copy">Elige cómo quieres ver la interfaz en esta sesión y en futuros ingresos.</p>
+  <div class="bg-bapp-bg-card border border-bapp-border rounded-lg p-6">
+    <p class="text-bapp-text-secondary text-xs leading-relaxed mb-4">Elige cómo quieres ver la interfaz en esta sesión y en futuros ingresos.</p>
 
     <ion-list lines="none">
       <button
         type="button"
-        class="language-option"
+        class="w-full min-h-12 border border-bapp-border rounded-md p-3 mb-2 bg-bapp-bg-input text-bapp-text-primary flex items-center justify-between cursor-pointer transition-all hover:border-bapp-color-primary hover:-translate-y-0.5"
         *ngFor="let language of availableLanguages"
         (click)="applyLanguage(language.code)"
       >
-        <span class="language-name">{{ language.name }}</span>
-        <ion-icon *ngIf="isSelected(language.code)" name="checkmark-circle" class="language-selected-icon"></ion-icon>
+        <span class="text-sm font-semibold">{{ language.name }}</span>
+        <ion-icon *ngIf="isSelected(language.code)" name="checkmark-circle" class="text-xl text-bapp-color-primary"></ion-icon>
       </button>
     </ion-list>
   </div>

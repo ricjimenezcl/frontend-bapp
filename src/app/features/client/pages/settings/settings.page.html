@@ -11,16 +11,16 @@
 
 <ion-content class="bapp-page settings-content">
   <div class="bapp-page-shell account-wrapper">
-    <header class="bapp-settings-heading">
-      <span class="bapp-eyebrow">Preferencias</span>
-      <h1 class="bapp-page-title">Configuración</h1>
+    <header class="space-y-2 mb-6">
+      <span class="block text-xs uppercase tracking-wider text-bapp-text-tertiary">Preferencias</span>
+      <h1 class="text-2xl font-bold text-bapp-text-primary">Configuración</h1>
     </header>
 
-    <ion-list class="bapp-settings-list">
+    <ion-list class="space-y-3">
       <!-- Idiomas -->
       <ion-item lines="none" class="content-item" detail>
         <ion-icon slot="start" name="language-outline"></ion-icon>
-        <ion-label class="lbl">Idioma</ion-label>
+        <ion-label class="font-medium text-bapp-text-primary">Idioma</ion-label>
         <ion-select
           slot="end"
           [(ngModel)]="currentLanguage"
@@ -35,19 +35,19 @@
       <!-- Centro de Ayuda -->
       <ion-item lines="none" class="content-item" detail (click)="onPage('help')">
         <ion-icon slot="start" name="information-circle-outline"></ion-icon>
-        <ion-label class="lbl">Centro de ayuda</ion-label>
+        <ion-label class="font-medium text-bapp-text-primary">Centro de ayuda</ion-label>
       </ion-item>
 
       <!-- Cambiar Foto de Perfil -->
       <ion-item lines="none" class="content-item" detail (click)="onChangeAvatar()">
         <ion-icon slot="start" name="camera-outline"></ion-icon>
-        <ion-label class="lbl">Cambiar foto de perfil</ion-label>
+        <ion-label class="font-medium text-bapp-text-primary">Cambiar foto de perfil</ion-label>
       </ion-item>
 
       <!-- Cambiar Contraseña -->
       <ion-item lines="none" class="content-item" detail (click)="onChangePassword()">
         <ion-icon slot="start" name="key-outline"></ion-icon>
-        <ion-label class="lbl">Cambiar contraseña</ion-label>
+        <ion-label class="font-medium text-bapp-text-primary">Cambiar contraseña</ion-label>
       </ion-item>
     </ion-list>
   </div>

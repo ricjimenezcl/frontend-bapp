@@ -1,11 +1,11 @@
-<ion-header class="tabs-header">
-  <ion-toolbar class="tabs-toolbar">
-    <div slot="start" class="tabs-title-wrap">
-      <span class="tabs-title" *ngIf="activeTab === 'home'">Inicio</span>
-      <span class="tabs-title" *ngIf="activeTab === 'service-search'">Proveedores</span>
-      <span class="tabs-title" *ngIf="activeTab === 'bookings'">Mis Reservas</span>
-      <span class="tabs-title" *ngIf="activeTab === 'chats'">Mensajes</span>
-      <span class="tabs-title" *ngIf="activeTab === 'client-profile'">Mi Perfil</span>
+<ion-header class="flex-shrink-0 z-30">
+  <ion-toolbar class="flex items-center justify-between px-4 py-4 bg-bapp-bg-card border-b border-bapp-text-tertiary/10">
+    <div slot="start" class="flex-1">
+      <span class="text-lg font-semibold text-bapp-text-primary" *ngIf="activeTab === 'home'">Inicio</span>
+      <span class="text-lg font-semibold text-bapp-text-primary" *ngIf="activeTab === 'service-search'">Proveedores</span>
+      <span class="text-lg font-semibold text-bapp-text-primary" *ngIf="activeTab === 'bookings'">Mis Reservas</span>
+      <span class="text-lg font-semibold text-bapp-text-primary" *ngIf="activeTab === 'chats'">Mensajes</span>
+      <span class="text-lg font-semibold text-bapp-text-primary" *ngIf="activeTab === 'client-profile'">Mi Perfil</span>
     </div>
 
     <ion-buttons slot="end">
@@ -20,7 +20,7 @@
   </ion-toolbar>
 </ion-header>
 
-<div class="tabs-content">
+<div class="flex-1 overflow-hidden">
   <ion-router-outlet></ion-router-outlet>
 </div>
 
