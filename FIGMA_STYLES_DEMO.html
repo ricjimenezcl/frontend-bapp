@@ -3181,6 +3181,719 @@ decrementMetric(metricKey: string): void {<br>
       </div>
     </section>
 
+    <!-- LOGIN PAGE SECTION -->
+    <section>
+      <h2>🔐 Login (UI Kit) ⭐ NUEVO</h2>
+      
+      <p style="color: var(--bapp-text-secondary); margin-bottom: 20px;">
+        Página de autenticación con decoraciones y botones de acción principales
+      </p>
+
+      <div style="max-width: 375px; margin: 0 auto;">
+        <!-- Background with gradient -->
+        <div style="background: linear-gradient(135deg, #353A40 0%, #121416 100%); padding: 40px 20px; border-radius: 12px; min-height: 400px; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+          
+          <!-- Decorative stars/elements -->
+          <div style="text-align: center; margin-bottom: 40px;">
+            <svg viewBox="0 0 24 24" width="40" height="40" fill="white" style="display: inline-block; opacity: 0.8;"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+
+          <!-- Primary Button -->
+          <button style="width: 90%; padding: 16px; background: linear-gradient(135deg, #FFA05C 0%, #F06500 100%); color: #000; border: 2px solid transparent; border-radius: 12px; font-size: 16px; font-weight: 600; cursor: pointer; margin-bottom: 12px; transition: all 0.3s;">
+            Sign In
+          </button>
+
+          <!-- Secondary Button -->
+          <button style="width: 90%; padding: 16px; background: rgba(0, 0, 0, 0.3); color: var(--bapp-text-primary); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 12px; font-size: 16px; font-weight: 600; cursor: pointer; transition: all 0.3s;">
+            Create Account
+          </button>
+        </div>
+
+        <!-- Form section below -->
+        <div style="background: #27272A; padding: 24px; border-radius: 12px; margin-top: 20px;">
+          <input type="email" placeholder="Email" style="width: 100%; box-sizing: border-box; background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px; padding: 12px 16px; color: var(--bapp-text-primary); margin-bottom: 12px; outline: none;" />
+          <input type="password" placeholder="Password" style="width: 100%; box-sizing: border-box; background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px; padding: 12px 16px; color: var(--bapp-text-primary); outline: none;" />
+        </div>
+      </div>
+
+      <div class="info-box">
+        <strong>Componentes principales:</strong><br>
+        • Background gradient linear (#353A40 → #121416)<br>
+        • Decoraciones visuales (estrellas, elementos flotantes)<br>
+        • Botón primario: Gradient orange (#FFA05C → #F06500)<br>
+        • Botón secundario: Dark semi-transparent<br>
+        • Formulario: 2 inputs (email, password)<br>
+        • Contenedores: Rounded dark cards (#27272A)<br>
+        • Dimensiones: 375×812 mobile viewport
+      </div>
+    </section>
+
+    <!-- PROFILE PAGE SECTION -->
+    <section>
+      <h2>👤 Profile (UI Kit) ⭐ NUEVO</h2>
+      
+      <p style="color: var(--bapp-text-secondary); margin-bottom: 20px;">
+        Página de perfil con estadísticas, iconos de acciones y navegación
+      </p>
+
+      <div style="max-width: 375px; margin: 0 auto;">
+        <!-- Header Stats -->
+        <div style="background: linear-gradient(135deg, #353A40 0%, #121416 100%); padding: 24px; border-radius: 12px; margin-bottom: 20px;">
+          <!-- Profile Image -->
+          <div style="text-align: center; margin-bottom: 20px;">
+            <div style="width: 80px; height: 80px; border-radius: 50%; background: rgba(255, 160, 92, 0.3); border: 2px solid rgba(255, 160, 92, 0.5); margin: 0 auto; display: flex; align-items: center; justify-content: center;">
+              <svg viewBox="0 0 24 24" width="40" height="40" fill="var(--bapp-color-primary)"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+            </div>
+          </div>
+          
+          <!-- Stats Row -->
+          <div style="display: flex; justify-content: space-around; text-align: center;">
+            <div>
+              <div style="color: var(--bapp-color-primary); font-size: 24px; font-weight: bold;">245</div>
+              <div style="color: var(--bapp-text-secondary); font-size: 12px; margin-top: 4px;">Workouts</div>
+            </div>
+            <div>
+              <div style="color: var(--bapp-color-primary); font-size: 24px; font-weight: bold;">1.2K</div>
+              <div style="color: var(--bapp-text-secondary); font-size: 12px; margin-top: 4px;">Calories</div>
+            </div>
+            <div>
+              <div style="color: var(--bapp-color-primary); font-size: 24px; font-weight: bold;">98%</div>
+              <div style="color: var(--bapp-text-secondary); font-size: 12px; margin-top: 4px;">Completion</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div style="display: flex; gap: 8px; justify-content: space-around; padding: 16px; background: rgba(0, 0, 0, 0.3); border-radius: 12px;">
+          <div style="text-align: center; flex: 1;">
+            <div style="width: 56px; height: 56px; background: rgba(255, 160, 92, 0.2); border: 1px solid rgba(255, 160, 92, 0.3); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto; cursor: pointer;">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="#A1A1AA"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8m-5-9h10v2H7z"/></svg>
+            </div>
+            <div style="color: var(--bapp-text-secondary); font-size: 11px; margin-top: 8px;">Home</div>
+          </div>
+          <div style="text-align: center; flex: 1;">
+            <div style="width: 56px; height: 56px; background: rgba(255, 160, 92, 0.2); border: 1px solid rgba(255, 160, 92, 0.3); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto; cursor: pointer;">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="#A1A1AA"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+            </div>
+            <div style="color: var(--bapp-text-secondary); font-size: 11px; margin-top: 8px;">Add</div>
+          </div>
+          <div style="text-align: center; flex: 1;">
+            <div style="width: 56px; height: 56px; background: rgba(255, 160, 92, 0.2); border: 1px solid rgba(255, 160, 92, 0.3); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto; cursor: pointer;">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="#A1A1AA"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8m3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11z"/></svg>
+            </div>
+            <div style="color: var(--bapp-text-secondary); font-size: 11px; margin-top: 8px;">Help</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <strong>Componentes principales:</strong><br>
+        • Imagen de perfil circular con border de gradient<br>
+        • Estadísticas: Workouts, Calories, Completion %<br>
+        • Números grandes (24px) en color primary<br>
+        • Labels pequeños (12px) en gris secundario<br>
+        • Navegación inferior con 3 botones circulares<br>
+        • Botones: 56×56px con background y border<br>
+        • Background gradient en header (#353A40 → #121416)
+      </div>
+    </section>
+
+    <!-- CALORIE TRACKING PAGE -->
+    <section>
+      <h2>🔥 Calorie Tracking (UI Kit) ⭐ NUEVO</h2>
+      
+      <p style="color: var(--bapp-text-secondary); margin-bottom: 20px;">
+        Página de seguimiento de calorías con gráfico y tarjetas de alimentos
+      </p>
+
+      <div style="max-width: 375px; margin: 0 auto;">
+        <!-- Header -->
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 24px;">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="var(--bapp-color-primary)"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8m3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11z"/></svg>
+          <h3 style="color: var(--bapp-text-primary); font-size: 18px; margin: 0;">Calorie Tracking</h3>
+        </div>
+
+        <!-- Calorie Stats Card -->
+        <div style="background: #3F3F46; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; padding: 20px; margin-bottom: 20px; text-align: center;">
+          <div style="color: var(--bapp-text-secondary); font-size: 12px; margin-bottom: 8px;">Total Consumed Today</div>
+          <div style="color: var(--bapp-color-primary); font-size: 32px; font-weight: bold;">1,245</div>
+          <div style="color: var(--bapp-text-tertiary); font-size: 11px; margin-top: 8px;">1,500 goal</div>
+          <div style="background: rgba(0, 0, 0, 0.3); height: 8px; border-radius: 4px; margin-top: 12px;">
+            <div style="background: linear-gradient(90deg, #FFA05C, #F06500); height: 100%; border-radius: 4px; width: 83%;"></div>
+          </div>
+        </div>
+
+        <!-- Food Items -->
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <!-- Food Item 1 -->
+          <div style="display: flex; align-items: center; gap: 12px; background: rgba(0, 0, 0, 0.2); padding: 12px; border-radius: 12px;">
+            <div style="width: 48px; height: 48px; background: rgba(255, 160, 92, 0.2); border: 1px solid rgba(255, 160, 92, 0.3); border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="#FFA05C"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg>
+            </div>
+            <div style="flex: 1;">
+              <div style="color: var(--bapp-text-primary); font-size: 14px; font-weight: 600;">Breakfast</div>
+              <div style="color: var(--bapp-text-secondary); font-size: 12px;">Eggs & Toast</div>
+            </div>
+            <div style="text-align: right;">
+              <div style="color: var(--bapp-color-primary); font-size: 14px; font-weight: bold;">420</div>
+              <div style="color: var(--bapp-text-tertiary); font-size: 11px;">kcal</div>
+            </div>
+          </div>
+
+          <!-- Food Item 2 -->
+          <div style="display: flex; align-items: center; gap: 12px; background: rgba(0, 0, 0, 0.2); padding: 12px; border-radius: 12px;">
+            <div style="width: 48px; height: 48px; background: rgba(255, 160, 92, 0.2); border: 1px solid rgba(255, 160, 92, 0.3); border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="#FFA05C"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8m3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11z"/></svg>
+            </div>
+            <div style="flex: 1;">
+              <div style="color: var(--bapp-text-primary); font-size: 14px; font-weight: 600;">Lunch</div>
+              <div style="color: var(--bapp-text-secondary); font-size: 12px;">Chicken Salad</div>
+            </div>
+            <div style="text-align: right;">
+              <div style="color: var(--bapp-color-primary); font-size: 14px; font-weight: bold;">580</div>
+              <div style="color: var(--bapp-text-tertiary); font-size: 11px;">kcal</div>
+            </div>
+          </div>
+
+          <!-- Food Item 3 -->
+          <div style="display: flex; align-items: center; gap: 12px; background: rgba(0, 0, 0, 0.2); padding: 12px; border-radius: 12px;">
+            <div style="width: 48px; height: 48px; background: rgba(255, 160, 92, 0.2); border: 1px solid rgba(255, 160, 92, 0.3); border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="#FFA05C"><path d="M19 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14l4 4V4c0-1.1-.9-2-2-2zm-2 12h-4v4h-2v-4H7v-2h4V8h2v4h4v2z"/></svg>
+            </div>
+            <div style="flex: 1;">
+              <div style="color: var(--bapp-text-primary); font-size: 14px; font-weight: 600;">Snack</div>
+              <div style="color: var(--bapp-text-secondary); font-size: 12px;">Apple & Almonds</div>
+            </div>
+            <div style="text-align: right;">
+              <div style="color: var(--bapp-color-primary); font-size: 14px; font-weight: bold;">245</div>
+              <div style="color: var(--bapp-text-tertiary); font-size: 11px;">kcal</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <strong>Componentes principales:</strong><br>
+        • Header con icono y título<br>
+        • Tarjeta de estadísticas: Total consumido, meta, barra de progreso<br>
+        • Lista de alimentos (3+ items)<br>
+        • Cada item: Icono badge + nombre + calorías<br>
+        • Colores: Primary para números, secondary para labels<br>
+        • Barra de progreso linear gradient
+      </div>
+    </section>
+
+    <!-- BODY WEIGHT TRACKING PAGE -->
+    <section>
+      <h2>⚖️ Body Weight Tracking (UI Kit) ⭐ NUEVO</h2>
+      
+      <p style="color: var(--bapp-text-secondary); margin-bottom: 20px;">
+        Página de seguimiento de peso corporal con gráfico de progreso
+      </p>
+
+      <div style="max-width: 375px; margin: 0 auto;">
+        <!-- Header -->
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 24px;">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="var(--bapp-color-primary)"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8m3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11z"/></svg>
+          <h3 style="color: var(--bapp-text-primary); font-size: 18px; margin: 0;">Weight Progress</h3>
+        </div>
+
+        <!-- Current Weight Card -->
+        <div style="background: linear-gradient(135deg, #FFA05C, #F06500); border-radius: 16px; padding: 24px; margin-bottom: 20px; text-align: center; color: #000;">
+          <div style="font-size: 12px; opacity: 0.9; margin-bottom: 8px;">Current Weight</div>
+          <div style="font-size: 48px; font-weight: bold;">165</div>
+          <div style="font-size: 14px; opacity: 0.9; margin-top: 8px;">lbs</div>
+          <div style="background: rgba(0, 0, 0, 0.1); height: 1px; margin: 12px 0;"></div>
+          <div style="font-size: 12px; opacity: 0.9;">-5 lbs this month</div>
+        </div>
+
+        <!-- Progress Chart (Simplified) -->
+        <div style="background: #3F3F46; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; padding: 20px; margin-bottom: 20px;">
+          <div style="color: var(--bapp-text-primary); font-size: 14px; font-weight: 600; margin-bottom: 16px;">Monthly Progress</div>
+          <!-- Mini chart bars -->
+          <div style="display: flex; align-items: flex-end; justify-content: space-around; height: 100px; gap: 4px;">
+            <div style="flex: 1; background: rgba(255, 160, 92, 0.3); height: 70%; border-radius: 4px; opacity: 0.6;"></div>
+            <div style="flex: 1; background: rgba(255, 160, 92, 0.3); height: 65%; border-radius: 4px; opacity: 0.6;"></div>
+            <div style="flex: 1; background: rgba(255, 160, 92, 0.3); height: 60%; border-radius: 4px; opacity: 0.6;"></div>
+            <div style="flex: 1; background: linear-gradient(135deg, #FFA05C, #F06500); height: 50%; border-radius: 4px;"></div>
+          </div>
+          <div style="display: flex; justify-content: space-between; margin-top: 12px; color: var(--bapp-text-secondary); font-size: 11px;">
+            <span>170</span>
+            <span>168</span>
+            <span>166</span>
+            <span>165</span>
+          </div>
+        </div>
+
+        <!-- Recent Entries -->
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <div style="display: flex; justify-content: space-between; padding: 12px; background: rgba(0, 0, 0, 0.2); border-radius: 8px;">
+            <div style="color: var(--bapp-text-primary);">Today</div>
+            <div style="color: var(--bapp-color-primary); font-weight: bold;">165 lbs</div>
+          </div>
+          <div style="display: flex; justify-content: space-between; padding: 12px; background: rgba(0, 0, 0, 0.2); border-radius: 8px;">
+            <div style="color: var(--bapp-text-primary);">Yesterday</div>
+            <div style="color: var(--bapp-text-secondary);">165.5 lbs</div>
+          </div>
+          <div style="display: flex; justify-content: space-between; padding: 12px; background: rgba(0, 0, 0, 0.2); border-radius: 8px;">
+            <div style="color: var(--bapp-text-primary);">Last Week</div>
+            <div style="color: var(--bapp-text-secondary);">166 lbs</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <strong>Componentes principales:</strong><br>
+        • Tarjeta grande con peso actual (gradient background)<br>
+        • Número grande (48px) mostrando peso en lbs<br>
+        • Indicador de progreso (-5 lbs this month)<br>
+        • Gráfico de barras simplificado (4 barras)<br>
+        • Lista de entradas recientes con fechas<br>
+        • Colores: Gradient primary en tarjeta principal
+      </div>
+    </section>
+
+    <!-- WORKOUT PAGE -->
+    <section>
+      <h2>🏋️ Workout (UI Kit) ⭐ NUEVO</h2>
+      
+      <p style="color: var(--bapp-text-secondary); margin-bottom: 20px;">
+        Página de sesión de entrenamiento en curso con ejercicios listados
+      </p>
+
+      <div style="max-width: 375px; margin: 0 auto;">
+        <!-- Header -->
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 24px;">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="var(--bapp-color-primary)"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg>
+          <h3 style="color: var(--bapp-text-primary); font-size: 18px; margin: 0;">Active Workout</h3>
+        </div>
+
+        <!-- Timer Card -->
+        <div style="background: linear-gradient(135deg, #FFA05C, #F06500); border-radius: 16px; padding: 24px; margin-bottom: 20px; text-align: center; color: #000;">
+          <div style="font-size: 12px; opacity: 0.9; margin-bottom: 8px;">Time Elapsed</div>
+          <div style="font-size: 48px; font-weight: bold; font-family: monospace;">12:45</div>
+          <div style="font-size: 12px; opacity: 0.9; margin-top: 12px;">RUNNING</div>
+        </div>
+
+        <!-- Exercises List -->
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <!-- Exercise 1 -->
+          <div style="display: flex; align-items: center; gap: 12px; background: #3F3F46; padding: 16px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.08);">
+            <div style="width: 56px; height: 56px; background: rgba(255, 160, 92, 0.2); border: 1px solid rgba(255, 160, 92, 0.3); border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="var(--bapp-color-primary)"><path d="M13 5h8v3h-8V5zm0 7h8v3h-8v-3zm0 7h8v3h-8v-3zM3 5h8v3H3V5zm0 7h8v3H3v-3zm0 7h8v3H3v-3z"/></svg>
+            </div>
+            <div style="flex: 1;">
+              <div style="color: var(--bapp-text-primary); font-size: 14px; font-weight: 600;">Bicep Curls</div>
+              <div style="color: var(--bapp-text-secondary); font-size: 12px;">3 sets • 10 reps</div>
+            </div>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="var(--bapp-color-primary)"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+          </div>
+
+          <!-- Exercise 2 -->
+          <div style="display: flex; align-items: center; gap: 12px; background: #3F3F46; padding: 16px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.08);">
+            <div style="width: 56px; height: 56px; background: rgba(255, 160, 92, 0.2); border: 1px solid rgba(255, 160, 92, 0.3); border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="var(--bapp-color-primary)"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2m0 16H5V5h14v14m-5.04-6.71l-2.75 3.54h2.5l2.96 3.83.75-1.23-2.96-3.83h2.5L9.96 9.29z"/></svg>
+            </div>
+            <div style="flex: 1;">
+              <div style="color: var(--bapp-text-primary); font-size: 14px; font-weight: 600;">Push-ups</div>
+              <div style="color: var(--bapp-text-secondary); font-size: 12px;">2 sets • 15 reps</div>
+            </div>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="#71717A"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8m3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11z"/></svg>
+          </div>
+
+          <!-- Exercise 3 -->
+          <div style="display: flex; align-items: center; gap: 12px; background: #3F3F46; padding: 16px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.08);">
+            <div style="width: 56px; height: 56px; background: rgba(255, 160, 92, 0.2); border: 1px solid rgba(255, 160, 92, 0.3); border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="var(--bapp-color-primary)"><path d="M15 1H9v2h6V1zm0 20h-6v2h6v-2zM2 11h2V9H2v2zm18 0h2V9h-2v2zM5.03 6.27L3.49 4.73c-1.42 1.42-2.33 3.38-2.33 5.57 0 2.19.91 4.15 2.33 5.57l1.54-1.54C4.03 13.69 3.5 12.49 3.5 11.3c0-1.19.53-2.39 1.53-3.03zM19.47 6.27c1.00.63 1.53 1.84 1.53 3.03 0 1.19-.53 2.39-1.53 3.03l1.54 1.54c1.42-1.42 2.33-3.38 2.33-5.57 0-2.19-.91-4.15-2.33-5.57l-1.54 1.54zM12 8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3zm0 4c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1z"/></svg>
+            </div>
+            <div style="flex: 1;">
+              <div style="color: var(--bapp-text-primary); font-size: 14px; font-weight: 600;">Squats</div>
+              <div style="color: var(--bapp-text-secondary); font-size: 12px;">3 sets • 20 reps</div>
+            </div>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="#71717A"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8m3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11z"/></svg>
+          </div>
+        </div>
+
+        <!-- Pause/Resume Button -->
+        <button style="width: 100%; margin-top: 20px; padding: 16px; background: rgba(255, 160, 92, 0.2); border: 1px solid rgba(255, 160, 92, 0.5); border-radius: 12px; color: var(--bapp-color-primary); font-size: 16px; font-weight: 600; cursor: pointer; transition: all 0.3s;">
+          Pause Workout
+        </button>
+      </div>
+
+      <div class="info-box">
+        <strong>Componentes principales:</strong><br>
+        • Header con icono y título<br>
+        • Tarjeta de timer con tiempo transcurrido (gradient)<br>
+        • Lista de ejercicios con 3+ items<br>
+        • Cada ejercicio: Icono + nombre + sets/reps + estado (checkmark/pending)<br>
+        • Botón de pausa/reanudación<br>
+        • Colores consistentes con primary orange
+      </div>
+    </section>
+
+    <!-- CALENDAR PAGE -->
+    <section>
+      <h2>📅 Calendar (UI Kit) ⭐ NUEVO</h2>
+      
+      <p style="color: var(--bapp-text-secondary); margin-bottom: 20px;">
+        Página de calendario con días del mes y eventos planificados
+      </p>
+
+      <div style="max-width: 375px; margin: 0 auto;">
+        <!-- Month Navigation -->
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+          <button style="background: none; border: none; color: var(--bapp-color-primary); cursor: pointer; font-size: 16px; font-weight: bold;">‹</button>
+          <div style="color: var(--bapp-text-primary); font-size: 18px; font-weight: 600;">December 2026</div>
+          <button style="background: none; border: none; color: var(--bapp-color-primary); cursor: pointer; font-size: 16px; font-weight: bold;">›</button>
+        </div>
+
+        <!-- Calendar Grid -->
+        <div style="background: #3F3F46; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; padding: 16px;">
+          <!-- Day Headers -->
+          <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-bottom: 12px;">
+            <div style="text-align: center; color: var(--bapp-text-secondary); font-size: 12px; font-weight: 600;">Sun</div>
+            <div style="text-align: center; color: var(--bapp-text-secondary); font-size: 12px; font-weight: 600;">Mon</div>
+            <div style="text-align: center; color: var(--bapp-text-secondary); font-size: 12px; font-weight: 600;">Tue</div>
+            <div style="text-align: center; color: var(--bapp-text-secondary); font-size: 12px; font-weight: 600;">Wed</div>
+            <div style="text-align: center; color: var(--bapp-text-secondary); font-size: 12px; font-weight: 600;">Thu</div>
+            <div style="text-align: center; color: var(--bapp-text-secondary); font-size: 12px; font-weight: 600;">Fri</div>
+            <div style="text-align: center; color: var(--bapp-text-secondary); font-size: 12px; font-weight: 600;">Sat</div>
+          </div>
+
+          <!-- Calendar Days -->
+          <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px;">
+            <div style="text-align: center; padding: 8px; color: var(--bapp-text-tertiary);">1</div>
+            <div style="text-align: center; padding: 8px; color: var(--bapp-text-primary);">2</div>
+            <div style="text-align: center; padding: 8px; background: rgba(255, 160, 92, 0.2); color: var(--bapp-color-primary); border-radius: 6px; border: 1px solid rgba(255, 160, 92, 0.3); font-weight: 600;">3</div>
+            <div style="text-align: center; padding: 8px; color: var(--bapp-text-primary);">4</div>
+            <div style="text-align: center; padding: 8px; background: rgba(255, 160, 92, 0.2); color: var(--bapp-color-primary); border-radius: 6px; border: 1px solid rgba(255, 160, 92, 0.3); font-weight: 600;">5</div>
+            <div style="text-align: center; padding: 8px; color: var(--bapp-text-primary);">6</div>
+            <div style="text-align: center; padding: 8px; color: var(--bapp-text-primary);">7</div>
+            <div style="text-align: center; padding: 8px; color: var(--bapp-text-primary);">8</div>
+            <div style="text-align: center; padding: 8px; color: var(--bapp-text-primary);">9</div>
+            <div style="text-align: center; padding: 8px; color: var(--bapp-text-primary);">10</div>
+            <div style="text-align: center; padding: 8px; color: var(--bapp-text-primary);">11</div>
+            <div style="text-align: center; padding: 8px; background: linear-gradient(135deg, #FFA05C, #F06500); color: #000; border-radius: 6px; font-weight: 600;">12</div>
+            <div style="text-align: center; padding: 8px; color: var(--bapp-text-primary);">13</div>
+            <div style="text-align: center; padding: 8px; color: var(--bapp-text-primary);">14</div>
+          </div>
+        </div>
+
+        <!-- Upcoming Events -->
+        <div style="margin-top: 24px;">
+          <div style="color: var(--bapp-text-primary); font-size: 14px; font-weight: 600; margin-bottom: 12px;">Upcoming Workouts</div>
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <div style="display: flex; align-items: center; gap: 12px; background: rgba(255, 160, 92, 0.1); padding: 12px; border-radius: 8px; border-left: 3px solid var(--bapp-color-primary);">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="var(--bapp-color-primary)"><path d="M19 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14l4 4V4c0-1.1-.9-2-2-2zm0 12h-4v4h-2v-4H7v-2h4V8h2v4h4v2z"/></svg>
+              <div>
+                <div style="color: var(--bapp-text-primary); font-size: 12px; font-weight: 600;">Leg Day</div>
+                <div style="color: var(--bapp-text-secondary); font-size: 11px;">Tomorrow • 6:00 PM</div>
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 12px; background: rgba(255, 160, 92, 0.1); padding: 12px; border-radius: 8px; border-left: 3px solid var(--bapp-color-primary);">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="var(--bapp-color-primary)"><path d="M19 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14l4 4V4c0-1.1-.9-2-2-2zm0 12h-4v4h-2v-4H7v-2h4V8h2v4h4v2z"/></svg>
+              <div>
+                <div style="color: var(--bapp-text-primary); font-size: 12px; font-weight: 600;">Chest & Arms</div>
+                <div style="color: var(--bapp-text-secondary); font-size: 11px;">Dec 14 • 7:00 PM</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <strong>Componentes principales:</strong><br>
+        • Navegación mensual (‹ Month ›)<br>
+        • Grid de calendario (7 columnas × 6 filas)<br>
+        • Días resaltados: Eventos en naranja, hoy en gradient<br>
+        • Días pasados en gris oscuro<br>
+        • Lista de eventos próximos<br>
+        • Colores: Primary orange para eventos
+      </div>
+    </section>
+
+    <!-- GOALS PAGE -->
+    <section>
+      <h2>🎯 Goals (UI Kit) ⭐ NUEVO</h2>
+      
+      <p style="color: var(--bapp-text-secondary); margin-bottom: 20px;">
+        Página de objetivos de fitness con progreso y estado
+      </p>
+
+      <div style="max-width: 375px; margin: 0 auto;">
+        <!-- Active Goal -->
+        <div style="background: linear-gradient(135deg, #FFA05C, #F06500); border-radius: 16px; padding: 20px; margin-bottom: 20px; color: #000;">
+          <div style="font-size: 12px; opacity: 0.9; margin-bottom: 8px;">Current Main Goal</div>
+          <div style="font-size: 20px; font-weight: bold;">Lose 10 lbs</div>
+          <div style="font-size: 12px; opacity: 0.9; margin-top: 8px;">Timeline: 8 weeks</div>
+          <div style="background: rgba(0, 0, 0, 0.2); height: 6px; border-radius: 3px; margin-top: 12px;">
+            <div style="background: rgba(0, 0, 0, 0.3); height: 100%; border-radius: 3px; width: 60%;"></div>
+          </div>
+          <div style="font-size: 11px; opacity: 0.9; margin-top: 8px;">6 lbs lost • 4 weeks remaining</div>
+        </div>
+
+        <!-- Goal Cards -->
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <!-- Goal 1 -->
+          <div style="background: #3F3F46; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 16px;">
+            <div style="display: flex; justify-content: space-between; align-items: start;">
+              <div>
+                <div style="color: var(--bapp-text-primary); font-size: 14px; font-weight: 600;">Run 5K</div>
+                <div style="color: var(--bapp-text-secondary); font-size: 12px; margin-top: 4px;">Complete 5K run in under 25 min</div>
+              </div>
+              <div style="background: rgba(255, 160, 92, 0.2); padding: 4px 8px; border-radius: 4px;">
+                <div style="color: var(--bapp-color-primary); font-size: 10px; font-weight: 600;">70%</div>
+              </div>
+            </div>
+            <div style="background: rgba(0, 0, 0, 0.3); height: 4px; border-radius: 2px; margin-top: 12px;">
+              <div style="background: var(--bapp-color-primary); height: 100%; border-radius: 2px; width: 70%;"></div>
+            </div>
+          </div>
+
+          <!-- Goal 2 -->
+          <div style="background: #3F3F46; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 16px;">
+            <div style="display: flex; justify-content: space-between; align-items: start;">
+              <div>
+                <div style="color: var(--bapp-text-primary); font-size: 14px; font-weight: 600;">Bench Press 185 lbs</div>
+                <div style="color: var(--bapp-text-secondary); font-size: 12px; margin-top: 4px;">Increase strength baseline</div>
+              </div>
+              <div style="background: rgba(255, 160, 92, 0.2); padding: 4px 8px; border-radius: 4px;">
+                <div style="color: var(--bapp-color-primary); font-size: 10px; font-weight: 600;">45%</div>
+              </div>
+            </div>
+            <div style="background: rgba(0, 0, 0, 0.3); height: 4px; border-radius: 2px; margin-top: 12px;">
+              <div style="background: var(--bapp-color-primary); height: 100%; border-radius: 2px; width: 45%;"></div>
+            </div>
+          </div>
+
+          <!-- Goal 3 -->
+          <div style="background: #3F3F46; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 16px;">
+            <div style="display: flex; justify-content: space-between; align-items: start;">
+              <div>
+                <div style="color: var(--bapp-text-primary); font-size: 14px; font-weight: 600;">30 Day Streak</div>
+                <div style="color: var(--bapp-text-secondary); font-size: 12px; margin-top: 4px;">Work out every single day</div>
+              </div>
+              <div style="background: rgba(255, 160, 92, 0.2); padding: 4px 8px; border-radius: 4px;">
+                <div style="color: var(--bapp-color-primary); font-size: 10px; font-weight: 600;">100%</div>
+              </div>
+            </div>
+            <div style="background: rgba(0, 0, 0, 0.3); height: 4px; border-radius: 2px; margin-top: 12px;">
+              <div style="background: var(--bapp-color-primary); height: 100%; border-radius: 2px; width: 100%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <strong>Componentes principales:</strong><br>
+        • Tarjeta de objetivo principal con gradient<br>
+        • Nombre del objetivo grande (20px)<br>
+        • Barra de progreso linear<br>
+        • Porcentaje en badge<br>
+        • Lista de objetivos secundarios<br>
+        • Descripciones y timeline<br>
+        • Colores: Gradient primary en objetivo activo
+      </div>
+    </section>
+
+    <!-- HISTORY PAGE -->
+    <section>
+      <h2>📊 History (UI Kit) ⭐ NUEVO</h2>
+      
+      <p style="color: var(--bapp-text-secondary); margin-bottom: 20px;">
+        Página de historial de entrenamientos completados
+      </p>
+
+      <div style="max-width: 375px; margin: 0 auto;">
+        <!-- Filter Buttons -->
+        <div style="display: flex; gap: 8px; margin-bottom: 20px;">
+          <button style="padding: 8px 16px; background: linear-gradient(135deg, #FFA05C, #F06500); color: #000; border: none; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;">All</button>
+          <button style="padding: 8px 16px; background: rgba(0, 0, 0, 0.3); color: var(--bapp-text-primary); border: none; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;">This Week</button>
+          <button style="padding: 8px 16px; background: rgba(0, 0, 0, 0.3); color: var(--bapp-text-primary); border: none; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;">This Month</button>
+        </div>
+
+        <!-- Workout History Items -->
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <!-- History Item 1 -->
+          <div style="display: flex; align-items: center; gap: 12px; background: #3F3F46; padding: 16px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.08);">
+            <div style="width: 56px; height: 56px; background: rgba(255, 160, 92, 0.2); border: 1px solid rgba(255, 160, 92, 0.3); border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="var(--bapp-color-primary)"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8m-5-9h10v2H7z"/></svg>
+            </div>
+            <div style="flex: 1;">
+              <div style="color: var(--bapp-text-primary); font-size: 14px; font-weight: 600;">Chest Day</div>
+              <div style="color: var(--bapp-text-secondary); font-size: 12px;">Today • 6:30 PM</div>
+              <div style="color: var(--bapp-text-tertiary); font-size: 11px; margin-top: 4px;">45 mins • 580 kcal</div>
+            </div>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="var(--bapp-color-primary)"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+          </div>
+
+          <!-- History Item 2 -->
+          <div style="display: flex; align-items: center; gap: 12px; background: #3F3F46; padding: 16px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.08);">
+            <div style="width: 56px; height: 56px; background: rgba(255, 160, 92, 0.2); border: 1px solid rgba(255, 160, 92, 0.3); border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="var(--bapp-color-primary)"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2m0 16H5V5h14v14m-5.04-6.71l-2.75 3.54h2.5l2.96 3.83.75-1.23-2.96-3.83h2.5L9.96 9.29z"/></svg>
+            </div>
+            <div style="flex: 1;">
+              <div style="color: var(--bapp-text-primary); font-size: 14px; font-weight: 600;">Leg Day</div>
+              <div style="color: var(--bapp-text-secondary); font-size: 12px;">Yesterday • 5:00 PM</div>
+              <div style="color: var(--bapp-text-tertiary); font-size: 11px; margin-top: 4px;">52 mins • 620 kcal</div>
+            </div>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="var(--bapp-color-primary)"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+          </div>
+
+          <!-- History Item 3 -->
+          <div style="display: flex; align-items: center; gap: 12px; background: #3F3F46; padding: 16px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.08);">
+            <div style="width: 56px; height: 56px; background: rgba(255, 160, 92, 0.2); border: 1px solid rgba(255, 160, 92, 0.3); border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="var(--bapp-color-primary)"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8m3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11z"/></svg>
+            </div>
+            <div style="flex: 1;">
+              <div style="color: var(--bapp-text-primary); font-size: 14px; font-weight: 600;">Cardio Session</div>
+              <div style="color: var(--bapp-text-secondary); font-size: 12px;">2 days ago • 6:00 PM</div>
+              <div style="color: var(--bapp-text-tertiary); font-size: 11px; margin-top: 4px;">30 mins • 420 kcal</div>
+            </div>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="var(--bapp-color-primary)"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <strong>Componentes principales:</strong><br>
+        • Botones de filtro (All, This Week, This Month)<br>
+        • Lista de entrenamientos completados<br>
+        • Cada item: Icono + nombre + fecha + duración + calorías<br>
+        • Checkmark verde indicando completado<br>
+        • Cards oscuros con border subtle<br>
+        • Colores: Primary orange para iconos y checkmarks
+      </div>
+    </section>
+
+    <!-- CREATE ACCOUNT PAGE -->
+    <section>
+      <h2>✍️ Create Account (UI Kit) ⭐ NUEVO</h2>
+      
+      <p style="color: var(--bapp-text-secondary); margin-bottom: 20px;">
+        Formulario de creación de cuenta con múltiples campos
+      </p>
+
+      <div style="max-width: 375px; margin: 0 auto;">
+        <!-- Background -->
+        <div style="background: linear-gradient(135deg, #353A40 0%, #121416 100%); padding: 24px; border-radius: 12px;">
+          
+          <!-- Title -->
+          <div style="color: var(--bapp-text-primary); font-size: 20px; font-weight: bold; margin-bottom: 8px;">Create Account</div>
+          <div style="color: var(--bapp-text-secondary); font-size: 14px; margin-bottom: 24px;">Join our fitness community</div>
+
+          <!-- Form Inputs -->
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <input type="text" placeholder="Full Name" style="width: 100%; box-sizing: border-box; background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px; padding: 12px 16px; color: var(--bapp-text-primary); font-size: 14px; outline: none;" />
+            <input type="email" placeholder="Email" style="width: 100%; box-sizing: border-box; background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px; padding: 12px 16px; color: var(--bapp-text-primary); font-size: 14px; outline: none;" />
+            <input type="password" placeholder="Password" style="width: 100%; box-sizing: border-box; background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px; padding: 12px 16px; color: var(--bapp-text-primary); font-size: 14px; outline: none;" />
+            <input type="password" placeholder="Confirm Password" style="width: 100%; box-sizing: border-box; background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px; padding: 12px 16px; color: var(--bapp-text-primary); font-size: 14px; outline: none;" />
+          </div>
+
+          <!-- Terms -->
+          <div style="display: flex; align-items: center; gap: 8px; margin-top: 16px; margin-bottom: 20px;">
+            <input type="checkbox" style="width: 16px; height: 16px; cursor: pointer;" />
+            <label style="color: var(--bapp-text-secondary); font-size: 12px; cursor: pointer;">I agree to Terms & Conditions</label>
+          </div>
+
+          <!-- Submit Button -->
+          <button style="width: 100%; padding: 16px; background: linear-gradient(135deg, #FFA05C 0%, #F06500 100%); color: #000; border: none; border-radius: 12px; font-size: 16px; font-weight: 600; cursor: pointer; transition: all 0.3s;">
+            Create Account
+          </button>
+
+          <!-- Sign In Link -->
+          <div style="text-align: center; margin-top: 16px; color: var(--bapp-text-secondary); font-size: 12px;">
+            Already have an account? <span style="color: var(--bapp-color-primary); font-weight: 600; cursor: pointer;">Sign In</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <strong>Componentes principales:</strong><br>
+        • Background gradient linear (#353A40 → #121416)<br>
+        • Título y descripción<br>
+        • 4 inputs: Full Name, Email, Password, Confirm Password<br>
+        • Checkbox para términos<br>
+        • Botón "Create Account" con gradient<br>
+        • Link para Sign In<br>
+        • Formulario centrado y limpio
+      </div>
+    </section>
+
+    <!-- SCHEDULE PAGE -->
+    <section>
+      <h2>⏰ Schedule A Plan (UI Kit) ⭐ NUEVO</h2>
+      
+      <p style="color: var(--bapp-text-secondary); margin-bottom: 20px;">
+        Página para programar un plan de entrenamiento
+      </p>
+
+      <div style="max-width: 375px; margin: 0 auto;">
+        <!-- Header -->
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 24px;">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="var(--bapp-color-primary)"><path d="M19 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14l4 4V4c0-1.1-.9-2-2-2zm0 12h-4v4h-2v-4H7v-2h4V8h2v4h4v2z"/></svg>
+          <h3 style="color: var(--bapp-text-primary); font-size: 18px; margin: 0;">Schedule Workout</h3>
+        </div>
+
+        <!-- Form Section -->
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          <!-- Plan Type -->
+          <div>
+            <label style="color: var(--bapp-text-primary); font-size: 12px; font-weight: 600; display: block; margin-bottom: 8px;">Select Plan</label>
+            <select style="width: 100%; box-sizing: border-box; background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px; padding: 12px 16px; color: var(--bapp-text-primary); font-size: 14px; outline: none;">
+              <option>Beginner Fitness (3x/week)</option>
+              <option>Intermediate Program (4x/week)</option>
+              <option>Advanced Training (5x/week)</option>
+            </select>
+          </div>
+
+          <!-- Date Selection -->
+          <div>
+            <label style="color: var(--bapp-text-primary); font-size: 12px; font-weight: 600; display: block; margin-bottom: 8px;">Start Date</label>
+            <input type="date" style="width: 100%; box-sizing: border-box; background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px; padding: 12px 16px; color: var(--bapp-text-primary); font-size: 14px; outline: none;" />
+          </div>
+
+          <!-- Time Selection -->
+          <div>
+            <label style="color: var(--bapp-text-primary); font-size: 12px; font-weight: 600; display: block; margin-bottom: 8px;">Preferred Time</label>
+            <div style="display: flex; gap: 8px;">
+              <button style="flex: 1; padding: 12px; background: rgba(255, 160, 92, 0.2); border: 1px solid rgba(255, 160, 92, 0.3); border-radius: 8px; color: var(--bapp-text-primary); font-size: 12px; cursor: pointer;">6:00 AM</button>
+              <button style="flex: 1; padding: 12px; background: linear-gradient(135deg, #FFA05C, #F06500); border: none; border-radius: 8px; color: #000; font-size: 12px; font-weight: 600; cursor: pointer;">6:00 PM</button>
+              <button style="flex: 1; padding: 12px; background: rgba(255, 160, 92, 0.2); border: 1px solid rgba(255, 160, 92, 0.3); border-radius: 8px; color: var(--bapp-text-primary); font-size: 12px; cursor: pointer;">9:00 PM</button>
+            </div>
+          </div>
+
+          <!-- Reminders -->
+          <div>
+            <label style="color: var(--bapp-text-primary); font-size: 12px; font-weight: 600; display: block; margin-bottom: 8px;">Remind Me</label>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <input type="checkbox" checked style="width: 16px; height: 16px; cursor: pointer;" />
+              <label style="color: var(--bapp-text-secondary); font-size: 12px; cursor: pointer;">Email notifications</label>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px; margin-top: 8px;">
+              <input type="checkbox" checked style="width: 16px; height: 16px; cursor: pointer;" />
+              <label style="color: var(--bapp-text-secondary); font-size: 12px; cursor: pointer;">Push notifications</label>
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <button style="width: 100%; padding: 16px; background: linear-gradient(135deg, #FFA05C 0%, #F06500 100%); color: #000; border: none; border-radius: 12px; font-size: 16px; font-weight: 600; cursor: pointer; margin-top: 12px;">
+            Schedule Workout
+          </button>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <strong>Componentes principales:</strong><br>
+        • Select dropdown para tipo de plan<br>
+        • Input de fecha<br>
+        • Botones de tiempo (6am, 6pm, 9pm)<br>
+        • Checkboxes para notificaciones<br>
+        • Botón "Schedule Workout" con gradient<br>
+        • Formulario limpio y organizado
+      </div>
+    </section>
+
     <style>
       @keyframes spin {
         to { transform: rotate(360deg); }
