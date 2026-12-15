@@ -106,9 +106,7 @@ ion-content {
   border: 1px solid var(--bapp-border);
   border-radius: 24px;
   padding: var(--bapp-space-6);
-  display: flex;
-  flex-direction: column;
-  gap: var(--bapp-space-4);
+  @include flex-column(var(--bapp-space-4));
   box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
   
@@ -119,8 +117,7 @@ ion-content {
 }
 
 .as-section-header {
-  display: flex;
-  align-items: center;
+  @include flex-start;
   gap: 12px;
   margin-bottom: 4px;
 }
@@ -131,9 +128,7 @@ ion-content {
   border-radius: 12px;
   background: rgba(253, 215, 53, 0.08);
   border: 1px solid rgba(253, 215, 53, 0.2);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  @include flex-center;
   flex-shrink: 0;
   
   ion-icon {
