@@ -3,6 +3,9 @@
 @tailwind utilities;
 
 @import 'theme/tokens';
+@import 'theme/variables';
+@import 'theme/mixins';
+@import 'theme/components/index';
 
 /* BAPP Design System — Fitness UI Kit inspired */
 :root {
