@@ -1,0 +1,162 @@
+// ============================================================================
+// EMAIL VERIFICATION PAGE SCSS - Refactorizado con diseño centralizado
+// Ionic v8 + Angular 18 | BAPP Frontend
+// ============================================================================
+
+@import '../../../../../theme/variables';
+@import '../../../../../theme/mixins';
+
+:host {
+  display: block;
+  height: 100%;
+}
+
+ion-content {
+  --background: url('../../../../../assets/imgs/fondo.png') no-repeat center center / cover;
+}
+
+.verification-bg {
+  min-height: 100%;
+  @include flex-column-center;
+  padding: var(--bapp-space-6) var(--bapp-space-4);
+}
+
+.verification-wrap {
+  width: 100%;
+  max-width: 420px;
+  @include flex-column-center;
+  gap: var(--bapp-space-5);
+}
+
+.verification-card {
+  width: 100%;
+  background: var(--bapp-bg-card);
+  border: 1px solid var(--bapp-border);
+  border-radius: var(--bapp-radius-xl);
+  box-shadow: var(--bapp-shadow-md);
+  padding: var(--bapp-space-6);
+  @include flex-column;
+  gap: var(--bapp-space-4);
+  text-align: center;
+}
+
+.verification-icon {
+  font-size: 64px;
+  color: var(--bapp-color-primary);
+  margin-bottom: var(--bapp-space-2);
+}
+
+.verification-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: var(--bapp-weight-bold);
+  color: var(--bapp-text-primary);
+}
+
+.verification-text {
+  margin: 0;
+  font-size: var(--bapp-text-sm);
+  color: var(--bapp-text-secondary);
+  line-height: 1.6;
+}
+
+.verification-code {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin: var(--bapp-space-4) 0;
+
+  .code-input {
+    width: 44px;
+    height: 56px;
+    border: 2px solid var(--bapp-border);
+    border-radius: var(--bapp-radius-lg);
+    background: var(--bapp-bg-input);
+    font-size: 20px;
+    font-weight: var(--bapp-weight-bold);
+    text-align: center;
+    color: var(--bapp-text-primary);
+    transition: all var(--bapp-transition-normal);
+
+    &:focus {
+      outline: none;
+      border-color: var(--bapp-color-primary);
+      box-shadow: 0 0 0 3px var(--bapp-color-primary-subtle);
+    }
+
+    &:disabled {
+      opacity: 0.5;
+    }
+  }
+}
+
+.verification-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bapp-space-3);
+  margin-top: var(--bapp-space-3);
+
+  .verify-btn {
+    @include button-primary;
+    width: 100%;
+  }
+
+  .resend-wrap {
+    text-align: center;
+    font-size: var(--bapp-text-sm);
+
+    .resend-text {
+      color: var(--bapp-text-secondary);
+      display: inline;
+    }
+
+    .resend-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--bapp-color-primary);
+      font-weight: var(--bapp-weight-semibold);
+      cursor: pointer;
+      transition: opacity var(--bapp-transition-normal);
+
+      &:hover {
+        opacity: 0.8;
+      }
+
+      &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+    }
+
+    .timer {
+      color: var(--bapp-color-primary);
+      font-weight: var(--bapp-weight-semibold);
+    }
+  }
+}
+
+.verification-info {
+  background: var(--bapp-color-info-subtle);
+  border: 1px solid var(--bapp-color-info);
+  border-radius: var(--bapp-radius-lg);
+  padding: var(--bapp-space-3);
+  font-size: 12px;
+  color: var(--bapp-color-info);
+  text-align: center;
+
+  ion-icon {
+    font-size: 16px;
+    margin-right: var(--bapp-space-1);
+  }
+}
+
+@media (min-width: 768px) {
+  .verification-bg {
+    padding: var(--bapp-space-8) var(--bapp-space-6);
+  }
+
+  .verification-card {
+    padding: var(--bapp-space-8);
+  }
+}

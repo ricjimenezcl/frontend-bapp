@@ -1,0 +1,56 @@
+:host {
+  display: block;
+}
+
+ion-content {
+  --background: var(--bapp-bg-page);
+}
+
+.help-card {
+  background: var(--bapp-bg-card);
+  border: 1px solid var(--bapp-border);
+  border-radius: var(--bapp-radius-lg);
+  padding: var(--bapp-space-4);
+}
+
+.help-title {
+  margin: 0 0 var(--bapp-space-3);
+  font-size: var(--bapp-text-lg);
+  color: var(--bapp-text-primary);
+}
+
+.faq-item {
+  border: 1px solid var(--bapp-border);
+  border-radius: var(--bapp-radius-md);
+  padding: var(--bapp-space-3);
+  margin-bottom: var(--bapp-space-2);
+  background: var(--bapp-bg-input);
+
+  summary {
+    font-size: var(--bapp-text-sm);
+    font-weight: var(--bapp-font-bold);
+    color: var(--bapp-text-primary);
+    cursor: pointer;
+  }
+
+  p {
+    margin: var(--bapp-space-2) 0 0;
+    font-size: var(--bapp-text-xs);
+    line-height: var(--bapp-leading-normal);
+    color: var(--bapp-text-secondary);
+  }
+}
+
+.help-actions {
+  margin-top: var(--bapp-space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--bapp-space-2);
+
+  ion-button {
+    --border-color: var(--bapp-border-medium);
+    --border-radius: var(--bapp-radius-md);
+    height: var(--bapp-button-h-md);
+    --color: var(--bapp-text-primary);
+  }
+}

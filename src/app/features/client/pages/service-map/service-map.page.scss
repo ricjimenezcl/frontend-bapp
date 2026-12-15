@@ -1,112 +1,577 @@
+// src/app/client/pages/service-map/service-map.page.scss
+// NOTA: Este componente se renderiza DENTRO del tabs.page
+// El tabs tiene: header (56px) + footer (56px)
+// Este componente NO tiene header propio
+
 :host {
-  display: block;
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 141px;
-  bottom: 60px;
-  width: 100%;
-  height: calc(100dvh - 193px - 60px);
-  min-height: 320px;
-  max-height: calc(100dvh - 193px - 60px);
-  background: var(--bapp-bg-page);
-}
-
-.map-content {
-  --background: var(--bapp-bg-page);
-  --padding-start: 0;
-  --padding-end: 0;
-  --padding-top: 0;
-  --padding-bottom: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.map-wrapper {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  min-height: 320px;
-  overflow: hidden;
-  background: var(--bapp-bg-card-raised);
-}
-
-.map-element,
-#map {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  min-height: 320px;
-}
-
-.maplibregl-map,
-.maplibregl-canvas-container,
-.maplibregl-canvas {
+  --map-glass: color-mix(in srgb, var(--bapp-bg-card) 92%, transparent);
+  --map-glass-strong: color-mix(in srgb, var(--bapp-bg-card) 96%, transparent);
+  display: flex !important;
+  flex-direction: column !important;
   width: 100% !important;
   height: 100% !important;
 }
 
-.style-selector-container,
-.zoom-controls,
-.selected-services-info,
-.loading-overlay,
-.no-location,
-.no-services {
-  position: absolute;
-  z-index: 20;
+// ion-content: sin padding, sin scroll, ocupa el espacio del host
+ion-content.map-content {
+  --padding-start: 0 !important;
+  --padding-end: 0 !important;
+  --padding-top: 0 !important;
+  --padding-bottom: 0 !important;
+  --overflow: hidden !important;
+  flex: 1 !important;
+  position: relative !important;
 }
 
-.style-selector-container {
-  left: 12px;
-  bottom: 12px;
+// ============ Wrapper del mapa ============
+// Este contenedor ocupa todo el espacio disponible
+.map-wrapper {
+  width: 100% !important;
+  height: 100% !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  background: var(--bapp-bg-base) !important;
+  overflow: hidden !important;
 }
 
+.map-element {
+  width: 100% !important;
+  height: 100% !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  background: var(--bapp-bg-base) !important;
+}
+
+// ============ Controles de zoom ============
 .zoom-controls {
-  right: 12px;
-  top: 12px;
-  display: grid;
-  gap: 8px;
+  position: absolute !important;
+  top: var(--bapp-space-16) !important;
+  right: var(--bapp-space-4) !important;
+  z-index: 100 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: var(--bapp-space-2) !important;
+
+  ion-fab-button {
+    --background: var(--map-glass) !important;
+    --background-activated: var(--bapp-bg-card-raised) !important;
+    --background-hover: var(--bapp-bg-card-raised) !important;
+    --color: var(--bapp-text-primary) !important;
+    --box-shadow: var(--bapp-shadow-md) !important;
+    --border-radius: var(--bapp-radius-sm) !important;
+    width: var(--bapp-space-10) !important;
+    height: var(--bapp-space-10) !important;
+    border: 1px solid var(--bapp-border) !important;
+    backdrop-filter: blur(16px) !important;
+
+    ion-icon { font-size: var(--bapp-text-xl) !important; }
+  }
 }
 
+// ============ Selector de estilo del mapa ============
+// Ubicado en la parte superior central del mapa
+.style-selector-container {
+  position: absolute !important;
+  top: var(--bapp-space-3) !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  z-index: 100 !important;
+}
+
+.style-selector {
+  background: var(--map-glass) !important;
+  border-radius: var(--bapp-radius-full) !important;
+  padding: var(--bapp-space-1) !important;
+  box-shadow: var(--bapp-shadow-md) !important;
+  border: 1px solid var(--bapp-border) !important;
+  backdrop-filter: blur(16px) !important;
+
+  ion-segment-button {
+    min-height: var(--bapp-space-8) !important;
+    min-width: var(--bapp-space-14) !important;
+    --padding-start: var(--bapp-space-3) !important;
+    --padding-end: var(--bapp-space-3) !important;
+    --background: transparent !important;
+    --background-checked: var(--bapp-color-primary) !important;
+    --color: var(--bapp-text-secondary) !important;
+    --color-checked: var(--bapp-color-on-primary) !important;
+    --indicator-color: transparent !important;
+    --border-radius: var(--bapp-radius-full) !important;
+    margin: var(--bapp-space-0_5) !important;
+
+    ion-label {
+      font-size: var(--bapp-text-xs) !important;
+      font-weight: var(--bapp-font-medium) !important;
+      text-transform: none !important;
+    }
+  }
+}
+
+// ============ Información de servicios seleccionados ============
 .selected-services-info {
-  left: 12px;
-  top: 12px;
-  display: flex;
-  gap: 6px;
+  position: absolute !important;
+  top: var(--bapp-space-20) !important;
+  left: var(--bapp-space-4) !important;
+  z-index: 100 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: var(--bapp-space-2) !important;
+
+  ion-chip {
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    background: var(--map-glass) !important;
+    border-radius: var(--bapp-radius-full) !important;
+    box-shadow: var(--bapp-shadow-md) !important;
+    border: 1px solid var(--bapp-border) !important;
+    --color: var(--bapp-text-primary) !important;
+    height: var(--bapp-space-8) !important;
+
+    ion-icon {
+      color: var(--bapp-color-primary) !important;
+      font-size: var(--bapp-text-md) !important;
+    }
+
+    ion-label {
+      color: var(--bapp-text-primary) !important;
+      font-size: var(--bapp-text-xs) !important;
+      font-weight: var(--bapp-font-medium) !important;
+    }
+
+    &[color="success"] {
+      ion-icon { color: var(--bapp-color-success) !important; }
+    }
+  }
 }
 
-.loading-overlay,
-.no-location,
-.no-services {
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
+// ============ Estados de carga y mensajes ============
+.loading-overlay {
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  z-index: 100 !important;
+  background: var(--map-glass) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  padding: var(--bapp-space-6) var(--bapp-space-8) !important;
+  border-radius: var(--bapp-radius-lg) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: var(--bapp-space-3) !important;
+  box-shadow: var(--bapp-shadow-lg) !important;
+  border: 1px solid var(--bapp-border) !important;
+
+  ion-spinner {
+    width: var(--bapp-avatar-sm) !important;
+    height: var(--bapp-avatar-sm) !important;
+    --color: var(--bapp-color-primary) !important;
+  }
+
+  ion-label {
+    font-size: var(--bapp-text-sm) !important;
+    color: var(--bapp-text-secondary) !important;
+    font-weight: var(--bapp-font-medium) !important;
+  }
 }
 
-.loading-overlay,
 .no-location,
 .no-services {
-  min-width: 220px;
-  padding: 14px;
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  z-index: 100 !important;
+  background: var(--map-glass) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  padding: var(--bapp-space-7) var(--bapp-space-6) !important;
+  border-radius: var(--bapp-radius-lg) !important;
+  text-align: center !important;
+  max-width: 280px !important;
+  box-shadow: var(--bapp-shadow-lg) !important;
+  border: 1px solid var(--bapp-border) !important;
+
+  ion-icon {
+    color: var(--bapp-color-primary) !important;
+    margin-bottom: var(--bapp-space-4) !important;
+    font-size: var(--bapp-text-5xl) !important;
+  }
+
+  ion-label {
+    display: block !important;
+    margin-bottom: var(--bapp-space-4) !important;
+    color: var(--bapp-text-secondary) !important;
+    font-size: var(--bapp-text-sm) !important;
+    line-height: var(--bapp-leading-normal) !important;
+  }
+
+  ion-button {
+    --border-radius: var(--bapp-radius-md) !important;
+    --background: var(--bapp-color-primary) !important;
+    --color: var(--bapp-color-on-primary) !important;
+    --box-shadow: var(--bapp-shadow-primary) !important;
+    font-weight: var(--bapp-font-semibold) !important;
+  }
+}
+
+// ============ MARCADORES ============
+// Marcador de usuario: avatar-md
+
+// Contenedor del marcador de usuario (el rebote se anima vía animejs desde el .ts)
+.user-marker-container {
+  width: var(--bapp-avatar-md);
+  height: var(--bapp-avatar-md);
+  position: relative;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  border: 1px solid var(--bapp-border);
-  border-radius: var(--bapp-radius-md);
-  background: var(--bapp-bg-card-raised);
-  color: var(--bapp-text-primary);
-  text-align: center;
 }
 
-@media (max-width: 430px) {
-  :host,
-  .map-wrapper,
-  .map-element,
-  #map {
-    min-height: 583px;
+// Ícono del usuario
+.user-icon {
+  width: var(--bapp-avatar-md);
+  height: var(--bapp-avatar-md);
+  border-radius: var(--bapp-radius-full);
+  box-shadow: var(--bapp-shadow-md);
+  position: relative;
+  z-index: 1;
+  display: block;
+  object-fit: cover;
+}
+
+// ============ Estilos para popups ============
+:host ::ng-deep {
+  .maplibregl-popup {
+    z-index: 200 !important;
+  }
+
+  .maplibregl-popup-content {
+    background: var(--map-glass-strong) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    padding: 0 !important;
+    box-shadow: var(--bapp-shadow-lg) !important;
+    border-radius: var(--bapp-radius-md) !important;
+    overflow: hidden !important;
+    border: 1px solid var(--bapp-border) !important;
+  }
+
+  .maplibregl-popup-tip {
+    border-top-color: var(--map-glass-strong) !important;
+  }
+
+  .maplibregl-popup-close-button {
+    color: var(--bapp-text-secondary) !important;
+    font-size: var(--bapp-text-lg) !important;
+    padding: var(--bapp-space-1) var(--bapp-space-2) !important;
+    right: var(--bapp-space-1) !important;
+    top: var(--bapp-space-1) !important;
+
+    &:hover {
+      background: var(--bapp-surface-hover) !important;
+      border-radius: var(--bapp-radius-xs) !important;
+    }
+  }
+
+  // Ocultar controles nativos de Mapbox
+  .maplibregl-ctrl-group {
+    display: none !important;
+  }
+
+  .maplibregl-ctrl-scale {
+    background: var(--map-glass) !important;
+    border-color: var(--bapp-border) !important;
+    color: var(--bapp-text-secondary) !important;
+    font-size: var(--bapp-text-xs) !important;
+    padding: var(--bapp-space-0_5) var(--bapp-space-2) !important;
+    border-radius: var(--bapp-radius-xs) !important;
+  }
+}
+
+// ============ Estilos para contenido de popups ============
+// NOTA: el contenido de los popups de MapLibre se inserta como HTML plano
+// (innerHTML) fuera del árbol de plantillas de Angular, por lo que NO recibe
+// el atributo de scoping de ViewEncapsulation. Por eso estas reglas van
+// dentro de :host ::ng-deep (igual que los estilos de .maplibregl-popup-* de
+// más arriba), de lo contrario nunca se aplican.
+:host ::ng-deep {
+  .user-popup {
+    padding: var(--bapp-space-3);
+    color: var(--bapp-text-primary);
+
+    strong {
+      color: var(--bapp-color-primary);
+    }
+
+    small {
+      color: var(--bapp-text-tertiary);
+    }
+  }
+
+  .provider-popup {
+    max-width: 250px;
+    padding: var(--bapp-space-4);
+    color: var(--bapp-text-primary);
+
+    .popup-header {
+      display: flex;
+      align-items: center;
+      gap: var(--bapp-space-3);
+      margin-bottom: var(--bapp-space-3);
+    }
+
+    .popup-avatar {
+      width: var(--bapp-avatar-md);
+      height: var(--bapp-avatar-md);
+      border-radius: var(--bapp-radius-full);
+      object-fit: cover;
+      border: 2px solid var(--bapp-color-primary);
+      flex-shrink: 0;
+    }
+
+    .popup-header-info {
+      min-width: 0;
+    }
+
+    .popup-rating {
+      display: flex;
+      align-items: center;
+      gap: var(--bapp-space-1);
+      font-size: var(--bapp-text-xs);
+      color: var(--bapp-text-secondary);
+    }
+
+    .provider-name {
+      margin: 0 0 var(--bapp-space-0_5) 0;
+      color: var(--bapp-color-primary);
+      font-size: var(--bapp-text-md);
+      font-weight: var(--bapp-font-bold);
+    }
+
+    .services-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--bapp-space-1);
+      margin-top: var(--bapp-space-1);
+    }
+
+    .service-tag {
+      background: var(--bapp-surface-hover);
+      color: var(--bapp-text-secondary);
+      border: 1px solid var(--bapp-border);
+      padding: var(--bapp-space-1) var(--bapp-space-2);
+      border-radius: var(--bapp-radius-md);
+      font-size: var(--bapp-text-xs);
+    }
+
+    .popup-row {
+      margin-bottom: var(--bapp-space-2);
+      display: flex;
+      align-items: center;
+      gap: var(--bapp-space-1);
+      color: var(--bapp-text-secondary);
+      font-size: var(--bapp-text-sm);
+
+      strong { color: var(--bapp-text-secondary); }
+    }
+
+    .icon-star { color: var(--bapp-color-primary); }
+    .icon-location { color: var(--bapp-text-success); }
+    .icon-money { color: var(--bapp-color-primary); }
+
+    .text-muted {
+      color: var(--bapp-text-tertiary);
+      font-size: var(--bapp-text-xs);
+    }
+
+    .popup-action {
+      margin-top: var(--bapp-space-3);
+    }
+
+    .btn-details {
+      background: var(--bapp-color-primary);
+      color: var(--bapp-color-on-primary);
+      border: none;
+      height: var(--bapp-button-h-sm);
+      padding: 0 var(--bapp-space-4);
+      border-radius: var(--bapp-radius-md);
+      cursor: pointer;
+      width: 100%;
+      font-weight: var(--bapp-font-semibold);
+      font-size: var(--bapp-text-sm);
+      transition: opacity var(--bapp-duration-fast);
+      box-shadow: var(--bapp-shadow-primary);
+
+      &:hover { opacity: 0.9; }
+      &:active { opacity: 0.8; }
+    }
+  }
+}
+
+// ============ Leyenda inferior ============
+.map-legend {
+  position: absolute !important;
+  bottom: var(--bapp-space-14) !important;
+  left: var(--bapp-space-4) !important;
+  right: var(--bapp-space-4) !important;
+  z-index: 100 !important;
+  background: var(--map-glass) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border-radius: var(--bapp-radius-lg) !important;
+  border: 1px solid var(--bapp-border) !important;
+  box-shadow: var(--bapp-shadow-lg) !important;
+  padding: var(--bapp-space-3) var(--bapp-space-4) !important;
+
+  .legend-count {
+    font-size: var(--bapp-text-xs) !important;
+    font-weight: var(--bapp-font-medium) !important;
+    color: var(--bapp-text-secondary) !important;
+    margin: 0 0 var(--bapp-space-2) 0 !important;
+  }
+
+  .legend-items {
+    display: flex !important;
+    gap: var(--bapp-space-4) !important;
+    flex-wrap: wrap !important;
+
+    .legend-item {
+      display: flex !important;
+      align-items: center !important;
+      gap: var(--bapp-space-2) !important;
+
+      .legend-dot {
+        width: var(--bapp-space-3) !important;
+        height: var(--bapp-space-3) !important;
+        border-radius: var(--bapp-radius-full) !important;
+        flex-shrink: 0 !important;
+
+        &.online  { background: var(--bapp-color-success) !important; }
+        &.offline { background: var(--bapp-text-tertiary) !important; }
+      }
+
+      .legend-pin {
+        width: var(--bapp-space-4) !important;
+        height: var(--bapp-space-4) !important;
+        background: var(--bapp-color-primary) !important;
+        border-radius: var(--bapp-radius-full) !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        flex-shrink: 0 !important;
+
+        ion-icon {
+          font-size: var(--bapp-text-xs) !important;
+          color: var(--bapp-color-on-primary) !important;
+        }
+      }
+
+      .legend-label {
+        font-size: var(--bapp-text-xs) !important;
+        color: var(--bapp-text-secondary) !important;
+      }
+    }
+  }
+}
+
+// ============ Ajustes responsive ============
+@media (max-width: 768px) {
+  .selected-services-info {
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    max-width: calc(100% - 80px) !important;
+    top: var(--bapp-space-20) !important;
+    left: var(--bapp-space-3) !important;
+
+    ion-chip {
+      height: var(--bapp-space-7) !important;
+      
+      ion-icon {
+        font-size: var(--bapp-text-sm) !important;
+      }
+
+      ion-label {
+        font-size: var(--bapp-text-xs) !important;
+      }
+    }
+  }
+
+  .zoom-controls {
+    top: var(--bapp-space-16) !important;
+    right: var(--bapp-space-3) !important;
+
+    ion-fab-button {
+      width: var(--bapp-avatar-sm) !important;
+      height: var(--bapp-avatar-sm) !important;
+
+      ion-icon {
+        font-size: var(--bapp-text-lg) !important;
+      }
+    }
+  }
+
+  .style-selector-container {
+    top: var(--bapp-space-3) !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    // No right: auto-width to keep buttons horizontal
+  }
+
+  .style-selector {
+    display: flex !important;
+    flex-direction: row !important;
+    width: auto !important;
+
+    ion-segment-button {
+      min-height: var(--bapp-space-7) !important;
+      min-width: var(--bapp-space-12) !important;
+      flex-shrink: 0 !important;
+
+      ion-label {
+        font-size: var(--bapp-text-xs) !important;
+      }
+    }
+  }
+
+  .loading-overlay,
+  .no-location,
+  .no-services {
+    max-width: 85% !important;
+    padding: var(--bapp-space-5) !important;
+
+    ion-icon {
+      font-size: var(--bapp-text-5xl) !important;
+    }
+
+    ion-label {
+      font-size: var(--bapp-text-sm) !important;
+    }
+  }
+
+  .map-legend {
+    bottom: var(--bapp-space-14) !important;
+    left: var(--bapp-space-3) !important;
+    right: var(--bapp-space-3) !important;
+  }
+}
+
+// ============ Safe area para dispositivos con notch ============
+@supports (padding-top: env(safe-area-inset-top)) {
+  .style-selector-container {
+    top: calc(var(--bapp-space-3) + env(safe-area-inset-top)) !important;
+  }
+}
+
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .map-legend {
+    bottom: calc(var(--bapp-space-14) + env(safe-area-inset-bottom)) !important;
   }
 }

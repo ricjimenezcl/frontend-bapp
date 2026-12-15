@@ -1,0 +1,354 @@
+// ============================================================================
+// BAPP MENU COMPONENTS
+// Componentes de menú y navegación centralizados
+// ============================================================================
+
+// ── Menu Group (list container) ──────────────────────────────────────────────
+.bapp-menu-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid var(--bapp-border);
+  border-radius: var(--bapp-radius-lg);
+  overflow: hidden;
+  background: var(--bapp-bg-card);
+}
+
+.bapp-menu-group-title {
+  font-size: 12px;
+  font-weight: var(--bapp-weight-semibold);
+  color: var(--bapp-text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: var(--bapp-space-3) var(--bapp-space-4);
+  background: var(--bapp-bg-card-raised);
+}
+
+// ── Menu Item ────────────────────────────────────────────────────────────────
+.bapp-menu-item {
+  @include flex-between;
+  align-items: center;
+  min-height: 56px;
+  padding: var(--bapp-space-3) var(--bapp-space-4);
+  border-bottom: 1px solid var(--bapp-border);
+  transition: all var(--bapp-transition-normal);
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--bapp-text-primary);
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &:hover {
+    background: var(--bapp-bg-card-raised);
+  }
+
+  &:active {
+    background: var(--bapp-bg-card);
+  }
+
+  &.active {
+    background: var(--bapp-bg-card-raised);
+    border-left: 3px solid var(--bapp-color-primary);
+    padding-left: calc(var(--bapp-space-4) - 3px);
+
+    .menu-label {
+      color: var(--bapp-color-primary);
+      font-weight: var(--bapp-weight-semibold);
+    }
+  }
+
+  &.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+
+    &:hover {
+      background: transparent;
+    }
+  }
+
+  // Variant: highlighted
+  &.highlighted {
+    background: var(--bapp-color-primary-subtle);
+
+    .menu-label {
+      color: var(--bapp-color-primary);
+    }
+  }
+}
+
+// ── Menu Icon ────────────────────────────────────────────────────────────────
+.bapp-menu-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  color: var(--bapp-text-secondary);
+  font-size: 20px;
+
+  ion-icon {
+    font-size: 20px;
+  }
+
+  .bapp-menu-item.active & {
+    color: var(--bapp-color-primary);
+  }
+
+  .bapp-menu-item.highlighted & {
+    color: var(--bapp-color-primary);
+  }
+}
+
+// ── Menu Content (flex between icon and chevron) ────────────────────────────
+.bapp-menu-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  margin: 0 var(--bapp-space-3);
+}
+
+// ── Menu Label ───────────────────────────────────────────────────────────────
+.bapp-menu-label {
+  font-size: var(--bapp-text-sm);
+  font-weight: var(--bapp-weight-medium);
+  color: var(--bapp-text-primary);
+  line-height: 1.4;
+}
+
+// ── Menu Sublabel (description) ──────────────────────────────────────────────
+.bapp-menu-sublabel {
+  font-size: 12px;
+  color: var(--bapp-text-tertiary);
+  line-height: 1.3;
+}
+
+// ── Menu Chevron (arrow indicator) ───────────────────────────────────────────
+.bapp-menu-chevron {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  color: var(--bapp-text-tertiary);
+  font-size: 20px;
+  transition: transform var(--bapp-transition-normal);
+
+  .bapp-menu-item.active & {
+    transform: rotate(180deg);
+    color: var(--bapp-color-primary);
+  }
+}
+
+// ── Menu Tag (badge) ────────────────────────────────────────────────────────
+.bapp-menu-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px var(--bapp-space-2);
+  background: var(--bapp-color-primary-subtle);
+  color: var(--bapp-color-primary);
+  border-radius: var(--bapp-radius-full);
+  font-size: 11px;
+  font-weight: var(--bapp-weight-semibold);
+  white-space: nowrap;
+
+  &.info {
+    background: var(--bapp-color-info-subtle);
+    color: var(--bapp-color-info);
+  }
+
+  &.success {
+    background: var(--bapp-color-success-subtle);
+    color: var(--bapp-color-success);
+  }
+
+  &.warning {
+    background: var(--bapp-color-warning-subtle);
+    color: var(--bapp-color-warning);
+  }
+
+  &.danger {
+    background: var(--bapp-color-danger-subtle);
+    color: var(--bapp-color-danger);
+  }
+
+  &.badge-dot {
+    width: 12px;
+    height: 12px;
+    padding: 0;
+    border-radius: 50%;
+  }
+}
+
+// ── Menu Divider ────────────────────────────────────────────────────────────
+.bapp-menu-divider {
+  height: 1px;
+  background: var(--bapp-border);
+  margin: var(--bapp-space-2) 0;
+}
+
+// ── Submenu (nested) ────────────────────────────────────────────────────────
+.bapp-submenu {
+  display: none;
+  flex-direction: column;
+  gap: 0;
+  background: var(--bapp-bg-card-raised);
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height var(--bapp-transition-normal);
+
+  .bapp-menu-item {
+    padding-left: var(--bapp-space-8);
+    min-height: 48px;
+    border-bottom: 1px solid var(--bapp-border);
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  &.open {
+    display: flex;
+    max-height: 500px;
+  }
+}
+
+// ── Menu List (grouped items) ───────────────────────────────────────────────
+.bapp-menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+
+  .bapp-menu-item {
+    &:first-child {
+      border-top-left-radius: var(--bapp-radius-lg);
+      border-top-right-radius: var(--bapp-radius-lg);
+    }
+
+    &:last-child {
+      border-bottom-left-radius: var(--bapp-radius-lg);
+      border-bottom-right-radius: var(--bapp-radius-lg);
+      border-bottom: none;
+    }
+  }
+}
+
+// ── Tab Menu (horizontal) ───────────────────────────────────────────────────
+.bapp-tab-menu {
+  display: flex;
+  gap: 0;
+  border-bottom: 2px solid var(--bapp-border);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+
+  &.scrollable {
+    &::-webkit-scrollbar {
+      height: 4px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: var(--bapp-bg-card-raised);
+      border-radius: 2px;
+    }
+  }
+
+  .bapp-tab-item {
+    padding: var(--bapp-space-3) var(--bapp-space-4);
+    border-bottom: 3px solid transparent;
+    transition: all var(--bapp-transition-normal);
+    cursor: pointer;
+    white-space: nowrap;
+    font-size: var(--bapp-text-sm);
+    font-weight: var(--bapp-weight-medium);
+    color: var(--bapp-text-secondary);
+    background: none;
+    border: none;
+    text-decoration: none;
+
+    &:hover:not(.active) {
+      color: var(--bapp-text-primary);
+    }
+
+    &.active {
+      color: var(--bapp-color-primary);
+      border-bottom-color: var(--bapp-color-primary);
+    }
+  }
+}
+
+// ── Breadcrumb Navigation ───────────────────────────────────────────────────
+.bapp-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: var(--bapp-space-2);
+  font-size: var(--bapp-text-sm);
+  margin-bottom: var(--bapp-space-4);
+
+  .breadcrumb-item {
+    color: var(--bapp-text-secondary);
+    text-decoration: none;
+    transition: color var(--bapp-transition-normal);
+
+    &:hover {
+      color: var(--bapp-text-primary);
+    }
+
+    &.active {
+      color: var(--bapp-text-primary);
+      font-weight: var(--bapp-weight-semibold);
+    }
+  }
+
+  .breadcrumb-separator {
+    color: var(--bapp-text-tertiary);
+  }
+}
+
+// ── Pagination ──────────────────────────────────────────────────────────────
+.bapp-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--bapp-space-2);
+  margin: var(--bapp-space-6) 0;
+
+  .pagination-btn {
+    @include flex-center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--bapp-border);
+    background: var(--bapp-bg-card);
+    border-radius: var(--bapp-radius-md);
+    cursor: pointer;
+    transition: all var(--bapp-transition-normal);
+    font-size: var(--bapp-text-sm);
+    color: var(--bapp-text-primary);
+
+    &:hover:not(:disabled) {
+      border-color: var(--bapp-color-primary);
+      color: var(--bapp-color-primary);
+    }
+
+    &.active {
+      background: var(--bapp-color-primary);
+      border-color: var(--bapp-color-primary);
+      color: var(--bapp-color-on-primary);
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  .pagination-info {
+    font-size: var(--bapp-text-sm);
+    color: var(--bapp-text-secondary);
+    padding: 0 var(--bapp-space-2);
+  }
+}

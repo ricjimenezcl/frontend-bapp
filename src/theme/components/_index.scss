@@ -1,4 +1,12 @@
-// BAPP Theme Components
+// ============================================================================
+// BAPP THEME COMPONENTS
 // Central import point for all reusable component styles
+// ============================================================================
 
-@import 'onboarding';
+@import 'buttons';     // .bapp-btn-* classes
+@import 'cards';       // .bapp-card-* classes
+@import 'forms';       // .bapp-form-* classes
+@import 'layout';      // .bapp-layout-* and grid utilities
+@import 'menu';        // .bapp-menu-* classes
+@import 'modals';      // .bapp-modal-* classes and ion-modal styles
+@import 'onboarding';  // .bapp-onboarding-* classes (page-specific)

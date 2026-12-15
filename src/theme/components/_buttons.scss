@@ -1,0 +1,305 @@
+// ============================================================================
+// BAPP BUTTON COMPONENTS
+// Componentes de botones centralizados para todo el proyecto
+// ============================================================================
+
+// ── Base Button ──────────────────────────────────────────────────────────────
+.bapp-btn {
+  @include button-base;
+  min-height: 48px;
+  padding: var(--bapp-space-3) var(--bapp-space-4);
+  border-radius: var(--bapp-radius-full);
+  font-size: var(--bapp-text-sm);
+  font-weight: var(--bapp-weight-semibold);
+  border: none;
+  cursor: pointer;
+  transition: all var(--bapp-transition-normal);
+  text-decoration: none;
+  display: inline-flex;
+  white-space: nowrap;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+// ── Primary Button (Gradient) ────────────────────────────────────────────────
+.bapp-btn-primary {
+  @extend .bapp-btn;
+  background: linear-gradient(135deg, var(--bapp-color-primary) 0%, var(--bapp-color-primary-dark) 100%);
+  color: var(--bapp-color-on-primary);
+  box-shadow: 0 4px 12px rgba(var(--bapp-color-primary-rgb), 0.3);
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(var(--bapp-color-primary-rgb), 0.4);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(var(--bapp-color-primary-rgb), 0.2);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--bapp-color-primary);
+    outline-offset: 2px;
+  }
+}
+
+// ── Secondary Button (Outline) ───────────────────────────────────────────────
+.bapp-btn-secondary {
+  @extend .bapp-btn;
+  background: transparent;
+  border: 2px solid var(--bapp-color-primary);
+  color: var(--bapp-color-primary);
+
+  &:hover:not(:disabled) {
+    background: var(--bapp-color-primary-subtle);
+    transform: translateY(-1px);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--bapp-color-primary);
+    outline-offset: 2px;
+  }
+}
+
+// ── Ghost Button (Transparent) ───────────────────────────────────────────────
+.bapp-btn-ghost {
+  @extend .bapp-btn;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--bapp-text-secondary);
+  padding: var(--bapp-space-2) var(--bapp-space-3);
+
+  &:hover:not(:disabled) {
+    background: var(--bapp-bg-card-raised);
+    color: var(--bapp-text-primary);
+  }
+
+  &:active:not(:disabled) {
+    background: var(--bapp-bg-card);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--bapp-text-secondary);
+    outline-offset: 2px;
+  }
+}
+
+// ── Danger Button (Destructive) ──────────────────────────────────────────────
+.bapp-btn-danger {
+  @extend .bapp-btn;
+  background: var(--bapp-color-danger);
+  color: white;
+  box-shadow: 0 4px 12px rgba(var(--bapp-color-danger-rgb), 0.3);
+
+  &:hover:not(:disabled) {
+    background: #E63232;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(var(--bapp-color-danger-rgb), 0.4);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(var(--bapp-color-danger-rgb), 0.2);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--bapp-color-danger);
+    outline-offset: 2px;
+  }
+}
+
+// ── Success Button ───────────────────────────────────────────────────────────
+.bapp-btn-success {
+  @extend .bapp-btn;
+  background: var(--bapp-color-success);
+  color: white;
+  box-shadow: 0 4px 12px rgba(var(--bapp-color-success-rgb), 0.3);
+
+  &:hover:not(:disabled) {
+    background: #0EA876;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(var(--bapp-color-success-rgb), 0.4);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(var(--bapp-color-success-rgb), 0.2);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--bapp-color-success);
+    outline-offset: 2px;
+  }
+}
+
+// ── Small Button ─────────────────────────────────────────────────────────────
+.bapp-btn-sm {
+  @extend .bapp-btn;
+  min-height: 36px;
+  padding: var(--bapp-space-2) var(--bapp-space-3);
+  font-size: var(--bapp-text-xs);
+}
+
+// ── Large Button ─────────────────────────────────────────────────────────────
+.bapp-btn-lg {
+  @extend .bapp-btn;
+  min-height: 56px;
+  padding: var(--bapp-space-4) var(--bapp-space-5);
+  font-size: var(--bapp-text-base);
+}
+
+// ── Icon Button (Square) ─────────────────────────────────────────────────────
+.bapp-btn-icon {
+  @include flex-center;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: var(--bapp-radius-lg);
+  background: var(--bapp-bg-card);
+  border: 1px solid var(--bapp-border);
+  color: var(--bapp-text-primary);
+  cursor: pointer;
+  transition: all var(--bapp-transition-normal);
+
+  ion-icon {
+    font-size: 24px;
+  }
+
+  &:hover:not(:disabled) {
+    background: var(--bapp-bg-card-raised);
+    transform: scale(1.05);
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.95);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--bapp-color-primary);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+// ── Icon Toggle Button (password visibility, etc) ────────────────────────────
+.bapp-btn-icon-toggle {
+  background: none;
+  border: none;
+  padding: var(--bapp-space-3);
+  color: var(--bapp-text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color var(--bapp-transition-normal);
+
+  ion-icon {
+    font-size: 20px;
+  }
+
+  &:hover {
+    color: var(--bapp-color-primary);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--bapp-color-primary);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+// ── Link Primary (text button) ───────────────────────────────────────────────
+.bapp-link-primary {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--bapp-color-primary);
+  font-size: var(--bapp-text-sm);
+  font-weight: var(--bapp-weight-semibold);
+  text-decoration: none;
+  cursor: pointer;
+  transition: all var(--bapp-transition-normal);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bapp-space-1);
+
+  &:hover:not(:disabled) {
+    opacity: 0.8;
+    text-decoration: underline;
+  }
+
+  &:active:not(:disabled) {
+    opacity: 0.6;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--bapp-color-primary);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  ion-icon {
+    font-size: 18px;
+  }
+}
+
+// ── Link Secondary ───────────────────────────────────────────────────────────
+.bapp-link-secondary {
+  @extend .bapp-link-primary;
+  color: var(--bapp-text-secondary);
+  font-weight: var(--bapp-weight-medium);
+
+  &:hover:not(:disabled) {
+    color: var(--bapp-text-primary);
+    opacity: 1;
+  }
+
+  &:focus-visible {
+    outline-color: var(--bapp-text-secondary);
+  }
+}
+
+// ── Button Full Width ────────────────────────────────────────────────────────
+.bapp-btn-full {
+  width: 100%;
+}
+
+// ── Button Group (flex container) ────────────────────────────────────────────
+.bapp-btn-group {
+  display: flex;
+  gap: var(--bapp-space-3);
+  flex-wrap: wrap;
+
+  &.vertical {
+    flex-direction: column;
+  }
+
+  &.horizontal {
+    flex-direction: row;
+  }
+}

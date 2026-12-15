@@ -1,0 +1,256 @@
+// tabs.page.scss
+@import '../../../../../theme/mixins';
+
+// ── Host layout ───────────────────────────────────────────────────────────────
+:host {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+  overflow: hidden !important;
+  position: relative !important;
+}
+
+// ── Header ────────────────────────────────────────────────────────────────────
+ion-header.tabs-header {
+  flex-shrink: 0;
+  z-index: var(--bapp-z-sticky);
+
+  .tabs-toolbar {
+    --background: var(--bapp-bg-card);
+    --border-color: var(--bapp-border);
+    --min-height: 56px;
+    --padding-start: var(--bapp-space-4);
+    --padding-end: var(--bapp-space-3);
+    box-shadow: 0 1px 0 var(--bapp-border);
+  }
+}
+
+.tabs-title-wrap {
+  padding-left: var(--bapp-space-1);
+}
+
+.tabs-title {
+  font-size: var(--bapp-text-lg);
+  font-weight: var(--bapp-font-bold);
+  color: var(--bapp-text-primary);
+  letter-spacing: var(--bapp-tracking-tight);
+}
+
+// Add service button (icon only)
+.new-search-btn {
+  width: var(--bapp-button-h-sm);
+  height: var(--bapp-button-h-sm);
+  border-radius: var(--bapp-radius-lg);
+  background: var(--bapp-bg-card-raised);
+  border: 1px solid var(--bapp-border);
+  @include flex-center;
+  cursor: pointer;
+  transition: background var(--bapp-transition-fast);
+
+  ion-icon { font-size: var(--bapp-text-lg); color: var(--bapp-text-secondary); }
+  &:active { background: var(--bapp-surface-active); }
+}
+
+// ── Content area ──────────────────────────────────────────────────────────────
+// ion-router-outlet renders each tab page as a child; it fills this container
+// and Ionic caches each page so state is preserved when switching tabs.
+.tabs-content {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+
+  ion-router-outlet {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+  }
+}
+
+// ── Responsive (tablet/iPad) ──────────────────────────────────────────────────
+// La app está diseñada para iPhone; en vez de estirar header + contenido +
+// tab-bar a todo el ancho del iPad (iconos del tab-bar muy separados y mucho
+// espacio "vacío" alrededor), se centra toda la interfaz en una columna de
+// ancho fijo tipo teléfono dentro de la pantalla grande.
+@include md-up {
+  :host {
+    max-width: 680px;
+    margin-inline: auto;
+  }
+}
+
+// ── Bottom navigation (notch style) ────────────────────────────────────────────
+// Barra sólida + botón circular central elevado que se inserta en un recorte
+// (SVG) de la barra, reemplazando el dock flotante anterior.
+// NOTA: ion-tab-bar aplica "contain: strict" internamente (recorta todo lo que
+// sobresalga de su propia caja). Por eso el FAB + notch NO viven dentro de
+// <ion-tab-bar>; se posicionan como hermanos absolutos dentro de
+// .app-tab-bar-wrap para poder "flotar" por encima sin ser recortados.
+.app-tab-bar-wrap {
+  flex-shrink: 0;
+  position: relative;
+  width: 100%;
+  background: var(--bapp-bg-card-raised);
+  // NOTA: NO agregar aquí padding-bottom con safe-area-inset-bottom: el propio
+  // <ion-tab-bar> ya aplica "padding-bottom: var(--ion-safe-area-bottom)" de
+  // forma interna (ver tab-bar.ios.css de @ionic/core). Duplicarlo aquí sumaba
+  // DOS veces el alto del safe-area, dejando un hueco oscuro extra debajo de
+  // los íconos.
+  z-index: 1; // por encima del contenido de la página (.tabs-content)
+
+  // Altura del tab bar controlada de forma fluida según el ancho real del
+  // viewport (vw), NO según breakpoints de alto de pantalla. Esto evita que
+  // equipos con "zoom de pantalla" del sistema o distintos tamaños físicos
+  // se vean todos igual de altos: a mayor ancho de pantalla, barra más alta;
+  // a menor ancho (teléfonos compactos), barra más delgada. El rango 40-48px
+  // cubre desde phones angostos (~320px) hasta grandes (~430px+). Reducido
+  // desde 46-56px: dejaba mucho espacio vacío debajo de los íconos.
+  --tab-bar-height: clamp(40px, 9vw, 48px);
+}
+
+.app-tab-bar {
+  // ion-tab-bar usado FUERA de <ion-tabs> no recibe ancho completo:
+  // su CSS interno (@ionic/core) define ":host { width: auto }" porque
+  // normalmente <ion-tabs> lo estira vía CSS Grid. Sin ese wrapper hay
+  // que forzar el ancho explícitamente o los tab-buttons se encogen a
+  // su contenido (se ven todos agrupados en una esquina).
+  width: 100%;
+  --background: var(--bapp-bg-card-raised);
+  --border: 0;
+  height: var(--tab-bar-height);
+
+  ion-tab-button {
+    --background: var(--bapp-bg-card-raised);
+    --color: var(--bapp-text-tertiary);
+    --color-selected: var(--bapp-color-primary);
+    // Sin <ion-label>, ion-tab-button igual reserva espacio como si hubiera
+    // una etiqueta debajo del ícono (layout interno "icon-top"), dejando el
+    // ícono pegado arriba y un hueco vacío abajo. Se fuerza centrado real.
+    --padding-top: 0;
+    --padding-bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+
+    // El contenedor interno real (shadow DOM) usa flex-direction: column, por
+    // lo que su eje PRINCIPAL es vertical y el centrado depende de
+    // justify-content (no de align-items). Forzarlo solo desde fuera con
+    // variables/host no bastaba: se usa ::part(native) para sobreescribir
+    // directamente el elemento interno ".button-native" con prioridad
+    // garantizada sobre los estilos propios del componente.
+    &::part(native) {
+      align-items: center;
+      justify-content: center;
+    }
+
+    ion-icon {
+      font-size: var(--bapp-text-2xl); // reducido desde 33px, a pedido del usuario
+      margin: 0;
+      transition: color var(--bapp-transition-fast), transform var(--bapp-transition-fast);
+    }
+
+    &.tab-active {
+      --color: var(--bapp-color-primary);
+      ion-icon { transform: scale(1.08); }
+    }
+
+    &.notch-adjacent-left  { border-top-right-radius: var(--bapp-radius-2xl); }
+    &.notch-adjacent-right { border-top-left-radius: var(--bapp-radius-2xl); }
+  }
+
+  // Espacio reservado (invisible) para que los tabs de los costados no
+  // colapsen el hueco donde "flota" el FAB.
+  .fab-spacer {
+    flex: 0 0 104px;
+  }
+}
+
+// FAB + notch: hermanos de <ion-tab-bar>, posicionados de forma absoluta y
+// centrados, para que puedan sobresalir por encima de la barra sin ser
+// recortados por el "contain: strict" de ion-tab-bar.
+.fab-slot {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: var(--tab-bar-height);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none; // solo el botón capta clicks
+}
+
+.tab-notch {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 32px;
+  pointer-events: none;
+
+  path { fill: var(--bapp-bg-card-raised); }
+}
+
+// Halo: anillo del color de fondo de página detrás del FAB, para que quede
+// un espacio visible entre el botón y el borde del recorte (notch).
+.fab-halo {
+  position: relative;
+  z-index: 1;
+  width: 70px;
+  height: 70px;
+  border-radius: var(--bapp-radius-full);
+  background: var(--bapp-bg-page);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  // Antes -28px: estaba calibrado para la barra alta anterior (46-56px). Al
+  // reducir --tab-bar-height a 40-48px el FAB quedaba flotando demasiado
+  // arriba y tapaba contenido de las páginas (ej. botones al final del
+  // scroll). Se reduce el desplazamiento para que flote apenas por encima
+  // de la barra, sin invadir el contenido.
+  transform: translateY(-10px);
+  pointer-events: none;
+}
+
+.center-fab-btn {
+  position: relative;
+  z-index: 1;
+  width: var(--bapp-button-h-lg);
+  height: var(--bapp-button-h-lg);
+  --box-shadow: var(--bapp-shadow-primary);
+  pointer-events: auto;
+
+  ion-icon { font-size: var(--bapp-text-2xl); }
+}
+
+// ── Safe area (iOS) ───────────────────────────────────────────────────────────
+@supports (padding-top: env(safe-area-inset-top)) {
+  ion-header.tabs-header .tabs-toolbar {
+    --padding-top: env(safe-area-inset-top);
+  }
+}
+
+// ── Responsive: teléfonos con poca altura de viewport ─────────────────────────
+// En equipos con barra de navegación de Android grande (gestos/3 botones) o
+// pantallas bajas, header + tab-bar + FAB flotante sumaban demasiada altura
+// visual y recortaban el área de contenido. Se reduce header, tab-bar, íconos
+// y FAB de forma escalonada según el alto disponible.
+// Estos breakpoints por ALTO de viewport solo achican el header (toolbar),
+// para casos de teclado abierto o pantallas muy bajas en landscape. El tab
+// bar YA es responsivo por ANCHO vía --tab-bar-height (clamp + vw) definido
+// en .app-tab-bar-wrap, así que no se duplica lógica de tamaño aquí.
+@media (max-height: 700px) {
+  ion-header.tabs-header .tabs-toolbar {
+    --min-height: 48px;
+  }
+}
+
+@media (max-height: 600px) {
+  ion-header.tabs-header .tabs-toolbar {
+    --min-height: 44px;
+  }
+}

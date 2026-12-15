@@ -1,0 +1,749 @@
+/*
+ * BAPP Modal Styles
+ * Centralized component styles for ion-modal and custom modal elements
+ * Implements Figma design system for modal UI/UX
+ */
+
+/* ==================== BASE MODAL STYLES ==================== */
+
+.bapp-modal,
+ion-modal.bapp-modal {
+  --background: var(--bapp-bg-card);
+  --color: var(--bapp-text-primary);
+  --box-shadow: var(--bapp-design-shadow-modal);
+  --border-radius: var(--bapp-radius-xl) var(--bapp-radius-xl) 0 0;
+  --keyboard-offset: 0;
+
+  /* Ensure modal content has proper background */
+  ion-content {
+    --background: var(--bapp-bg-card);
+    --color: var(--bapp-text-primary);
+  }
+}
+
+/* Modal backdrop styling */
+.bapp-modal-backdrop,
+ion-modal::part(backdrop),
+ion-popover::part(backdrop),
+ion-action-sheet::part(backdrop) {
+  background: var(--bapp-bg-overlay);
+  opacity: 0.78;
+}
+
+/* ==================== MODAL HEADER ==================== */
+
+.bapp-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--bapp-space-4);
+  background: var(--bapp-bg-card);
+  border-bottom: 1px solid var(--bapp-border);
+  border-radius: var(--bapp-radius-xl) var(--bapp-radius-xl) 0 0;
+}
+
+.bapp-modal-header-title {
+  font-size: var(--bapp-text-lg);
+  font-weight: var(--bapp-font-bold);
+  color: var(--bapp-text-primary);
+}
+
+.bapp-modal-header-close {
+  @include flex-center;
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  border: none;
+  border-radius: var(--bapp-radius-md);
+  color: var(--bapp-text-secondary);
+  font-size: var(--bapp-text-xl);
+  cursor: pointer;
+  transition: all 0.2s ease-out;
+
+  &:hover,
+  &:focus {
+    background: var(--bapp-bg-hover);
+    color: var(--bapp-text-primary);
+    outline: none;
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+/* ==================== MODAL BODY ==================== */
+
+.bapp-modal-body {
+  padding: var(--bapp-space-4);
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--bapp-bg-hover) transparent;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: var(--bapp-bg-hover);
+    border-radius: 3px;
+
+    &:hover {
+      background: var(--bapp-bg-pressed);
+    }
+  }
+}
+
+/* ==================== MODAL FOOTER ==================== */
+
+.bapp-modal-footer {
+  display: flex;
+  gap: var(--bapp-space-3);
+  padding: var(--bapp-space-4);
+  background: var(--bapp-bg-card);
+  border-top: 1px solid var(--bapp-border);
+
+  &.bapp-modal-footer-single {
+    .bapp-modal-footer-btn {
+      flex: 1;
+    }
+  }
+
+  &.bapp-modal-footer-double {
+    .bapp-modal-footer-btn {
+      flex: 1;
+
+      &:first-child {
+        @include button-secondary;
+      }
+
+      &:last-child {
+        @include button-primary;
+      }
+    }
+  }
+}
+
+.bapp-modal-footer-btn {
+  @include button-primary;
+  min-height: 48px;
+  font-size: var(--bapp-text-sm);
+  font-weight: var(--bapp-font-bold);
+  transition: all 0.2s ease-out;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+/* ==================== CONFIRMATION MODAL ==================== */
+
+.bapp-modal-confirm {
+  @include flex-column;
+  gap: var(--bapp-space-4);
+
+  .bapp-modal-confirm-icon {
+    @include flex-center;
+    width: 64px;
+    height: 64px;
+    margin: var(--bapp-space-4) auto 0;
+    border-radius: 50%;
+    background: var(--bapp-color-primary-subtle);
+    color: var(--bapp-color-primary);
+    font-size: 32px;
+  }
+
+  .bapp-modal-confirm-title {
+    font-size: var(--bapp-text-lg);
+    font-weight: var(--bapp-font-bold);
+    color: var(--bapp-text-primary);
+    text-align: center;
+  }
+
+  .bapp-modal-confirm-message {
+    font-size: var(--bapp-text-sm);
+    color: var(--bapp-text-secondary);
+    text-align: center;
+    line-height: 1.5;
+  }
+
+  .bapp-modal-confirm-actions {
+    display: flex;
+    gap: var(--bapp-space-3);
+    margin-top: var(--bapp-space-2);
+
+    .btn-cancel {
+      @include button-secondary;
+      flex: 1;
+    }
+
+    .btn-confirm {
+      @include button-primary;
+      flex: 1;
+    }
+
+    &.full-width {
+      .btn-cancel,
+      .btn-confirm {
+        width: 100%;
+      }
+    }
+  }
+}
+
+/* Success Confirmation */
+.bapp-modal-confirm-success {
+  .bapp-modal-confirm-icon {
+    background: var(--bapp-color-success-subtle);
+    color: var(--bapp-color-success);
+  }
+}
+
+/* Error Confirmation */
+.bapp-modal-confirm-error {
+  .bapp-modal-confirm-icon {
+    background: var(--bapp-color-danger-subtle);
+    color: var(--bapp-color-danger);
+  }
+}
+
+/* Warning Confirmation */
+.bapp-modal-confirm-warning {
+  .bapp-modal-confirm-icon {
+    background: var(--bapp-color-warning-subtle);
+    color: var(--bapp-color-warning);
+  }
+}
+
+/* Info Confirmation */
+.bapp-modal-confirm-info {
+  .bapp-modal-confirm-icon {
+    background: var(--bapp-color-info-subtle);
+    color: var(--bapp-color-info);
+  }
+}
+
+/* ==================== FORM MODAL ==================== */
+
+.bapp-modal-form {
+  @include flex-column;
+  gap: var(--bapp-space-4);
+
+  .bapp-modal-form-group {
+    @include flex-column;
+    gap: var(--bapp-space-2);
+  }
+
+  .bapp-modal-form-label {
+    font-size: var(--bapp-text-sm);
+    font-weight: var(--bapp-font-semibold);
+    color: var(--bapp-text-primary);
+  }
+
+  .bapp-modal-form-input {
+    @include flex-column;
+    gap: var(--bapp-space-2);
+
+    input,
+    textarea,
+    select {
+      @include flex-center;
+      min-height: 44px;
+      padding: var(--bapp-space-3);
+      border: 1px solid var(--bapp-border);
+      border-radius: var(--bapp-radius-md);
+      background: var(--bapp-bg-input);
+      color: var(--bapp-text-primary);
+      font-size: var(--bapp-text-sm);
+      font-family: var(--bapp-font-sans);
+      transition: all 0.2s ease-out;
+
+      &:focus {
+        border-color: var(--bapp-color-primary);
+        box-shadow: 0 0 0 3px var(--bapp-color-primary-subtle);
+        outline: none;
+      }
+
+      &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      &.error {
+        border-color: var(--bapp-color-danger);
+
+        &:focus {
+          box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+        }
+      }
+    }
+
+    textarea {
+      resize: none;
+      min-height: 100px;
+      padding: var(--bapp-space-3);
+    }
+  }
+
+  .bapp-modal-form-hint {
+    font-size: var(--bapp-text-xs);
+    color: var(--bapp-text-secondary);
+  }
+
+  .bapp-modal-form-error {
+    font-size: var(--bapp-text-xs);
+    color: var(--bapp-color-danger);
+    display: flex;
+    align-items: center;
+    gap: var(--bapp-space-1);
+
+    ion-icon {
+      font-size: 14px;
+    }
+  }
+}
+
+/* ==================== BOOKING MODAL ==================== */
+
+.bapp-modal-booking,
+ion-modal.booking-modal {
+  --background: var(--bapp-bg-card);
+  --border-radius: var(--bapp-radius-xl) var(--bapp-radius-xl) 0 0;
+  --box-shadow: var(--bapp-design-shadow-modal);
+
+  ion-header ion-toolbar {
+    --background: var(--bapp-color-primary);
+    --color: var(--bapp-text-inverse);
+
+    ion-title {
+      font-size: var(--bapp-text-lg);
+      font-weight: var(--bapp-font-bold);
+    }
+  }
+
+  ion-content {
+    --background: var(--bapp-bg-card);
+  }
+}
+
+.bapp-modal-booking-content {
+  padding: var(--bapp-space-4);
+  max-height: calc(75vh - 56px);
+  overflow-y: auto;
+}
+
+.bapp-modal-booking-provider-summary {
+  display: flex;
+  align-items: center;
+  gap: var(--bapp-space-3);
+  padding: var(--bapp-space-3);
+  background: var(--bapp-bg-hover);
+  border-radius: var(--bapp-radius-md);
+  margin-bottom: var(--bapp-space-4);
+
+  ion-icon {
+    font-size: 32px;
+    color: var(--bapp-color-primary);
+  }
+
+  .provider-info {
+    @include flex-column;
+    gap: var(--bapp-space-1);
+    flex: 1;
+
+    strong {
+      font-size: var(--bapp-text-md);
+      font-weight: var(--bapp-font-bold);
+      color: var(--bapp-text-primary);
+    }
+
+    .provider-rate {
+      font-size: var(--bapp-text-sm);
+      color: var(--bapp-color-primary);
+      font-weight: var(--bapp-font-semibold);
+    }
+  }
+}
+
+.bapp-modal-booking-field {
+  margin-bottom: var(--bapp-space-4);
+
+  .field-label {
+    display: flex;
+    align-items: center;
+    gap: var(--bapp-space-2);
+    font-size: var(--bapp-text-sm);
+    font-weight: var(--bapp-font-semibold);
+    color: var(--bapp-text-primary);
+    margin-bottom: 10px;
+
+    ion-icon {
+      font-size: var(--bapp-text-lg);
+      color: var(--bapp-color-primary);
+    }
+  }
+
+  .error-hint {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--bapp-color-danger);
+    font-size: var(--bapp-text-xs);
+    margin: var(--bapp-space-2) 0 0;
+    padding-left: var(--bapp-space-1);
+
+    ion-icon {
+      font-size: 14px;
+    }
+  }
+}
+
+/* ==================== BOTTOM SHEET MODAL ==================== */
+
+.bapp-modal-bottom-sheet {
+  --background: var(--bapp-bg-card);
+  --border-radius: var(--bapp-radius-xl) var(--bapp-radius-xl) 0 0;
+
+  .bapp-modal-bottom-sheet-handle {
+    @include flex-center;
+    width: 100%;
+    padding: var(--bapp-space-3) 0;
+
+    &::before {
+      content: '';
+      width: 40px;
+      height: 4px;
+      background: var(--bapp-bg-hover);
+      border-radius: 2px;
+    }
+  }
+
+  .bapp-modal-bottom-sheet-content {
+    padding: var(--bapp-space-4);
+  }
+}
+
+/* ==================== LIST MODAL ==================== */
+
+.bapp-modal-list {
+  @include flex-column;
+  max-height: 80vh;
+
+  .bapp-modal-list-item {
+    padding: var(--bapp-space-3) var(--bapp-space-4);
+    border-bottom: 1px solid var(--bapp-border);
+    cursor: pointer;
+    transition: background 0.2s ease-out;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    &:hover {
+      background: var(--bapp-bg-hover);
+    }
+
+    &:active {
+      background: var(--bapp-bg-pressed);
+    }
+
+    .bapp-modal-list-item-title {
+      font-size: var(--bapp-text-sm);
+      font-weight: var(--bapp-font-semibold);
+      color: var(--bapp-text-primary);
+    }
+
+    .bapp-modal-list-item-subtitle {
+      font-size: var(--bapp-text-xs);
+      color: var(--bapp-text-secondary);
+      margin-top: var(--bapp-space-1);
+    }
+  }
+
+  .bapp-modal-list-empty {
+    @include flex-center;
+    padding: var(--bapp-space-6) var(--bapp-space-4);
+    color: var(--bapp-text-secondary);
+    font-size: var(--bapp-text-sm);
+    text-align: center;
+  }
+}
+
+/* ==================== ALERT MODAL ==================== */
+
+.bapp-modal-alert {
+  @include flex-column;
+  gap: var(--bapp-space-4);
+  align-items: center;
+  text-align: center;
+
+  .bapp-modal-alert-icon {
+    @include flex-center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--bapp-color-primary-subtle);
+    color: var(--bapp-color-primary);
+    font-size: 32px;
+  }
+
+  .bapp-modal-alert-title {
+    font-size: var(--bapp-text-lg);
+    font-weight: var(--bapp-font-bold);
+    color: var(--bapp-text-primary);
+  }
+
+  .bapp-modal-alert-message {
+    font-size: var(--bapp-text-sm);
+    color: var(--bapp-text-secondary);
+    line-height: 1.5;
+  }
+
+  .bapp-modal-alert-actions {
+    display: flex;
+    width: 100%;
+    gap: var(--bapp-space-3);
+  }
+}
+
+/* Success Alert */
+.bapp-modal-alert-success {
+  .bapp-modal-alert-icon {
+    background: var(--bapp-color-success-subtle);
+    color: var(--bapp-color-success);
+  }
+}
+
+/* Error Alert */
+.bapp-modal-alert-error {
+  .bapp-modal-alert-icon {
+    background: var(--bapp-color-danger-subtle);
+    color: var(--bapp-color-danger);
+  }
+}
+
+/* Warning Alert */
+.bapp-modal-alert-warning {
+  .bapp-modal-alert-icon {
+    background: var(--bapp-color-warning-subtle);
+    color: var(--bapp-color-warning);
+  }
+}
+
+/* Info Alert */
+.bapp-modal-alert-info {
+  .bapp-modal-alert-icon {
+    background: var(--bapp-color-info-subtle);
+    color: var(--bapp-color-info);
+  }
+}
+
+/* ==================== LOADING MODAL ==================== */
+
+.bapp-modal-loading {
+  @include flex-column-center;
+  gap: var(--bapp-space-4);
+  padding: var(--bapp-space-6) var(--bapp-space-4);
+
+  ion-spinner {
+    --color: var(--bapp-color-primary);
+  }
+
+  .bapp-modal-loading-text {
+    font-size: var(--bapp-text-sm);
+    color: var(--bapp-text-secondary);
+    text-align: center;
+  }
+}
+
+/* ==================== REVIEW MODAL ==================== */
+
+.bapp-modal-review {
+  @include flex-column;
+  gap: var(--bapp-space-4);
+
+  .bapp-modal-review-header {
+    display: flex;
+    align-items: center;
+    gap: var(--bapp-space-3);
+    padding-bottom: var(--bapp-space-3);
+    border-bottom: 1px solid var(--bapp-border);
+
+    img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .review-info {
+      @include flex-column;
+      gap: var(--bapp-space-1);
+      flex: 1;
+
+      .review-name {
+        font-size: var(--bapp-text-sm);
+        font-weight: var(--bapp-font-bold);
+        color: var(--bapp-text-primary);
+      }
+
+      .review-rating {
+        font-size: var(--bapp-text-xs);
+        color: var(--bapp-text-secondary);
+      }
+    }
+  }
+
+  .bapp-modal-review-rating {
+    display: flex;
+    justify-content: center;
+    gap: var(--bapp-space-2);
+
+    ion-icon {
+      font-size: 32px;
+      color: var(--bapp-bg-hover);
+      cursor: pointer;
+      transition: color 0.2s ease-out;
+
+      &:hover,
+      &.active {
+        color: var(--bapp-color-warning);
+      }
+    }
+  }
+
+  .bapp-modal-review-comment {
+    @include flex-column;
+    gap: var(--bapp-space-2);
+
+    label {
+      font-size: var(--bapp-text-sm);
+      font-weight: var(--bapp-font-semibold);
+      color: var(--bapp-text-primary);
+    }
+
+    textarea {
+      min-height: 120px;
+      padding: var(--bapp-space-3);
+      border: 1px solid var(--bapp-border);
+      border-radius: var(--bapp-radius-md);
+      background: var(--bapp-bg-input);
+      color: var(--bapp-text-primary);
+      font-size: var(--bapp-text-sm);
+      font-family: var(--bapp-font-sans);
+      resize: none;
+      transition: all 0.2s ease-out;
+
+      &:focus {
+        border-color: var(--bapp-color-primary);
+        box-shadow: 0 0 0 3px var(--bapp-color-primary-subtle);
+        outline: none;
+      }
+    }
+  }
+
+  .bapp-modal-review-actions {
+    display: flex;
+    gap: var(--bapp-space-3);
+
+    button {
+      flex: 1;
+    }
+  }
+}
+
+/* ==================== FILTER MODAL ==================== */
+
+.bapp-modal-filter {
+  @include flex-column;
+  gap: var(--bapp-space-4);
+
+  .bapp-modal-filter-section {
+    @include flex-column;
+    gap: var(--bapp-space-3);
+    padding-bottom: var(--bapp-space-3);
+    border-bottom: 1px solid var(--bapp-border);
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  .bapp-modal-filter-title {
+    font-size: var(--bapp-text-sm);
+    font-weight: var(--bapp-font-bold);
+    color: var(--bapp-text-primary);
+  }
+
+  .bapp-modal-filter-option {
+    display: flex;
+    align-items: center;
+    gap: var(--bapp-space-3);
+    padding: var(--bapp-space-2) 0;
+    cursor: pointer;
+
+    input[type='checkbox'],
+    input[type='radio'] {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+      accent-color: var(--bapp-color-primary);
+    }
+
+    label {
+      flex: 1;
+      font-size: var(--bapp-text-sm);
+      color: var(--bapp-text-primary);
+      cursor: pointer;
+    }
+  }
+}
+
+/* ==================== SHEET MODAL ANIMATION ==================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .bapp-modal,
+  ion-modal.bapp-modal {
+    animation: none !important;
+  }
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .bapp-modal,
+  ion-modal.bapp-modal {
+    --border-radius: var(--bapp-radius-xl) var(--bapp-radius-xl) 0 0;
+  }
+
+  .bapp-modal-body {
+    max-height: calc(85vh - 56px);
+  }
+
+  .bapp-modal-booking-content {
+    max-height: calc(85vh - 56px);
+  }
+
+  .bapp-modal-list {
+    max-height: 85vh;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .bapp-modal,
+  ion-modal.bapp-modal {
+    --border-radius: var(--bapp-radius-xl);
+    max-width: 600px;
+    margin: auto;
+  }
+
+  .bapp-modal-body {
+    max-height: calc(90vh - 56px);
+  }
+}

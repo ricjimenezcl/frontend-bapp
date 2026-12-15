@@ -1,0 +1,257 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+ion-content {
+  --background: url('../../../../../assets/imgs/fondo.png') no-repeat center center / cover;
+}
+
+ion-item {
+  --background: var(--bapp-bg-card);
+  --border-radius: var(--bapp-radius-md);
+  border-radius: var(--bapp-radius-md);
+  margin-bottom: var(--bapp-space-3);
+  border: 1px solid var(--bapp-color-primary);
+  
+  ion-icon {
+    color: var(--bapp-color-primary);
+    margin-right: var(--bapp-space-4);
+    font-size: var(--bapp-text-2xl);
+  }
+  
+  ion-label {
+    font-weight: var(--bapp-font-medium);
+    color: var(--bapp-text-primary);
+  }
+  
+  ion-input {
+    --padding-start: var(--bapp-space-2);
+    --color: var(--bapp-text-primary);
+    --background: var(--bapp-bg-card);
+    --placeholder-color: var(--bapp-text-tertiary);
+
+    input {
+      color: var(--bapp-text-primary) !important;
+      caret-color: var(--bapp-color-primary);
+
+      &:-webkit-autofill,
+      &:-webkit-autofill:hover,
+      &:-webkit-autofill:focus,
+      &:-webkit-autofill:active {
+        -webkit-text-fill-color: var(--bapp-text-primary) !important;
+        -webkit-box-shadow: 0 0 0 1000px var(--bapp-bg-card) inset !important;
+        box-shadow: 0 0 0 1000px var(--bapp-bg-card) inset !important;
+        caret-color: var(--bapp-color-primary);
+        transition: background-color 99999s ease-in-out 0s;
+      }
+    }
+  }
+}
+
+.inbox-content {
+  --background: var(--bapp-bg-page);
+  padding: var(--bapp-space-4);
+}
+
+.inbox-hero {
+  background: var(--bapp-color-accent-subtle);
+  border: 1px solid var(--bapp-border);
+  border-radius: var(--bapp-radius-2xl);
+  padding: var(--bapp-space-6);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  color: var(--bapp-text-primary);
+  margin-bottom: var(--bapp-space-5);
+  backdrop-filter: blur(18px);
+}
+
+.eyebrow {
+  font-size: var(--bapp-text-xs);
+  letter-spacing: var(--bapp-tracking-widest);
+  text-transform: uppercase;
+  opacity: 0.8;
+  margin-bottom: var(--bapp-space-2);
+}
+
+.subtitle {
+  margin-top: var(--bapp-space-1);
+  color: var(--bapp-text-secondary);
+}
+
+.last-sync {
+  margin-left: var(--bapp-space-3);
+  backdrop-filter: blur(12px);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--bapp-space-3);
+  margin-bottom: var(--bapp-space-4);
+}
+
+.stat-card {
+  background: var(--bapp-bg-card);
+  border: 1px solid var(--bapp-border);
+  border-radius: var(--bapp-radius-xl);
+  padding: var(--bapp-space-5);
+  color: var(--bapp-text-primary);
+}
+
+.stat-card.highlight {
+  background: var(--bapp-color-accent-subtle);
+  box-shadow: var(--bapp-shadow-accent);
+}
+
+.stat-card h2 {
+  font-size: var(--bapp-text-4xl);
+  margin: var(--bapp-space-2) 0 0;
+}
+
+.search-card {
+  background: var(--bapp-bg-card);
+  border: 1px solid var(--bapp-border);
+  border-radius: var(--bapp-radius-2xl);
+  padding: var(--bapp-space-3);
+  margin-bottom: var(--bapp-space-4);
+}
+
+.filter-segment {
+  margin-top: var(--bapp-space-2);
+  border-radius: var(--bapp-radius-lg);
+  --indicator-color: var(--bapp-color-info-subtle);
+}
+
+.skeleton-card {
+  display: flex;
+  align-items: center;
+  gap: var(--bapp-space-4);
+  padding: var(--bapp-space-4);
+  background: var(--bapp-bg-card);
+  border: 1px dashed var(--bapp-border);
+  border-radius: var(--bapp-radius-2xl);
+  margin-bottom: var(--bapp-space-3);
+}
+
+.skeleton-avatar {
+  width: var(--bapp-space-14);
+  height: var(--bapp-space-14);
+  border-radius: var(--bapp-radius-xl);
+}
+
+.state-card {
+  background: var(--bapp-bg-card);
+  border: 1px solid var(--bapp-border);
+  border-radius: var(--bapp-radius-2xl);
+  padding: var(--bapp-space-8) var(--bapp-space-5);
+  text-align: center;
+  color: var(--bapp-text-primary);
+  margin-top: var(--bapp-space-5);
+}
+
+.state-card ion-icon {
+  font-size: var(--bapp-text-4xl);
+  margin-bottom: var(--bapp-space-3);
+}
+
+.state-card.error {
+  border-color: color-mix(in srgb, var(--bapp-color-danger) 40%, transparent);
+}
+
+.state-card.empty {
+  border-style: dashed;
+}
+
+.muted {
+  color: var(--bapp-text-secondary);
+}
+
+.conversation-card {
+  width: 100%;
+  background: var(--bapp-bg-card);
+  border: 1px solid var(--bapp-border);
+  border-radius: var(--bapp-radius-2xl);
+  padding: var(--bapp-space-4);
+  display: flex;
+  gap: var(--bapp-space-4);
+  align-items: center;
+  margin-bottom: var(--bapp-space-3);
+  text-align: left;
+  color: var(--bapp-text-primary);
+  transition: transform var(--bapp-duration-fast) var(--bapp-ease-out), border-color var(--bapp-duration-fast) var(--bapp-ease-out), box-shadow var(--bapp-duration-fast) var(--bapp-ease-out);
+}
+
+.conversation-card.unread {
+  border-color: var(--bapp-color-info);
+  box-shadow: var(--bapp-shadow-md);
+}
+
+.conversation-card:active {
+  transform: translateY(2px);
+}
+
+.conversation-card .avatar {
+  width: var(--bapp-space-14);
+  height: var(--bapp-space-14);
+  border-radius: var(--bapp-radius-xl);
+  background: var(--bapp-surface-hover);
+  border: 1px solid var(--bapp-border-medium);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--bapp-font-semibold);
+  letter-spacing: var(--bapp-tracking-wider);
+  color: var(--bapp-text-primary);
+  overflow: hidden;
+}
+
+.conversation-info {
+  flex: 1;
+}
+
+.conversation-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--bapp-space-3);
+}
+
+.conversation-header h2 {
+  font-size: var(--bapp-text-md);
+  margin: 0;
+}
+
+.timestamp {
+  font-size: var(--bapp-text-sm);
+  color: var(--bapp-text-secondary);
+}
+
+.conversation-preview {
+  margin: var(--bapp-space-2) 0 0;
+  color: var(--bapp-text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.conversation-meta {
+  margin-top: var(--bapp-space-3);
+  display: flex;
+  align-items: center;
+  gap: var(--bapp-space-3);
+}
+
+ion-badge[color="primary"] {
+  --background: var(--bapp-color-info-subtle);
+  --color: var(--bapp-color-info);
+  --padding-start: var(--bapp-space-3);
+  --padding-end: var(--bapp-space-3);
+}
+
+ion-badge[color="medium"] {
+  --background: var(--bapp-surface-active);
+  --color: var(--bapp-text-secondary);
+}
