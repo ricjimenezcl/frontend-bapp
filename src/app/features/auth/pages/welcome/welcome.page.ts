@@ -85,15 +85,15 @@ export class WelcomePage implements OnInit {
   }
 
   finishWelcome(role: 'client' | 'provider' = 'client'): void {
-    this.clearWelcomeState();
+    localStorage.setItem(this.storageKey, '1');
+    sessionStorage.setItem('bapp_tab_onboarding_seen', '1');
+    this.saveSelectedRole(role);
 
     if (role === 'provider') {
-      this.saveSelectedRole(role);
       this.router.navigate(['/provider/tabs/home']);
       return;
     }
 
-    this.saveSelectedRole(role);
     this.router.navigate(['/client/categories']);
   }
 

@@ -91,8 +91,8 @@ ion-content.bk-content { --background: var(--bapp-bg-page); }
   padding: var(--bapp-space-4);
 
   .bk-service-icon {
-    width: 42px;
-    height: 42px;
+    width: clamp(30px, 10vw, 48px);
+    height: clamp(30px, 10vw, 48px);
     border-radius: var(--bapp-radius-xl);
     background: rgba(253,215,53,0.1);
     border: 1px solid rgba(253,215,53,0.25);
@@ -106,7 +106,7 @@ ion-content.bk-content { --background: var(--bapp-bg-page); }
       object-fit: cover;
     }
 
-    ion-icon { font-size: 20px; color: var(--bapp-color-primary); }
+    ion-icon { font-size: clamp(14px, 4vw, 22px); color: var(--bapp-color-primary); }
   }
 
   .bk-service-info {
@@ -116,14 +116,14 @@ ion-content.bk-content { --background: var(--bapp-bg-page); }
     min-width: 0;
 
     .bk-service-name {
-      font-size: var(--bapp-text-sm);
+      font-size: clamp(11px, 3vw, 14px);
       font-weight: var(--bapp-weight-semibold);
       color: var(--bapp-text-primary);
       @include truncate-text(1);
     }
 
     .bk-service-label {
-      font-size: var(--bapp-text-2xs);
+      font-size: clamp(10px, 3vw, 13px);
       color: var(--bapp-text-tertiary);
     }
   }
@@ -135,7 +135,7 @@ ion-content.bk-content { --background: var(--bapp-bg-page); }
   font-weight: var(--bapp-weight-bold);
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  padding: 4px var(--bapp-space-2);
+  padding: clamp(2px, 1vw, 4px) clamp(6px, 2vw, 10px);
   border-radius: var(--bapp-radius-full);
   flex-shrink: 0;
 

@@ -243,3 +243,54 @@
     cursor: not-allowed;
   }
 }
+
+// ── ICON-ONLY BUTTON MODIFIER (Para botones solo con icono) ────────────────
+.bapp-btn-primary.btn-icon,
+.bapp-btn-secondary.btn-icon,
+.bapp-btn-ghost.btn-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--bapp-space-1);
+  width: auto;
+  padding: var(--bapp-space-3) var(--bapp-space-4);
+
+  iconify-icon {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+  }
+}
+
+// ── BUTTON WITH ICON (Para botones con icono + texto) ──────────────────────
+.btn-icon-wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bapp-space-2);
+}
+
+.btn-icon-left {
+  display: flex;
+  align-items: center;
+  gap: var(--bapp-space-2);
+
+  iconify-icon {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+    order: -1;
+  }
+}
+
+.btn-icon-right {
+  display: flex;
+  align-items: center;
+  gap: var(--bapp-space-2);
+
+  iconify-icon {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+    order: 1;
+  }
+}

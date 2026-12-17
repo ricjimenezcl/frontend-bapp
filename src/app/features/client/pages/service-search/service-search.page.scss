@@ -18,11 +18,11 @@
   border: none;
   border-bottom: 2px solid transparent;
   padding: var(--bapp-space-2) 0 var(--bapp-space-3);
-  font-size: var(--bapp-text-sm);
+  font-size: clamp(11px, 3vw, 14px);
   font-weight: var(--bapp-font-semibold);
   color: var(--bapp-text-tertiary);
 
-  ion-icon { font-size: var(--bapp-text-md); }
+  ion-icon { font-size: clamp(14px, 4vw, 18px); }
   ion-badge { margin-left: 2px; }
 
   &.active {
@@ -73,9 +73,9 @@ app-service-map {
   gap: var(--bapp-space-2);
   margin-bottom: var(--bapp-space-3);
 
-  .loc-icon { font-size: var(--bapp-text-sm); color: var(--bapp-color-primary); flex-shrink: 0; }
+  .loc-icon { font-size: clamp(11px, 3vw, 14px); color: var(--bapp-color-primary); flex-shrink: 0; }
   .loc-text {
-    font-size: var(--bapp-text-xs);
+    font-size: clamp(10px, 3vw, 13px);
     font-weight: var(--bapp-font-medium);
     color: var(--bapp-text-secondary);
     @include truncate-text(1);
@@ -97,9 +97,9 @@ app-service-map {
       --color-checked: #000;
       --border-radius: var(--bapp-radius-md);
       --indicator-height: 0;
-      --padding-top: 7px;
-      --padding-bottom: 7px;
-      font-size: var(--bapp-text-xs);
+      --padding-top: clamp(5px, 1.5vw, 8px);
+      --padding-bottom: clamp(5px, 1.5vw, 8px);
+      font-size: clamp(10px, 3vw, 13px);
       font-weight: var(--bapp-font-semibold);
       text-transform: none;
       min-width: unset;
@@ -112,10 +112,10 @@ app-service-map {
   gap: var(--bapp-space-1);
   padding: var(--bapp-space-2) 0 var(--bapp-space-3);
 
-  .results-icon { font-size: var(--bapp-text-xs); color: var(--bapp-text-tertiary); }
-  .results-text { font-size: var(--bapp-text-xs); color: var(--bapp-text-tertiary); }
+  .results-icon { font-size: clamp(10px, 3vw, 13px); color: var(--bapp-text-tertiary); }
+  .results-text { font-size: clamp(10px, 3vw, 13px); color: var(--bapp-text-tertiary); }
   .service-tag {
-    font-size: var(--bapp-text-xs);
+    font-size: clamp(10px, 3vw, 13px);
     color: var(--bapp-color-primary);
     font-weight: var(--bapp-font-medium);
   }
@@ -137,8 +137,8 @@ app-service-map {
   border-radius: var(--bapp-radius-xl);
 
   .skel-avatar {
-    width: 64px;
-    height: 64px;
+    width: clamp(48px, 14vw, 72px);
+    height: clamp(48px, 14vw, 72px);
     border-radius: 50%;
     flex-shrink: 0;
     @include skeleton;

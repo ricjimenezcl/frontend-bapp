@@ -82,7 +82,7 @@ ion-content {
 
 .category-tile {
   @include flex-column-center;
-  gap: var(--bapp-space-2);
+  gap: clamp(10px, 2.5vw, 16px);
   cursor: pointer;
   transition: transform var(--bapp-transition-fast);
 
@@ -111,13 +111,13 @@ ion-content {
     transition: background var(--bapp-transition-fast), border-color var(--bapp-transition-fast);
 
     .category-icon {
-      font-size: 26px;
+      font-size: clamp(20px, 6vw, 32px);
       color: var(--bapp-color-primary);
     }
   }
 
   .tile-label {
-    font-size: var(--bapp-text-xs);
+    font-size: clamp(10px, 3vw, 13px);
     font-weight: var(--bapp-font-medium);
     color: var(--bapp-text-primary);
     text-align: center;
@@ -143,10 +143,10 @@ ion-content {
     flex: 1;
 
     .subcat-title {
-      font-size: var(--bapp-text-xl);
+      font-size: clamp(16px, 5vw, 22px);
       font-weight: var(--bapp-font-bold);
       color: var(--bapp-text-primary);
-      margin: 0 0 2px;
+      margin: 0 0 clamp(1px, 0.5vw, 3px);
     }
 
     .subcat-sub {

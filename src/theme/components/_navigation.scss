@@ -1,0 +1,361 @@
+// ═════════════════════════════════════════════════════════════════════════════
+// BAPP Navigation — Tab Bar, Bottom Nav, FAB
+// ═════════════════════════════════════════════════════════════════════════════
+
+// ── TAB BAR CONTAINER ──────────────────────────────────────────────────────
+.bapp-tab-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 80px;
+  padding-bottom: max(0, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-around;
+  background: rgba(22, 21, 18, 0.95);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  z-index: 998;
+  gap: 0;
+
+  ion-content & {
+    --padding-bottom: 100px;
+  }
+}
+
+// ── TAB BUTTON ────────────────────────────────────────────────────────────
+.bapp-tab-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 56px;
+  height: 56px;
+  flex: 1;
+  max-width: 80px;
+  padding: 8px 0;
+  border: none;
+  background: transparent;
+  color: var(--bapp-text-secondary);
+  font-size: 11px;
+  font-weight: var(--bapp-font-regular);
+  cursor: pointer;
+  transition: all var(--bapp-transition-normal);
+  position: relative;
+
+  iconify-icon {
+    font-size: 24px;
+    width: 24px;
+    height: 24px;
+  }
+
+  &:hover {
+    color: var(--bapp-color-primary);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+
+  // Underline para tab activo
+  &::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 0;
+    background: var(--bapp-color-primary);
+    transition: height var(--bapp-transition-normal);
+  }
+}
+
+// ── TAB BUTTON ACTIVO ──────────────────────────────────────────────────────
+.bapp-tab-btn-active {
+  color: var(--bapp-color-primary);
+  font-weight: var(--bapp-font-semibold);
+
+  &::before {
+    height: 3px;
+  }
+
+  iconify-icon {
+    color: var(--bapp-color-primary);
+  }
+}
+
+// ── TAB BUTTON LABEL (Opcional, hidden en mobile) ──────────────────────────
+.bapp-tab-label {
+  display: none;
+  font-size: 11px;
+  color: inherit;
+  margin-top: 2px;
+
+  @media (min-width: 480px) {
+    display: block;
+  }
+}
+
+// ── FAB CENTRO (Flotante sobre tab bar) ────────────────────────────────────
+.bapp-fab-center {
+  position: fixed;
+  bottom: 72px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #FFA05C 0%, #F06500 100%);
+  color: #FFFFFF;
+  border: none;
+  box-shadow: 0 6px 24px rgba(255, 160, 92, 0.4);
+  cursor: pointer;
+  transition: all var(--bapp-transition-normal);
+  z-index: 999;
+
+  iconify-icon {
+    font-size: 28px;
+    width: 28px;
+    height: 28px;
+  }
+
+  &:hover {
+    transform: translateX(-50%) scale(1.1);
+    box-shadow: 0 8px 32px rgba(255, 160, 92, 0.5);
+  }
+
+  &:active {
+    transform: translateX(-50%) scale(0.95);
+  }
+
+  &:disabled {
+    opacity: 0.48;
+    cursor: not-allowed;
+  }
+}
+
+// ── BOTTOM NAVIGATION (Alternativa sin FAB) ────────────────────────────────
+.bapp-bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 64px;
+  padding-bottom: max(0, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-around;
+  background: rgba(22, 21, 18, 0.95);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  z-index: 998;
+  gap: 0;
+
+  ion-content & {
+    --padding-bottom: 80px;
+  }
+}
+
+// ── BOTTOM NAV ITEM ────────────────────────────────────────────────────────
+.bapp-bottom-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex: 1;
+  height: 64px;
+  padding: 8px 0;
+  border: none;
+  background: transparent;
+  color: var(--bapp-text-secondary);
+  font-size: 10px;
+  font-weight: var(--bapp-font-regular);
+  cursor: pointer;
+  transition: all var(--bapp-transition-normal);
+
+  iconify-icon {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+  }
+
+  &:hover {
+    color: var(--bapp-color-primary);
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+
+  &.active {
+    color: var(--bapp-color-primary);
+    font-weight: var(--bapp-font-semibold);
+  }
+}
+
+// ── PILL NAVIGATION (Horizontal centered, non-fixed) ──────────────────────
+.bapp-nav-pills {
+  display: flex;
+  gap: var(--bapp-space-2);
+  overflow-x: auto;
+  padding: var(--bapp-space-3) var(--bapp-space-4);
+  background: transparent;
+  -webkit-overflow-scrolling: touch;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  scrollbar-width: none;
+}
+
+.bapp-nav-pill {
+  display: flex;
+  align-items: center;
+  gap: var(--bapp-space-1);
+  padding: 8px 16px;
+  background: var(--bapp-bg-card);
+  color: var(--bapp-text-primary);
+  border: 1px solid var(--bapp-border);
+  border-radius: var(--bapp-radius-full);
+  font-size: var(--bapp-text-sm);
+  font-weight: var(--bapp-font-regular);
+  cursor: pointer;
+  transition: all var(--bapp-transition-normal);
+  white-space: nowrap;
+  flex-shrink: 0;
+
+  &:hover {
+    border-color: var(--bapp-color-primary);
+    background: rgba(255, 160, 92, 0.05);
+  }
+
+  &.active {
+    background: var(--bapp-color-primary);
+    color: #FFFFFF;
+    border-color: var(--bapp-color-primary);
+  }
+}
+
+// ── BREADCRUMB NAVIGATION ──────────────────────────────────────────────────
+.bapp-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: var(--bapp-space-2);
+  padding: var(--bapp-space-3) 0;
+  font-size: var(--bapp-text-sm);
+  color: var(--bapp-text-secondary);
+}
+
+.bapp-breadcrumb-item {
+  display: flex;
+  align-items: center;
+  gap: var(--bapp-space-1);
+
+  &:not(:last-child) {
+    &::after {
+      content: '/';
+      color: var(--bapp-text-tertiary);
+      margin-left: var(--bapp-space-1);
+    }
+  }
+
+  &.active {
+    color: var(--bapp-color-primary);
+    font-weight: var(--bapp-font-semibold);
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+    transition: color var(--bapp-transition-fast);
+
+    &:hover {
+      color: var(--bapp-color-primary);
+    }
+  }
+}
+
+// ── STEP INDICATOR ────────────────────────────────────────────────────────
+.bapp-step-indicator {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  justify-content: space-between;
+}
+
+.bapp-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--bapp-space-2);
+  flex: 1;
+  position: relative;
+
+  &:not(:last-child) {
+    &::after {
+      content: '';
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      width: 50%;
+      height: 2px;
+      background: var(--bapp-border);
+    }
+
+    &.active::after,
+    &.completed::after {
+      background: var(--bapp-color-primary);
+    }
+  }
+}
+
+.bapp-step-circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--bapp-bg-card);
+  border: 2px solid var(--bapp-border);
+  color: var(--bapp-text-primary);
+  font-size: var(--bapp-text-sm);
+  font-weight: var(--bapp-font-semibold);
+  transition: all var(--bapp-transition-normal);
+
+  .bapp-step.active & {
+    background: var(--bapp-color-primary);
+    border-color: var(--bapp-color-primary);
+    color: #FFFFFF;
+  }
+
+  .bapp-step.completed & {
+    background: var(--bapp-color-success);
+    border-color: var(--bapp-color-success);
+    color: #FFFFFF;
+  }
+}
+
+.bapp-step-label {
+  font-size: var(--bapp-text-xs);
+  font-weight: var(--bapp-font-semibold);
+  color: var(--bapp-text-secondary);
+  text-align: center;
+  max-width: 60px;
+
+  .bapp-step.active & {
+    color: var(--bapp-color-primary);
+  }
+
+  .bapp-step.completed & {
+    color: var(--bapp-color-success);
+  }
+}

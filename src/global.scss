@@ -10,7 +10,11 @@
 // ============================================================================
 
 // ── PAGE DEFAULTS ──────────────────────────────────────────────────────────
-html, body, ion-app, ion-router-outlet {
+html, body {
+  background: var(--bapp-gradient-bg-page);
+}
+
+ion-app, ion-router-outlet {
   background: var(--bapp-bg-page);
 }
 
@@ -37,13 +41,27 @@ button:disabled,
 }
 
 // ── CONTENT PAGES ──────────────────────────────────────────────────────────
+// Aplicar gradiente a TODAS las páginas (ion-content por defecto)
+ion-content {
+  --background: var(--bapp-gradient-bg-page);
+  --color: var(--bapp-text-primary);
+}
+
+// Clases específicas con padding personalizado
 ion-content.bapp-page,
 ion-content.login-content,
 ion-content.profile-content,
 ion-content.auth-content,
-ion-content.settings-content {
-  --background: var(--bapp-bg-page);
-  --color: var(--bapp-text-primary);
+ion-content.settings-content,
+ion-content.welcome-content,
+ion-content.chat-content,
+ion-content.bk-content,
+ion-content.chats-content,
+ion-content.inbox-content,
+ion-content.ep-content,
+ion-content.ch-content,
+ion-content.mc-content,
+ion-content.map-content {
   --padding-top: 12px;
   --padding-bottom: calc(96px + env(safe-area-inset-bottom));
   --padding-start: var(--bapp-space-4);
@@ -52,7 +70,7 @@ ion-content.settings-content {
 
 .bapp-page-shell {
   min-height: 100%;
-  background: var(--bapp-bg-page);
+  background: var(--bapp-gradient-bg-page);
 }
 
 // ── HEADER & TOOLBAR ───────────────────────────────────────────────────────

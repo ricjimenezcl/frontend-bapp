@@ -16,7 +16,7 @@ ion-content {
 
 .login-wrap {
   width: 100%;
-  max-width: 400px;
+  max-width: min(400px, 95vw);
   @include flex-column-center;
   gap: var(--bapp-space-5);
 }
@@ -26,8 +26,8 @@ ion-content {
   @include flex-column-center;
   gap: var(--bapp-space-2);
 
-  .logo-img  { width: 72px; height: 72px; object-fit: contain; }
-  .titulo-img { width: 160px; height: auto; object-fit: contain; }
+  .logo-img  { width: clamp(56px, 15vw, 80px); height: clamp(56px, 15vw, 80px); object-fit: contain; }
+  .titulo-img { width: clamp(120px, 35vw, 180px); height: auto; object-fit: contain; }
 }
 
 // ── Card ──────────────────────────────────────────────────────────────────────
@@ -37,7 +37,7 @@ ion-content {
   border: 1px solid var(--bapp-border);
   border-radius: var(--bapp-radius-xl);
   box-shadow: var(--bapp-shadow-card);
-  padding: var(--bapp-space-8) var(--bapp-space-6);
+  padding: clamp(var(--bapp-space-6), 3vw, var(--bapp-space-8)) clamp(var(--bapp-space-5), 3vw, var(--bapp-space-6));
 }
 
 .ev-card {
@@ -48,15 +48,15 @@ ion-content {
 
 // ── State icon circles ────────────────────────────────────────────────────────
 .ev-state-icon {
-  width: 72px;
-  height: 72px;
+  width: clamp(56px, 15vw, 80px);
+  height: clamp(56px, 15vw, 80px);
   border-radius: 50%;
   @include flex-center;
   flex-shrink: 0;
 
   svg, ion-spinner {
-    width: 36px;
-    height: 36px;
+    width: clamp(28px, 8vw, 40px);
+    height: clamp(28px, 8vw, 40px);
   }
 
   &.ev-icon-loading {
@@ -86,17 +86,17 @@ ion-content {
 // ── Texts ─────────────────────────────────────────────────────────────────────
 .ev-title {
   margin: 0;
-  font-size: var(--bapp-text-xl);
+  font-size: clamp(16px, 5vw, 22px);
   font-weight: var(--bapp-font-semibold);
   color: var(--bapp-text-primary);
 }
 
 .ev-text {
   margin: 0;
-  font-size: var(--bapp-text-sm);
+  font-size: clamp(12px, 3.5vw, 15px);
   color: var(--bapp-text-secondary);
   line-height: 1.5;
-  max-width: 280px;
+  max-width: min(280px, 90%);
 }
 
 // ── Buttons ───────────────────────────────────────────────────────────────────

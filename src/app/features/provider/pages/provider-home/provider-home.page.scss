@@ -14,76 +14,105 @@ ion-content.ph-content {
 
   .ph-greeting-label {
     display: block;
-    font-size: var(--bapp-text-sm);
+    font-size: clamp(12px, 3vw, 14px);
     font-weight: var(--bapp-font-medium);
     color: var(--bapp-text-secondary);
     margin-bottom: var(--bapp-space-1);
   }
 
   .ph-title {
-    font-size: var(--bapp-text-xl);
+    font-size: clamp(16px, 5vw, 24px);
     font-weight: var(--bapp-font-semibold);
     color: var(--bapp-text-primary);
     margin: 0;
+    
+    @include md-up {
+      font-size: clamp(18px, 4vw, 28px);
+    }
   }
 }
 
 .ph-info-card {
   @include flex-start;
   align-items: flex-start;
-  gap: var(--bapp-space-3);
+  gap: clamp(var(--bapp-space-2), 2vw, var(--bapp-space-4));
   background: var(--bapp-bg-card-raised);
   border: 1px solid var(--bapp-border);
   border-radius: var(--bapp-radius-lg);
-  padding: var(--bapp-space-4);
+  padding: clamp(var(--bapp-space-3), 3vw, var(--bapp-space-5));
   margin-bottom: var(--bapp-space-5);
+  
+  @include md-up {
+    padding: var(--bapp-space-5);
+    gap: var(--bapp-space-4);
+  }
 
   .ph-info-icon {
     flex-shrink: 0;
-    font-size: var(--bapp-text-xl);
+    font-size: clamp(18px, 5vw, 24px);
     color: var(--bapp-color-primary);
     margin-top: 2px;
   }
 
   .ph-info-text {
     h2 {
-      font-size: var(--bapp-text-md);
+      font-size: clamp(14px, 4vw, 18px);
       font-weight: var(--bapp-font-semibold);
       color: var(--bapp-text-primary);
       margin: 0 0 var(--bapp-space-1);
+      
+      @include md-up {
+        font-size: 16px;
+      }
     }
 
     p {
-      font-size: var(--bapp-text-sm);
+      font-size: clamp(12px, 3.5vw, 15px);
       color: var(--bapp-text-secondary);
       margin: 0;
       line-height: 1.4;
+      
+      @include md-up {
+        font-size: var(--bapp-text-sm);
+      }
     }
   }
 }
 
 .ph-search-activity {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--bapp-space-3);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(var(--bapp-space-2), 2vw, var(--bapp-space-3));
   background: var(--bapp-bg-card-raised);
   border: 1px solid var(--bapp-border);
   border-radius: var(--bapp-radius-lg);
-  padding: var(--bapp-space-4);
+  padding: clamp(var(--bapp-space-3), 3vw, var(--bapp-space-5));
   margin-top: var(--bapp-space-4);
   margin-bottom: var(--bapp-space-5);
+  
+  @include md-up {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--bapp-space-5);
+    gap: var(--bapp-space-4);
+  }
 
   &-text {
     h3 {
-      font-size: var(--bapp-text-xl);
+      font-size: clamp(16px, 5vw, 22px);
       font-weight: var(--bapp-font-extrabold);
       color: var(--bapp-text-primary);
       margin: 0 0 2px;
+      
+      @include md-up {
+        font-size: 20px;
+      }
     }
 
     p {
-      font-size: var(--bapp-text-xs);
+      font-size: clamp(11px, 3vw, 13px);
       font-weight: var(--bapp-font-semibold);
       color: var(--bapp-text-tertiary);
       margin: 0;
@@ -92,7 +121,7 @@ ion-content.ph-content {
 
   &-icon {
     flex-shrink: 0;
-    font-size: var(--bapp-text-xl);
+    font-size: clamp(20px, 5vw, 24px);
     color: var(--bapp-color-primary);
   }
 

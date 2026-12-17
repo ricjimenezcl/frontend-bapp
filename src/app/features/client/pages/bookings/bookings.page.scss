@@ -69,8 +69,12 @@ ion-content.bk-content { --background: var(--bapp-bg-page); }
 // ── Booking list ──────────────────────────────────────────────────────────────
 .bk-list {
   @include flex-column;
-  gap: var(--bapp-space-3);
-  padding: var(--bapp-space-4);
+  gap: clamp(var(--bapp-space-2), 2vw, var(--bapp-space-3));
+  padding: clamp(var(--bapp-space-3), 2vw, var(--bapp-space-4));
+  
+  @include md-up {
+    padding: var(--bapp-space-4);
+  }
 }
 
 .booking-card {
@@ -78,6 +82,8 @@ ion-content.bk-content { --background: var(--bapp-bg-page); }
   border: 1.5px solid var(--bapp-border-default);
   border-radius: var(--bapp-radius-xl);
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
   transition: box-shadow var(--bapp-transition-base);
 
   &:hover { box-shadow: var(--bapp-shadow-md); }
@@ -86,19 +92,24 @@ ion-content.bk-content { --background: var(--bapp-bg-page); }
 // Card header
 .bk-card-head {
   @include flex-start;
-  gap: var(--bapp-space-3);
-  padding: var(--bapp-space-4);
+  gap: clamp(var(--bapp-space-2), 2vw, var(--bapp-space-3));
+  padding: clamp(var(--bapp-space-3), 2vw, var(--bapp-space-4));
+  
+  @include md-up {
+    padding: var(--bapp-space-4);
+    gap: var(--bapp-space-3);
+  }
 
   .bk-service-icon {
-    width: 42px;
-    height: 42px;
+    width: clamp(36px, 10vw, 48px);
+    height: clamp(36px, 10vw, 48px);
     border-radius: var(--bapp-radius-xl);
     background: rgba(253,215,53,0.1);
     border: 1px solid rgba(253,215,53,0.25);
     @include flex-center;
     flex-shrink: 0;
 
-    ion-icon { font-size: 20px; color: var(--bapp-color-primary); }
+    ion-icon { font-size: clamp(18px, 5vw, 22px); color: var(--bapp-color-primary); }
   }
 
   .bk-service-info {

@@ -24,14 +24,14 @@ ion-content {
     border: 1px solid rgba(255, 255, 255, 0.2);
     color: var(--bapp-text-primary);
     border-radius: var(--bapp-radius-full);
-    padding: 8px 12px 8px 10px;
-    font-size: var(--bapp-text-sm);
+    padding: clamp(6px, 2vw, 10px) clamp(10px, 3vw, 14px) clamp(6px, 2vw, 10px) clamp(8px, 2.5vw, 12px);
+    font-size: clamp(11px, 3vw, 14px);
     font-weight: var(--bapp-font-medium);
     cursor: pointer;
     transition: background 0.2s ease, transform 0.2s ease;
 
     ion-icon {
-      font-size: 18px;
+      font-size: clamp(14px, 4vw, 18px);
     }
 
     &:active {
@@ -50,7 +50,7 @@ ion-content {
 
 .login-wrap {
   width: 100%;
-  max-width: 420px;
+  max-width: min(420px, 95vw);
   @include flex-column-center;
   gap: var(--bapp-space-5);
 }
@@ -62,13 +62,13 @@ ion-content {
   text-align: center;
 
   .logo-img {
-    width: 64px;
-    height: 64px;
+    width: clamp(48px, 14vw, 72px);
+    height: clamp(48px, 14vw, 72px);
     object-fit: contain;
   }
 
   .titulo-img {
-    width: 160px;
+    width: clamp(120px, 35vw, 180px);
     height: auto;
     object-fit: contain;
   }
@@ -76,7 +76,7 @@ ion-content {
 
 .login-subtitle {
   margin: 0;
-  font-size: var(--bapp-text-sm);
+  font-size: clamp(12px, 3.5vw, 15px);
   color: rgba(255, 255, 255, 0.75);
   text-align: center;
 }
@@ -95,7 +95,7 @@ ion-content {
 
 .login-card-title {
   margin: 0 0 var(--bapp-space-1);
-  font-size: var(--bapp-text-xl);
+  font-size: clamp(16px, 5vw, 22px);
   font-weight: var(--bapp-font-semibold);
   color: var(--bapp-text-primary);
   text-align: center;
@@ -113,7 +113,7 @@ ion-content {
 }
 
 .form-label {
-  font-size: var(--bapp-text-sm);
+  font-size: clamp(11px, 3vw, 14px);
   font-weight: var(--bapp-font-medium);
   color: var(--bapp-text-secondary);
 }
@@ -137,7 +137,7 @@ ion-content {
   }
 
   .input-icon {
-    font-size: 18px;
+    font-size: clamp(14px, 4vw, 18px);
     color: var(--bapp-text-tertiary);
     flex-shrink: 0;
     margin-right: var(--bapp-space-2);
@@ -152,7 +152,7 @@ ion-content {
     --padding-end: 0;
     --padding-top: 10px;
     --padding-bottom: 10px;
-    font-size: var(--bapp-text-sm);
+    font-size: clamp(12px, 3.5vw, 15px);
 
     input {
       caret-color: var(--bapp-color-primary);
@@ -181,7 +181,7 @@ ion-content {
     flex-shrink: 0;
 
     ion-icon {
-      font-size: 18px;
+      font-size: clamp(14px, 4vw, 18px);
     }
 
     &:focus {
@@ -191,7 +191,7 @@ ion-content {
 }
 
 .form-error {
-  font-size: var(--bapp-text-xs);
+  font-size: clamp(10px, 3vw, 13px);
   color: var(--bapp-color-danger);
   padding-left: var(--bapp-space-1);
 }
@@ -215,7 +215,7 @@ ion-content {
   }
 
   .checkbox-label {
-    font-size: calc(var(--bapp-text-sm) * 0.7);
+    font-size: clamp(9px, 2.5vw, 12px);
     color: var(--bapp-text-secondary);
     line-height: 1.5;
 

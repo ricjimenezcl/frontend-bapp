@@ -13,29 +13,54 @@ ion-content.chats-content {
 
 // ── Header ────────────────────────────────────────────────────────────────────
 .chat-header {
-  padding: var(--bapp-space-5) var(--bapp-space-4) var(--bapp-space-3);
+  padding: clamp(var(--bapp-space-3), 2vw, var(--bapp-space-5)) 
+           var(--bapp-space-4) 
+           clamp(var(--bapp-space-2), 1.5vw, var(--bapp-space-3));
   background: var(--bapp-bg-base);
   border-bottom: 1px solid var(--bapp-border);
+  
+  @include md-up {
+    padding: var(--bapp-space-5) var(--bapp-space-4) var(--bapp-space-3);
+  }
 
   &__title-row {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: var(--bapp-space-3);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: clamp(var(--bapp-space-2), 2vw, var(--bapp-space-3));
+    margin-bottom: clamp(var(--bapp-space-2), 1.5vw, var(--bapp-space-3));
+    
+    @include md-up {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--bapp-space-3);
+      margin-bottom: var(--bapp-space-3);
+    }
   }
 
   &__title {
-    font-size: var(--bapp-text-2xl);
+    font-size: clamp(18px, 6vw, 28px);
     font-weight: var(--bapp-font-bold);
     color: var(--bapp-text-primary);
     margin: 0;
     font-family: var(--bapp-font-display);
     letter-spacing: -0.02em;
+    
+    @include md-up {
+      font-size: 24px;
+    }
   }
 
   &__actions {
     display: flex;
-    gap: var(--bapp-space-2);
+    gap: clamp(var(--bapp-space-1), 1vw, var(--bapp-space-2));
+    width: 100%;
+    
+    @include md-up {
+      width: auto;
+      gap: var(--bapp-space-2);
+    }
   }
 
   &__search {
@@ -44,12 +69,19 @@ ion-content.chats-content {
     background: var(--bapp-bg-card);
     border: 1px solid var(--bapp-border);
     border-radius: var(--bapp-radius-xl);
-    padding: 10px var(--bapp-space-4);
+    padding: clamp(8px, 2vw, 10px) clamp(var(--bapp-space-3), 2vw, var(--bapp-space-4));
     gap: var(--bapp-space-2);
+    flex: 1;
+    
+    @include md-up {
+      flex: none;
+      min-width: 200px;
+      padding: 10px var(--bapp-space-4);
+    }
 
     .search-icon {
-      width: 16px;
-      height: 16px;
+      width: clamp(14px, 3vw, 16px);
+      height: clamp(14px, 3vw, 16px);
       color: var(--bapp-text-tertiary);
       flex-shrink: 0;
     }
@@ -59,7 +91,7 @@ ion-content.chats-content {
       background: transparent;
       border: none;
       outline: none;
-      font-size: var(--bapp-text-sm);
+      font-size: clamp(12px, 3vw, 14px);
       color: var(--bapp-text-primary);
       min-width: 0;
 

@@ -13,7 +13,7 @@ ion-item {
   ion-icon {
     color: var(--bapp-color-primary);
     margin-right: var(--bapp-space-4);
-    font-size: var(--bapp-text-xl);
+    font-size: clamp(18px, 5vw, 24px);
   }
   
   ion-label {

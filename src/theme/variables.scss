@@ -218,6 +218,11 @@ $bp-xl:  1280px;   // Desktop grande
   --bapp-gradient-bg-dark:        linear-gradient(135deg, #353A40 0%, #121416 100%);
   --bapp-gradient-bg-darker:      linear-gradient(135deg, #32383E 0%, #17191C 100%);
   
+  // Gradiente de fondo principal para páginas (login, home, etc.)
+  // 🎨 REPLICACIÓN EXACTA IMAGEN ORIGINAL - Desde superior derecha, suave y uniforme
+  // Gris elevado uniforme, propaga sin concentración central oscura
+  --bapp-gradient-bg-page:        linear-gradient(135deg, #3a3a3a 0%, #2a2a2a 25%, #242424 50%, #1f1f1f 75%, #1a1a1a 100%);
+  
   // Gradientes especiales (efectos 3D, overlays)
   --bapp-gradient-orange-white:   linear-gradient(135deg, #FFFFFF 0%, #CD5B0A 100%);
   --bapp-gradient-orange-black:   linear-gradient(180deg, #EA8945 0%, rgba(22, 21, 18, 0.71) 100%);

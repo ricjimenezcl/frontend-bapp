@@ -1,0 +1,310 @@
+// ═════════════════════════════════════════════════════════════════════════════
+// BAPP Badges & Icon Badges — Componentes reutilizables
+// ═════════════════════════════════════════════════════════════════════════════
+
+// ── ICON BADGE (Círculo naranja con icono Iconify) ──────────────────────────
+.bapp-icon-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(255, 160, 92, 0.1);
+  border: 1px solid rgba(255, 160, 92, 0.2);
+  color: var(--bapp-color-primary);
+  flex-shrink: 0;
+  transition: all var(--bapp-transition-normal);
+
+  iconify-icon {
+    font-size: 24px;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &:hover {
+    background: rgba(255, 160, 92, 0.15);
+    border-color: rgba(255, 160, 92, 0.3);
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+// ── ICON BADGE SIZES ───────────────────────────────────────────────────────
+.bapp-icon-badge-sm {
+  width: 40px;
+  height: 40px;
+
+  iconify-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.bapp-icon-badge-lg {
+  width: 72px;
+  height: 72px;
+
+  iconify-icon {
+    font-size: 32px;
+    width: 32px;
+    height: 32px;
+  }
+}
+
+.bapp-icon-badge-xl {
+  width: 96px;
+  height: 96px;
+
+  iconify-icon {
+    font-size: 44px;
+    width: 44px;
+    height: 44px;
+  }
+}
+
+// ── ICON BADGE COLOR VARIANTS ──────────────────────────────────────────────
+.bapp-icon-badge-success {
+  background: rgba(16, 185, 129, 0.1);
+  border-color: rgba(16, 185, 129, 0.2);
+  color: var(--bapp-color-success);
+
+  &:hover {
+    background: rgba(16, 185, 129, 0.15);
+    border-color: rgba(16, 185, 129, 0.3);
+  }
+}
+
+.bapp-icon-badge-warning {
+  background: rgba(245, 158, 11, 0.1);
+  border-color: rgba(245, 158, 11, 0.2);
+  color: var(--bapp-color-warning);
+
+  &:hover {
+    background: rgba(245, 158, 11, 0.15);
+    border-color: rgba(245, 158, 11, 0.3);
+  }
+}
+
+.bapp-icon-badge-danger {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.2);
+  color: var(--bapp-color-danger);
+
+  &:hover {
+    background: rgba(239, 68, 68, 0.15);
+    border-color: rgba(239, 68, 68, 0.3);
+  }
+}
+
+.bapp-icon-badge-info {
+  background: rgba(30, 214, 255, 0.1);
+  border-color: rgba(30, 214, 255, 0.2);
+  color: var(--bapp-color-accent);
+
+  &:hover {
+    background: rgba(30, 214, 255, 0.15);
+    border-color: rgba(30, 214, 255, 0.3);
+  }
+}
+
+// ── BADGE GENÉRICO ────────────────────────────────────────────────────────
+.bapp-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--bapp-space-1);
+  padding: 4px 8px;
+  background: rgba(255, 160, 92, 0.15);
+  color: var(--bapp-color-primary);
+  border-radius: var(--bapp-radius-full);
+  font-size: var(--bapp-text-xs);
+  font-weight: var(--bapp-font-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+
+  iconify-icon {
+    font-size: 12px;
+    width: 12px;
+    height: 12px;
+  }
+}
+
+// ── BADGE COLOR VARIANTS ───────────────────────────────────────────────────
+.bapp-badge-primary {
+  background: rgba(255, 160, 92, 0.15);
+  color: var(--bapp-color-primary);
+}
+
+.bapp-badge-success {
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--bapp-color-success);
+}
+
+.bapp-badge-warning {
+  background: rgba(245, 158, 11, 0.15);
+  color: var(--bapp-color-warning);
+}
+
+.bapp-badge-danger {
+  background: rgba(239, 68, 68, 0.15);
+  color: var(--bapp-color-danger);
+}
+
+.bapp-badge-info {
+  background: rgba(30, 214, 255, 0.15);
+  color: var(--bapp-color-accent);
+}
+
+.bapp-badge-gold {
+  background: rgba(255, 215, 0, 0.15);
+  color: #FFD700;
+}
+
+// ── CHIP SELECCIONABLE ────────────────────────────────────────────────────
+.bapp-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--bapp-space-2);
+  padding: 8px 12px;
+  background: var(--bapp-bg-card);
+  color: var(--bapp-text-primary);
+  border: 1px solid var(--bapp-border);
+  border-radius: var(--bapp-radius-full);
+  font-size: var(--bapp-text-sm);
+  font-weight: var(--bapp-font-regular);
+  cursor: pointer;
+  transition: all var(--bapp-transition-normal);
+
+  iconify-icon {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+  }
+
+  &:hover {
+    border-color: var(--bapp-color-primary);
+    background: rgba(255, 160, 92, 0.05);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  &.active {
+    background: rgba(255, 160, 92, 0.2);
+    color: var(--bapp-color-primary);
+    border-color: var(--bapp-color-primary);
+  }
+
+  &:disabled {
+    opacity: 0.48;
+    cursor: not-allowed;
+  }
+}
+
+// ── LABEL TAG (Para categorías) ────────────────────────────────────────────
+.bapp-label-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  background: rgba(255, 160, 92, 0.15);
+  color: var(--bapp-color-primary);
+  border-radius: var(--bapp-radius-sm);
+  font-size: var(--bapp-text-xs);
+  font-weight: var(--bapp-font-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+
+  &.success {
+    background: rgba(16, 185, 129, 0.15);
+    color: var(--bapp-color-success);
+  }
+
+  &.warning {
+    background: rgba(245, 158, 11, 0.15);
+    color: var(--bapp-color-warning);
+  }
+
+  &.danger {
+    background: rgba(239, 68, 68, 0.15);
+    color: var(--bapp-color-danger);
+  }
+
+  &.info {
+    background: rgba(30, 214, 255, 0.15);
+    color: var(--bapp-color-accent);
+  }
+
+  &.gold {
+    background: rgba(255, 215, 0, 0.15);
+    color: #FFD700;
+  }
+}
+
+// ── ACHIEVEMENT BADGE (Circular, larger) ──────────────────────────────────
+.bapp-achievement-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--bapp-space-2);
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: rgba(255, 160, 92, 0.1);
+  border: 2px solid rgba(255, 160, 92, 0.3);
+  color: var(--bapp-color-primary);
+  position: relative;
+  transition: all var(--bapp-transition-normal);
+
+  iconify-icon {
+    font-size: 36px;
+    width: 36px;
+    height: 36px;
+  }
+
+  &:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 16px rgba(255, 160, 92, 0.2);
+  }
+
+  // Badge pequeño en la esquina (ej: "NEW")
+  &::after {
+    content: attr(data-badge);
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    background: var(--bapp-color-primary);
+    color: white;
+    padding: 2px 6px;
+    border-radius: var(--bapp-radius-sm);
+    font-size: 10px;
+    font-weight: var(--bapp-font-bold);
+    white-space: nowrap;
+  }
+}
+
+// ── ACHIEVEMENT BADGE LOCKED STATE ────────────────────────────────────────
+.bapp-achievement-badge.locked {
+  opacity: 0.5;
+  background: rgba(0, 0, 0, 0.1);
+  border-color: var(--bapp-text-tertiary);
+  color: var(--bapp-text-tertiary);
+
+  &:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}

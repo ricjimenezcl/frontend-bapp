@@ -34,6 +34,10 @@
 
 // ── Menu sections ─────────────────────────────────────────────────────────────
 
+// Menu items now use .bapp-menu-item from components/_menu.scss
+// Menu groups now use .bapp-menu-group from components/_menu.scss
+// Keeping only layout wrapper styles here
+
 .menu-section {
   margin-bottom: var(--bapp-space-4);
   padding: 0 var(--bapp-space-4);
@@ -55,56 +59,9 @@
   overflow: hidden;
 }
 
-.menu-item {
-  @include flex-start;
-  gap: var(--bapp-space-3);
-  width: 100%;
-  padding: var(--bapp-space-3) var(--bapp-space-4);
-  background: transparent;
-  border: none;
-  border-bottom: 1px solid var(--bapp-border);
-  cursor: pointer;
-  transition: background var(--bapp-transition-fast);
-  text-align: left;
-
-  &:last-child { border-bottom: none; }
-  &:active { background: var(--bapp-surface-hover); }
-
-  .menu-label {
-    flex: 1;
-    font-size: var(--bapp-text-sm);
-    font-weight: var(--bapp-font-medium);
-    color: var(--bapp-text-primary);
-  }
-
-  .menu-chevron {
-    font-size: 16px;
-    color: var(--bapp-text-disabled);
-    flex-shrink: 0;
-  }
-
-  .menu-tag {
-    font-size: var(--bapp-text-xs);
-    font-weight: var(--bapp-font-bold);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: #C89800;
-    background: rgba(253, 215, 53, 0.15);
-    border: 1px solid rgba(253, 215, 53, 0.3);
-    border-radius: var(--bapp-radius-full);
-    padding: 2px 7px;
-    flex-shrink: 0;
-  }
-}
-
-// Toggle menu item (sin chevron, sin cursor pointer)
-.menu-item-toggle {
-  cursor: default;
-  &:active { background: transparent; }
-}
-
 // ── Menu icon variants ────────────────────────────────────────────────────────
 
+// Menu icon variants — updated with new color palette
 .menu-icon {
   width: 34px;
   height: 34px;
@@ -115,12 +72,12 @@
   ion-icon { font-size: 17px; }
 }
 
-.menu-icon-blue   { background: rgba(14, 165, 233, 0.12);  ion-icon { color: var(--bapp-color-accent); } }
-.menu-icon-green  { background: rgba(16, 185, 129, 0.12);  ion-icon { color: var(--bapp-color-success); } }
-.menu-icon-gold   { background: rgba(253, 215, 53, 0.14);  ion-icon { color: #C89800; } }
-.menu-icon-slate  { background: rgba(100, 116, 139, 0.14); ion-icon { color: #94A3B8; } }
-.menu-icon-violet { background: rgba(168, 85, 247, 0.12);  ion-icon { color: #A855F7; } }
-.menu-icon-orange { background: rgba(249, 115, 22, 0.12);  ion-icon { color: #F97316; } }
+.menu-icon-blue   { background: rgba(30, 214, 255, 0.12);    ion-icon { color: var(--bapp-color-accent); } }
+.menu-icon-green  { background: rgba(16, 185, 129, 0.12);    ion-icon { color: var(--bapp-color-success); } }
+.menu-icon-orange { background: rgba(255, 160, 92, 0.12);    ion-icon { color: var(--bapp-color-primary); } }
+.menu-icon-slate  { background: rgba(100, 116, 139, 0.12);   ion-icon { color: #94A3B8; } }
+.menu-icon-violet { background: rgba(168, 85, 247, 0.12);    ion-icon { color: #A855F7; } }
+.menu-icon-red    { background: rgba(239, 68, 68, 0.12);     ion-icon { color: var(--bapp-color-danger); } }
 
 // ── Logout section ────────────────────────────────────────────────────────────
 
@@ -166,8 +123,8 @@
   &:active { transform: translateY(2px); }
 
   &.unread {
-    border-color: rgba(253, 215, 53, 0.5);
-    background: rgba(253, 215, 53, 0.05);
+    border-color: rgba(255, 160, 92, 0.5);
+    background: rgba(255, 160, 92, 0.05);
   }
 
   .avatar {
@@ -231,27 +188,14 @@
 
 // ── Stat card ─────────────────────────────────────────────────────────────────
 
-.stat-card {
-  background: var(--bapp-bg-card);
-  border: 1px solid var(--bapp-border);
-  border-radius: var(--bapp-radius-xl);
-  padding: var(--bapp-space-4);
-  text-align: center;
+// Stat card styling - use .bapp-stat-card from theme for consistency
+// Note: .bapp-stat-card is defined in components/_cards.scss
+// Keep only highlight variant for special emphasis
 
-  p { font-size: var(--bapp-text-xs); color: var(--bapp-text-tertiary); margin: 0; }
-
-  h2 {
-    font-size: var(--bapp-text-2xl);
-    font-weight: var(--bapp-font-bold);
-    color: var(--bapp-text-primary);
-    margin: var(--bapp-space-2) 0 0;
-  }
-
-  &.highlight {
-    background: linear-gradient(135deg, rgba(253, 215, 53, 0.2) 0%, rgba(240, 165, 0, 0.1) 100%);
-    border-color: rgba(253, 215, 53, 0.3);
-    box-shadow: 0 4px 16px rgba(253, 215, 53, 0.15);
-  }
+.stat-card.highlight {
+  background: var(--bapp-gradient-primary-radial);
+  border-color: rgba(255, 160, 92, 0.3);
+  box-shadow: 0 4px 16px rgba(255, 160, 92, 0.15);
 }
 
 // ── State card (vacío / error) ────────────────────────────────────────────────

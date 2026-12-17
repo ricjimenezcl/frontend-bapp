@@ -183,3 +183,240 @@
     }
   }
 }
+
+// ── TOGGLE SWITCH (Custom radio button para on/off) ───────────────────────
+.bapp-toggle-switch {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 24px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+
+  input {
+    display: none;
+  }
+
+  &.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #767676;
+    transition: var(--bapp-transition-normal);
+    border-radius: 24px;
+
+    &:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: var(--bapp-transition-normal);
+      border-radius: 50%;
+    }
+  }
+
+  input:checked + .slider {
+    background-color: var(--bapp-color-primary);
+  }
+
+  input:focus + .slider {
+    box-shadow: 0 0 1px var(--bapp-color-primary);
+  }
+
+  input:checked + .slider:before {
+    transform: translateX(20px);
+  }
+
+  &.disabled,
+  input:disabled + .slider {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+// ── TOGGLE SWITCH (Moderno con animación) ─────────────────────────────────
+.bapp-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--bapp-space-3);
+  cursor: pointer;
+  user-select: none;
+}
+
+.bapp-toggle-label {
+  font-size: var(--bapp-text-sm);
+  color: var(--bapp-text-primary);
+  font-weight: var(--bapp-font-regular);
+  transition: color var(--bapp-transition-fast);
+
+  .bapp-toggle:hover & {
+    color: var(--bapp-color-primary);
+  }
+}
+
+.bapp-toggle-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 44px;
+  height: 24px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  padding: 2px;
+  transition: all var(--bapp-transition-normal);
+
+  &.active {
+    background: var(--bapp-color-primary);
+    border-color: var(--bapp-color-primary);
+    justify-content: flex-end;
+  }
+
+  &.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.bapp-toggle-circle {
+  display: block;
+  width: 20px;
+  height: 20px;
+  background: #FFFFFF;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  transition: all var(--bapp-transition-normal);
+}
+
+// ── CHECKBOX CUSTOM ────────────────────────────────────────────────────────
+.bapp-checkbox {
+  display: flex;
+  align-items: center;
+  gap: var(--bapp-space-2);
+  cursor: pointer;
+  user-select: none;
+
+  input[type="checkbox"] {
+    display: none;
+  }
+
+  .checkbox-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--bapp-border);
+    border-radius: var(--bapp-radius-sm);
+    background: transparent;
+    transition: all var(--bapp-transition-normal);
+
+    iconify-icon {
+      font-size: 14px;
+      width: 14px;
+      height: 14px;
+      color: #FFFFFF;
+      display: none;
+    }
+  }
+
+  input[type="checkbox"]:checked ~ .checkbox-box {
+    background: var(--bapp-color-primary);
+    border-color: var(--bapp-color-primary);
+
+    iconify-icon {
+      display: block;
+    }
+  }
+
+  input[type="checkbox"]:disabled ~ .checkbox-box {
+    opacity: 0.48;
+    cursor: not-allowed;
+  }
+
+  input[type="checkbox"]:focus ~ .checkbox-box {
+    box-shadow: 0 0 0 3px rgba(255, 160, 92, 0.2);
+  }
+
+  .checkbox-label {
+    font-size: var(--bapp-text-sm);
+    color: var(--bapp-text-primary);
+    transition: color var(--bapp-transition-fast);
+  }
+
+  &:hover input:not(:disabled) ~ .checkbox-box {
+    border-color: var(--bapp-color-primary);
+  }
+}
+
+// ── RADIO BUTTON CUSTOM ────────────────────────────────────────────────────
+.bapp-radio {
+  display: flex;
+  align-items: center;
+  gap: var(--bapp-space-2);
+  cursor: pointer;
+  user-select: none;
+
+  input[type="radio"] {
+    display: none;
+  }
+
+  .radio-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--bapp-border);
+    border-radius: 50%;
+    background: transparent;
+    transition: all var(--bapp-transition-normal);
+
+    &::after {
+      content: '';
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--bapp-color-primary);
+      opacity: 0;
+      transition: opacity var(--bapp-transition-normal);
+    }
+  }
+
+  input[type="radio"]:checked ~ .radio-box {
+    border-color: var(--bapp-color-primary);
+
+    &::after {
+      opacity: 1;
+    }
+  }
+
+  input[type="radio"]:disabled ~ .radio-box {
+    opacity: 0.48;
+    cursor: not-allowed;
+  }
+
+  input[type="radio"]:focus ~ .radio-box {
+    box-shadow: 0 0 0 3px rgba(255, 160, 92, 0.2);
+  }
+
+  .radio-label {
+    font-size: var(--bapp-text-sm);
+    color: var(--bapp-text-primary);
+    transition: color var(--bapp-transition-fast);
+  }
+
+  &:hover input:not(:disabled) ~ .radio-box {
+    border-color: var(--bapp-color-primary);
+  }
+}

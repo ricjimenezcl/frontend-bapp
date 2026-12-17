@@ -917,6 +917,10 @@ export class LoginPage implements OnInit, OnDestroy {
     this.router.navigate(['/home']);
   }
 
+  goToRegister(): void {
+    this.router.navigate(['/auth/register-client']);
+  }
+
   onReset(): void {
     this.router.navigate(['/auth/reset-password']);
   }
