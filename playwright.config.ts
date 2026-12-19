@@ -24,6 +24,11 @@ export default defineConfig({
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
     video: 'on-first-retry',
+    launchOptions: process.env.PLAYWRIGHT_EXECUTABLE_PATH
+      ? { executablePath: process.env.PLAYWRIGHT_EXECUTABLE_PATH }
+      : process.platform === 'darwin'
+        ? { executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' }
+        : undefined,
   },
   projects: [
     // Emulación de los dispositivos objetivo de la app
