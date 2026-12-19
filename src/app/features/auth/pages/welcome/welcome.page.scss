@@ -63,62 +63,6 @@
   @media (min-width: 420px) {
     gap: var(--bapp-space-2);
   }
-
-  .web-brand-row {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 2px;
-  }
-
-  .logo-container {
-    width: 100px;
-    height: 100px;
-    background: transparent;
-    border-radius: var(--bapp-radius-xl);
-    display: flex;
-    overflow: hidden;
-
-    @media (min-width: 420px) {
-      width: 48px;
-      height: 72px;
-    }
-
-    @media (min-width: 768px) {
-      width: 56px;
-      height: 84px;
-    }
-
-    .logo-img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-    }
-  }
-
-  .titulo-img {
-    height: 20px;
-    object-fit: contain;
-    display: block;
-
-    @media (min-width: 420px) {
-      height: 24px;
-    }
-
-    @media (min-width: 768px) {
-      height: 28px;
-    }
-  }
-
-  .titulo-fallback {
-    display: none;
-    font-size: clamp(32px, 8vw, 44px);
-    font-weight: var(--bapp-font-bold);
-    color: var(--bapp-text-primary);
-    letter-spacing: 0.5px;
-  }
 }
 
 .login-subtitle {

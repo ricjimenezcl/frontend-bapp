@@ -1,46 +1,121 @@
 :host {
-  display: block;
+  display: flex;
+  flex-direction: column;
   height: 100%;
+  overflow: hidden;
 }
 
-ion-item {
-  --background: var(--bapp-bg-card);
-  --border-radius: var(--bapp-radius-lg);
-  border-radius: var(--bapp-radius-lg);
-  margin-bottom: var(--bapp-space-3);
-  border: 1px solid var(--bapp-border);
-  
-  app-iconify-icon {
-    color: var(--bapp-color-primary);
-    margin-right: var(--bapp-space-4);
-    font-size: clamp(18px, 5vw, 24px);
-  }
-  
-  ion-label {
-    font-weight: var(--bapp-font-medium);
-    color: var(--bapp-text-primary);
-  }
-  
-  ion-input {
-    --padding-start: var(--bapp-space-2);
+.settings-header {
+  ion-toolbar.settings-toolbar {
+    --background: var(--bapp-bg-base);
     --color: var(--bapp-text-primary);
-    --background: var(--bapp-bg-input);
-    --placeholder-color: var(--bapp-text-disabled);
+    --border-width: 0;
+    min-height: 68px;
+  }
 
-    input {
-      color: var(--bapp-text-primary) !important;
-      caret-color: var(--bapp-color-primary);
+  ion-title {
+    font-size: var(--bapp-text-xl);
+    font-weight: var(--bapp-font-bold);
+    letter-spacing: -0.02em;
+  }
 
-      &:-webkit-autofill,
-      &:-webkit-autofill:hover,
-      &:-webkit-autofill:focus,
-      &:-webkit-autofill:active {
-        -webkit-text-fill-color: var(--bapp-text-primary) !important;
-        -webkit-box-shadow: 0 0 0 1000px var(--bapp-bg-input) inset !important;
-        box-shadow: 0 0 0 1000px var(--bapp-bg-input) inset !important;
-        caret-color: var(--bapp-color-primary);
-        transition: background-color 99999s ease-in-out 0s;
-      }
+  .settings-back {
+    --color: var(--bapp-text-primary);
+    --background-hover: var(--bapp-surface-hover);
+    width: 44px;
+    height: 44px;
+
+    app-iconify-icon {
+      width: 24px;
+      height: 24px;
+      font-size: 24px;
     }
+  }
+}
+
+.settings-content {
+  --background: var(--bapp-gradient-bg-darker);
+  --padding-top: 0;
+  --padding-bottom: calc(32px + env(safe-area-inset-bottom));
+  --padding-start: 0;
+  --padding-end: 0;
+}
+
+.settings-shell {
+  min-height: 100%;
+  background: var(--bapp-gradient-bg-darker);
+}
+
+.settings-list {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: var(--bapp-space-3) 0;
+}
+
+.settings-item {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) 24px;
+  align-items: center;
+  width: 100%;
+  min-height: 92px;
+  padding: var(--bapp-space-3) clamp(var(--bapp-space-4), 5vw, var(--bapp-space-8));
+  border: 0;
+  border-top: 1px solid var(--bapp-border-subtle);
+  border-bottom: 1px solid var(--bapp-border-subtle);
+  background: var(--bapp-bg-base);
+  color: var(--bapp-text-primary);
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--bapp-transition-fast), transform var(--bapp-transition-fast);
+
+  &:active {
+    background: var(--bapp-surface-hover);
+    transform: scale(0.995);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--bapp-color-primary);
+    outline-offset: -2px;
+  }
+}
+
+.settings-item-icon {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 44px;
+  height: 44px;
+  color: var(--bapp-color-primary);
+
+  app-iconify-icon {
+    width: 34px;
+    height: 34px;
+    font-size: 34px;
+  }
+}
+
+.settings-item-label {
+  min-width: 0;
+  font-size: clamp(16px, 4.5vw, 20px);
+  font-weight: var(--bapp-font-medium);
+  letter-spacing: -0.01em;
+}
+
+.settings-item-chevron {
+  width: 20px;
+  height: 20px;
+  font-size: 20px;
+  color: var(--bapp-text-tertiary);
+}
+
+@media (min-width: 768px) {
+  .settings-shell {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .settings-item {
+    min-height: 104px;
   }
 }

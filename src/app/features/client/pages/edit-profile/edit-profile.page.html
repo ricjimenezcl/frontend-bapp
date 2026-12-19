@@ -116,7 +116,7 @@
     <div class="ep-actions">
 
       <button class="ep-btn-primary" *ngIf="!isEditing" (click)="onPin()" type="button">
-        <ion-icon name="create-outline"></ion-icon>
+        <app-iconify-icon icon="mdi:account-outline"></app-iconify-icon>
         Editar perfil
       </button>
 
@@ -130,7 +130,7 @@
           [disabled]="!isFormValid || isUpdating || isCheckingContent"
           type="button">
           <ion-spinner *ngIf="isUpdating || isCheckingContent" name="crescent" class="ep-spinner"></ion-spinner>
-          <ion-icon *ngIf="!isUpdating && !isCheckingContent" name="checkmark-circle-outline"></ion-icon>
+          <app-iconify-icon *ngIf="!isUpdating && !isCheckingContent" icon="mdi:check-circle-outline"></app-iconify-icon>
           Guardar Cambios
         </button>
       </div>

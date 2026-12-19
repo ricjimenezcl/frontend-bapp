@@ -2,89 +2,69 @@
 @import '../../../../../theme/mixins';
 
 :host {
-  display: block;
   height: 100%;
-}
-
-ion-content {
-  --background: var(--bapp-gradient-bg-page) !important; 
-}
-
-// ── Outer layout ───────────────────────────────────────────────────────────────
-.login-bg {
   min-height: 100%;
-  @include flex-column-center;
-  padding: var(--bapp-space-6) var(--bapp-space-4);
+  overflow: hidden;
+}
+
+// Contrato visual compartido: el tamaño de .auth-brand se define globalmente.
+.login-logo.auth-brand {
+  width: auto;
+  height: auto;
+}
+
+.login-subtitle {
+  margin: 0;
+  font-size: clamp(12px, 3vw, 14px);
+  color: var(--bapp-text-secondary);
+  text-align: center;
+}
+
+.slides-wrapper {
+  position: relative;
+  width: 100%;
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  @media (min-width: 420px) {
+    min-height: 310px;
+  }
+
+  @media (min-width: 768px) {
+    min-height: 360px;
+  }
+}
+.login-bg {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100%;
+  height: auto;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .login-wrap {
-  width: 100%;
-  max-width: 380px;
-  @include flex-column-center;
-  gap: var(--bapp-space-4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  margin: 0 auto;
 }
 
-// ── Logo section ───────────────────────────────────────────────────────────────
 .login-logo {
-  @include flex-column-center;
-  gap: var(--bapp-space-2);
-  text-align: center;
-  margin-bottom: var(--bapp-space-2);
-
-  .web-brand-row {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 2px;
-  }
-
-  .logo-container {
-    width: 32px;
-    height: 48px;
-    background: transparent;
-    border-radius: var(--bapp-radius-xl);
-    display: flex;
-    overflow: hidden;
-
-    .logo-img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-  }
-
-  .titulo-img {
-    height: 0;
-    object-fit: contain;
-    display: none;
-  }
-
-  .titulo-fallback {
-    display: none;
-    font-size: var(--bapp-text-5xl);
-    font-weight: 700;
-    color: rgba(17, 24, 39, 0.18);
-    letter-spacing: 0.5px;
-  }
-}
-
-@media (min-width: 640px) {
-  .login-logo {
-    .logo-container {
-      width: 36px;
-      height: 54px;
-    }
-  }
-}
-
-@media (min-width: 1024px) {
-  .login-logo {
-    .logo-container {
-      width: 40px;
-      height: 60px;
-    }
-  }
+  position: relative;
+  z-index: 2;
+  flex: 0 0 56px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--bapp-radius-full, 999px);
 }
 
 .login-subtitle {
@@ -97,24 +77,26 @@ ion-content {
 
 // ── Card (Estilos específicos de login) ────────────────────────────────────────
 .login-card {
-  width: 100%;
-  background: transparent;
-  border: none;
-  border-radius: 0;
-  box-shadow: none;
-  padding: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--bapp-space-4);
+  box-sizing: border-box;
+  padding: var(--bapp-space-5);
+  gap: var(--bapp-space-3);
+  background: var(--bapp-bg-card);
+  border: 1px solid var(--bapp-border);
+  border-radius: var(--bapp-radius-2xl);
+  box-shadow: var(--bapp-shadow-card);
 }
 
 .login-card-title {
-  margin: 0 0 var(--bapp-space-4) 0;
-  font-size: var(--bapp-text-3xl);
-  font-weight: 600;
-  color: var(--bapp-text-primary);
+  margin: 0;
   text-align: center;
-  letter-spacing: -0.5px;
+  font-family: var(--bapp-font-sans);
+  font-size: var(--bapp-text-lg);
+  font-weight: var(--bapp-font-bold);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--bapp-text-primary);
 }
 
 // ── Auth Segment ─────────────────────────────────────────────────────────────
@@ -459,20 +441,46 @@ ion-content {
 
 // ── Social buttons ─────────────────────────────────────────────────────────────
 .social-btns {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 12px;
-  margin-top: var(--bapp-space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--bapp-space-3);
+  margin: 0;
 }
 
 .google-btn-container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  position: relative;
   width: 100%;
-  height: 48px;
-  border-radius: var(--bapp-radius-md);
   overflow: hidden;
+  background: var(--bapp-bg-card-raised);
+
+  .google-fallback {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--bapp-space-2);
+    color: var(--bapp-text-primary);
+    font-size: var(--bapp-text-sm);
+    font-weight: var(--bapp-font-semibold);
+    pointer-events: none;
+
+    .google-icon {
+      width: 18px;
+      height: 18px;
+    }
+  }
+
+  asl-google-signin-button {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
 }
 
 .social-btn {
@@ -480,9 +488,9 @@ ion-content {
   gap: 10px;
   width: 100%;
   height: 48px;
-  background: var(--bapp-bg-card);
   border: 1px solid var(--bapp-border-medium);
   border-radius: var(--bapp-radius-xl);
+  background: var(--bapp-bg-card-raised);
   color: var(--bapp-text-primary);
   font-size: var(--bapp-text-sm);
   font-weight: var(--bapp-font-semibold);
@@ -509,222 +517,277 @@ ion-content {
 }
 
 .social-btn--google {
-  background: var(--bapp-bg-card);
-  border: 1px solid var(--bapp-border-medium);
-  color: var(--bapp-text-primary);
-}
-
-.google-icon {
-  width: 18px;
-  height: 18px;
-  flex-shrink: 0;
-}
-
-// ── Register links ─────────────────────────────────────────────────────────────
-.register-links {
-  @include flex-column-center;
-  gap: 0;
-  text-align: center;
-  margin-top: var(--bapp-space-4);
-}
-
-.register-text {
-  margin: 0;
-  font-size: var(--bapp-text-sm);
-  color: rgba(255, 255, 255, 0.7);
-  display: inline;
-}
-
-.register-link {
-  background: none;
-  border: none;
-  padding: 0 4px;
-  font-size: var(--bapp-text-sm);
-  font-weight: 600;
-  color: var(--bapp-color-primary);
-  cursor: pointer;
-  display: inline;
-  text-decoration: none;
-  transition: opacity var(--bapp-transition-fast);
+  border-color: var(--bapp-border-medium);
 
   &:hover {
-    opacity: 0.8;
+    background: var(--bapp-surface-hover);
+    border-color: var(--bapp-color-primary);
   }
 
   &:active {
-    opacity: 0.6;
+    background: var(--bapp-surface-active);
   }
 }
 
-// ── Terms footer ───────────────────────────────────────────────────────────────
-.terms-text {
+// ── Login modal parity ────────────────────────────────────────────────────────
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+ion-content {
+  --background: var(--bapp-bg-page) !important;
+  --color: var(--bapp-text-primary);
+}
+
+.login-bg {
+  min-height: 100%;
+  padding: var(--bapp-space-6) var(--bapp-space-4) calc(32px + env(safe-area-inset-bottom));
+  background: var(--bapp-bg-page);
+}
+
+.login-wrap {
+  max-width: 520px;
+  width: 100%;
+  gap: var(--bapp-space-4);
+}
+
+.login-logo {
+  display: flex !important;
+  width: 56px;
+  height: 56px;
+  margin: 0 auto;
+}
+
+.login-card {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: var(--bapp-space-5);
+  gap: var(--bapp-space-3);
+  background: var(--bapp-bg-card);
+  border: 1px solid var(--bapp-border);
+  border-radius: var(--bapp-radius-2xl);
+  box-shadow: var(--bapp-shadow-card);
+}
+
+.login-card-title {
   margin: 0;
-  font-size: var(--bapp-text-xs);
-  color: rgba(255, 255, 255, 0.55);
   text-align: center;
-}
-
-.terms-link {
-  color: rgba(255, 255, 255, 0.75);
-  text-decoration: underline;
-}
-
-// ── Register modal ─────────────────────────────────────────────────────────────
-ion-modal#example-modal {
-  --width: 90%;
-  --min-width: 280px;
-  --max-width: 400px;
-  --height: auto;
-  --border-radius: var(--bapp-radius-xl);
-  --box-shadow: var(--bapp-shadow-card);
-  --background: var(--bapp-bg-card);
-
-  .modal-wrapper {
-    padding: var(--bapp-space-6);
-
-    ion-list {
-      background: transparent;
-      padding: 0;
-    }
-
-    ion-item {
-      --background: var(--bapp-bg-card-raised);
-      --border-radius: var(--bapp-radius-md);
-      --color: var(--bapp-text-primary);
-      border: 1px solid var(--bapp-border);
-      border-radius: var(--bapp-radius-md);
-      margin-bottom: var(--bapp-space-3);
-
-      ion-icon {
-        color: var(--bapp-color-primary);
-        font-size: 22px;
-        margin-right: var(--bapp-space-3);
-      }
-
-      ion-label {
-        font-weight: var(--bapp-font-medium);
-      }
-
-      &:last-child { margin-bottom: 0; }
-    }
-  }
-}
-
-.modal-title {
-  text-align: center;
+  font-family: var(--bapp-font-sans);
   font-size: var(--bapp-text-lg);
-  font-weight: var(--bapp-font-semibold);
+  font-weight: var(--bapp-font-bold);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
   color: var(--bapp-text-primary);
-  margin: 0 0 var(--bapp-space-5);
 }
 
-// ── Input Wrapper (estilos de inputs con icono) ─────────────────────────────────
+.bm-provider-summary {
+  display: flex;
+  align-items: flex-start;
+  min-height: 66px;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.bm-section,
+.form-group {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--bapp-space-1);
+  margin: 0;
+}
+
+.bm-label,
+.form-label {
+  display: flex;
+  align-items: center;
+  min-height: 18px;
+  margin: 0;
+  background: transparent;
+  color: var(--bapp-text-secondary);
+  font-size: var(--bapp-text-xs);
+  font-weight: var(--bapp-font-regular);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.bm-item,
 .input-wrap {
   position: relative;
   display: flex;
   align-items: center;
-  background: var(--bapp-bg-card);
+  min-height: 56px;
+  padding: 0 var(--bapp-space-4);
+  background: var(--bapp-bg-card-raised);
   border: 1.5px solid var(--bapp-border);
   border-radius: var(--bapp-radius-xl);
-  padding: 14px var(--bapp-space-4);
-  transition: all var(--bapp-transition-fast);
+  overflow: hidden;
+  box-shadow: none;
 
   &:focus-within {
-    background: var(--bapp-bg-card);
     border-color: var(--bapp-color-primary);
-    box-shadow: 0 0 0 3px var(--bapp-color-primary-subtle);
   }
 
   &.input-wrap-error {
     border-color: var(--bapp-color-danger);
-    background: var(--bapp-bg-card);
   }
 
-  .input-icon {
+  .input-icon,
+  app-iconify-icon.input-icon {
     width: 20px;
     height: 20px;
-    font-size: var(--bapp-text-xl);
-    color: var(--bapp-color-primary);
     margin-right: var(--bapp-space-3);
-    flex-shrink: 0;
+    flex: 0 0 20px;
+    color: var(--bapp-color-primary);
   }
 
   ion-input {
+    flex: 1;
+    min-width: 0;
+    --background: transparent;
+    --color: var(--bapp-text-primary);
+    --placeholder-color: var(--bapp-text-tertiary);
+    --placeholder-opacity: 1;
     --padding-start: 0;
     --padding-end: 0;
     --padding-top: 0;
     --padding-bottom: 0;
-    --color: var(--bapp-text-primary);
-    --placeholder-color: var(--bapp-text-secondary);
-    --placeholder-opacity: 1;
     font-family: var(--bapp-font-sans);
     font-size: var(--bapp-text-md);
     font-weight: var(--bapp-font-regular);
-
-    &::placeholder {
-      color: rgba(255, 255, 255, 0.45);
-    }
-  }
-
-  .toggle-pass-btn {
-    position: absolute;
-    right: var(--bapp-space-4);
-    z-index: 3;
-    background: none;
-    border: none;
-    padding: 0;
-    cursor: pointer;
-    color: rgba(255, 255, 255, 0.6);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: var(--bapp-text-xl);
-    transition: color var(--bapp-transition-fast);
-
-    &:hover, &:focus-visible {
-      color: var(--bapp-text-primary);
-    }
-
-    &:focus-visible {
-      outline: 2px solid var(--bapp-color-primary);
-      outline-offset: 2px;
-    }
   }
 }
 
-// ── Forgot Password Link ────────────────────────────────────────────────────────
+.toggle-pass-btn {
+  position: absolute;
+  right: var(--bapp-space-4);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--bapp-text-secondary);
+
+  &:hover,
+  &:focus-visible { color: var(--bapp-text-primary); }
+}
+
 .forgot-wrap {
   display: flex;
+  align-items: center;
+}
+
+.forgot-btn {
+  color: var(--bapp-color-primary);
+  font-size: var(--bapp-text-xs);
+  font-weight: var(--bapp-font-semibold);
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  width: fit-content;
+  min-height: 32px;
+  margin-left: auto !important;
+  margin-right: 0;
+  padding: 0;
+  text-align: right;
+}
+
+.error-alert,
+.success-alert,
+.retry-alert {
+  margin: 0;
+}
+
+.error-alert.bm-error,
+.success-alert.bm-error,
+.retry-alert.bm-error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--bapp-space-2);
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--bapp-space-3);
+  border-radius: var(--bapp-radius-md);
+}
+
+.submit-btn,
+.bm-primary-btn {
+  min-height: var(--bapp-button-h-md);
+  height: var(--bapp-button-h-md);
+  margin: var(--bapp-space-1) 0 0;
+}
+
+.submit-btn::part(native),
+.bm-primary-btn::part(native),
+.login-primary-label {
+  color: var(--bapp-text-primary) !important;
+}
+
+.register-links {
+  display: flex !important;
+  flex-wrap: nowrap;
+  align-items: center;
   justify-content: center;
-  margin-top: var(--bapp-space-3);
+  box-sizing: border-box;
+  height: 36px;
+  min-height: 36px;
+  overflow: hidden;
+  white-space: nowrap;
 
-  .forgot-btn {
-    background: none;
-    border: none;
-    padding: 0;
+  .register-text {
+    color: var(--bapp-text-primary);
     font-size: var(--bapp-text-sm);
-    color: var(--bapp-text-secondary);
-    text-decoration: underline;
-    cursor: pointer;
-    font-weight: 400;
-    transition: color var(--bapp-transition-fast);
+    line-height: 36px;
+  }
 
-    &:hover {
+  .register-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    margin: 0;
+    padding: 0 var(--bapp-space-1);
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    color: var(--bapp-color-primary);
+    font-family: var(--bapp-font-sans);
+    font-size: var(--bapp-text-sm);
+    font-weight: var(--bapp-font-semibold);
+    line-height: 36px;
+    text-decoration: none;
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible {
       color: var(--bapp-text-primary);
     }
 
-    &:active {
-      opacity: 0.8;
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
     }
   }
 }
 
-// ── Divider styles ────────────────────────────────────────────────────────────
 .divider {
   display: flex;
   align-items: center;
   gap: var(--bapp-space-3);
-  margin: var(--bapp-space-5) 0 var(--bapp-space-4) 0;
+  width: 100%;
+  margin: var(--bapp-space-1) 0 0;
 
   .divider-line {
     flex: 1;
@@ -733,78 +796,291 @@ ion-modal#example-modal {
   }
 
   .divider-text {
-    font-size: var(--bapp-text-xs);
     color: var(--bapp-text-secondary);
-    text-transform: uppercase;
-    letter-spacing: var(--bapp-tracking-wider);
-    white-space: nowrap;
+    font-size: var(--bapp-text-xs);
     font-weight: var(--bapp-font-semibold);
+    letter-spacing: var(--bapp-tracking-wider);
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.access-social-btns {
+  width: 100%;
+  margin-top: 0;
+}
+}
+
+@media (max-width: 480px), (max-height: 720px) {
+  .login-bg {
+    justify-content: flex-start;
+    height: auto;
+    min-height: 100%;
+    padding: var(--bapp-space-4) var(--bapp-space-4) calc(24px + env(safe-area-inset-bottom));
+  }
+
+  .login-wrap {
+    max-width: 440px;
+  }
+
+  .login-card {
+    gap: var(--bapp-space-3);
+  }
+
+  .bm-provider-summary {
+    min-height: 66px;
   }
 }
 
-// ── Form buttons (Login, etc) ─────────────────────────────────────────────────
-.submit-btn {
-  --background: var(--bapp-color-primary);
-  --background-hover: var(--bapp-color-primary-hover);
-  --background-activated: var(--bapp-color-primary-active);
-  --color: var(--bapp-text-inverse);
-  --padding-start: 0;
-  --padding-end: 0;
-  --border-radius: var(--bapp-radius-md);
-  --box-shadow: var(--bapp-shadow-primary);
-  font-family: var(--bapp-font-sans);
-  font-weight: var(--bapp-font-bold);
+@media (max-width: 360px) {
+  .login-bg {
+    padding-inline: var(--bapp-space-3);
+  }
+
+  .login-card {
+    padding: var(--bapp-space-3);
+  }
+
+  .register-links {
+    gap: var(--bapp-space-1);
+  }
+
+  .register-text,
+  .register-link {
+    font-size: var(--bapp-text-xs);
+  }
+}
+
+@media (min-width: 768px) {
+  .login-bg {
+    justify-content: center;
+  }
+}
+
+// ── Final visual normalization audit ─────────────────────────────────────────
+.login-bg {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100%;
+  height: auto;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.login-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  margin: 0 auto;
+}
+
+.login-logo {
+  position: relative;
+  z-index: 2;
+  flex: 0 0 56px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--bapp-radius-full, 999px);
+}
+
+.login-card {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.bm-provider-summary {
+  display: flex;
+  align-items: flex-start;
+  min-height: 66px;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.forgot-wrap {
+  display: flex;
+  align-items: center;
+}
+
+.register-links {
+  display: flex !important;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 36px;
+  min-height: 36px;
+  overflow: hidden;
+  white-space: nowrap;
+
+  .register-text {
+    color: var(--bapp-text-primary);
+    font-size: var(--bapp-text-sm);
+    line-height: 36px;
+  }
+
+  .register-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    margin: 0;
+    padding: 0 var(--bapp-space-1);
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    color: var(--bapp-color-primary);
+    font-family: var(--bapp-font-sans);
+    font-size: var(--bapp-text-sm);
+    font-weight: var(--bapp-font-semibold);
+    line-height: 36px;
+    text-decoration: none;
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--bapp-text-primary);
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+}
+
+.divider {
+  display: flex !important;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.access-social-btns,
+.social-btns {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  box-sizing: border-box;
+}
+
+.social-btn,
+.google-btn-container,
+.google-btn-container .social-btn--google {
+  box-sizing: border-box;
+  height: 48px;
+  min-height: 48px;
+}
+
+.google-btn-container {
+  display: flex;
+  align-items: stretch;
+  border: 0;
+  border-radius: var(--bapp-radius-xl);
+  background: transparent;
+}
+
+.google-btn-container .social-btn--google {
+  margin: 0;
+  border: 1px solid var(--bapp-border-medium);
+  border-radius: var(--bapp-radius-xl);
+  background: var(--bapp-bg-card-raised);
+}
+
+.role-select-box,
+.role-prompt {
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--bapp-space-3);
+  border: 1px solid var(--bapp-border);
+  border-radius: var(--bapp-radius-lg);
+  background: var(--bapp-bg-card-raised);
+}
+
+.role-select-box p,
+.role-prompt p {
+  margin: 0 0 var(--bapp-space-2);
+  color: var(--bapp-text-primary);
   font-size: var(--bapp-text-sm);
-  text-transform: none;
-  min-height: var(--bapp-button-h-md);
-  height: var(--bapp-button-h-md);
-  margin-top: var(--bapp-space-4);
+  text-align: center;
+}
 
-  &:disabled {
-    opacity: 0.6;
+.role-select-actions,
+.role-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--bapp-space-2);
+}
+
+.role-btn,
+.role-option {
+  min-height: 44px;
+  border: 1px solid var(--bapp-border-medium);
+  border-radius: var(--bapp-radius-lg);
+  background: var(--bapp-bg-card);
+  color: var(--bapp-text-primary);
+  font-weight: var(--bapp-font-semibold);
+}
+
+.register-link:focus-visible,
+.forgot-btn:focus-visible,
+.toggle-pass-btn:focus-visible,
+.social-btn:focus-visible,
+.role-btn:focus-visible,
+.role-option:focus-visible {
+  outline: 2px solid var(--bapp-color-primary);
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  .login-bg {
+    justify-content: flex-start;
+    height: auto;
+    min-height: 100%;
+    padding: var(--bapp-space-4) var(--bapp-space-4) calc(24px + env(safe-area-inset-bottom));
   }
 
-  &:active {
-    --background: var(--bapp-color-primary-dark);
+  .login-wrap {
+    max-width: 440px;
+  }
+
+  .login-card {
+    gap: var(--bapp-space-3);
+  }
+
+  .bm-provider-summary {
+    min-height: 66px;
   }
 }
 
-// ── Social buttons variants (MISMO ESTILO - Borde naranja unificado) ────────────
-.social-btn--apple {
-  border-color: var(--bapp-border-medium);
-
-  &:hover {
-    background: rgba(255, 160, 92, 0.15);
-    border-color: var(--bapp-color-primary);
+@media (max-width: 360px) {
+  .login-bg {
+    padding-inline: var(--bapp-space-3);
   }
 
-  &:active {
-    background: rgba(255, 160, 92, 0.2);
-  }
-}
-
-.social-btn--facebook {
-  border-color: var(--bapp-border-medium);
-
-  &:hover {
-    background: rgba(255, 160, 92, 0.15);
-    border-color: var(--bapp-color-primary);
+  .login-card {
+    padding: var(--bapp-space-3);
   }
 
-  &:active {
-    background: rgba(255, 160, 92, 0.2);
+  .register-links {
+    gap: var(--bapp-space-1);
+  }
+
+  .register-text,
+  .register-link {
+    font-size: var(--bapp-text-xs);
   }
 }
 
-.social-btn--google {
-  border-color: var(--bapp-border-medium);
-
-  &:hover {
-    background: rgba(255, 160, 92, 0.15);
-    border-color: var(--bapp-color-primary);
-  }
-
-  &:active {
-    background: rgba(255, 160, 92, 0.2);
+@media (min-width: 768px) {
+  .login-bg {
+    justify-content: center;
   }
 }

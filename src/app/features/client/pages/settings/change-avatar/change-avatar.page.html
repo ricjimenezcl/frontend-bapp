@@ -1,15 +1,27 @@
-<ion-header>
+<ion-header class="settings-header ion-no-border">
   <ion-toolbar>
-    <ion-title>Cambiar Foto de Perfil</ion-title>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/client/settings"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Cambiar foto de perfil</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding">
+<ion-content>
   <div class="avatar-upload-container">
-    <img *ngIf="previewUrl" [src]="previewUrl" class="avatar-preview" />
-    <input type="file" accept="image/*" (change)="onFileSelected($event)" />
+    <div class="avatar-preview-frame">
+      @if (previewUrl) {
+        <img [src]="previewUrl" class="avatar-preview" alt="Vista previa del avatar" />
+      } @else {
+        <div class="avatar-placeholder">+</div>
+      }
+    </div>
+    <label class="avatar-file-label">
+      Seleccionar imagen
+      <input type="file" accept="image/*" (change)="onFileSelected($event)" />
+    </label>
     <ion-button expand="block" (click)="uploadAvatar()" [disabled]="!selectedFile || uploading">
-      {{ uploading ? 'Subiendo...' : 'Subir Foto' }}
+      {{ uploading ? 'Subiendo...' : 'Subir foto' }}
     </ion-button>
   </div>
 </ion-content>

@@ -1,47 +1,40 @@
-<ion-header class="ion-no-border ep-header">
-  <ion-toolbar class="ep-toolbar">
+<ion-header class="settings-header ion-no-border">
+  <ion-toolbar class="settings-toolbar">
     <ion-buttons slot="start">
-      <ion-button (click)="cancel()" class="ep-close-btn" aria-label="Cerrar configuración">
-        <app-iconify-icon icon="mdi:close" slot="icon-only"></app-iconify-icon>
+      <ion-button (click)="cancel()" class="settings-back" aria-label="Volver al perfil">
+        <app-iconify-icon icon="mdi:arrow-left" slot="icon-only"></app-iconify-icon>
       </ion-button>
     </ion-buttons>
     <ion-title>Configuración</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding">
-  <ion-list>
-    <!-- Idiomas -->
-    <ion-item lines="none" class="content-item">
-      <app-iconify-icon slot="start" icon="mdi:language"></app-iconify-icon>
-      <ion-label class="lbl">Idiomas</ion-label>
-      <ion-select 
-        slot="end" 
-        [(ngModel)]="currentLanguage" 
-        (ionChange)="onLanguageChange()"
-        interface="popover">
-        <ion-select-option *ngFor="let lang of availableLanguages" [value]="lang.code">
-          {{ lang.name }}
-        </ion-select-option>
-      </ion-select>
-    </ion-item>
+<ion-content class="settings-content">
+  <div class="settings-shell">
+    <div class="settings-list">
+      <button type="button" class="settings-item" (click)="onChangeAvatar()">
+        <span class="settings-item-icon"><app-iconify-icon icon="mdi:account-outline"></app-iconify-icon></span>
+        <span class="settings-item-label">Cuenta</span>
+        <app-iconify-icon icon="mdi:chevron-right" class="settings-item-chevron"></app-iconify-icon>
+      </button>
 
-    <!-- Centro de Ayuda -->
-    <ion-item lines="none" class="content-item" detail (click)="onPage('help')">
-      <app-iconify-icon slot="start" icon="mdi:information-outline"></app-iconify-icon>
-      <ion-label class="lbl">Centro de Ayuda</ion-label>
-    </ion-item>
+      <button type="button" class="settings-item" (click)="onChangePassword()">
+        <span class="settings-item-icon"><app-iconify-icon icon="mdi:lock-outline"></app-iconify-icon></span>
+        <span class="settings-item-label">Contraseña</span>
+        <app-iconify-icon icon="mdi:chevron-right" class="settings-item-chevron"></app-iconify-icon>
+      </button>
 
-    <!-- Cambiar Foto de Perfil -->
-    <ion-item lines="none" class="content-item" detail (click)="onChangeAvatar()">
-      <app-iconify-icon slot="start" icon="mdi:camera-outline"></app-iconify-icon>
-      <ion-label class="lbl">Cambiar Foto de Perfil</ion-label>
-    </ion-item>
+      <button type="button" class="settings-item" (click)="onPage('help')">
+        <span class="settings-item-icon"><app-iconify-icon icon="mdi:information-outline"></app-iconify-icon></span>
+        <span class="settings-item-label">Ayuda</span>
+        <app-iconify-icon icon="mdi:chevron-right" class="settings-item-chevron"></app-iconify-icon>
+      </button>
 
-    <!-- Cambiar Contraseña -->
-    <ion-item lines="none" class="content-item" detail (click)="onChangePassword()">
-      <app-iconify-icon slot="start" icon="mdi:lock-outline"></app-iconify-icon>
-      <ion-label class="lbl">Cambiar Contraseña</ion-label>
-    </ion-item>
-  </ion-list>
+      <button type="button" class="settings-item" (click)="onPage('languages')">
+        <span class="settings-item-icon"><app-iconify-icon icon="mdi:language"></app-iconify-icon></span>
+        <span class="settings-item-label">Idioma</span>
+        <app-iconify-icon icon="mdi:chevron-right" class="settings-item-chevron"></app-iconify-icon>
+      </button>
+    </div>
+  </div>
 </ion-content>
