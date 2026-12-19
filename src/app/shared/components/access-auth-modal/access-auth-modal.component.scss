@@ -1,5 +1,6 @@
 @import '../../../../theme/mixins';
 @import '../../../../theme/components/_menu';
+@import '../../../../theme/auth-access';
 
 :host {
   display: block;
@@ -288,6 +289,8 @@ ion-title {
       min-height: 48px;
     }
   }
+
+@include auth-access-content;
 
 .bm-scroll-content {
   flex: 1 1 auto;
