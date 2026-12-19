@@ -9,13 +9,14 @@ import { ChatService } from '../../../../core/services/chat.service';
 import { ConversationUI, NotificationType } from '../../../../core/models/chat.model';
 import { WebSocketService } from '../../../../core/services/websocket.service';
 import { AuthService } from '../../../../features/auth/services/auth.service';
+import { IconifyIconComponent } from '../../../../shared/components/iconify-icon/iconify-icon.component';
 
 @Component({
   selector: 'app-provider-inbox',
   templateUrl: './provider-inbox.page.html',
   styleUrls: ['./provider-inbox.page.scss'],
   standalone: true,
-  imports: [CommonModule, FormsModule, IonicModule]
+  imports: [CommonModule, FormsModule, IonicModule, IconifyIconComponent]
 })
 export class ProviderInboxPage implements OnInit, OnDestroy {
   private readonly destroy$ = new Subject<void>();

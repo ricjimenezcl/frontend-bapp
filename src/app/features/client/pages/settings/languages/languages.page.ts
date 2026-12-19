@@ -5,13 +5,14 @@ import { Router } from '@angular/router';
 import { IonicModule, ToastController } from '@ionic/angular';
 import { I18nService } from '../../../../../shared/services/i18n.service';
 import { UserSettingsService } from '../../../../../shared/services/user-settings.service';
+import { IconifyIconComponent } from '../../../../../shared/components/iconify-icon/iconify-icon.component';
 
 @Component({
   selector: 'app-languages',
   templateUrl: './languages.page.html',
   styleUrls: ['./languages.page.scss'],
   standalone: true,
-  imports: [CommonModule, FormsModule, IonicModule],
+  imports: [CommonModule, FormsModule, IonicModule, IconifyIconComponent],
 })
 export class LanguagesPage implements OnInit {
   currentLanguage = 'es';

@@ -21,13 +21,13 @@
 
         <!-- Messages -->
         <div *ngIf="errorMessage && !isRetrying" class="error-alert">
-          <ion-icon name="alert-circle-outline"></ion-icon>
+          <app-iconify-icon icon="mdi:alert-circle"></app-iconify-icon>
           <span>{{ errorMessage }}</span>
         </div>
 
         
         <div *ngIf="successMessage" class="success-alert">
-          <ion-icon name="checkmark-circle-outline"></ion-icon>
+          <app-iconify-icon icon="mdi:check-circle-outline"></app-iconify-icon>
           <span>{{ successMessage }}</span>
         </div>
 
@@ -38,10 +38,10 @@
 
         <!-- LOGIN FORM -->
         <form *ngIf="activeTab() === 'login'" [formGroup]="loginForm" (ngSubmit)="onSubmit()" novalidate class="login-form">
-          <div class="form-group">
-            <label class="form-label">Email</label>
+          <div class="bapp-form-group form-group">
+            <label class="bapp-form-label form-label">Email</label>
             <div class="input-wrap" [class.input-wrap-error]="loginForm.get('email')?.invalid && loginForm.get('email')?.touched">
-              <ion-icon name="mail-outline" class="input-icon"></ion-icon>
+              <app-iconify-icon icon="mdi:mail-outline" class="input-icon"></app-iconify-icon>
               <ion-input
                 formControlName="email"
                 type="email"
@@ -51,10 +51,10 @@
             </div>
           </div>
 
-          <div class="form-group">
-            <label class="form-label">Password</label>
+          <div class="bapp-form-group form-group">
+            <label class="bapp-form-label form-label">Password</label>
             <div class="input-wrap" [class.input-wrap-error]="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
-              <ion-icon name="lock-closed-outline" class="input-icon"></ion-icon>
+              <app-iconify-icon icon="mdi:lock-outline" class="input-icon"></app-iconify-icon>
               <ion-input
                 formControlName="password"
                 [type]="showPassword ? 'text' : 'password'"
@@ -62,7 +62,7 @@
                 autocomplete="current-password">
               </ion-input>
               <button type="button" class="toggle-pass-btn" (click)="showPassword = !showPassword" tabindex="-1">
-                <ion-icon [name]="showPassword ? 'eye-outline' : 'eye-off-outline'"></ion-icon>
+                <app-iconify-icon [icon]="showPassword ? 'mdi:eye-outline' : 'mdi:eye-off-outline'"></app-iconify-icon>
               </button>
             </div>
           </div>

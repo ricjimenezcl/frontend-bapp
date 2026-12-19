@@ -68,14 +68,14 @@
 
   <ng-template #conversationsState>
     <div *ngIf="error(); else conversationList" class="state-card error">
-      <ion-icon name="warning-outline"></ion-icon>
+      <app-iconify-icon icon="mdi:alert-circle" aria-hidden="true"></app-iconify-icon>
       <p>{{ error() }}</p>
       <ion-button color="tertiary" (click)="refreshConversations()">Reintentar</ion-button>
     </div>
 
     <ng-template #conversationList>
       <div *ngIf="filteredConversations().length === 0; else list" class="state-card empty">
-        <ion-icon name="chatbubble-ellipses-outline"></ion-icon>
+        <app-iconify-icon icon="mdi:chat-outline" aria-hidden="true"></app-iconify-icon>
         <p>No encontramos conversaciones para esta vista.</p>
         <p class="muted">Realiza una reserva o inicia un chat desde un proveedor.</p>
       </div>

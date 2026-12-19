@@ -26,9 +26,10 @@ import { Filesystem, Directory } from '@capacitor/filesystem';
 import { DocumentUploadService } from '../../services/document-upload.service';
 import { FeedbackService } from '../../services/feedback.service';
 import { addIcons } from 'ionicons';
-import { camera, checkmarkCircle, closeCircle, document } from 'ionicons/icons';
+import { camera, checkmarkCircle, closeCircle, document, cloudUploadOutline, imageOutline, addCircleOutline } from 'ionicons/icons';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
+import { IconifyIconComponent } from '../iconify-icon/iconify-icon.component';
 
 interface DocumentUploadState {
   selfieUrl: string | null;
@@ -62,6 +63,7 @@ interface DocumentUploadState {
     IonSpinner,
     IonProgressBar,
     IonText,
+    IconifyIconComponent,
   ],
   templateUrl: './document-upload.component.html',
   styleUrls: ['./document-upload.component.scss'],
@@ -87,7 +89,7 @@ export class DocumentUploadComponent implements OnInit, OnDestroy {
     private feedback: FeedbackService,
     private alertController: AlertController
   ) {
-    addIcons({ camera, checkmarkCircle, closeCircle, document });
+    addIcons({camera,cloudUploadOutline,checkmarkCircle,imageOutline,addCircleOutline,closeCircle,document});
   }
 
   ngOnInit(): void {

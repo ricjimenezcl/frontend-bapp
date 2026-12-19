@@ -2,8 +2,8 @@
   <ion-toolbar color="primary">
     <ion-title>Reportar {{ getEntityLabel() }}</ion-title>
     <ion-buttons slot="end">
-      <ion-button (click)="dismiss()" fill="clear">
-        <ion-icon name="close"></ion-icon>
+      <ion-button (click)="dismiss()" fill="clear" aria-label="Cerrar">
+        <app-iconify-icon icon="mdi:close"></app-iconify-icon>
       </ion-button>
     </ion-buttons>
   </ion-toolbar>
@@ -14,7 +14,7 @@
     
     <!-- Intro Message -->
     <div class="report-intro ion-margin-bottom">
-      <ion-icon name="shield-checkmark-outline" color="primary"></ion-icon>
+      <app-iconify-icon icon="mdi:shield-check"></app-iconify-icon>
       <p>
         Tu reporte es confidencial y nos ayuda a mantener una comunidad segura.
         Revisaremos tu solicitud en las próximas 24-48 horas.
@@ -45,7 +45,7 @@
     <!-- Selected Type Description -->
     <div class="type-description ion-margin-bottom" *ngIf="selectedReportType">
       <ion-note color="medium">
-        <ion-icon name="information-circle-outline"></ion-icon>
+        <app-iconify-icon icon="mdi:information-outline"></app-iconify-icon>
         {{ getSelectedTypeDescription() }}
       </ion-note>
     </div>
@@ -74,7 +74,7 @@
 
     <!-- Privacy Notice -->
     <div class="privacy-notice ion-margin-vertical">
-      <ion-icon name="lock-closed-outline" color="medium"></ion-icon>
+      <app-iconify-icon icon="mdi:lock-outline"></app-iconify-icon>
       <ion-text color="medium">
         <small>
           Tu identidad permanecerá oculta. El usuario reportado no sabrá quién envió el reporte.

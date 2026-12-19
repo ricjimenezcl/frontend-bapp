@@ -32,7 +32,7 @@
   <!-- Empty -->
   <div class="bk-empty" *ngIf="!isLoading && filteredBookings.length === 0">
     <div class="bk-empty-icon-wrap">
-      <ion-icon name="calendar-outline"></ion-icon>
+      <app-iconify-icon icon="mdi:calendar-outline"></app-iconify-icon>
     </div>
     <p class="bk-empty-title">Sin reservas</p>
     <p class="bk-empty-sub">No hay reservas en esta categoría</p>
@@ -68,7 +68,7 @@
       <div class="bk-details">
 
         <div class="bk-detail-row" *ngIf="booking.scheduled_date">
-          <ion-icon name="calendar-outline" class="bk-detail-icon"></ion-icon>
+          <app-iconify-icon icon="mdi:calendar-outline" class="bk-detail-icon"></app-iconify-icon>
           <span class="bk-detail-text">
             {{ booking.scheduled_date | date:'dd/MM/yyyy HH:mm' }}
           </span>
@@ -88,7 +88,7 @@
           <span>Aceptar</span>
         </button>
         <button class="bk-btn bk-btn-cancel" (click)="rejectBooking(booking)" type="button">
-          <ion-icon name="close-outline"></ion-icon>
+          <app-iconify-icon icon="mdi:close"></app-iconify-icon>
           <span>Rechazar</span>
         </button>
       </div>

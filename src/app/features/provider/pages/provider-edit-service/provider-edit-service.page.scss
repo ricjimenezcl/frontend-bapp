@@ -36,13 +36,13 @@
 }
 
 .as-topbar-title {
-  font-size: 20px;
+  font-size: var(--bapp-text-xl);
   font-weight: var(--bapp-font-extrabold);
   letter-spacing: -0.3px;
   color: var(--bapp-text-primary);
   margin: 0;
   
-  @media (max-width: 380px) { font-size: 18px; }
+  @media (max-width: 380px) { font-size: var(--bapp-text-lg); }
 }
 
 .as-close-btn {
@@ -57,7 +57,7 @@
   width: 36px;
   height: 36px;
   
-  ion-icon { font-size: 18px; }
+  app-iconify-icon { font-size: 18px; }
 }
 
 // ══ CONTENT / BODY ══════════════════════════════════════════════════
@@ -126,14 +126,15 @@ ion-content {
   width: 36px;
   height: 36px;
   border-radius: 10px;
-  background: rgba(253, 215, 53, 0.08);
-  border: 1px solid rgba(253, 215, 53, 0.2);
+  background: rgba(var(--bapp-color-primary-rgb), 0.08);
+  border: 1px solid rgba(var(--bapp-color-primary-rgb), 0.2);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
   
-  ion-icon {
+  ion-icon,
+  app-iconify-icon {
     font-size: 18px;
     color: var(--bapp-color-primary);
   }
@@ -177,14 +178,14 @@ ion-content {
 }
 
 .as-required {
-  color: #F87171;
+  color: var(--bapp-text-danger);
   font-weight: var(--bapp-font-bold);
 }
 
 .as-field-error {
-  font-size: 12px;
+  font-size: var(--bapp-text-xs);
   font-weight: var(--bapp-font-semibold);
-  color: #F87171;
+  color: var(--bapp-text-danger);
   display: flex;
   align-items: center;
   gap: 5px;
@@ -223,7 +224,7 @@ ion-content {
   
   &:focus-within,
   &.ion-focused {
-    --border-color: rgba(253, 215, 53, 0.4);
+    --border-color: rgba(var(--bapp-color-primary-rgb), 0.4);
     --background: rgba(255, 255, 255, 0.05);
   }
   
@@ -329,7 +330,7 @@ ion-content {
   &:last-child { border-bottom: none; }
   
   &:active, &:hover {
-    background: rgba(253, 215, 53, 0.12);
+    background: rgba(var(--bapp-color-primary-rgb), 0.12);
   }
 }
 
@@ -413,7 +414,7 @@ ion-content {
   margin: 8px 0 0;
   line-height: 1.5;
   
-  ion-icon {
+  app-iconify-icon {
     font-size: 14px;
     flex-shrink: 0;
   }
@@ -426,8 +427,8 @@ ion-content {
   justify-content: center;
   gap: 10px;
   padding: 14px 20px;
-  background: rgba(253, 215, 53, 0.08);
-  border: 1.5px dashed rgba(253, 215, 53, 0.3);
+  background: rgba(var(--bapp-color-primary-rgb), 0.08);
+  border: 1.5px dashed rgba(var(--bapp-color-primary-rgb), 0.3);
   border-radius: var(--bapp-radius-md);
   color: var(--bapp-color-primary);
   font-size: var(--bapp-text-sm);
@@ -436,11 +437,11 @@ ion-content {
   cursor: pointer;
   transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
   
-  ion-icon { font-size: 20px; }
+  app-iconify-icon { font-size: 20px; }
   
   &:active:not(.as-file-upload-btn--disabled) {
-    background: rgba(253, 215, 53, 0.12);
-    border-color: rgba(253, 215, 53, 0.5);
+    background: rgba(var(--bapp-color-primary-rgb), 0.12);
+    border-color: rgba(var(--bapp-color-primary-rgb), 0.5);
     transform: scale(0.98);
   }
   
@@ -482,7 +483,7 @@ ion-content {
   border-radius: 50%;
   background: rgba(0, 0, 0, 0.7);
   border: 1px solid rgba(248, 113, 113, 0.4);
-  color: #F87171;
+  color: var(--bapp-text-danger);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -497,7 +498,7 @@ ion-content {
   
   &:active:not(:disabled) {
     background: rgba(248, 113, 113, 0.2);
-    border-color: #F87171;
+    border-color: var(--bapp-text-danger);
     transform: scale(0.9);
   }
   
@@ -525,8 +526,8 @@ ion-content {
   transition: background 0.2s ease, border-color 0.2s ease;
   
   &.as-day-row--active {
-    background: rgba(253, 215, 53, 0.04);
-    border-color: rgba(253, 215, 53, 0.2);
+    background: rgba(var(--bapp-color-primary-rgb), 0.04);
+    border-color: rgba(var(--bapp-color-primary-rgb), 0.2);
   }
 }
 
@@ -546,7 +547,7 @@ ion-content {
 .as-toggle {
   --background: rgba(148, 163, 184, 0.2);
   --background-checked: var(--bapp-color-primary);
-  --handle-background: #fff;
+  --handle-background: var(--bapp-text-primary);
   --handle-background-checked: #000;
 }
 
@@ -612,7 +613,7 @@ ion-content {
   &.as-btn--primary {
     --background: var(--bapp-color-primary);
     --color: #000;
-    --box-shadow: 0 4px 16px rgba(253, 215, 53, 0.25);
+    --box-shadow: 0 4px 16px rgba(var(--bapp-color-primary-rgb), 0.25);
   }
   
   &.as-btn--secondary {

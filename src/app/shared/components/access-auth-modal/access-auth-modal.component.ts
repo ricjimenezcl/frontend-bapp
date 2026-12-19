@@ -1,32 +1,38 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { Component, ElementRef, Input, inject, AfterViewInit, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AlertController, IonicModule } from '@ionic/angular';
-import { firstValueFrom } from 'rxjs';
 import { AuthService } from '../../../features/auth/services/auth.service';
 import { CameraService } from '../../services/camera.service';
 import { ContentFilterService } from '../../services/content-filter.service';
 import { PhoneFormatter } from '../../formatters';
 import { CustomValidators } from '../../validators/custom-validators';
+import { IconifyIconComponent } from '../iconify-icon/iconify-icon.component';
+import { SocialLogin } from '@capgo/capacitor-social-login';
+import { Capacitor } from '@capacitor/core';
+import { environment } from '../../../../environments/environment';
+import { logGoogleIdTokenPayload, decodeJwtPayload } from '../../utils/jwt-debug.util';
 
 @Component({
   selector: 'app-access-auth-modal',
   templateUrl: './access-auth-modal.component.html',
   styleUrls: ['./access-auth-modal.component.scss'],
   standalone: true,
-  imports: [CommonModule, FormsModule, IonicModule]
+  imports: [CommonModule, FormsModule, IonicModule, IconifyIconComponent]
 })
-export class AccessAuthModalComponent {
+export class AccessAuthModalComponent implements AfterViewInit {
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
   private readonly alertCtrl = inject(AlertController);
   private readonly cameraService = inject(CameraService);
   private readonly contentFilterService = inject(ContentFilterService);
+  private readonly element = inject(ElementRef<HTMLElement>);
 
   isOpen = false;
-  mode: 'login' | 'register' = 'login';
-  role: 'client' | 'provider' = 'client';
+  @Input() externallyPresented = false;
+  @Input() mode: 'login' | 'register' = 'login';
+  @Input() role: 'client' | 'provider' = 'client';
   providerRegistrationStep: 1 | 2 = 1;
   loading = false;
   error = '';
@@ -48,6 +54,17 @@ export class AccessAuthModalComponent {
 
   appleSignInAvailable = false;
 
+  @ViewChild('googleButtonHost') googleButtonHost?: ElementRef<HTMLElement>;
+
+  readonly isNativePlatform = Capacitor.isNativePlatform();
+  readonly googleButtonWidth = this.computeGoogleButtonWidth();
+
+  ngAfterViewInit(): void {
+    if (!this.isNativePlatform) {
+      void this.renderGoogleButton();
+    }
+  }
+
   open(mode: 'login' | 'register' = 'login', role: 'client' | 'provider' = this.role): void {
     this.mode = mode;
     this.role = role;
@@ -62,6 +79,9 @@ export class AccessAuthModalComponent {
     this.error = '';
     this.isTakingPhoto = false;
     this.avatarPreview = null;
+    if (this.externallyPresented) {
+      void this.element.nativeElement.closest('ion-modal')?.dismiss();
+    }
   }
 
   configure(options: {
@@ -220,7 +240,7 @@ export class AccessAuthModalComponent {
     }
 
     try {
-      const result = await firstValueFrom(this.contentFilterService.validateText(value, 'profile'));
+      const result = await this.contentFilterService.validateText(value, 'profile').toPromise();
       if (result?.blocked || result?.flagged) {
         return `El campo ${fieldName} contiene contenido no permitido.`;
       }
@@ -483,9 +503,96 @@ export class AccessAuthModalComponent {
     this.registerRun = `${formattedBody}-${dv}`;
   }
 
-  loginWithGoogle(): void {
-    this.error = 'El flujo de Google se maneja desde la pantalla principal de autenticación.';
-    this.loading = false;
+  async loginWithGoogle(): Promise<void> {
+    if (this.loading) return;
+    if (!this.isNativePlatform) return;
+
+    this.loading = true;
+    this.error = '';
+
+    try {
+      const isAndroid = Capacitor.getPlatform() === 'android';
+      const webClientId = environment.googleClientId || '';
+      const iosClientId = environment.googleIosClientId || '';
+
+      if (isAndroid && !webClientId) {
+        this.error = 'Falta GOOGLE_CLIENT_ID (Web). Configúralo en Google Cloud Console.';
+        this.loading = false;
+        return;
+      }
+      if (!isAndroid && !iosClientId) {
+        this.error = 'Falta GOOGLE_IOS_CLIENT_ID. Configúralo en Google Cloud Console.';
+        this.loading = false;
+        return;
+      }
+
+      await SocialLogin.initialize({
+        google: { webClientId, iOSClientId: iosClientId },
+      });
+
+      const { result } = await SocialLogin.login({ provider: 'google', options: {} });
+      const idToken = (result as any)?.idToken || '';
+
+      if (!idToken) {
+        this.error = `Google no devolvió un idToken válido para ${isAndroid ? 'Android' : 'iOS'}.`;
+        this.loading = false;
+        return;
+      }
+
+      await this.completeGoogleLogin(idToken);
+    } catch (signInError: any) {
+      this.loading = false;
+      const message = String(signInError?.message || '').toLowerCase();
+      if (message.includes('cancel') || signInError?.error === 'popup_closed_by_user') return;
+      this.error = `No se pudo iniciar sesión con Google en ${Capacitor.getPlatform() === 'android' ? 'Android' : 'iOS'}.`;
+      console.error('Error Google Sign-In desde access-auth-modal:', signInError);
+    }
+  }
+
+  private async completeGoogleLogin(idToken: string): Promise<void> {
+    const googlePayload = decodeJwtPayload(idToken);
+    console.log('[Google OAuth modal] token claims:', {
+      aud: googlePayload?.['aud'],
+      azp: googlePayload?.['azp'],
+      iss: googlePayload?.['iss'],
+      email: googlePayload?.['email'],
+      email_verified: googlePayload?.['email_verified'],
+    });
+    logGoogleIdTokenPayload(idToken, 'access-modal-web');
+
+    this.loading = true;
+    this.error = '';
+
+    const role: 'CLIENT' | 'PROVIDER' = this.role === 'provider' ? 'PROVIDER' : 'CLIENT';
+
+    this.authService.loginWithGoogle(idToken, role).subscribe({
+      next: (response) => {
+        this.loading = false;
+        this.closeModal();
+
+        if (!response?.terms_accepted) {
+          void this.router.navigate(['/auth/terms-acceptance']);
+          return;
+        }
+
+        const target = (response?.role || role) === 'PROVIDER'
+          ? ['/provider/tabs']
+          : ['/client/tabs/home'];
+        void this.router.navigate(target);
+      },
+      error: (loginError) => {
+        this.loading = false;
+        this.error = loginError?.error?.detail
+          || loginError?.error?.message
+          || 'No fue posible iniciar sesión con Google.';
+      },
+    });
+  }
+
+  private computeGoogleButtonWidth(): number {
+    if (typeof window === 'undefined') return 280;
+    const modalWidth = Math.min(window.innerWidth - 32, 520);
+    return Math.min(400, Math.max(200, modalWidth));
   }
 
   loginWithFacebook(): void {
@@ -496,5 +603,67 @@ export class AccessAuthModalComponent {
   loginWithApple(): void {
     this.error = 'El flujo de Apple se maneja desde la pantalla principal de autenticación.';
     this.loading = false;
+  }
+
+  private async renderGoogleButton(): Promise<void> {
+    try {
+      await this.loadGoogleIdentityServices();
+
+      const google = (window as any)?.google?.accounts?.id;
+      const host = this.googleButtonHost?.nativeElement;
+
+      if (!google || !host || !environment.googleClientId) {
+        this.error = 'Google Sign-In no está configurado para este origen.';
+        return;
+      }
+
+      host.innerHTML = '';
+      google.initialize({
+        client_id: environment.googleClientId,
+        callback: (credentialResponse: any) => {
+          const idToken = credentialResponse?.credential || '';
+          if (!idToken) {
+            this.error = 'Google no devolvió un token válido.';
+            return;
+          }
+          void this.completeGoogleLogin(idToken);
+        },
+      });
+
+      google.renderButton(host, {
+        type: 'standard',
+        theme: 'outline',
+        size: 'large',
+        shape: 'pill',
+        text: 'continue_with',
+        width: this.googleButtonWidth,
+        locale: 'es',
+      });
+    } catch (error: any) {
+      this.error = 'No se pudo cargar el botón de Google.';
+      console.error('Google Identity Services:', error);
+    }
+  }
+
+  private loadGoogleIdentityServices(): Promise<void> {
+    if ((window as any)?.google?.accounts?.id) return Promise.resolve();
+
+    return new Promise((resolve, reject) => {
+      const existing = document.querySelector('script[data-google-identity]') as HTMLScriptElement | null;
+      if (existing) {
+        existing.addEventListener('load', () => resolve(), { once: true });
+        existing.addEventListener('error', () => reject(new Error('No se pudo cargar Google Identity Services')), { once: true });
+        return;
+      }
+
+      const script = document.createElement('script');
+      script.src = 'https://accounts.google.com/gsi/client';
+      script.async = true;
+      script.defer = true;
+      script.dataset['googleIdentity'] = 'true';
+      script.onload = () => resolve();
+      script.onerror = () => reject(new Error('No se pudo cargar Google Identity Services'));
+      document.head.appendChild(script);
+    });
   }
 }

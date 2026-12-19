@@ -56,7 +56,7 @@
   h2 {
     margin: 0 0 0.25rem 0;
     font-size: 1.25rem;
-    font-weight: 600;
+    font-weight: var(--bapp-font-semibold);
     color: var(--bapp-text-primary);
   }
 
@@ -81,7 +81,7 @@
       background: rgba(255, 255, 255, 0.08);
     }
 
-    ion-icon {
+    app-iconify-icon {
       font-size: 1.5rem;
       color: var(--bapp-text-secondary);
     }
@@ -217,7 +217,7 @@
   span {
     font-size: 0.875rem;
     color: var(--bapp-text-secondary);
-    font-weight: 500;
+    font-weight: var(--bapp-font-medium);
   }
 }
 
@@ -237,7 +237,7 @@
   border: 1px solid rgba(255, 255, 255, 0.12);
   z-index: 2000;
 
-  ion-icon {
+  app-iconify-icon {
     font-size: 1.5rem;
     flex-shrink: 0;
   }
@@ -245,7 +245,7 @@
   p {
     margin: 0;
     font-size: 0.875rem;
-    font-weight: 500;
+    font-weight: var(--bapp-font-medium);
   }
 }
 
@@ -293,7 +293,7 @@
     .label {
       margin: 0 0 0.25rem 0;
       font-size: 0.75rem;
-      font-weight: 600;
+      font-weight: var(--bapp-font-semibold);
       color: var(--bapp-text-secondary);
       text-transform: uppercase;
       letter-spacing: 0.025em;
@@ -302,7 +302,7 @@
     .address {
       margin: 0;
       font-size: 0.875rem;
-      font-weight: 500;
+      font-weight: var(--bapp-font-medium);
       color: var(--bapp-text-primary);
       line-height: 1.4;
     }
@@ -338,7 +338,7 @@
   }
 
   span {
-    font-weight: 500;
+    font-weight: var(--bapp-font-medium);
   }
 }
 
@@ -352,7 +352,7 @@
   ion-button {
     flex: 1;
     margin: 0;
-    font-weight: 600;
+    font-weight: var(--bapp-font-semibold);
     text-transform: none;
     letter-spacing: 0;
 

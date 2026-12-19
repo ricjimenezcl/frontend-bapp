@@ -28,7 +28,7 @@
 
     <!-- Empty -->
     <div *ngIf="!loading && transactions.length === 0" class="empty-state">
-      <ion-icon name="receipt-outline" class="empty-icon"></ion-icon>
+      <app-iconify-icon icon="mdi:receipt-text-outline" class="empty-icon"></app-iconify-icon>
       <h3>No tienes compras</h3>
       <p>Aún no has realizado ninguna compra en BAPP.</p>
       <button *ngIf="canPurchase" class="btn-primary" type="button" (click)="goToCatalog()">
@@ -108,7 +108,7 @@
 
           <div *ngIf="transaction.expires_at && !isActive(transaction) && transaction.status === 'completed'"
                class="benefit benefit--expired">
-            <ion-icon name="alert-circle"></ion-icon>
+            <app-iconify-icon icon="mdi:alert-circle"></app-iconify-icon>
             <span>Beneficio expirado</span>
           </div>
 

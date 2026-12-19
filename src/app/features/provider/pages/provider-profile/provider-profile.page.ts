@@ -13,13 +13,14 @@ import { PaymentRedirectService } from '../../../../services/payment-redirect.se
 import { PlatformDetectionService } from '../../../../services/platform-detection.service';
 import { ProductService, Transaction } from '../../../../services/product.service';
 import { parseUtcDate } from '../../../../shared/utils/date.util';
+import { IconifyIconComponent } from '../../../../shared/components/iconify-icon/iconify-icon.component';
 
 @Component({
   selector: 'app-provider-profile',
   templateUrl: './provider-profile.page.html',
   styleUrls: ['./provider-profile.page.scss'],
   standalone: true,
-  imports: [CommonModule, IonicModule, MonetizationComponentsModule]
+  imports: [CommonModule, IonicModule, MonetizationComponentsModule, IconifyIconComponent]
 })
 export class ProviderProfilePage implements OnInit, OnDestroy {
 

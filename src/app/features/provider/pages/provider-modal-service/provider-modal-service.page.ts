@@ -3,6 +3,7 @@ import { Component, OnInit, Input, CUSTOM_ELEMENTS_SCHEMA  } from '@angular/core
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { IonicModule, ModalController, IonicSlides } from '@ionic/angular';
 import { CoreService } from '../../../../shared/services/core.service';
+import { IconifyIconComponent } from '../../../../shared/components/iconify-icon/iconify-icon.component';
 
 export interface MainCategory {
   id: number;
@@ -33,7 +34,8 @@ export interface ServiceCategory {
     CommonModule,
     FormsModule,
     ReactiveFormsModule,
-    IonicModule
+    IonicModule,
+    IconifyIconComponent
   ]
 })
 export class ProviderModalServicePage implements OnInit {

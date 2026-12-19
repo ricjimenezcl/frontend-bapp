@@ -47,8 +47,8 @@ ion-header.tabs-header {
   cursor: pointer;
   transition: background var(--bapp-transition-fast);
 
-  ion-icon { font-size: 18px; color: var(--bapp-text-secondary); }
-  &:active { background: rgba(255,255,255,0.1); }
+  ion-icon { font-size: var(--bapp-text-lg); color: var(--bapp-text-secondary); }
+  &:active { background: var(--bapp-surface-active); }
 }
 
 // ── Content area ──────────────────────────────────────────────────────────────
@@ -91,8 +91,14 @@ ion-header.tabs-header {
 .app-tab-bar-wrap {
   flex-shrink: 0;
   position: relative;
-  width: 100%;
-  background: var(--bapp-bg-card-raised);
+  width: calc(100% - var(--bapp-space-6));
+  margin: 0 auto calc(var(--bapp-space-3) + env(safe-area-inset-bottom, 0px));
+  padding: 0 var(--bapp-space-2);
+  overflow: visible;
+  background: var(--bapp-bg-base);
+  border: 1px solid var(--bapp-border);
+  border-radius: var(--bapp-radius-2xl);
+  box-shadow: var(--bapp-shadow-lg);
   // NOTA: NO agregar aquí padding-bottom con safe-area-inset-bottom: el propio
   // <ion-tab-bar> ya aplica "padding-bottom: var(--ion-safe-area-bottom)" de
   // forma interna (ver tab-bar.ios.css de @ionic/core). Duplicarlo aquí sumaba
@@ -107,7 +113,7 @@ ion-header.tabs-header {
   // a menor ancho (teléfonos compactos), barra más delgada. El rango 40-48px
   // cubre desde phones angostos (~320px) hasta grandes (~430px+). Reducido
   // desde 46-56px: dejaba mucho espacio vacío debajo de los íconos.
-  --tab-bar-height: clamp(40px, 9vw, 48px);
+  --tab-bar-height: clamp(52px, 12vw, 60px);
 }
 
 .app-tab-bar {
@@ -117,13 +123,13 @@ ion-header.tabs-header {
   // que forzar el ancho explícitamente o los tab-buttons se encogen a
   // su contenido (se ven todos agrupados en una esquina).
   width: 100%;
-  --background: var(--bapp-bg-card-raised);
+  --background: transparent;
   --border: 0;
   height: var(--tab-bar-height);
 
   ion-tab-button {
-    --background: var(--bapp-bg-card-raised);
-    --color: var(--bapp-text-tertiary);
+    --background: transparent;
+    --color: var(--bapp-text-secondary);
     --color-selected: var(--bapp-color-primary);
     // Sin <ion-label>, ion-tab-button igual reserva espacio como si hubiera
     // una etiqueta debajo del ícono (layout interno "icon-top"), dejando el
@@ -146,15 +152,18 @@ ion-header.tabs-header {
       justify-content: center;
     }
 
-    ion-icon {
-      font-size: 26px; // reducido desde 33px, a pedido del usuario
+    ion-icon,
+    .tab-iconify {
+      width: 26px;
+      height: 26px;
       margin: 0;
       transition: color var(--bapp-transition-fast), transform var(--bapp-transition-fast);
     }
 
     &.tab-active {
       --color: var(--bapp-color-primary);
-      ion-icon { transform: scale(1.08); }
+      ion-icon,
+      .tab-iconify { transform: scale(1.08); }
     }
 
     &.notch-adjacent-left  { border-top-right-radius: 24px; }
@@ -192,7 +201,7 @@ ion-header.tabs-header {
   height: 32px;
   pointer-events: none;
 
-  path { fill: var(--bapp-bg-card-raised); }
+  path { fill: var(--bapp-bg-base); }
 }
 
 // Halo: anillo del color de fondo de página detrás del FAB, para que quede
@@ -224,7 +233,11 @@ ion-header.tabs-header {
   --box-shadow: var(--bapp-shadow-primary);
   pointer-events: auto;
 
-  ion-icon { font-size: 24px; }
+  ion-icon,
+  .tab-fab-iconify {
+    width: var(--bapp-text-2xl);
+    height: var(--bapp-text-2xl);
+  }
 }
 
 // ── Safe area (iOS) ───────────────────────────────────────────────────────────

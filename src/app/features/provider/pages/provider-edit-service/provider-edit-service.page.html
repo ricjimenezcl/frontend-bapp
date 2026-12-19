@@ -12,7 +12,7 @@
       </div>
       <ion-buttons slot="end">
         <ion-button (click)="goBack()" class="as-close-btn" aria-label="Cerrar">
-          <ion-icon name="close" slot="icon-only"></ion-icon>
+          <app-iconify-icon icon="mdi:close" slot="icon-only"></app-iconify-icon>
         </ion-button>
       </ion-buttons>
     </div>
@@ -53,7 +53,7 @@
             class="as-input as-input--readonly">
           </ion-input>
           <p class="as-hint">
-            <ion-icon name="information-circle-outline"></ion-icon>
+            <app-iconify-icon icon="mdi:information-outline"></app-iconify-icon>
             La categoría no puede modificarse una vez creado el servicio.
           </p>
         </div>
@@ -63,7 +63,7 @@
       <div class="as-section">
         <div class="as-section-header">
           <div class="as-section-icon">
-            <ion-icon name="document-text-outline"></ion-icon>
+            <app-iconify-icon icon="mdi:file-document-outline"></app-iconify-icon>
           </div>
           <h2 class="as-section-title">Información del servicio</h2>
         </div>
@@ -215,7 +215,7 @@
           [class.as-file-upload-btn--disabled]="portfolioImages.length >= MAX_PORTFOLIO_IMAGES || uploadingImages"
           (click)="selectImageSource()"
           [disabled]="portfolioImages.length >= MAX_PORTFOLIO_IMAGES || uploadingImages">
-          <ion-icon name="camera-outline"></ion-icon>
+          <app-iconify-icon icon="mdi:camera-outline"></app-iconify-icon>
           <span *ngIf="!uploadingImages">Agregar foto</span>
           <span *ngIf="uploadingImages">Subiendo...</span>
         </button>
@@ -236,7 +236,7 @@
         </div>
 
         <p class="as-hint">
-          <ion-icon name="information-circle-outline"></ion-icon>
+          <app-iconify-icon icon="mdi:information-outline"></app-iconify-icon>
           Formatos: JPG, PNG, WEBP. Máximo 5 MB por imagen.
         </p>
       </div>
@@ -245,7 +245,7 @@
       <div class="as-section">
         <div class="as-section-header">
           <div class="as-section-icon">
-            <ion-icon name="time-outline"></ion-icon>
+            <app-iconify-icon icon="mdi:clock-outline"></app-iconify-icon>
           </div>
           <h2 class="as-section-title">Horario disponible</h2>
         </div>

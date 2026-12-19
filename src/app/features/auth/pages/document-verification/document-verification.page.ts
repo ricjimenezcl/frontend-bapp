@@ -21,6 +21,7 @@ import { DocumentUploadService, normalizeChileanRUTForBackend, normalizeRunToDig
 import { FeedbackService } from '../../../../shared/services/feedback.service';
 import { AuthService } from '../../services/auth.service';
 import { SelfieCaptureComponent } from '../../../../shared/components/selfie-capture/selfie-capture.component';
+import { IconifyIconComponent } from '../../../../shared/components/iconify-icon/iconify-icon.component';
 import { addIcons } from 'ionicons';
 import { camera, checkmarkCircle, closeCircle, document, cloudUpload, image, alertCircle, arrowForward, refresh, shieldCheckmarkOutline, cameraOutline, cloudUploadOutline, documentOutline, imageOutline, alertCircleOutline, checkmarkCircleOutline, arrowForwardOutline, refreshOutline } from 'ionicons/icons';
 import { Subject, firstValueFrom } from 'rxjs';
@@ -72,6 +73,7 @@ interface VerificationState {
     IonProgressBar,
     IonSpinner,
     SelfieCaptureComponent,
+    IconifyIconComponent,
   ],
   templateUrl: './document-verification.page.html',
   styleUrls: ['./document-verification.page.scss'],

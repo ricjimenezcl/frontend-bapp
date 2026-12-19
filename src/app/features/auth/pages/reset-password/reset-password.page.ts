@@ -4,13 +4,14 @@ import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angula
 import { Router, RouterModule } from '@angular/router';
 import { IonContent, IonInput, IonButton, IonLabel, IonText, IonItem, IonSpinner } from '@ionic/angular/standalone';
 import { AuthService } from '../../services/auth.service';
+import { IconifyIconComponent } from '../../../../shared/components/iconify-icon/iconify-icon.component';
 
 @Component({
   selector: 'app-reset-password',
   templateUrl: './reset-password.page.html',
   styleUrls: ['./reset-password.page.scss'],
   standalone: true,
-  imports: [IonSpinner, IonItem, 
+  imports: [IonSpinner, IonItem, IconifyIconComponent,
     CommonModule,
     ReactiveFormsModule,
     RouterModule,

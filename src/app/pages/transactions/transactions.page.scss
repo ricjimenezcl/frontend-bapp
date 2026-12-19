@@ -300,7 +300,8 @@ ion-content.tx-content { --background: var(--bapp-bg-page); }
   font-size: var(--bapp-text-xs);
   font-weight: var(--bapp-font-semibold);
 
-  ion-icon { font-size: 18px; flex-shrink: 0; }
+  ion-icon,
+  app-iconify-icon { font-size: 18px; flex-shrink: 0; }
 
   &--active  { background: var(--bapp-color-success-subtle); color: var(--bapp-text-success); }
   &--expired { background: var(--bapp-color-warning-subtle); color: var(--bapp-text-warning); }

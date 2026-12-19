@@ -5,6 +5,7 @@ import { IonicModule } from '@ionic/angular';
 import { RouterModule, Routes } from '@angular/router';
 
 import { TransactionsPage } from './transactions.page';
+import { IconifyIconComponent } from '../../shared/components/iconify-icon/iconify-icon.component';
 
 const routes: Routes = [
   {
@@ -18,6 +19,7 @@ const routes: Routes = [
     CommonModule,
     FormsModule,
     IonicModule,
+    IconifyIconComponent,
     RouterModule.forChild(routes)
   ],
   declarations: [TransactionsPage]

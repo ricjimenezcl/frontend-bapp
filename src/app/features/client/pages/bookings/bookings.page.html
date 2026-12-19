@@ -40,7 +40,7 @@
       <!-- Card header: service + status -->
       <div class="bk-card-head">
         <div class="bk-service-icon">
-          <ion-icon name="construct-outline"></ion-icon>
+          <app-iconify-icon icon="mdi:hammer-wrench" aria-hidden="true"></app-iconify-icon>
         </div>
         <div class="bk-service-info">
           <span class="bk-service-name">{{ booking.service_category }}</span>
@@ -62,7 +62,7 @@
         </div>
 
         <div class="bk-detail-row" *ngIf="booking.scheduled_date">
-          <ion-icon name="calendar-outline" class="bk-detail-icon"></ion-icon>
+          <app-iconify-icon icon="mdi:calendar-outline" class="bk-detail-icon" aria-hidden="true"></app-iconify-icon>
           <span class="bk-detail-text">
             {{ booking.scheduled_date | date:'dd/MM/yyyy' }}
             <span *ngIf="booking.scheduled_time"> · {{ booking.scheduled_time }}</span>
@@ -77,7 +77,7 @@
         </div>
 
         <div class="bk-detail-row" *ngIf="booking.description">
-          <ion-icon name="document-text-outline" class="bk-detail-icon"></ion-icon>
+          <app-iconify-icon icon="mdi:file-document-outline" class="bk-detail-icon" aria-hidden="true"></app-iconify-icon>
           <span class="bk-detail-text bk-desc">{{ booking.description }}</span>
         </div>
 
@@ -91,14 +91,14 @@
           [disabled]="chatOpeningBookingId === booking.id"
           type="button">
           <ion-spinner *ngIf="chatOpeningBookingId === booking.id" name="crescent"></ion-spinner>
-          <ion-icon *ngIf="chatOpeningBookingId !== booking.id" name="chatbubbles-outline"></ion-icon>
+          <app-iconify-icon *ngIf="chatOpeningBookingId !== booking.id" icon="mdi:chat-outline" aria-hidden="true"></app-iconify-icon>
           <span>{{ chatOpeningBookingId === booking.id ? 'Abriendo…' : 'Chat' }}</span>
         </button>
         <button
           class="bk-btn bk-btn-cancel"
           (click)="cancelBooking(booking)"
           type="button">
-          <ion-icon name="close-outline"></ion-icon>
+          <app-iconify-icon icon="mdi:close" aria-hidden="true"></app-iconify-icon>
           <span>Cancelar</span>
         </button>
       </div>
@@ -114,7 +114,7 @@
           <span>Calificar servicio</span>
         </button>
         <div class="bk-reviewed-badge" *ngIf="booking.has_review">
-          <ion-icon name="star"></ion-icon>
+          <app-iconify-icon icon="mdi:star" aria-hidden="true"></app-iconify-icon>
           <span>Ya calificaste este servicio</span>
         </div>
       </div>
@@ -125,7 +125,7 @@
   <!-- ── Empty state ───────────────────────────────────────────────── -->
   <div class="bk-empty" *ngIf="!isLoading && filteredBookings.length === 0">
     <div class="bk-empty-icon-wrap">
-      <ion-icon name="calendar-outline"></ion-icon>
+      <app-iconify-icon icon="mdi:calendar-outline" aria-hidden="true"></app-iconify-icon>
     </div>
     <p class="bk-empty-title">Sin reservas</p>
     <p class="bk-empty-sub">

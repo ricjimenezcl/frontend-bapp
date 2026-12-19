@@ -6,7 +6,7 @@
 .rm-container {
   display: flex;
   flex-direction: column;
-  background: var(--bapp-surface-card, #1a1a2e);
+  background: var(--bapp-bg-card);
   border-radius: 24px 24px 0 0;
   padding: 0 0 env(safe-area-inset-bottom, 24px);
   overflow: hidden;
@@ -16,7 +16,7 @@
 .rm-drag-handle {
   width: 40px;
   height: 4px;
-  background: var(--bapp-border-default, rgba(255,255,255,0.15));
+  background: var(--bapp-border);
   border-radius: 2px;
   margin: 12px auto 0;
 }
@@ -32,16 +32,16 @@
     width: 40px;
     height: 40px;
     border-radius: 12px;
-    background: rgba(253, 215, 53, 0.12);
-    border: 1px solid rgba(253, 215, 53, 0.3);
+    background: var(--bapp-color-primary-subtle);
+    border: 1px solid var(--bapp-border-primary);
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
 
-    ion-icon {
+    app-iconify-icon {
       font-size: 20px;
-      color: var(--bapp-color-primary, #fdd735);
+      color: var(--bapp-color-primary);
     }
   }
 
@@ -51,16 +51,16 @@
 
     .rm-title {
       margin: 0;
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--bapp-text-primary, #fff);
+      font-size: var(--bapp-text-md);
+      font-weight: var(--bapp-font-bold);
+      color: var(--bapp-text-primary);
       line-height: 1.2;
     }
 
     .rm-subtitle {
       margin: 2px 0 0;
-      font-size: 12px;
-      color: var(--bapp-text-tertiary, rgba(255,255,255,0.45));
+      font-size: var(--bapp-text-xs);
+      color: var(--bapp-text-tertiary);
     }
   }
 
@@ -68,17 +68,17 @@
     width: 32px;
     height: 32px;
     border-radius: 50%;
-    background: var(--bapp-surface-elevated, rgba(255,255,255,0.06));
-    border: 1px solid var(--bapp-border-subtle, rgba(255,255,255,0.08));
+    background: var(--bapp-bg-card-raised);
+    border: 1px solid var(--bapp-border);
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
     flex-shrink: 0;
 
-    ion-icon {
+    app-iconify-icon {
       font-size: 16px;
-      color: var(--bapp-text-secondary, rgba(255,255,255,0.65));
+      color: var(--bapp-text-secondary);
     }
   }
 }
@@ -95,15 +95,15 @@
   align-items: center;
   gap: 12px;
   padding: 20px 20px 16px;
-  background: var(--bapp-surface-elevated, rgba(255,255,255,0.03));
-  border-top: 1px solid var(--bapp-border-subtle, rgba(255,255,255,0.06));
-  border-bottom: 1px solid var(--bapp-border-subtle, rgba(255,255,255,0.06));
+  background: var(--bapp-bg-card-raised);
+  border-top: 1px solid var(--bapp-border);
+  border-bottom: 1px solid var(--bapp-border);
 
   .rm-stars-label {
     margin: 0;
-    font-size: 14px;
-    color: var(--bapp-text-secondary, rgba(255,255,255,0.65));
-    font-weight: 500;
+    font-size: var(--bapp-text-sm);
+    color: var(--bapp-text-secondary);
+    font-weight: var(--bapp-font-medium);
   }
 
   .rm-stars-row {
@@ -125,12 +125,12 @@
 
     ion-icon {
       font-size: 36px;
-      color: var(--bapp-border-default, rgba(255,255,255,0.2));
+      color: var(--bapp-border);
       transition: color 0.15s ease;
     }
 
     &.rm-star-active ion-icon {
-      color: var(--bapp-color-primary, #fdd735);
+      color: var(--bapp-color-primary);
     }
 
     &:active { transform: scale(0.88); }
@@ -139,8 +139,8 @@
   .rm-stars-value {
     margin: 0;
     font-size: 13px;
-    font-weight: 600;
-    color: var(--bapp-color-primary, #fdd735);
+    font-weight: var(--bapp-font-semibold);
+    color: var(--bapp-color-primary);
     min-height: 18px;
   }
 }
@@ -153,28 +153,28 @@
   padding: 16px 20px 8px;
 
   .rm-comment-label {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--bapp-text-secondary, rgba(255,255,255,0.65));
+    font-size: var(--bapp-text-xs);
+    font-weight: var(--bapp-font-semibold);
+    color: var(--bapp-text-secondary);
     text-transform: uppercase;
     letter-spacing: 0.05em;
 
     .rm-optional {
-      font-weight: 400;
+      font-weight: var(--bapp-font-regular);
       text-transform: none;
       letter-spacing: 0;
-      color: var(--bapp-text-tertiary, rgba(255,255,255,0.4));
+      color: var(--bapp-text-tertiary);
     }
   }
 
   .rm-textarea {
     width: 100%;
-    background: var(--bapp-surface-elevated, rgba(255,255,255,0.04));
-    border: 1.5px solid var(--bapp-border-default, rgba(255,255,255,0.12));
+    background: var(--bapp-bg-card-raised);
+    border: 1.5px solid var(--bapp-border);
     border-radius: 12px;
     padding: 12px;
-    font-size: 14px;
-    color: var(--bapp-text-primary, #fff);
+    font-size: var(--bapp-text-sm);
+    color: var(--bapp-text-primary);
     resize: none;
     outline: none;
     font-family: inherit;
@@ -182,14 +182,14 @@
     line-height: 1.5;
     transition: border-color 0.2s ease;
 
-    &::placeholder { color: var(--bapp-text-disabled, rgba(255,255,255,0.25)); }
-    &:focus { border-color: rgba(253, 215, 53, 0.5); }
+    &::placeholder { color: var(--bapp-text-secondary); }
+    &:focus { border-color: var(--bapp-color-primary); }
   }
 
   .rm-char-count {
     margin: 0;
     font-size: 11px;
-    color: var(--bapp-text-tertiary, rgba(255,255,255,0.35));
+    color: var(--bapp-text-tertiary);
     text-align: right;
   }
 }
@@ -210,7 +210,7 @@
   height: 48px;
   border-radius: 14px;
   font-size: 15px;
-  font-weight: 600;
+  font-weight: var(--bapp-font-semibold);
   cursor: pointer;
   transition: all 0.15s ease;
   border: 1.5px solid transparent;
@@ -222,16 +222,16 @@
   &:disabled { opacity: 0.45; pointer-events: none; }
 
   &.rm-btn-submit {
-    background: var(--bapp-color-primary, #fdd735);
-    color: #1a1a1a;
-    border-color: var(--bapp-color-primary, #fdd735);
+    background: var(--bapp-color-primary);
+    color: var(--bapp-bg-page);
+    border-color: var(--bapp-color-primary);
   }
 
   &.rm-btn-skip {
     background: transparent;
-    color: var(--bapp-text-tertiary, rgba(255,255,255,0.45));
-    border-color: var(--bapp-border-default, rgba(255,255,255,0.12));
-    font-size: 14px;
-    font-weight: 500;
+    color: var(--bapp-text-tertiary);
+    border-color: var(--bapp-border);
+    font-size: var(--bapp-text-sm);
+    font-weight: var(--bapp-font-medium);
   }
 }

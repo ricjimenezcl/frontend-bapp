@@ -14,6 +14,7 @@ import { debounceTime, distinctUntilChanged, switchMap } from 'rxjs/operators';
 import { CustomValidators } from '../../../../shared/validators/custom-validators';
 import { ContentFilterService } from '../../../../shared/services/content-filter.service';
 import { offensiveContentAsyncValidator } from '../../../../shared/validators/content-filter.validators';
+import { IconifyIconComponent } from '../../../../shared/components/iconify-icon/iconify-icon.component';
 
 interface DaySchedule {
   dayOfWeek: number;
@@ -42,7 +43,7 @@ const MAX_PORTFOLIO_IMAGES = 5;
   templateUrl: './provider-edit-service.page.html',
   styleUrls: ['./provider-edit-service.page.scss'],
   standalone: true,
-  imports: [CommonModule, FormsModule, IonicModule, ReactiveFormsModule]
+  imports: [CommonModule, FormsModule, IonicModule, ReactiveFormsModule, IconifyIconComponent]
 })
 export class ProviderEditServicePage implements OnInit {
   servicioForm!: FormGroup;

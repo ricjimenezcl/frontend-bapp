@@ -1,8 +1,8 @@
 <ion-header class="ion-no-border ep-header">
   <ion-toolbar class="ep-toolbar">
     <ion-buttons slot="start">
-      <ion-button (click)="cancel()" class="ep-close-btn">
-        <ion-icon name="close" slot="icon-only"></ion-icon>
+      <ion-button (click)="cancel()" class="ep-close-btn" aria-label="Cerrar configuración">
+        <app-iconify-icon icon="mdi:close" slot="icon-only"></app-iconify-icon>
       </ion-button>
     </ion-buttons>
     <ion-title>Configuración</ion-title>
@@ -13,7 +13,7 @@
   <ion-list>
     <!-- Idiomas -->
     <ion-item lines="none" class="content-item">
-      <ion-icon slot="start" name="language-outline" color="dark"></ion-icon>
+      <app-iconify-icon slot="start" icon="mdi:language"></app-iconify-icon>
       <ion-label class="lbl">Idiomas</ion-label>
       <ion-select 
         slot="end" 
@@ -28,19 +28,19 @@
 
     <!-- Centro de Ayuda -->
     <ion-item lines="none" class="content-item" detail (click)="onPage('help')">
-      <ion-icon slot="start" name="information-circle-outline" color="dark"></ion-icon>
+      <app-iconify-icon slot="start" icon="mdi:information-outline"></app-iconify-icon>
       <ion-label class="lbl">Centro de Ayuda</ion-label>
     </ion-item>
 
     <!-- Cambiar Foto de Perfil -->
     <ion-item lines="none" class="content-item" detail (click)="onChangeAvatar()">
-      <ion-icon slot="start" name="camera-outline" color="dark"></ion-icon>
+      <app-iconify-icon slot="start" icon="mdi:camera-outline"></app-iconify-icon>
       <ion-label class="lbl">Cambiar Foto de Perfil</ion-label>
     </ion-item>
 
     <!-- Cambiar Contraseña -->
     <ion-item lines="none" class="content-item" detail (click)="onChangePassword()">
-      <ion-icon slot="start" name="key-outline" color="dark"></ion-icon>
+      <app-iconify-icon slot="start" icon="mdi:lock-outline"></app-iconify-icon>
       <ion-label class="lbl">Cambiar Contraseña</ion-label>
     </ion-item>
   </ion-list>

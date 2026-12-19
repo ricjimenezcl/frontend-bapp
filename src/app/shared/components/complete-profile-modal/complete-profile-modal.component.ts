@@ -11,6 +11,7 @@ import { HttpClient } from '@angular/common/http';
 import { ProfileCompletionService } from '../../../core/services/profile-completion.service';
 import { AuthService } from '../../../features/auth/services/auth.service';
 import { environment } from '../../../../environments/environment';
+import { IconifyIconComponent } from '../iconify-icon/iconify-icon.component';
 
 @Component({
   selector: 'app-complete-profile-modal',
@@ -20,7 +21,7 @@ import { environment } from '../../../../environments/environment';
   imports: [
     CommonModule, FormsModule,
     IonContent, IonItem, IonLabel, IonInput,
-    IonButton, IonSpinner, IonIcon, IonNote
+    IonButton, IonSpinner, IonIcon, IonNote, IconifyIconComponent
   ]
 })
 export class CompleteProfileModalComponent implements OnInit {

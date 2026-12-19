@@ -1,15 +1,24 @@
 // provider-profile.page.scss (adaptado de client-profile)
 @import '../../../../../theme/mixins';
+@import '../../../../../theme/typography';
+@import '../../../../../theme/components/buttons';
+@import '../../../../../theme/components/cards';
+@import '../../../../../theme/components/menu';
 
 :host { display: flex; flex-direction: column; height: 100%; overflow: hidden; }
 
 ion-content.profile-content { --background: var(--bapp-bg-page); }
 
 .profile-wrapper {
-  padding: var(--bapp-space-8) var(--bapp-space-4) 0;
-  max-width: 440px;
+  padding: clamp(var(--bapp-space-4), 3vw, var(--bapp-space-8)) var(--bapp-space-4) 0;
+  max-width: min(440px, 95vw);
   margin: 0 auto;
   @include flex-column;
+
+  @include md-up {
+    padding: var(--bapp-space-8) var(--bapp-space-6) 0;
+    max-width: 480px;
+  }
 }
 
 // ── Profile header ────────────────────────────────────────────────────────────
@@ -33,7 +42,7 @@ ion-content.profile-content { --background: var(--bapp-bg-page); }
   img {
     width: 100%;
     height: 100%;
-    border-radius: clamp(24px, 4.5vw, 36px);
+    border-radius: inherit;
     object-fit: cover;
     display: block;
   }
@@ -45,6 +54,10 @@ ion-content.profile-content { --background: var(--bapp-bg-page); }
   color: var(--bapp-text-primary);
   letter-spacing: -0.5px;
   margin: 0;
+
+  @include md-up {
+    font-size: clamp(20px, 4vw, 28px);
+  }
 }
 
 .profile-email {
@@ -53,6 +66,10 @@ ion-content.profile-content { --background: var(--bapp-bg-page); }
   margin: 0;
   @include truncate-text(1);
   max-width: min(260px, 90%);
+
+  @include md-up {
+    max-width: 280px;
+  }
 }
 
 // ── Premium box ───────────────────────────────────────────────────────────────
@@ -60,20 +77,28 @@ ion-content.profile-content { --background: var(--bapp-bg-page); }
   background: var(--bapp-bg-card);
   border: 1px solid var(--bapp-border);
   border-radius: 28px;
-  padding: var(--bapp-space-5);
+  padding: clamp(var(--bapp-space-3), 3vw, var(--bapp-space-5));
   margin-bottom: var(--bapp-space-4);
+
+  @include md-up {
+    padding: var(--bapp-space-6);
+  }
 }
 
 .premium-title {
   @include flex-start;
-  gap: var(--bapp-space-2);
-  font-size: clamp(14px, 4vw, 18px);
+  gap: clamp(var(--bapp-space-1), 2vw, var(--bapp-space-3));
+  font-size: clamp(14px, 4vw, 16px);
   font-weight: var(--bapp-font-bold);
   color: var(--bapp-text-primary);
-  margin-bottom: clamp(10px, 2.5vw, 16px);
+  margin-bottom: clamp(var(--bapp-space-2), 2vw, var(--bapp-space-3));
+
+  @include md-up {
+    font-size: 16px;
+  }
 
   .premium-icon {
-    font-size: clamp(14px, 4vw, 20px);
+    font-size: clamp(16px, 4vw, 20px);
     color: var(--bapp-color-primary);
   }
 }
@@ -81,12 +106,12 @@ ion-content.profile-content { --background: var(--bapp-bg-page); }
 .perk {
   @include flex-start;
   gap: var(--bapp-space-2);
-  font-size: clamp(11px, 3vw, 14px);
+  font-size: var(--bapp-text-xs);
   color: var(--bapp-text-secondary);
-  margin-bottom: clamp(8px, 2vw, 12px);
+  margin-bottom: var(--bapp-space-2);
 
   .perk-check {
-    font-size: clamp(10px, 3vw, 14px);
+    font-size: 12px;
     color: var(--bapp-color-success);
     flex-shrink: 0;
   }
@@ -102,17 +127,13 @@ ion-content.profile-content { --background: var(--bapp-bg-page); }
 
 // ── Section label ─────────────────────────────────────────────────────────────
 .section-label {
-  font-size: clamp(10px, 3vw, 13px);
+  font-size: 11px;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.15em;
   color: var(--bapp-text-tertiary);
-  margin: clamp(12px, 3vw, 20px) 0 clamp(10px, 2.5vw, 16px) var(--bapp-space-1);
+  margin: var(--bapp-space-5) 0 var(--bapp-space-3) var(--bapp-space-1);
 }
-
-// NOTE: .btn-premium, .stat-card, .menu-*, .btn-logout classes are now mapped to .bapp-* theme components
-// Update HTML to use: class="bapp-btn-primary", class="bapp-stat-card", class="bapp-menu-item", etc.
-// See: src/theme/components/
 
 .btn-delete-account {
   margin-top: var(--bapp-space-2);

@@ -1,5 +1,9 @@
 // client-profile.page.scss
 @import '../../../../../theme/mixins';
+@import '../../../../../theme/typography';
+@import '../../../../../theme/components/buttons';
+@import '../../../../../theme/components/cards';
+@import '../../../../../theme/components/menu';
 
 :host { display: flex; flex-direction: column; height: 100%; overflow: hidden; }
 
@@ -135,10 +139,6 @@ ion-content.profile-content { --background: var(--bapp-bg-page); }
   color: var(--bapp-text-tertiary);
   margin: var(--bapp-space-5) 0 var(--bapp-space-3) var(--bapp-space-1);
 }
-
-// NOTE: .btn-premium, .stat-card, .menu-*, .btn-logout classes are now mapped to .bapp-* theme components
-// Update HTML to use: class="bapp-btn-primary", class="bapp-stat-card", class="bapp-menu-item", etc.
-// See: src/theme/components/
 
 .btn-delete-account {
   margin-top: var(--bapp-space-2);

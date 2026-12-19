@@ -10,7 +10,7 @@ ion-item {
   margin-bottom: var(--bapp-space-3);
   border: 1px solid var(--bapp-border);
   
-  ion-icon {
+  app-iconify-icon {
     color: var(--bapp-color-primary);
     margin-right: var(--bapp-space-4);
     font-size: clamp(18px, 5vw, 24px);

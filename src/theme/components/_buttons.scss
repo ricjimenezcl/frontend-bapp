@@ -37,9 +37,7 @@
     transform: none;
   }
 
-  &.full-width {
-    width: 100%;
-  }
+  &.full-width { width: 100%; }
 }
 
 // ── SECONDARY BUTTON (Outline Naranja) ─────────────────────────────────────
@@ -75,9 +73,7 @@
     transform: none;
   }
 
-  &.full-width {
-    width: 100%;
-  }
+  &.full-width { width: 100%; }
 }
 
 // ── TERTIARY BUTTON (Ghost) ────────────────────────────────────────────────
@@ -144,6 +140,8 @@
     opacity: 0.48;
     cursor: not-allowed;
   }
+
+  &.full-width { width: 100%; }
 }
 
 // ── DANGER BUTTON (Rojo) ───────────────────────────────────────────────────
@@ -178,6 +176,8 @@
     background: rgb(239, 68, 68);
     transform: scale(0.98);
   }
+
+  &.full-width { width: 100%; }
 }
 
 // ── ICON TOGGLE BUTTON (dentro de inputs) ────────────────────────────────

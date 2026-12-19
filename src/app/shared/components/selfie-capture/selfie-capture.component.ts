@@ -13,6 +13,7 @@ import {
 import { addIcons } from 'ionicons';
 import { close, camera, checkmarkCircle, alertCircle } from 'ionicons/icons';
 import { Camera } from '@capacitor/camera';
+import { IconifyIconComponent } from '../iconify-icon/iconify-icon.component';
 
 type LivenessStep = 'READY' | 'INIT_CAMERA' | 'CENTER' | 'TURN_RIGHT' | 'TURN_LEFT' | 'PROCESSING' | 'COMPLETE' | 'ERROR';
 
@@ -57,7 +58,8 @@ interface LivenessState {
     IonContent,
     IonButton,
     IonIcon,
-    IonProgressBar
+    IonProgressBar,
+    IconifyIconComponent
   ],
   templateUrl: './selfie-capture.component.html',
   styleUrls: ['./selfie-capture.component.scss']

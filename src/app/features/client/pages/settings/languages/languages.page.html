@@ -2,7 +2,7 @@
   <ion-toolbar>
     <ion-buttons slot="start">
       <ion-button fill="clear" (click)="goBack()" (keydown.enter)="goBack()" (keydown.space)="goBack()" aria-label="Volver a configuración">
-        <ion-icon name="arrow-back-outline" slot="icon-only"></ion-icon>
+        <app-iconify-icon icon="mdi:arrow-left" slot="icon-only"></app-iconify-icon>
       </ion-button>
     </ion-buttons>
     <ion-title>Idioma de la plataforma</ion-title>
@@ -21,7 +21,7 @@
         (click)="applyLanguage(language.code)"
       >
         <span class="language-name">{{ language.name }}</span>
-        <ion-icon *ngIf="isSelected(language.code)" name="checkmark-circle" class="language-selected-icon"></ion-icon>
+        <app-iconify-icon *ngIf="isSelected(language.code)" icon="mdi:check" class="language-selected-icon"></app-iconify-icon>
       </button>
     </ion-list>
   </div>

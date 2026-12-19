@@ -48,8 +48,7 @@ ion-content.inbox-content {
     gap: var(--bapp-space-2);
 
     .search-icon {
-      width: 16px;
-      height: 16px;
+      font-size: 16px;
       color: var(--bapp-text-tertiary);
       flex-shrink: 0;
     }
@@ -154,9 +153,8 @@ ion-content.inbox-content {
     justify-content: center;
     color: var(--bapp-text-tertiary);
 
-    svg {
-      width: 22px;
-      height: 22px;
+    app-iconify-icon {
+      font-size: 22px;
     }
   }
 
@@ -265,9 +263,8 @@ ion-content.inbox-content {
   cursor: pointer;
   transition: opacity 0.2s, color 0.2s;
 
-  svg {
-    width: 16px;
-    height: 16px;
+  app-iconify-icon {
+    font-size: 16px;
   }
 
   &:active {
@@ -332,7 +329,7 @@ ion-content.inbox-content {
     margin-bottom: var(--bapp-space-4);
     color: var(--bapp-text-tertiary);
 
-    svg { width: 28px; height: 28px; }
+    app-iconify-icon { font-size: 28px; }
   }
 
   .empty-list-title {

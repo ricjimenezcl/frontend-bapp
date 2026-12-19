@@ -147,28 +147,22 @@
         </div>
 
         <!-- Category tiles -->
-        <div class="cat-grid" *ngIf="!isLoading && mainCategories.length > 0">
+        <div class="category-card-grid" *ngIf="!isLoading && mainCategories.length > 0">
           <button
-            class="cat-tile"
+            class="category-card"
             *ngFor="let cat of mainCategories; let i = index"
-            [attr.data-idx]="i % 6"
             (click)="selectMainCategory(cat)"
+            [attr.title]="cat.name"
             type="button">
-            <div class="cat-tile-icon-wrap">
-              <!-- 🔥 Condicional: imagen, Font Awesome o ion-icon (homologado con web) -->
-              <img *ngIf="isImageUrl(cat.icon)" 
-                   [src]="cat.icon" 
-                   [alt]="cat.name" 
-                   class="cat-tile-img"
-                   loading="lazy" />
-              <i *ngIf="isFontAwesomeIcon(cat.icon)"
-                 class="cat-tile-icon {{ cat.icon }}"
-                 aria-hidden="true"></i>
-              <ion-icon *ngIf="!isImageUrl(cat.icon) && !isFontAwesomeIcon(cat.icon)" 
-                        [name]="cat.icon || 'construct-outline'" 
-                        class="cat-tile-icon"></ion-icon>
+            <div class="category-card-icon">
+              <img *ngIf="isImageUrl(cat.icon)" [src]="cat.icon" alt="" class="category-card-img" loading="lazy" />
+              <i *ngIf="isFontAwesomeIcon(cat.icon)" class="category-card-glyph {{ cat.icon }}" aria-hidden="true"></i>
+              <ion-icon *ngIf="cat.icon && !isImageUrl(cat.icon) && !isFontAwesomeIcon(cat.icon)"
+                        [name]="cat.icon" class="category-card-glyph" aria-hidden="true"></ion-icon>
+              <app-iconify-icon *ngIf="!cat.icon" [icon]="getCategoryIconifyName(cat.name)"
+                                class="category-card-glyph"></app-iconify-icon>
             </div>
-            <span class="cat-tile-label">{{ cat.name }}</span>
+            <span class="category-card-label">{{ cat.name }}</span>
           </button>
         </div>
 
@@ -210,27 +204,22 @@
           <div class="section-hd">
             <span class="section-title-txt">Subcategorías</span>
           </div>
-          <div class="cat-grid">
+          <div class="category-card-grid">
             <button
-              class="cat-tile"
+              class="category-card"
               *ngFor="let sub of subcategoryOptions; let i = index"
-              [attr.data-idx]="i % 6"
               (click)="onSubcategoryChange(sub.id)"
+              [attr.title]="sub.name"
               type="button">
-              <div class="cat-tile-icon-wrap">
-                <img *ngIf="isImageUrl(sub.icon)"
-                     [src]="sub.icon"
-                     [alt]="sub.name"
-                     class="cat-tile-img"
-                     loading="lazy" />
-                <i *ngIf="isFontAwesomeIcon(sub.icon)"
-                   class="cat-tile-icon {{ sub.icon }}"
-                   aria-hidden="true"></i>
-                <ion-icon *ngIf="!isImageUrl(sub.icon) && !isFontAwesomeIcon(sub.icon)"
-                          [name]="sub.icon || selectedMainCategory.icon || 'construct-outline'"
-                          class="cat-tile-icon"></ion-icon>
+              <div class="category-card-icon">
+                <img *ngIf="isImageUrl(sub.icon)" [src]="sub.icon" alt="" class="category-card-img" loading="lazy" />
+                <i *ngIf="isFontAwesomeIcon(sub.icon)" class="category-card-glyph {{ sub.icon }}" aria-hidden="true"></i>
+                <ion-icon *ngIf="sub.icon && !isImageUrl(sub.icon) && !isFontAwesomeIcon(sub.icon)"
+                          [name]="sub.icon" class="category-card-glyph" aria-hidden="true"></ion-icon>
+                <app-iconify-icon *ngIf="!sub.icon" [icon]="getCategoryIconifyName(sub.name)"
+                                  class="category-card-glyph"></app-iconify-icon>
               </div>
-              <span class="cat-tile-label">{{ sub.name }}</span>
+              <span class="category-card-label">{{ sub.name }}</span>
             </button>
           </div>
         </div>

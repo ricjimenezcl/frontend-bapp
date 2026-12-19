@@ -6,7 +6,7 @@ import { HttpClient } from '@angular/common/http';
 import {
   IonHeader, IonToolbar, IonTitle, IonButtons, IonBackButton, IonContent,
   IonList, IonItem, IonLabel, IonToggle, IonSelect, IonSelectOption,
-  IonButton, IonSpinner, IonIcon, ToastController, LoadingController
+  IonButton, IonSpinner, ToastController, LoadingController
 } from '@ionic/angular/standalone';
 import { environment } from '../../../../../environments/environment';
 import { AuthService } from '../../../../features/auth/services/auth.service';
@@ -33,7 +33,7 @@ const DAY_NAMES = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábad
     CommonModule, FormsModule,
     IonHeader, IonToolbar, IonTitle, IonButtons, IonBackButton, IonContent,
     IonList, IonItem, IonLabel, IonToggle, IonSelect, IonSelectOption,
-    IonButton, IonSpinner, IonIcon
+    IonButton, IonSpinner
   ]
 })
 export class ProviderWorkingHoursPage implements OnInit {

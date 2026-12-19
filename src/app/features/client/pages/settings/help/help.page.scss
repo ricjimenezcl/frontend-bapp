@@ -9,7 +9,7 @@ ion-content {
 .help-card {
   background: var(--bapp-bg-card);
   border: 1px solid var(--bapp-border);
-  border-radius: 18px;
+  border-radius: var(--bapp-radius-lg);
   padding: clamp(12px, 3vw, 20px);
 }
 
@@ -21,14 +21,14 @@ ion-content {
 
 .faq-item {
   border: 1px solid var(--bapp-border);
-  border-radius: 12px;
+  border-radius: var(--bapp-radius-md);
   padding: clamp(10px, 2.5vw, 14px) clamp(10px, 2.5vw, 16px);
   margin-bottom: clamp(8px, 2vw, 12px);
   background: var(--bapp-bg-input);
 
   summary {
     font-size: clamp(12px, 3.5vw, 16px);
-    font-weight: 700;
+    font-weight: var(--bapp-font-bold);
     color: var(--bapp-text-primary);
     cursor: pointer;
   }
@@ -36,7 +36,7 @@ ion-content {
   p {
     margin: clamp(6px, 1.5vw, 10px) 0 0;
     font-size: clamp(11px, 3vw, 14px);
-    line-height: 1.5;
+    line-height: var(--bapp-leading-normal);
     color: var(--bapp-text-secondary);
   }
 }

@@ -4,9 +4,8 @@ import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router, RouterModule, ActivatedRoute } from '@angular/router';
 import {
-  IonContent, IonLabel, IonIcon, IonInput, IonButton,
-  IonCheckbox, IonSpinner,
-  IonSegment, IonSegmentButton, ModalController, AlertController
+  IonContent, IonInput, IonButton, IonSpinner,
+  ModalController, AlertController
 } from '@ionic/angular/standalone';
 import { AuthService } from '../../services/auth.service';
 import { SocialAuthService, GoogleLoginProvider, FacebookLoginProvider, GoogleSigninButtonModule } from '@abacritt/angularx-social-login';
@@ -15,6 +14,7 @@ import { Capacitor } from '@capacitor/core';
 import { SignInWithApple } from '@capacitor-community/apple-sign-in';
 import { environment } from '../../../../../environments/environment';
 import { logGoogleIdTokenPayload } from '../../../../shared/utils/jwt-debug.util';
+import { IconifyIconComponent } from '../../../../shared/components/iconify-icon/iconify-icon.component';
 
 @Component({
   selector: 'app-login',
@@ -27,15 +27,11 @@ import { logGoogleIdTokenPayload } from '../../../../shared/utils/jwt-debug.util
     ReactiveFormsModule,
     RouterModule,
     IonContent,
-    IonLabel,
-    IonIcon,
     IonInput,
     IonButton,
-    IonCheckbox,
     IonSpinner,
-    IonSegment,
-    IonSegmentButton,
-    GoogleSigninButtonModule
+    GoogleSigninButtonModule,
+    IconifyIconComponent
   ]
 })
 export class LoginPage implements OnInit, OnDestroy {

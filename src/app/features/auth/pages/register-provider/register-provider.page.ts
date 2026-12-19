@@ -20,6 +20,7 @@ import { ContentFilterService } from '../../../../shared/services/content-filter
 import { offensiveContentAsyncValidator } from '../../../../shared/validators/content-filter.validators';
 import { PhoneFormatter } from '../../../../shared/formatters';
 import { logGoogleIdTokenPayload } from '../../../../shared/utils/jwt-debug.util';
+import { IconifyIconComponent } from '../../../../shared/components/iconify-icon/iconify-icon.component';
 
 @Component({
   selector: 'app-register-provider',
@@ -32,7 +33,7 @@ import { logGoogleIdTokenPayload } from '../../../../shared/utils/jwt-debug.util
     ReactiveFormsModule,
     RouterModule,
     IonHeader, IonToolbar, IonTitle, IonButtons, IonButton, IonContent,
-    IonCard, IonCardHeader, IonCardTitle, IonCardContent, IonItem, IonIcon,
+    IonCard, IonCardHeader, IonCardTitle, IonCardContent, IonItem, IconifyIconComponent,
     IonInput, IonLabel, IonSpinner, IonCheckbox,
     GoogleSigninButtonModule
   ]

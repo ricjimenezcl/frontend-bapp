@@ -1,0 +1,37 @@
+// Alias de compatibilidad para pantallas que aún usan nombres anteriores.
+// Los valores canónicos se mantienen en variables.scss.
+:root {
+  --bapp-text-base: var(--bapp-text-md);
+  --bapp-text-2xs: var(--bapp-text-xs);
+  --bapp-font-base: var(--bapp-font-sans);
+  --bapp-font-lg: var(--bapp-text-lg);
+  --bapp-font-2xl: var(--bapp-text-2xl);
+  --bapp-weight-regular: var(--bapp-font-regular);
+  --bapp-weight-medium: var(--bapp-font-medium);
+  --bapp-weight-semibold: var(--bapp-font-semibold);
+  --bapp-weight-bold: var(--bapp-font-bold);
+
+  --bapp-surface-card: var(--bapp-bg-card);
+  --bapp-surface-elevated: var(--bapp-bg-card-raised);
+  --bapp-surface-elevation1: var(--bapp-bg-card);
+  --bapp-surface-01: var(--bapp-bg-page);
+  --bapp-surface-02: var(--bapp-bg-card);
+  --bapp-surface-overlay: var(--bapp-bg-overlay);
+  --bapp-background: var(--bapp-bg-page);
+  --bapp-bg-section: var(--bapp-bg-card);
+  --bapp-border-default: var(--bapp-border);
+  --bapp-border-subtle: var(--bapp-border);
+  --bapp-border-focus: var(--bapp-color-primary);
+  --bapp-color-primary-alpha: var(--bapp-border-primary);
+  --bapp-color-primary-contrast: var(--bapp-color-on-primary);
+  --bapp-primary: var(--bapp-color-primary);
+  --bapp-primary-contrast: var(--bapp-color-on-primary);
+  --bapp-text-medium: var(--bapp-text-secondary);
+
+  --bapp-space-sm: var(--bapp-space-2);
+  --bapp-space-md: var(--bapp-space-4);
+  --bapp-bottom-nav-height: var(--bapp-tabbar-height);
+  --bapp-btn-height-md: var(--bapp-button-h-md);
+  --bapp-shadow-dropdown: var(--bapp-shadow-md);
+  --bapp-transition-base: var(--bapp-transition-normal);
+}

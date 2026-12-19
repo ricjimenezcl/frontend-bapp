@@ -94,8 +94,8 @@ ion-content.bk-content { --background: var(--bapp-bg-page); }
     width: clamp(30px, 10vw, 48px);
     height: clamp(30px, 10vw, 48px);
     border-radius: var(--bapp-radius-xl);
-    background: rgba(253,215,53,0.1);
-    border: 1px solid rgba(253,215,53,0.25);
+    background: var(--bapp-color-primary-subtle);
+    border: 1px solid var(--bapp-border-primary);
     @include flex-center;
     flex-shrink: 0;
     overflow: hidden;
@@ -144,7 +144,7 @@ ion-content.bk-content { --background: var(--bapp-bg-page); }
     background: rgba(34,197,94,0.15);  color: var(--bapp-color-success); 
   }
   &[data-status="PENDING"] { 
-    background: rgba(253,215,53,0.18); color: #C89800; 
+    background: var(--bapp-color-warning-subtle); color: var(--bapp-text-warning);
   }
   &[data-status="COMPLETED"] { 
     background: rgba(14,165,233,0.15); color: var(--bapp-color-accent); 
@@ -176,7 +176,7 @@ ion-content.bk-content { --background: var(--bapp-bg-page); }
   gap: var(--bapp-space-2);
 
   .bk-detail-icon {
-    font-size: 14px;
+    font-size: var(--bapp-text-sm);
     color: var(--bapp-text-tertiary);
     flex-shrink: 0;
   }
@@ -212,7 +212,7 @@ ion-content.bk-content { --background: var(--bapp-bg-page); }
   transition: all var(--bapp-transition-fast);
   border: 1.5px solid transparent;
 
-  ion-icon { font-size: 15px; }
+  ion-icon, app-iconify-icon { font-size: 15px; }
 
   &:active { transform: scale(0.97); }
 
@@ -243,7 +243,7 @@ ion-content.bk-content { --background: var(--bapp-bg-page); }
     background: var(--bapp-surface-elevated);
     @include flex-center;
 
-    ion-icon { font-size: 36px; color: var(--bapp-text-disabled); opacity: 0.5; }
+    app-iconify-icon { font-size: 36px; color: var(--bapp-text-disabled); opacity: 0.5; }
   }
 
   .bk-empty-title {

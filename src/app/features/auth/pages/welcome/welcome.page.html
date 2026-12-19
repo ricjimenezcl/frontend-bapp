@@ -22,11 +22,14 @@
     <div class="slides-wrapper">
       <div class="slide-card" *ngFor="let slide of slides; let i = index" [class.is-active]="i === activeSlide">
         <div class="slide-visual" [ngClass]="slide.accent">
-          <ion-icon [name]="slide.icon"></ion-icon>
+           <img [src]="slide.image" 
+               alt="Logo Bappsearch"
+               class="logo-img"
+               loading="eager"
+               (error)="$any($event.target).style.display='none'">
         </div>
 
         <div class="slide-copy">
-          <span class="slide-step">Paso {{ i + 1 }}</span>
           <h1>{{ slide.title }}</h1>
           <p>{{ slide.description }}</p>
         </div>
@@ -58,12 +61,12 @@
 
         <div class="mode-grid">
           <button type="button" class="mode-option client-option" (click)="continueGuestExplore('client')">
-            <ion-icon name="search-outline"></ion-icon>
+            <app-iconify-icon icon="mdi:magnify"></app-iconify-icon>
             <span>Buscar servicios</span>
           </button>
 
           <button type="button" class="mode-option provider-option" (click)="continueGuestExplore('provider')">
-            <ion-icon name="briefcase-outline"></ion-icon>
+            <app-iconify-icon icon="mdi:briefcase-outline"></app-iconify-icon>
             <span>Ofrecer servicios</span>
           </button>
         </div>
@@ -71,12 +74,12 @@
 
       <div class="mode-grid" *ngIf="isLastSlide && !guestProfileSelectorVisible">
         <button type="button" class="mode-option client-option" (click)="finishWelcome('client')">
-          <ion-icon name="search-outline"></ion-icon>
+          <app-iconify-icon icon="mdi:magnify"></app-iconify-icon>
           <span>Buscar servicios</span>
         </button>
 
         <button type="button" class="mode-option provider-option" (click)="finishWelcome('provider')">
-          <ion-icon name="briefcase-outline"></ion-icon>
+          <app-iconify-icon icon="mdi:briefcase-outline"></app-iconify-icon>
           <span>Ofrecer servicios</span>
         </button>
       </div>
@@ -87,3 +90,4 @@
     </div>
   </div>
 </ion-content>
+<app-access-auth-modal></app-access-auth-modal>

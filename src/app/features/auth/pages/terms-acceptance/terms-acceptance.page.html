@@ -14,7 +14,7 @@
         <!-- Header de la card -->
         <div class="ta-header">
           <div class="ta-icon-wrap">
-            <ion-icon name="shield-checkmark-outline"></ion-icon>
+            <app-iconify-icon icon="mdi:shield-check"></app-iconify-icon>
           </div>
           <h2 class="ta-title">{{ i18n.translate('termsAcceptance.title') }}</h2>
           <p class="ta-subtitle">{{ i18n.translate('termsAcceptance.subtitle') }}</p>
@@ -28,11 +28,11 @@
           <p class="ta-terms-text">{{ i18n.translate('termsAcceptance.summaryBody3') }}</p>
           <div class="ta-terms-links">
             <ion-button fill="clear" size="small" routerLink="/terms" class="ta-link-btn">
-              <ion-icon name="document-text-outline" slot="start"></ion-icon>
+              <app-iconify-icon icon="mdi:file-document-outline" slot="start"></app-iconify-icon>
               {{ i18n.translate('termsAcceptance.termsLink') }}
             </ion-button>
             <ion-button fill="clear" size="small" routerLink="/privacy" class="ta-link-btn">
-              <ion-icon name="lock-closed-outline" slot="start"></ion-icon>
+              <app-iconify-icon icon="mdi:lock-outline" slot="start"></app-iconify-icon>
               {{ i18n.translate('termsAcceptance.privacyLink') }}
             </ion-button>
           </div>
@@ -66,7 +66,7 @@
             [disabled]="!canContinue || isLoading"
             (click)="onAccept()">
             <ion-spinner *ngIf="isLoading" name="crescent" slot="start"></ion-spinner>
-            <ion-icon *ngIf="!isLoading" name="checkmark-circle-outline" slot="start"></ion-icon>
+            <app-iconify-icon *ngIf="!isLoading" icon="mdi:check-circle-outline" slot="start"></app-iconify-icon>
             {{ isLoading ? i18n.translate('termsAcceptance.loading') : i18n.translate('termsAcceptance.accept') }}
           </ion-button>
 

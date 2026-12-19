@@ -16,6 +16,8 @@
     --border-radius: 12px;
     --padding-start: var(--bapp-space-2);
     --padding-end: var(--bapp-space-2);
+
+    app-iconify-icon { font-size: 1.35em; }
   }
 
   .ep-title {
@@ -85,7 +87,7 @@
   // Animación de pulso sutil
   animation: camera-pulse 2s ease-in-out infinite;
 
-  ion-icon { 
+  ion-icon, app-iconify-icon { 
     font-size: clamp(14px, 4vw, 24px); 
     color: #000; 
     font-weight: bold;
@@ -118,7 +120,7 @@
   @include flex-center;
   gap: var(--bapp-space-1);
   
-  ion-icon {
+  ion-icon, app-iconify-icon {
     font-size: clamp(12px, 3.5vw, 16px);
   }
 }
@@ -154,8 +156,8 @@
   transition: border-color var(--bapp-transition-fast);
 
   &:focus-within {
-    border-color: rgba(253, 215, 53, 0.4);
-    box-shadow: 0 0 0 3px rgba(253, 215, 53, 0.06);
+    border-color: var(--bapp-border-primary);
+    box-shadow: 0 0 0 3px rgba(var(--bapp-color-primary-rgb), 0.06);
   }
 
   ion-input {
@@ -188,7 +190,7 @@
   color: var(--bapp-color-danger);
   padding-left: var(--bapp-space-1);
 
-  ion-icon { font-size: 13px; flex-shrink: 0; }
+  ion-icon, app-iconify-icon { font-size: 13px; flex-shrink: 0; }
 }
 
 // ── Actions ───────────────────────────────────────────────────────────────────

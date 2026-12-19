@@ -16,6 +16,7 @@ import { AuthService } from '../../../../features/auth/services/auth.service';
 import { PaymentRedirectService } from '../../../../services/payment-redirect.service';
 import { PlatformDetectionService } from '../../../../services/platform-detection.service';
 import { ProductService } from '../../../../services/product.service';
+import { IconifyIconComponent } from '../../../../shared/components/iconify-icon/iconify-icon.component';
 import { isFontAwesomeIcon, isImageIcon } from '../../../../shared/utils/icon-kind.util';
 
 @Component({
@@ -23,7 +24,7 @@ import { isFontAwesomeIcon, isImageIcon } from '../../../../shared/utils/icon-ki
   templateUrl: './main-categories.page.html',
   styleUrls: ['./main-categories.page.scss'],
   standalone: true,
-  imports: [CommonModule, FormsModule, IonicModule, MapPickerComponent],
+  imports: [CommonModule, FormsModule, IonicModule, MapPickerComponent, IconifyIconComponent],
 })
 export class MainCategoriesPage implements OnInit, OnDestroy {
 
@@ -244,6 +245,26 @@ export class MainCategoriesPage implements OnInit, OnDestroy {
     }
     
     return 'build';
+  }
+
+  getCategoryIconifyName(categoryName: string): string {
+    const name = categoryName.toLowerCase();
+    if (name.includes('construcción')) return 'mdi:hammer-wrench';
+    if (name.includes('fontanería')) return 'mdi:water-pump';
+    if (name.includes('electricidad')) return 'mdi:lightning-bolt';
+    if (name.includes('carpintería')) return 'mdi:saw-blade';
+    if (name.includes('jardinería')) return 'mdi:leaf';
+    if (name.includes('limpieza')) return 'mdi:broom';
+    if (name.includes('mascotas')) return 'mdi:paw';
+    if (name.includes('reparaciones')) return 'mdi:tools';
+    if (name.includes('belleza')) return 'mdi:content-cut';
+    if (name.includes('salud')) return 'mdi:medical-bag';
+    if (name.includes('educación')) return 'mdi:school';
+    if (name.includes('transporte')) return 'mdi:car-wrench';
+    if (name.includes('eventos')) return 'mdi:calendar-star';
+    if (name.includes('tecnología')) return 'mdi:laptop';
+    if (name.includes('alimentos')) return 'mdi:food';
+    return 'mdi:toolbox';
   }
 
    toggleService(service: ServiceCategory) {

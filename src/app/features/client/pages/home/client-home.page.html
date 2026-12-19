@@ -7,7 +7,7 @@
   </div>
 
   <!-- ── Info Bappsearch ─────────────────────────────────────────────── -->
-  <div class="ch-info-card">
+  <div class="ch-info-card" *ngIf="isAuthenticated">
     <ion-icon name="sparkles-outline" class="ch-info-icon"></ion-icon>
     <div class="ch-info-text">
       <h2>Bappsearch</h2>
@@ -17,7 +17,7 @@
 
   <div class="ch-guest-card" *ngIf="isGuestMode">
     <div class="ch-guest-header">
-      <ion-icon name="person-add-outline" class="ch-guest-icon"></ion-icon>
+      <app-iconify-icon icon="mdi:account-plus-outline" class="ch-guest-icon" aria-hidden="true"></app-iconify-icon>
       <h2>Tu acceso completo comienza con una cuenta</h2>
     </div>
     <p>Regístrate para guardar servicios favoritos, contactar proveedores y reservar sin perder el contexto de tu búsqueda.</p>
@@ -28,36 +28,34 @@
 
   <!-- ── Buscar servicios (CTA principal) ───────────────────────────── -->
   <button class="ch-search-cta" type="button" (click)="goToCategories()">
-    <ion-icon name="search-outline"></ion-icon>
+    <app-iconify-icon icon="mdi:magnify" aria-hidden="true"></app-iconify-icon>
     <span>Buscar servicios</span>
   </button>
 
-  <!-- ── Actividad de búsqueda ────────────────────────────────────────── -->
-  <div class="ch-search-activity" *ngIf="!isLoadingSearchStats">
-    <div class="ch-search-activity-text">
-      <h3>{{ searchesToday }}</h3>
-      <p>{{ searchesToday === 1 ? 'búsqueda realizada hoy' : 'búsquedas realizadas hoy' }}</p>
+  <!-- ── Resumen de actividad ─────────────────────────────────────────── -->
+  <section class="ch-dashboard" aria-label="Resumen de actividad">
+    <p class="ch-dashboard-eyebrow">Tu actividad</p>
+    <h2 class="ch-dashboard-title">Resumen</h2>
+    <div class="ch-dashboard-metrics">
+      <div class="ch-dashboard-metric">
+        <span class="ch-dashboard-label">{{ searchesToday === 1 ? 'Búsqueda hoy' : 'Búsquedas hoy' }}</span>
+        <strong class="ch-dashboard-value" *ngIf="!isLoadingSearchStats">{{ searchesToday }}</strong>
+        <span class="ch-dashboard-skeleton" *ngIf="isLoadingSearchStats" aria-label="Cargando búsquedas"></span>
+      </div>
+      <button class="ch-dashboard-metric ch-dashboard-metric--action" type="button" (click)="goTo(['/client/tabs/chats'])">
+        <span class="ch-dashboard-label">Mensajes</span>
+        <strong class="ch-dashboard-value">{{ unreadMessages }}</strong>
+      </button>
+      <button class="ch-dashboard-metric ch-dashboard-metric--action" type="button" *ngIf="!isLoadingStats" (click)="goTo(['/client/tabs/bookings'])">
+        <span class="ch-dashboard-label">Reservas</span>
+        <strong class="ch-dashboard-value">{{ bookingsUpcomingCount }}</strong>
+      </button>
+      <div class="ch-dashboard-metric" *ngIf="isLoadingStats">
+        <span class="ch-dashboard-label">Reservas</span>
+        <span class="ch-dashboard-skeleton" aria-label="Cargando reservas"></span>
+      </div>
     </div>
-    <ion-icon name="trending-up-outline" class="ch-search-activity-icon"></ion-icon>
-  </div>
-
-  <div class="ch-search-activity ch-search-activity--skeleton" *ngIf="isLoadingSearchStats">
-    <div class="ch-sk ch-sk--val"></div>
-    <div class="ch-sk ch-sk--lbl"></div>
-  </div>
-
-  <!-- ── Resumen (Mensajes / Reservas) ────────────────────────────────── -->
-  <div class="ch-stats-row">
-    <div class="ch-stat-box ch-stat-box--clickable" (click)="goTo(['/client/tabs/chats'])">
-      <h3>{{ unreadMessages }}</h3>
-      <p>Mensajes</p>
-    </div>
-    <div class="ch-stat-box ch-stat-box--clickable" *ngIf="!isLoadingStats" (click)="goTo(['/client/tabs/bookings'])">
-      <h3>{{ bookingsUpcomingCount }}</h3>
-      <p>Reservas</p>
-    </div>
-    <div class="ch-stat-box ch-sk--val" *ngIf="isLoadingStats"></div>
-  </div>
+  </section>
 
   <!-- ── Plan ──────────────────────────────────────────────────────────── -->
   <div class="ch-plan-panel ch-plan-panel--skeleton" *ngIf="!isGuestMode && isLoadingPlan">
@@ -68,7 +66,7 @@
 
   <div class="ch-plan-panel" *ngIf="!isGuestMode && !isLoadingPlan && activePlan">
     <h2 class="ch-plan-title">
-      <ion-icon name="shield-checkmark"></ion-icon>
+      <app-iconify-icon icon="mdi:shield-check" aria-hidden="true"></app-iconify-icon>
       Plan activo: {{ activePlan.product?.name || 'Plan Premium' }}
     </h2>
     <div class="ch-plan-perk" *ngIf="activePlan.activated_at">
@@ -86,7 +84,7 @@
 
   <div class="ch-plan-panel" *ngIf="!isGuestMode && !isLoadingPlan && !activePlan">
     <h2 class="ch-plan-title">
-      <ion-icon name="shield-half-outline"></ion-icon>
+      <app-iconify-icon icon="mdi:shield-outline" aria-hidden="true"></app-iconify-icon>
       Cuenta Gratuita
     </h2>
     <div class="ch-plan-perk">
@@ -139,8 +137,20 @@
       type="button"
       *ngFor="let item of quickAccess"
       (click)="handleQuickAccess(item)">
-      <ion-icon [name]="item.icon"></ion-icon>
-      <span>{{ item.label }}</span>
+      <span class="ch-quick-icon" aria-hidden="true">
+        <svg *ngIf="item.icon === 'person-add-outline'" viewBox="0 0 24 24" fill="currentColor"><path d="M15 14c-2.67 0-8 1.33-8 4v2h16v-2c0-2.67-5.33-4-8-4M6 10V7H4v3H1v2h3v3h2v-3h3v-2m6 2a4 4 0 0 0 4-4 4 4 0 0 0-4-4 4 4 0 0 0-4 4 4 4 0 0 0 4 4"/></svg>
+        <svg *ngIf="item.icon === 'chatbubbles-outline'" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2M6 9h12v2H6m8 3H6v-2h8m4-4H6V6h12"/></svg>
+        <svg *ngIf="item.icon === 'search-outline'" viewBox="0 0 24 24" fill="currentColor"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        <svg *ngIf="item.icon === 'calendar-outline'" viewBox="0 0 24 24" fill="currentColor"><path d="M19 19H5V8h14m-3-7v2H8V1H6v2H5c-1.11 0-2 .89-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-1V1m-1 11h-5v5h5z"/></svg>
+        <svg *ngIf="item.icon === 'person-outline'" viewBox="0 0 24 24" fill="currentColor"><path d="M12 19.2c-2.5 0-4.71-1.28-6-3.2.03-2 4-3.1 6-3.1s5.97 1.1 6 3.1a7.23 7.23 0 0 1-6 3.2M12 5a3 3 0 0 1 3 3 3 3 0 0 1-3 3 3 3 0 0 1-3-3 3 3 0 0 1 3-3m0-3A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10c0-5.53-4.5-10-10-10"/></svg>
+      </span>
+      <span class="ch-quick-title">{{ item.label }}</span>
+      <span class="ch-quick-description" *ngIf="item.label === 'Crear cuenta'">Accede a todas las funciones.</span>
+      <span class="ch-quick-description" *ngIf="item.label === 'Contactar proveedores'">Conversa con profesionales.</span>
+      <span class="ch-quick-description" *ngIf="item.label === 'Explorar servicios'">Encuentra servicios cerca de ti.</span>
+      <span class="ch-quick-description" *ngIf="item.label === 'Mis Reservas'">Consulta tus reservas.</span>
+      <span class="ch-quick-description" *ngIf="item.label === 'Mensajes'">Revisa tus conversaciones.</span>
+      <span class="ch-quick-description" *ngIf="item.label === 'Mi Perfil'">Administra tu información.</span>
     </button>
   </div>
 

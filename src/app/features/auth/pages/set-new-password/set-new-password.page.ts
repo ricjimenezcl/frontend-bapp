@@ -4,13 +4,14 @@ import { FormBuilder, FormGroup, Validators, ReactiveFormsModule, AbstractContro
 import { Router, RouterModule, ActivatedRoute } from '@angular/router';
 import { IonContent, IonInput, IonButton, IonLabel, IonText, IonSpinner, IonIcon } from '@ionic/angular/standalone';
 import { AuthService } from '../../services/auth.service';
+import { IconifyIconComponent } from '../../../../shared/components/iconify-icon/iconify-icon.component';
 
 @Component({
   selector: 'app-set-new-password',
   templateUrl: './set-new-password.page.html',
   styleUrls: ['./set-new-password.page.scss'],
   standalone: true,
-  imports: [IonSpinner, IonIcon,
+  imports: [IonSpinner, IconifyIconComponent,
     CommonModule,
     ReactiveFormsModule,
     RouterModule,

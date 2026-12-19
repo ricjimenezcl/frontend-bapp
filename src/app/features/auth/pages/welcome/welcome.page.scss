@@ -32,6 +32,26 @@
   }
 }
 
+.onboarding-actions {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.onboarding-action {
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--bapp-text-secondary);
+  font-size: var(--bapp-text-sm);
+
+  ion-icon {
+    font-size: var(--bapp-text-xl);
+  }
+}
+
 .login-logo {
   display: flex;
   flex-direction: column;
@@ -53,8 +73,8 @@
   }
 
   .logo-container {
-    width: 40px;
-    height: 60px;
+    width: 100px;
+    height: 100px;
     background: transparent;
     border-radius: var(--bapp-radius-xl);
     display: flex;
@@ -95,8 +115,8 @@
   .titulo-fallback {
     display: none;
     font-size: clamp(32px, 8vw, 44px);
-    font-weight: 700;
-    color: rgba(17, 24, 39, 0.18);
+    font-weight: var(--bapp-font-bold);
+    color: var(--bapp-text-primary);
     letter-spacing: 0.5px;
   }
 }
@@ -104,7 +124,7 @@
 .login-subtitle {
   margin: 0;
   font-size: clamp(12px, 3vw, 14px);
-  color: rgba(15, 23, 42, 0.5);
+  color: var(--bapp-text-secondary);
   text-align: center;
 }
 
@@ -188,12 +208,12 @@
   }
 
   &.client {
-    background: linear-gradient(180deg, rgba(253, 215, 53, 0.18), var(--bapp-bg-card));
+    background: linear-gradient(180deg, var(--bapp-color-primary-subtle), var(--bapp-bg-card));
     color: var(--bapp-color-primary);
   }
 
   &.provider {
-    background: linear-gradient(180deg, rgba(14, 165, 233, 0.18), var(--bapp-bg-card));
+    background: linear-gradient(180deg, var(--bapp-color-accent-subtle), var(--bapp-bg-card));
     color: var(--bapp-color-accent);
   }
 }
@@ -309,7 +329,7 @@
   --background-hover: var(--bapp-color-primary-hover);
   --color: var(--bapp-color-on-primary);
   --border-radius: var(--bapp-radius-full);
-  --box-shadow: 0 12px 24px rgba(253, 215, 53, 0.2);
+  --box-shadow: var(--bapp-shadow-primary);
   min-height: 48px;
   font-weight: var(--bapp-font-semibold);
   font-size: 14px;
@@ -407,7 +427,7 @@
     font-size: 14px;
   }
 
-  ion-icon {
+  app-iconify-icon {
     font-size: 20px;
 
     @media (min-width: 420px) {
@@ -425,12 +445,12 @@
 }
 
 .client-option {
-  border-color: rgba(253, 215, 53, 0.35);
+  border-color: var(--bapp-border-primary);
   color: var(--bapp-color-primary);
 }
 
 .provider-option {
-  border-color: rgba(14, 165, 233, 0.35);
+  border-color: var(--bapp-border-accent);
   color: var(--bapp-color-accent);
 }
 

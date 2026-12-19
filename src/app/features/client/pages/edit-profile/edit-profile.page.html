@@ -2,7 +2,7 @@
   <ion-toolbar class="ep-toolbar">
     <ion-buttons slot="start">
       <ion-button (click)="cancel()" class="ep-back-btn">
-        <ion-icon name="arrow-back-outline" slot="icon-only"></ion-icon>
+        <app-iconify-icon icon="mdi:arrow-left" slot="icon-only" aria-hidden="true"></app-iconify-icon>
       </ion-button>
     </ion-buttons>
     <ion-title class="ep-title">Editar Perfil</ion-title>
@@ -25,11 +25,11 @@
           (click)="changeAvatar()" 
           type="button"
           aria-label="Cambiar foto de perfil">
-          <ion-icon name="camera"></ion-icon>
+          <app-iconify-icon icon="mdi:camera-outline" aria-hidden="true"></app-iconify-icon>
         </button>
       </div>
       <p class="ep-avatar-hint">
-        <ion-icon name="camera-outline"></ion-icon>
+        <app-iconify-icon icon="mdi:camera-outline" aria-hidden="true"></app-iconify-icon>
         Toca el ícono para cambiar tu foto
       </p>
     </div>
@@ -49,7 +49,7 @@
           </ion-input>
         </div>
         <div class="ep-error" *ngIf="fieldTouched['fullName'] && fieldErrors['fullName']">
-          <ion-icon name="alert-circle-outline"></ion-icon>
+          <app-iconify-icon icon="mdi:alert-circle" aria-hidden="true"></app-iconify-icon>
           {{ fieldErrors['fullName'] }}
         </div>
       </div>
@@ -68,7 +68,7 @@
           </ion-input>
         </div>
         <div class="ep-error" *ngIf="fieldTouched['fono'] && fieldErrors['fono']">
-          <ion-icon name="alert-circle-outline"></ion-icon>
+          <app-iconify-icon icon="mdi:alert-circle" aria-hidden="true"></app-iconify-icon>
           {{ fieldErrors['fono'] }}
         </div>
       </div>
@@ -97,11 +97,11 @@
           </ion-input>
         </div>
         <div class="ep-error" *ngIf="fieldTouched['bio'] && fieldErrors['bio']">
-          <ion-icon name="alert-circle-outline"></ion-icon>
+          <app-iconify-icon icon="mdi:alert-circle" aria-hidden="true"></app-iconify-icon>
           {{ fieldErrors['bio'] }}
         </div>
         <div class="ep-error" *ngIf="contentError && !isCheckingContent">
-          <ion-icon name="alert-circle-outline"></ion-icon>
+          <app-iconify-icon icon="mdi:alert-circle" aria-hidden="true"></app-iconify-icon>
           {{ contentError }}
         </div>
         <p class="ep-avatar-hint" *ngIf="isCheckingContent">

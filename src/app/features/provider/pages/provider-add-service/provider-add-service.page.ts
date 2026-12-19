@@ -22,6 +22,7 @@ import { environment } from '../../../../../environments/environment';
 import { MapPickerComponent } from '../../../../shared/components/map-picker/map-picker.component';
 import { AccessAuthModalComponent } from '../../../../shared/components/access-auth-modal/access-auth-modal.component';
 import { GeoLocationService } from '../../../../shared/services/geo-location.service';
+import { IconifyIconComponent } from '../../../../shared/components/iconify-icon/iconify-icon.component';
 
 interface DaySchedule {
   dayOfWeek: number;
@@ -85,7 +86,8 @@ interface ServiceLimitResult {
     FormsModule,
     ReactiveFormsModule,
     IonicModule,
-    MapPickerComponent
+    MapPickerComponent,
+    IconifyIconComponent
   ]
 })
 export class ProviderAddServicePage implements OnInit, OnDestroy {
@@ -225,19 +227,10 @@ export class ProviderAddServicePage implements OnInit, OnDestroy {
   }) {
     const modal = await this.modalCtrl.create({
       component: AccessAuthModalComponent,
+      componentProps: { externallyPresented: true, mode: 'register', role: 'provider' },
       backdropDismiss: true,
       cssClass: 'access-auth-modal'
     });
-
-    const instance = (modal as any).componentInstance as AccessAuthModalComponent | undefined;
-    if (instance) {
-      instance.configure({
-        mode: 'register',
-        role: 'provider',
-        appleSignInAvailable: false
-      });
-      instance.open('register', 'provider');
-    }
 
     await modal.present();
   }

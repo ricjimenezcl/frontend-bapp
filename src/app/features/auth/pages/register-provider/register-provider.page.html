@@ -4,7 +4,7 @@
 
       <div class="back-row">
         <button type="button" class="auth-back-btn" (click)="goToLogin()" aria-label="Volver al login">
-          <ion-icon name="arrow-back-outline"></ion-icon>
+          <app-iconify-icon icon="mdi:arrow-left"></app-iconify-icon>
           <span>Volver</span>
         </button>
       </div>
@@ -24,13 +24,13 @@
         <div class="avatar-upload-row">
           <button type="button" class="avatar-circle-btn" (click)="takePhoto()" [disabled]="isTakingPhoto" [attr.aria-label]="avatarPreview ? 'Cambiar foto' : 'Agregar foto'">
             <img *ngIf="avatarPreview" [src]="avatarPreview" class="avatar-circle-img" alt="Vista previa" />
-            <ion-icon *ngIf="!avatarPreview" name="camera-outline" class="avatar-circle-icon"></ion-icon>
+            <app-iconify-icon *ngIf="!avatarPreview" icon="mdi:camera-outline" class="avatar-circle-icon"></app-iconify-icon>
           </button>
           <div class="avatar-upload-info">
             <p class="avatar-section-label">Foto de perfil <span class="avatar-optional">(opcional)</span></p>
             <span class="avatar-upload-hint" *ngIf="!avatarPreview">Toca el círculo para agregar una foto</span>
             <button type="button" class="avatar-remove-link" *ngIf="avatarPreview" (click)="removeAvatar()">
-              <ion-icon name="trash-outline"></ion-icon><span>Eliminar foto</span>
+              <app-iconify-icon icon="mdi:delete-outline"></app-iconify-icon><span>Eliminar foto</span>
             </button>
           </div>
         </div>
@@ -41,7 +41,7 @@
           <div class="form-group">
             <label class="form-label">Nombre completo</label>
             <div class="input-wrap" [class.input-wrap-error]="registerForm.get('fullName')?.invalid && registerForm.get('fullName')?.touched">
-              <ion-icon name="person-outline" class="input-icon"></ion-icon>
+              <app-iconify-icon icon="mdi:account-outline" class="input-icon"></app-iconify-icon>
               <ion-input
                 type="text"
                 formControlName="fullName"
@@ -58,7 +58,7 @@
           <div class="form-group">
             <label class="form-label">RUT</label>
             <div class="input-wrap" [class.input-wrap-error]="registerForm.get('run')?.invalid && registerForm.get('run')?.touched">
-              <ion-icon name="finger-print-outline" class="input-icon"></ion-icon>
+              <app-iconify-icon icon="mdi:document-outline" class="input-icon"></app-iconify-icon>
               <ion-input
                 type="text"
                 formControlName="run"
@@ -77,7 +77,7 @@
           <div class="form-group">
             <label class="form-label">Teléfono</label>
             <div class="input-wrap" [class.input-wrap-error]="registerForm.get('phone')?.invalid && registerForm.get('phone')?.touched">
-              <ion-icon name="call-outline" class="input-icon"></ion-icon>
+              <app-iconify-icon icon="mdi:phone-outline" class="input-icon"></app-iconify-icon>
               <ion-input
                 type="tel"
                 formControlName="phone"
@@ -96,7 +96,7 @@
           <div class="form-group">
             <label class="form-label">Correo electrónico</label>
             <div class="input-wrap" [class.input-wrap-error]="registerForm.get('email')?.invalid && registerForm.get('email')?.touched">
-              <ion-icon name="mail-outline" class="input-icon"></ion-icon>
+              <app-iconify-icon icon="mdi:email-outline" class="input-icon"></app-iconify-icon>
               <ion-input
                 type="email"
                 formControlName="email"
@@ -112,14 +112,14 @@
           <div class="form-group">
             <label class="form-label">Contraseña</label>
             <div class="input-wrap" [class.input-wrap-error]="registerForm.get('password')?.invalid && registerForm.get('password')?.touched">
-              <ion-icon name="lock-closed-outline" class="input-icon"></ion-icon>
+              <app-iconify-icon icon="mdi:lock-outline" class="input-icon"></app-iconify-icon>
               <ion-input
                 [type]="showPassword ? 'text' : 'password'"
                 formControlName="password"
                 placeholder="Mín. 8 caracteres, mayúscula y número">
               </ion-input>
               <button type="button" class="toggle-pass-btn" (click)="togglePasswordVisibility('password')" tabindex="-1">
-                <ion-icon [name]="showPassword ? 'eye-outline' : 'eye-off-outline'"></ion-icon>
+                <app-iconify-icon [icon]="showPassword ? 'mdi:eye-outline' : 'mdi:eye-off-outline'"></app-iconify-icon>
               </button>
             </div>
             <span class="form-error" *ngIf="registerForm.get('password')?.touched && registerForm.get('password')?.errors?.['required']">La contraseña es requerida</span>
@@ -132,14 +132,14 @@
           <div class="form-group">
             <label class="form-label">Confirmar contraseña</label>
             <div class="input-wrap" [class.input-wrap-error]="registerForm.get('confirmPassword')?.invalid && registerForm.get('confirmPassword')?.touched">
-              <ion-icon name="lock-closed-outline" class="input-icon"></ion-icon>
+              <app-iconify-icon icon="mdi:lock-outline" class="input-icon"></app-iconify-icon>
               <ion-input
                 [type]="showConfirmPassword ? 'text' : 'password'"
                 formControlName="confirmPassword"
                 placeholder="Repite tu contraseña">
               </ion-input>
               <button type="button" class="toggle-pass-btn" (click)="togglePasswordVisibility('confirm')" tabindex="-1">
-                <ion-icon [name]="showConfirmPassword ? 'eye-outline' : 'eye-off-outline'"></ion-icon>
+                <app-iconify-icon [icon]="showConfirmPassword ? 'mdi:eye-outline' : 'mdi:eye-off-outline'"></app-iconify-icon>
               </button>
             </div>
             <span class="form-error" *ngIf="registerForm.get('confirmPassword')?.touched && registerForm.get('confirmPassword')?.errors?.['required']">Confirma tu contraseña</span>
@@ -169,7 +169,7 @@
             class="submit-btn"
             [disabled]="!registerForm.valid || registerForm.pending || isLoading || isTakingPhoto">
             <ion-spinner *ngIf="isLoading" name="crescent" slot="start"></ion-spinner>
-            <ion-icon *ngIf="!isLoading" name="person-add-outline" slot="start"></ion-icon>
+            <app-iconify-icon *ngIf="!isLoading" icon="mdi:account-plus-outline" slot="start"></app-iconify-icon>
             <span>{{ isLoading ? "Registrando..." : "Registrarse" }}</span>
           </ion-button>
 
@@ -208,7 +208,7 @@
         <!-- Exit link -->
         <div class="register-links">
           <button type="button" class="exit-link" (click)="showConfirmExit()">
-            <ion-icon name="log-out-outline"></ion-icon>
+            <app-iconify-icon icon="mdi:logout"></app-iconify-icon>
             Salir del registro
           </button>
         </div>

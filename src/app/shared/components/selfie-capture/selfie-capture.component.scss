@@ -1,5 +1,5 @@
 .selfie-capture-content {
-  --background: #f5f5f5;
+  --background: var(--bapp-bg-page);
 }
 
 .capture-container {
@@ -28,13 +28,13 @@
   }
 
   h2 {
-    color: var(--ion-color-dark);
+    color: var(--bapp-text-primary);
     margin-bottom: 24px;
-    font-weight: 600;
+    font-weight: var(--bapp-font-semibold);
   }
 
   .instructions-list {
-    background: white;
+    background: var(--bapp-bg-card);
     border-radius: 12px;
     padding: 20px;
     margin-bottom: 24px;
@@ -45,8 +45,8 @@
       align-items: center;
       gap: 12px;
       margin-bottom: 12px;
-      font-size: 14px;
-      color: var(--ion-color-medium);
+      font-size: var(--bapp-text-sm);
+      color: var(--bapp-text-secondary);
 
       &:last-child {
         margin-bottom: 0;
@@ -159,14 +159,14 @@
 
   h3 {
     margin: 0 0 8px 0;
-    font-size: 18px;
-    font-weight: 600;
+    font-size: var(--bapp-text-lg);
+    font-weight: var(--bapp-font-semibold);
   }
 
   .warning-message {
     margin: 8px 0;
-    font-size: 14px;
-    font-weight: 500;
+    font-size: var(--bapp-text-sm);
+    font-weight: var(--bapp-font-medium);
     color: rgba(255, 255, 255, 0.95);
     animation: blink 1s ease-in-out infinite;
   }
@@ -174,25 +174,25 @@
   .turn-validation {
     margin: 8px 0;
     font-size: 15px;
-    font-weight: 600;
+    font-weight: var(--bapp-font-semibold);
     padding: 8px 12px;
     border-radius: 8px;
     
     &.pending {
-      background: #f57c00;
-      color: #000;
+      background: var(--bapp-color-warning);
+      color: var(--bapp-bg-page);
       animation: blink 1.5s ease-in-out infinite;
     }
 
     &.detected {
-      background: #388e3c;
-      color: #fff;
+      background: var(--bapp-color-success);
+      color: var(--bapp-bg-page);
     }
   }
 
   .countdown {
     font-size: 32px;
-    font-weight: 700;
+    font-weight: var(--bapp-font-bold);
     margin: 8px 0;
     animation: countdown-pulse 1s ease-in-out;
   }
@@ -211,11 +211,11 @@
       transition: width 0.1s linear;
 
       &.active {
-        background: #10dc60; // Verde cuando detecta rostro
+        background: var(--bapp-color-success); // Verde cuando detecta rostro
       }
 
       &.paused {
-        background: #ffce00; // Amarillo cuando está en período de gracia
+        background: var(--bapp-color-warning); // Advertencia durante el período de gracia
       }
     }
   }
@@ -279,7 +279,7 @@
       position: absolute;
       top: 16px;
       right: 16px;
-      background: white;
+      background: var(--bapp-bg-card-raised);
       border-radius: 50%;
       padding: 8px;
       box-shadow: 0 2px 8px rgba(0,0,0,0.2);
@@ -292,9 +292,9 @@
   }
 
   .success-message {
-    color: var(--ion-color-success);
+    color: var(--bapp-text-success);
     margin-bottom: 16px;
-    font-weight: 600;
+    font-weight: var(--bapp-font-semibold);
   }
 
   .info-badges {
@@ -308,11 +308,11 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      background: rgba(16, 220, 96, 0.1);
+      background: var(--bapp-color-success-subtle);
       padding: 8px 12px;
       border-radius: 8px;
-      font-size: 12px;
-      color: var(--ion-color-success);
+      font-size: var(--bapp-text-xs);
+      color: var(--bapp-text-success);
 
       ion-icon {
         font-size: 16px;
@@ -346,9 +346,9 @@
   }
 
   .error-message {
-    color: var(--ion-color-danger);
+    color: var(--bapp-text-danger);
     margin-bottom: 24px;
-    font-weight: 600;
+    font-weight: var(--bapp-font-semibold);
   }
 }
 
@@ -361,6 +361,6 @@
   }
 
   .instruction-banner h3 {
-    font-size: 16px;
+    font-size: var(--bapp-text-md);
   }
 }

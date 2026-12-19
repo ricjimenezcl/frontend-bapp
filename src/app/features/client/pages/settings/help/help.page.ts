@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { IonicModule } from '@ionic/angular';
 import { Router } from '@angular/router';
 import { I18nService } from '../../../../../shared/services/i18n.service';
+import { IconifyIconComponent } from '../../../../../shared/components/iconify-icon/iconify-icon.component';
 
 interface HelpFaqItem {
   questionKey: string;
@@ -14,7 +15,7 @@ interface HelpFaqItem {
   templateUrl: './help.page.html',
   styleUrls: ['./help.page.scss'],
   standalone: true,
-  imports: [CommonModule, IonicModule],
+  imports: [CommonModule, IonicModule, IconifyIconComponent],
 })
 export class HelpPage {
   constructor(

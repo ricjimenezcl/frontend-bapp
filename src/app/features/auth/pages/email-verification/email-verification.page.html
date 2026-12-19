@@ -23,10 +23,7 @@
         <!-- Success -->
         <ng-container *ngIf="status === 'success'">
           <div class="ev-state-icon ev-icon-success">
-            <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round"
-                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-            </svg>
+            <app-iconify-icon icon="mdi:email-outline"></app-iconify-icon>
           </div>
           <h2 class="ev-title">¡Correo verificado!</h2>
           <p class="ev-text">{{ message }}</p>
@@ -38,10 +35,7 @@
         <!-- Expired -->
         <ng-container *ngIf="status === 'expired'">
           <div class="ev-state-icon ev-icon-warning">
-            <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round"
-                d="M12 8v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
-            </svg>
+            <app-iconify-icon icon="mdi:alert-circle"></app-iconify-icon>
           </div>
           <h2 class="ev-title">Enlace expirado</h2>
           <p class="ev-text">{{ message }}</p>
@@ -53,10 +47,7 @@
         <!-- Error -->
         <ng-container *ngIf="status === 'error'">
           <div class="ev-state-icon ev-icon-danger">
-            <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round"
-                d="M6 18L18 6M6 6l12 12"/>
-            </svg>
+            <app-iconify-icon icon="mdi:close"></app-iconify-icon>
           </div>
           <h2 class="ev-title">Enlace inválido</h2>
           <p class="ev-text">{{ message }}</p>

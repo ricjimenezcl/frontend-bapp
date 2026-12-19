@@ -3,13 +3,14 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { IonicModule, ToastController } from '@ionic/angular';
 import { AuthService } from '../../../../../features/auth/services/auth.service';
+import { IconifyIconComponent } from '../../../../../shared/components/iconify-icon/iconify-icon.component';
 
 @Component({
   selector: 'app-change-password',
   templateUrl: './change-password.page.html',
   styleUrls: ['./change-password.page.scss'],
   standalone: true,
-  imports: [CommonModule, FormsModule, IonicModule]
+  imports: [CommonModule, FormsModule, IonicModule, IconifyIconComponent]
 })
 export class ChangePasswordPage {
   oldPassword = '';

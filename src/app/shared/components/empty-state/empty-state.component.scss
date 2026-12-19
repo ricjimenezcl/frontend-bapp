@@ -22,7 +22,7 @@
   width: 72px;
   height: 72px;
   border-radius: var(--bapp-radius-2xl);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--bapp-surface-hover);
   border: 1px solid var(--bapp-border);
 
   ion-icon {

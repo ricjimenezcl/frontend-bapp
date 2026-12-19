@@ -7,6 +7,7 @@ import {
 } from '@ionic/angular/standalone';
 import { CoreService } from '../../services/core.service';
 import { ContentFilterService } from '../../services/content-filter.service';
+import { IconifyIconComponent } from '../iconify-icon/iconify-icon.component';
 
 @Component({
   selector: 'app-review-modal',
@@ -17,7 +18,7 @@ import { ContentFilterService } from '../../services/content-filter.service';
     CommonModule,
     FormsModule,
     ReactiveFormsModule,
-    IonIcon, IonSpinner,
+    IonIcon, IonSpinner, IconifyIconComponent,
   ]
 })
 export class ReviewModalComponent implements OnInit {

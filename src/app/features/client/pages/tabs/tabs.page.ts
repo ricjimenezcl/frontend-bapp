@@ -17,6 +17,7 @@ import { Subject } from 'rxjs';
 import { filter, takeUntil } from 'rxjs/operators';
 import { BappieChatbotComponent } from '../../../../shared/components/bappie-chatbot/bappie-chatbot.component';
 import { AccessAuthModalComponent } from '../../../../shared/components/access-auth-modal/access-auth-modal.component';
+import { IconifyIconComponent } from '../../../../shared/components/iconify-icon/iconify-icon.component';
 import { AuthService } from '../../../../features/auth/services/auth.service';
 
 @Component({
@@ -36,6 +37,7 @@ import { AuthService } from '../../../../features/auth/services/auth.service';
     RouterModule,
     BappieChatbotComponent,
     AccessAuthModalComponent,
+    IconifyIconComponent,
     IonHeader,
     IonToolbar,
     IonButtons,

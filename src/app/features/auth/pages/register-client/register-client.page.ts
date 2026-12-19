@@ -25,17 +25,18 @@ import { ContentFilterService } from '../../../../shared/services/content-filter
 import { offensiveContentAsyncValidator } from '../../../../shared/validators/content-filter.validators';
 import { logGoogleIdTokenPayload } from '../../../../shared/utils/jwt-debug.util';
 import { PhoneFormatter } from '../../../../shared/formatters';
+import { IconifyIconComponent } from '../../../../shared/components/iconify-icon/iconify-icon.component';
 
 @Component({
   selector: 'app-register-client',
   templateUrl: './register-client.page.html',
   styleUrls: ['./register-client.page.scss'],
   standalone: true,
-  imports: [IonIcon,
+  imports: [IconifyIconComponent,
     CommonModule, FormsModule, ReactiveFormsModule, RouterModule,
     IonHeader, IonToolbar, IonTitle, IonButtons, IonButton, IonContent,
     IonCard, IonCardHeader, IonCardTitle, IonCardContent, IonItem,
-    IonInput, IonSpinner, IonBackButton, IonIcon, IonLabel, IonCheckbox,
+    IonInput, IonSpinner, IonBackButton, IonLabel, IonCheckbox,
     GoogleSigninButtonModule
   ]
 })

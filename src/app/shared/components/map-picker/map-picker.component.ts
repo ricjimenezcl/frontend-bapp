@@ -6,11 +6,12 @@ import { Subject } from 'rxjs';
 import { debounceTime, distinctUntilChanged, takeUntil } from 'rxjs/operators';
 import { MapboxService } from '../../services/mapbox.service';
 import { GeoLocationService } from '../../services/geo-location.service';
+import { IconifyIconComponent } from '../iconify-icon/iconify-icon.component';
 
 @Component({
   selector: 'app-map-picker',
   standalone: true,
-  imports: [CommonModule, IonicModule],
+  imports: [CommonModule, IonicModule, IconifyIconComponent],
   templateUrl: './map-picker.component.html',
   styleUrls: ['./map-picker.component.scss'],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]

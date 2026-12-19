@@ -2,7 +2,7 @@
   <ion-toolbar>
     <ion-buttons slot="start">
       <ion-button fill="clear" (click)="goBack()" (keydown.enter)="goBack()" (keydown.space)="goBack()" [attr.aria-label]="i18n.translate('help.backToSettings')">
-        <ion-icon name="arrow-back-outline" slot="icon-only"></ion-icon>
+        <app-iconify-icon icon="mdi:arrow-left" slot="icon-only"></app-iconify-icon>
       </ion-button>
     </ion-buttons>
     <ion-title>{{ i18n.translate('help.title') }}</ion-title>

@@ -1,5 +1,5 @@
 ion-content {
-  --background: url('../../../../../../assets/imgs/fondo.png') no-repeat center center / cover;
+  --background: var(--bapp-bg-page);
 }
 
 ion-item {
@@ -53,7 +53,7 @@ ion-item {
 .avatar-preview {
   width: clamp(80px, 25vw, 140px);
   height: clamp(80px, 25vw, 140px);
-  border-radius: 50%;
+  border-radius: var(--bapp-radius-full);
   object-fit: cover;
   margin-bottom: clamp(12px, 3vw, 16px);
 }

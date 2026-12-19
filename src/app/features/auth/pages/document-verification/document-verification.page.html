@@ -11,14 +11,14 @@
       <!-- Page title -->
       <div class="dv-page-header dv-page-header--with-close">
         <div class="dv-page-icon">
-          <ion-icon name="shield-checkmark-outline"></ion-icon>
+          <app-iconify-icon icon="mdi:shield-check"></app-iconify-icon>
         </div>
         <div>
           <h1 class="dv-page-title">Verificación de identidad</h1>
           <p class="dv-page-sub">Verificación facial automática con IA</p>
         </div>
         <button type="button" class="dv-close-btn" (click)="closeVerification()" aria-label="Cerrar verificación de identidad">
-          <span aria-hidden="true">×</span>
+          <app-iconify-icon icon="mdi:close" aria-hidden="true"></app-iconify-icon>
         </button>
       </div>
 
@@ -63,10 +63,10 @@
         <!-- Selfie card -->
         <div class="dv-card dv-upload-card">
           <div class="dv-upload-header">
-            <ion-icon name="camera-outline" class="dv-upload-icon"></ion-icon>
+            <app-iconify-icon icon="mdi:camera-outline" class="dv-upload-icon"></app-iconify-icon>
             <span class="dv-upload-title">Selfie</span>
             <span class="dv-upload-check" *ngIf="state.selfieDocumentId">
-              <ion-icon name="checkmark-circle"></ion-icon>
+              <app-iconify-icon icon="mdi:check-circle-outline"></app-iconify-icon>
             </span>
           </div>
 
@@ -74,7 +74,7 @@
             <img [src]="state.selfieUrl" class="dv-preview-img" alt="Selfie" />
           </div>
           <div class="dv-placeholder" *ngIf="!state.selfieUrl">
-            <ion-icon name="camera-outline"></ion-icon>
+            <app-iconify-icon icon="mdi:camera-outline"></app-iconify-icon>
             <span>Sin selfie</span>
           </div>
 
@@ -97,10 +97,10 @@
         <!-- Documento frente card -->
         <div class="dv-card dv-upload-card">
           <div class="dv-upload-header">
-            <ion-icon name="document-outline" class="dv-upload-icon"></ion-icon>
+            <app-iconify-icon icon="mdi:document-outline" class="dv-upload-icon"></app-iconify-icon>
             <span class="dv-upload-title">Cédula - Frente</span>
             <span class="dv-upload-check" *ngIf="state.idDocumentFrontId">
-              <ion-icon name="checkmark-circle"></ion-icon>
+              <app-iconify-icon icon="mdi:check-circle-outline"></app-iconify-icon>
             </span>
           </div>
 
@@ -108,7 +108,7 @@
             <img [src]="state.idDocumentFrontUrl" class="dv-preview-img" alt="Documento frente" />
           </div>
           <div class="dv-placeholder" *ngIf="!state.idDocumentFrontUrl">
-            <ion-icon name="document-outline"></ion-icon>
+            <app-iconify-icon icon="mdi:document-outline"></app-iconify-icon>
             <span>Sin frente</span>
           </div>
 
@@ -131,10 +131,10 @@
         <!-- Documento reverso card -->
         <div class="dv-card dv-upload-card">
           <div class="dv-upload-header">
-            <ion-icon name="document-outline" class="dv-upload-icon"></ion-icon>
+            <app-iconify-icon icon="mdi:document-outline" class="dv-upload-icon"></app-iconify-icon>
             <span class="dv-upload-title">Cédula - Reverso</span>
             <span class="dv-upload-check" *ngIf="state.idDocumentBackId">
-              <ion-icon name="checkmark-circle"></ion-icon>
+              <app-iconify-icon icon="mdi:check-circle-outline"></app-iconify-icon>
             </span>
           </div>
 
@@ -142,7 +142,7 @@
             <img [src]="state.idDocumentBackUrl" class="dv-preview-img" alt="Documento reverso" />
           </div>
           <div class="dv-placeholder" *ngIf="!state.idDocumentBackUrl">
-            <ion-icon name="document-outline"></ion-icon>
+            <app-iconify-icon icon="mdi:document-outline"></app-iconify-icon>
             <span>Sin reverso</span>
           </div>
 
@@ -172,7 +172,7 @@
           </div>
 
           <div class="dv-face-error" *ngIf="state.facePreviewError && !state.loadingPreview">
-            <ion-icon name="alert-circle-outline"></ion-icon>
+            <app-iconify-icon icon="mdi:alert-circle"></app-iconify-icon>
             <span>{{ state.facePreviewError }}</span>
             <p class="dv-face-error-hint">Vuelve a subir las imágenes corregidas antes de continuar.</p>
           </div>
@@ -192,7 +192,7 @@
         <!-- Botón verificar -->
         <div class="dv-card">
           <ion-button expand="block" class="submit-btn" (click)="initiateVerification()" [disabled]="!canInitiateVerification">
-            <ion-icon name="checkmark-circle-outline" slot="start"></ion-icon>
+            <app-iconify-icon icon="mdi:check-circle-outline" slot="start"></app-iconify-icon>
             Verificar identidad
           </ion-button>
           <p class="dv-hint" *ngIf="!bothDocumentsUploaded">
@@ -222,13 +222,13 @@
       <!-- ── STEP APPROVED ───────────────────────────────────────────────── -->
       <div class="dv-card dv-state-card dv-state-success" *ngIf="state.step === 'APPROVED'">
         <div class="dv-state-icon dv-state-icon-success">
-          <ion-icon name="checkmark-circle"></ion-icon>
+          <app-iconify-icon icon="mdi:check-circle-outline"></app-iconify-icon>
         </div>
         <h2 class="dv-state-title">¡Verificación aprobada!</h2>
         <p class="dv-state-text">Tu identidad ha sido verificada correctamente.</p>
         <p class="dv-state-sub">Ahora puedes acceder a tu panel y agregar servicios.</p>
         <ion-button expand="block" class="submit-btn" (click)="continueToDashboard()">
-          <ion-icon name="arrow-forward-outline" slot="end"></ion-icon>
+          <app-iconify-icon icon="mdi:arrow-right" slot="end"></app-iconify-icon>
           Ir al panel
         </ion-button>
       </div>

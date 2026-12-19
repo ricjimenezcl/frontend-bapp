@@ -15,6 +15,7 @@ import { PlatformDetectionService } from '../../../../services/platform-detectio
 import { parseUtcDate } from '../../../../shared/utils/date.util';
 import { AccessAuthModalComponent } from '../../../../shared/components/access-auth-modal/access-auth-modal.component';
 import { ProviderActionSheetComponent } from '../../../../shared/components/provider-action-sheet/provider-action-sheet.component';
+import { IconifyIconComponent } from '../../../../shared/components/iconify-icon/iconify-icon.component';
 import { environment } from '../../../../../environments/environment';
 
 interface QuickAccessItem {
@@ -28,7 +29,7 @@ interface QuickAccessItem {
   templateUrl: './client-home.page.html',
   styleUrls: ['./client-home.page.scss'],
   standalone: true,
-  imports: [CommonModule, IonicModule]
+  imports: [CommonModule, IonicModule, IconifyIconComponent]
 })
 export class ClientHomePage implements OnInit, OnDestroy {
   userName = '';
@@ -116,6 +117,10 @@ export class ClientHomePage implements OnInit, OnDestroy {
     return (this.stats.pending ?? 0) + (this.stats.confirmed ?? 0) + (this.stats.in_progress ?? 0);
   }
 
+  get isAuthenticated(): boolean {
+    return this.authService.isAuthenticated();
+  }
+
   ngOnDestroy() {
     this.destroy$.next();
     this.destroy$.complete();
@@ -198,19 +203,10 @@ export class ClientHomePage implements OnInit, OnDestroy {
   async openAccessAuthModal(mode: 'login' | 'register' = 'register', role: 'client' | 'provider' = 'client') {
     const modal = await this.modalCtrl.create({
       component: AccessAuthModalComponent,
+      componentProps: { externallyPresented: true, mode, role },
       backdropDismiss: true,
       cssClass: 'access-auth-modal'
     });
-
-    const instance = (modal as any).componentInstance as AccessAuthModalComponent | undefined;
-    if (instance) {
-      instance.configure({
-        mode,
-        role,
-        appleSignInAvailable: false
-      });
-      instance.open(mode, role);
-    }
 
     await modal.present();
   }

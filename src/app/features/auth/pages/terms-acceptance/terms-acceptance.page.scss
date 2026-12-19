@@ -4,7 +4,7 @@
 :host { display: block; height: 100%; }
 
 ion-content {
-  --background: url('../../../../../assets/imgs/fondo.png') no-repeat center center / cover;
+  --background: var(--bapp-gradient-bg-page);
 }
 
 // ── Layout ────────────────────────────────────────────────────────────────────
@@ -54,11 +54,11 @@ ion-content {
   width: clamp(44px, 12vw, 64px);
   height: clamp(44px, 12vw, 64px);
   border-radius: var(--bapp-radius-xl);
-  background: rgba(253, 215, 53, 0.12);
-  border: 1px solid rgba(253, 215, 53, 0.3);
+  background: var(--bapp-color-primary-subtle);
+  border: 1px solid var(--bapp-color-primary);
   @include flex-center;
 
-  ion-icon {
+  app-iconify-icon {
     font-size: clamp(20px, 6vw, 32px);
     color: var(--bapp-color-primary);
   }
@@ -139,7 +139,7 @@ ion-content {
     --checkbox-background-checked: var(--bapp-color-primary);
     --border-color-checked: var(--bapp-color-primary);
     --border-color: var(--bapp-border);
-    --checkmark-color: #000;
+    --checkmark-color: var(--bapp-color-on-primary);
     margin-inline-end: var(--bapp-space-3);
   }
 }
@@ -174,7 +174,7 @@ ion-content {
 .submit-btn {
   --border-radius: var(--bapp-radius-full);
   --background: var(--bapp-color-primary);
-  --color: #000;
+  --color: var(--bapp-color-on-primary);
   font-weight: var(--bapp-font-semibold);
   height: 48px;
 }

@@ -9,6 +9,7 @@ import {
 } from '@ionic/angular/standalone';
 import { AuthService } from '../../services/auth.service';
 import { I18nService } from '../../../../shared/services/i18n.service';
+import { IconifyIconComponent } from '../../../../shared/components/iconify-icon/iconify-icon.component';
 
 @Component({
   selector: 'app-terms-acceptance',
@@ -18,7 +19,7 @@ import { I18nService } from '../../../../shared/services/i18n.service';
   imports: [
     CommonModule, FormsModule, RouterModule,
     IonHeader, IonToolbar, IonTitle, IonContent, IonButton,
-    IonItem, IonCheckbox, IonLabel, IonIcon, IonSpinner
+    IonItem, IonCheckbox, IonLabel, IconifyIconComponent, IonSpinner
   ]
 })
 export class TermsAcceptancePage {

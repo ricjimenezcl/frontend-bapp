@@ -292,19 +292,10 @@ export class ProviderHomePage implements OnInit, OnDestroy {
   async openAccessAuthModal(mode: 'login' | 'register' = 'register', role: 'client' | 'provider' = 'provider') {
     const modal = await this.modalCtrl.create({
       component: AccessAuthModalComponent,
+      componentProps: { externallyPresented: true, mode, role },
       backdropDismiss: true,
       cssClass: 'access-auth-modal'
     });
-
-    const instance = (modal as any).componentInstance as AccessAuthModalComponent | undefined;
-    if (instance) {
-      instance.configure({
-        mode,
-        role,
-        appleSignInAvailable: false
-      });
-      instance.open(mode, role);
-    }
 
     await modal.present();
   }

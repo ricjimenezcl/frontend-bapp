@@ -12,13 +12,14 @@ import { ChatService } from '../../../../core/services/chat.service';
 import { WebSocketService } from '../../../../core/services/websocket.service';
 import { NotificationType } from '../../../../core/models/chat.model';
 import { ReviewModalComponent } from '../../../../shared/components/review-modal/review-modal.component';
+import { IconifyIconComponent } from '../../../../shared/components/iconify-icon/iconify-icon.component';
 
 @Component({
   selector: 'app-client-bookings',
   templateUrl: './bookings.page.html',
   styleUrls: ['./bookings.page.scss'],
   standalone: true,
-  imports: [CommonModule, FormsModule, IonicModule]
+  imports: [CommonModule, FormsModule, IonicModule, IconifyIconComponent]
 })
 export class ClientBookingsPage implements OnInit, OnDestroy {
 

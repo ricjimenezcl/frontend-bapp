@@ -18,6 +18,7 @@ import {
 } from '../../../core/models/report.model';
 import { ContentFilterService } from '../../../shared/services/content-filter.service';
 import { firstValueFrom } from 'rxjs';
+import { IconifyIconComponent } from '../iconify-icon/iconify-icon.component';
 
 interface ReportTypeOption {
   value: ReportType;
@@ -41,7 +42,7 @@ interface ReportTypeOption {
     ReactiveFormsModule,
     IonHeader, IonToolbar, IonTitle, IonButtons, IonButton, IonContent,
     IonItem, IonLabel, IonSelect, IonSelectOption, IonTextarea, IonIcon,
-    IonSpinner, IonText, IonNote
+    IonSpinner, IonText, IonNote, IconifyIconComponent
   ]
 })
 export class ReportModalComponent implements OnInit {

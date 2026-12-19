@@ -1,8 +1,22 @@
-// ── BAPP DESIGN SYSTEM IMPORTS (BEFORE Tailwind) ───────────────────────────
+/* Estilos base de Ionic necesarios para la estructura y navegación de páginas. */
+@import '@ionic/angular/css/core.css';
+@import '@ionic/angular/css/normalize.css';
+@import '@ionic/angular/css/structure.css';
+@import '@ionic/angular/css/typography.css';
+@import '@ionic/angular/css/display.css';
+@import '@ionic/angular/css/padding.css';
+@import '@ionic/angular/css/float-elements.css';
+@import '@ionic/angular/css/text-alignment.css';
+@import '@ionic/angular/css/text-transformation.css';
+@import '@ionic/angular/css/flex-utils.css';
+@import 'maplibre-gl/dist/maplibre-gl.css';
+
+// ── BAPP DESIGN SYSTEM IMPORTS ──────────────────────────────────────────────
 @import 'theme/variables';
 @import 'theme/mixins';
 @import 'theme/bapp-layout';
 @import 'theme/bapp-ui';
+@import 'theme/compatibility-tokens';
 
 // ============================================================================
 // BAPP GLOBAL STYLES — Clean version (100% Figma design)
@@ -117,6 +131,31 @@ ion-modal {
   --border-radius: var(--bapp-radius-lg);
 }
 
+// Ionic mueve el contenido de los modales inline al overlay; el selector global
+// mantiene el mismo aspecto sin alterar el comportamiento del autocompletado.
+ion-modal.access-auth-modal .bm-item ion-input input,
+ion-modal.access-auth-modal .bm-item ion-textarea textarea {
+  color: var(--bapp-text-primary);
+  caret-color: var(--bapp-color-primary);
+  background-color: transparent;
+
+  &::selection {
+    background: var(--bapp-color-primary);
+    color: var(--bapp-text-inverse);
+  }
+
+  &:-webkit-autofill,
+  &:-webkit-autofill:hover,
+  &:-webkit-autofill:focus,
+  &:-webkit-autofill:active {
+    -webkit-text-fill-color: var(--bapp-text-primary) !important;
+    -webkit-box-shadow: 0 0 0 1000px var(--bapp-bg-card) inset !important;
+    box-shadow: 0 0 0 1000px var(--bapp-bg-card) inset !important;
+    caret-color: var(--bapp-color-primary);
+    transition: background-color 99999s ease-in-out 0s;
+  }
+}
+
 ion-popover {
   --background: var(--bapp-bg-card);
   --border-radius: var(--bapp-radius-md);
@@ -156,7 +195,7 @@ ion-action-sheet {
 // ── SELECTION & PLACEHOLDER ───────────────────────────────────────────────
 ::selection {
   background-color: var(--bapp-color-primary);
-  color: #FFFFFF;
+  color: var(--bapp-bg-base);
 }
 
 ::placeholder {
@@ -184,7 +223,7 @@ ion-alert {
 // ── IONIC BADGE ───────────────────────────────────────────────────────────
 ion-badge {
   --background: var(--bapp-color-primary);
-  --color: #FFFFFF;
+  --color: var(--bapp-text-primary);
 }
 
 // ── IONIC SPINNER ────────────────────────────────────────────────────────
@@ -197,7 +236,7 @@ ion-fab-button {
   --background: var(--bapp-color-primary);
   --background-activated: var(--bapp-color-primary-dark);
   --background-hover: var(--bapp-color-primary-light);
-  --color: #FFFFFF;
+  --color: var(--bapp-text-primary);
   --border-radius: 50%;
   --box-shadow: var(--bapp-shadow-primary);
 }
@@ -216,7 +255,7 @@ ion-toggle {
 
 // ── IONIC CHECKBOX ────────────────────────────────────────────────────────
 ion-checkbox {
-  --checkmark-color: #FFFFFF;
+  --checkmark-color: var(--bapp-text-primary);
   --background-checked: var(--bapp-color-primary);
   --border-color-checked: var(--bapp-color-primary);
 }
@@ -299,9 +338,5 @@ ion-radio {
 .text-center { text-align: center; }
 .text-left { text-align: left; }
 .text-right { text-align: right; }
+// Fin de utilidades globales.
 
-// ── TAILWIND CSS (AFTER Figma design) ──────────────────────────────────────
-// Order: Figma theme → utility classes → Tailwind (lowest priority)
-@tailwind base;
-@tailwind components;
-@tailwind utilities;

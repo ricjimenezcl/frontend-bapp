@@ -48,7 +48,7 @@
 
     <!-- Error -->
     <div *ngIf="!isLoading() && error()" class="state-card state-card--error">
-      <ion-icon name="warning-outline"></ion-icon>
+      <app-iconify-icon icon="mdi:alert-circle" aria-hidden="true"></app-iconify-icon>
       <p>{{ error() }}</p>
       <button class="retry-btn" type="button" (click)="refreshConversations()">Reintentar</button>
     </div>

@@ -1,4 +1,5 @@
 <ion-modal
+  *ngIf="!externallyPresented"
   [isOpen]="isOpen"
   (didDismiss)="closeModal()"
   [backdropDismiss]="true"
@@ -6,12 +7,19 @@
   cssClass="access-auth-modal"
 >
   <ng-template>
+    <ng-container *ngTemplateOutlet="authContent"></ng-container>
+  </ng-template>
+</ion-modal>
+
+<ng-container *ngIf="externallyPresented" [ngTemplateOutlet]="authContent"></ng-container>
+
+<ng-template #authContent>
     <ion-header>
       <ion-toolbar color="primary">
         <ion-title>{{ mode === 'login' ? 'Iniciar Sesión' : 'Crear Cuenta' }}</ion-title>
         <ion-buttons slot="end">
           <ion-button (click)="closeModal()">
-            <ion-icon name="close" slot="icon-only"></ion-icon>
+            <app-iconify-icon icon="mdi:close" slot="icon-only"></app-iconify-icon>
           </ion-button>
         </ion-buttons>
       </ion-toolbar>
@@ -19,7 +27,7 @@
 
     <div class="bm-scroll-content ion-padding">
       <div class="bm-provider-summary">
-        <ion-icon name="person-circle-outline" color="primary" class="bm-biz-icon"></ion-icon>
+        <app-iconify-icon icon="mdi:account-outline" class="bapp-menu-icon bm-biz-icon"></app-iconify-icon>
         <div>
           <div class="bm-provider-name">
             {{ mode === 'login' ? 'Accede para continuar' : (role === 'provider' ? 'Registra tu perfil proveedor' : 'Registra tu perfil cliente') }}
@@ -35,17 +43,16 @@
       </div>
 
       <div *ngIf="error" class="bm-error access-auth-error">
-        <ion-icon name="alert-circle" color="danger"></ion-icon> {{ error }}
+        <app-iconify-icon icon="mdi:alert-circle"></app-iconify-icon> {{ error }}
       </div>
 
       <ng-container *ngIf="mode === 'login'">
         <div class="bm-section">
           <div class="bm-label">
-            <ion-icon name="mail"></ion-icon>
             Correo electrónico
           </div>
           <ion-item lines="none" class="bm-item">
-            <ion-icon name="mail-outline" slot="start" color="primary"></ion-icon>
+            <app-iconify-icon icon="mdi:mail-outline" class="bapp-menu-icon" slot="start"></app-iconify-icon>
             <ion-input
               type="email"
               placeholder="tu@email.com"
@@ -57,23 +64,24 @@
 
         <div class="bm-section">
           <div class="bm-label">
-            <ion-icon name="lock-closed"></ion-icon>
             Contraseña
           </div>
           <ion-item lines="none" class="bm-item">
-            <ion-icon name="lock-closed-outline" slot="start" color="primary"></ion-icon>
+            <app-iconify-icon icon="mdi:lock-outline" class="bapp-menu-icon" slot="start"></app-iconify-icon>
             <ion-input
               type="password"
               placeholder="••••••••"
               [(ngModel)]="loginPassword"
               autocomplete="current-password"
-            ></ion-input>
+            >
+              <ion-input-password-toggle slot="end"></ion-input-password-toggle>
+            </ion-input>
           </ion-item>
         </div>
 
-        <ion-button expand="block" color="primary" size="large" (click)="submitAuth()" [disabled]="loading">
+        <ion-button class="bm-primary-btn" expand="block" color="primary" size="large" (click)="submitAuth()" [disabled]="loading">
           <ion-spinner *ngIf="loading" name="crescent" slot="start" style="width:18px;height:18px"></ion-spinner>
-          <ion-icon *ngIf="!loading" name="log-in-outline" slot="start"></ion-icon>
+          <app-iconify-icon *ngIf="!loading" icon="mdi:login" slot="start"></app-iconify-icon>
           {{ loading ? 'Ingresando...' : 'Iniciar sesión' }}
         </ion-button>
       </ng-container>
@@ -85,7 +93,7 @@
               Nombre completo
             </div>
             <ion-item lines="none" class="bm-item">
-              <ion-icon name="person-outline" slot="start" color="primary"></ion-icon>
+              <app-iconify-icon icon="mdi:account-outline" class="bapp-menu-icon" slot="start"></app-iconify-icon>
               <ion-input type="text" placeholder="Tu nombre" [(ngModel)]="registerFullName"></ion-input>
             </ion-item>
           </div>
@@ -95,7 +103,7 @@
               Correo electrónico
             </div>
             <ion-item lines="none" class="bm-item">
-              <ion-icon name="mail-outline" slot="start" color="primary"></ion-icon>
+              <app-iconify-icon icon="mdi:mail-outline" class="bapp-menu-icon" slot="start"></app-iconify-icon>
               <ion-input type="email" placeholder="tu@email.com" [(ngModel)]="registerEmail" (ionInput)="onEmailInput($event)" autocomplete="email" inputmode="email"></ion-input>
             </ion-item>
           </div>
@@ -105,7 +113,7 @@
               Teléfono
             </div>
             <ion-item lines="none" class="bm-item">
-              <ion-icon name="call-outline" slot="start" color="primary"></ion-icon>
+              <app-iconify-icon icon="mdi:phone-outline" class="bapp-menu-icon" slot="start"></app-iconify-icon>
               <ion-input type="tel" placeholder="+56 9 1234 5678" [(ngModel)]="registerPhone" (ionInput)="onPhoneInput($event)" autocomplete="tel" inputmode="numeric"></ion-input>
             </ion-item>
           </div>
@@ -115,7 +123,7 @@
               RUT
             </div>
             <ion-item lines="none" class="bm-item">
-              <ion-icon name="document-text-outline" slot="start" color="primary"></ion-icon>
+              <app-iconify-icon icon="mdi:document-outline" class="bapp-menu-icon" slot="start"></app-iconify-icon>
               <ion-input type="text" placeholder="12.345.678-9" [(ngModel)]="registerRun" (ionInput)="onRutInput($event)" inputmode="numeric"></ion-input>
             </ion-item>
           </div>
@@ -125,8 +133,10 @@
               Contraseña
             </div>
             <ion-item lines="none" class="bm-item">
-              <ion-icon name="lock-closed-outline" slot="start" color="primary"></ion-icon>
-              <ion-input type="password" placeholder="Mínimo 8 caracteres" [(ngModel)]="registerPassword" autocomplete="new-password"></ion-input>
+              <app-iconify-icon icon="mdi:lock-outline" class="bapp-menu-icon" slot="start"></app-iconify-icon>
+              <ion-input type="password" placeholder="Mínimo 8 caracteres" [(ngModel)]="registerPassword" autocomplete="new-password">
+                <ion-input-password-toggle slot="end"></ion-input-password-toggle>
+              </ion-input>
             </ion-item>
           </div>
 
@@ -135,8 +145,10 @@
               Confirmar contraseña
             </div>
             <ion-item lines="none" class="bm-item">
-              <ion-icon name="shield-checkmark-outline" slot="start" color="primary"></ion-icon>
-              <ion-input type="password" placeholder="Repite tu contraseña" [(ngModel)]="registerConfirmPassword" autocomplete="new-password"></ion-input>
+              <app-iconify-icon icon="mdi:shield-check" class="bapp-menu-icon" slot="start"></app-iconify-icon>
+              <ion-input type="password" placeholder="Repite tu contraseña" [(ngModel)]="registerConfirmPassword" autocomplete="new-password">
+                <ion-input-password-toggle slot="end"></ion-input-password-toggle>
+              </ion-input>
             </ion-item>
           </div>
 
@@ -147,9 +159,9 @@
             </ion-item>
           </div>
 
-          <ion-button expand="block" color="primary" size="large" (click)="submitAuth()" [disabled]="loading">
+          <ion-button *ngIf="role === 'provider'" class="bm-primary-btn" expand="block" color="primary" size="large" (click)="submitAuth()" [disabled]="loading">
             <ion-spinner *ngIf="loading" name="crescent" slot="start" style="width:18px;height:18px"></ion-spinner>
-            <ion-icon *ngIf="!loading" name="arrow-forward-outline" slot="start"></ion-icon>
+            <app-iconify-icon *ngIf="!loading" icon="mdi:arrow-right" slot="start"></app-iconify-icon>
             {{ loading ? 'Procesando...' : 'Siguiente' }}
           </ion-button>
         </ng-container>
@@ -157,7 +169,7 @@
         <ng-container *ngIf="role === 'provider' && providerRegistrationStep === 2">
           <div class="bm-section">
             <div class="bm-label">
-              <ion-icon name="camera"></ion-icon>
+              <app-iconify-icon icon="mdi:camera-outline"></app-iconify-icon>
               Foto de perfil
             </div>
 
@@ -169,7 +181,7 @@
             </div>
 
             <ion-button expand="block" fill="outline" (click)="takePhoto()" [disabled]="isTakingPhoto">
-              <ion-icon name="camera-outline" slot="start"></ion-icon>
+              <app-iconify-icon icon="mdi:camera-outline" class="bapp-menu-icon" slot="start"></app-iconify-icon>
               {{ isTakingPhoto ? 'Procesando...' : (avatarPreview ? 'Cambiar foto' : 'Tomar foto') }}
             </ion-button>
           </div>
@@ -179,7 +191,7 @@
               Biografía / descripción
             </div>
             <ion-item lines="none" class="bm-item">
-              <ion-icon name="reader-outline" slot="start" color="primary"></ion-icon>
+              <app-iconify-icon icon="mdi:reader-outline" class="bapp-menu-icon" slot="start"></app-iconify-icon>
               <ion-input type="text" placeholder="Cuéntanos sobre tu experiencia" [(ngModel)]="registerBio"></ion-input>
             </ion-item>
           </div>
@@ -191,27 +203,31 @@
             </ion-item>
           </div>
 
-          <ion-button expand="block" color="primary" size="large" (click)="submitAuth()" [disabled]="loading">
+          <ion-button class="bm-primary-btn" expand="block" color="primary" size="large" (click)="submitAuth()" [disabled]="loading">
             <ion-spinner *ngIf="loading" name="crescent" slot="start" style="width:18px;height:18px"></ion-spinner>
-            <ion-icon *ngIf="!loading" name="person-add-outline" slot="start"></ion-icon>
+            <app-iconify-icon *ngIf="!loading" icon="mdi:account-plus-outline" slot="start"></app-iconify-icon>
             {{ loading ? 'Creando cuenta...' : 'Crear cuenta' }}
           </ion-button>
         </ng-container>
 
         <ng-container *ngIf="role === 'client'">
-          <div class="bm-section bm-terms" *ngIf="role === 'client'">
+          <div class="bm-section bm-terms">
             <ion-item lines="none" class="bm-checkbox-item">
               <ion-checkbox slot="start" [(ngModel)]="registerEmailOptIn"></ion-checkbox>
               <ion-label>Quiero recibir novedades y promociones por correo.</ion-label>
             </ion-item>
           </div>
 
-          <ion-button expand="block" color="primary" size="large" (click)="submitAuth()" [disabled]="loading">
+          <ion-button class="bm-primary-btn" expand="block" color="primary" size="large" (click)="submitAuth()" [disabled]="loading">
             <ion-spinner *ngIf="loading" name="crescent" slot="start" style="width:18px;height:18px"></ion-spinner>
-            <ion-icon *ngIf="!loading" name="person-add-outline" slot="start"></ion-icon>
+            <app-iconify-icon *ngIf="!loading" icon="mdi:account-plus-outline" slot="start"></app-iconify-icon>
             {{ loading ? 'Creando cuenta...' : 'Crear cuenta' }}
           </ion-button>
         </ng-container>
+
+        <button type="button" class="bm-login-link" (click)="error = ''; configure({ mode: 'login', role: role })" [disabled]="loading">
+          Ya tengo cuenta
+        </button>
       </ng-container>
 
       <div class="divider">
@@ -221,7 +237,16 @@
       </div>
 
       <div class="access-social-btns">
-        <button type="button" class="social-btn social-btn--google" (click)="loginWithGoogle()" [disabled]="loading">
+        <div class="google-btn-container" *ngIf="!isNativePlatform">
+          <div #googleButtonHost class="google-button-host"></div>
+        </div>
+
+        <button
+          *ngIf="isNativePlatform"
+          type="button"
+          class="social-btn social-btn--google"
+          (click)="loginWithGoogle()"
+          [disabled]="loading">
           <svg class="google-icon" viewBox="0 0 24 24" aria-hidden="true">
             <path fill="#EA4335" d="M12 10.2v3.9h5.4c-.2 1.4-1.7 4.1-5.4 4.1-3.2 0-5.8-2.7-5.8-6s2.6-6 5.8-6c1.8 0 3.1.8 3.8 1.5l2.6-2.5C16.9 3.7 14.8 3 12 3 7.1 3 3 7.1 3 12s4.1 9 9 9c5.2 0 8.6-3.7 8.6-8.9 0-.6-.1-1.2-.2-1.7H12z"/>
           </svg>
@@ -243,5 +268,4 @@
         </button>
       </div>
     </div>
-  </ng-template>
-</ion-modal>
+</ng-template>

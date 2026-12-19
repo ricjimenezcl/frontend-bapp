@@ -3,13 +3,14 @@ import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { IonicModule } from '@ionic/angular';
 import { AuthService } from '../../services/auth.service';
+import { IconifyIconComponent } from '../../../../shared/components/iconify-icon/iconify-icon.component';
 
 @Component({
   selector: 'app-email-verification',
   templateUrl: './email-verification.page.html',
   styleUrls: ['./email-verification.page.scss'],
   standalone: true,
-  imports: [CommonModule, IonicModule],
+  imports: [CommonModule, IonicModule, IconifyIconComponent],
 })
 export class EmailVerificationPage implements OnInit {
   status: 'loading' | 'success' | 'error' | 'expired' = 'loading';

@@ -1,33 +1,32 @@
 // src/app/auth/guards/auth.guard.ts
 import { inject } from '@angular/core';
 import { Router, CanActivateFn, ActivatedRouteSnapshot, RouterStateSnapshot } from '@angular/router';
-import { ModalController } from '@ionic/angular';
+import { ModalController } from '@ionic/angular/standalone';
 import { AuthService } from '../services/auth.service';
 import { AccessAuthModalComponent } from '../../../shared/components/access-auth-modal/access-auth-modal.component';
+
+let guestAccessModalPending = false;
 
 const openGuestAccessModal = async (
   mode: 'login' | 'register' = 'register',
   guestRole: 'client' | 'provider' = 'client'
 ) => {
+  if (guestAccessModalPending) return;
+  guestAccessModalPending = true;
   const modalCtrl = inject(ModalController);
-  const modal = await modalCtrl.create({
-    component: AccessAuthModalComponent,
-    backdropDismiss: true,
-    cssClass: 'access-auth-modal'
-  });
-
-  const resolvedRole = guestRole === 'provider' ? 'provider' : 'client';
-  const instance = (modal as any).componentInstance as AccessAuthModalComponent | undefined;
-  if (instance) {
-    instance.configure({
-      mode,
-      role: resolvedRole,
-      appleSignInAvailable: false
+  try {
+    const modal = await modalCtrl.create({
+      component: AccessAuthModalComponent,
+      componentProps: { externallyPresented: true, mode, role: guestRole },
+      backdropDismiss: true,
+      cssClass: 'access-auth-modal'
     });
-    instance.open(mode, resolvedRole);
-  }
 
-  await modal.present();
+    await modal.present();
+    await modal.onDidDismiss();
+  } finally {
+    guestAccessModalPending = false;
+  }
 };
 
 /**

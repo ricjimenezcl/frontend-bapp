@@ -12,7 +12,7 @@
       </div>
       <ion-buttons slot="end">
         <ion-button (click)="cancel()" class="as-close-btn" aria-label="Cerrar">
-          <ion-icon name="close" slot="icon-only"></ion-icon>
+          <app-iconify-icon icon="mdi:close" slot="icon-only"></app-iconify-icon>
         </ion-button>
       </ion-buttons>
     </div>
@@ -32,7 +32,7 @@
     <!-- ══ IDENTITY GATE: bloqueado hasta verificar identidad ════════ -->
     <div class="as-gate" *ngIf="identityCheckDone && showIdentityGate">
       <div class="as-gate-icon">
-        <ion-icon name="shield-checkmark-outline"></ion-icon>
+        <app-iconify-icon icon="mdi:shield-check"></app-iconify-icon>
       </div>
       <h2 class="as-gate-title">Verificación de identidad requerida</h2>
       <p class="as-gate-desc">{{ identityMessage }}</p>
@@ -103,7 +103,7 @@
 
         <!-- Sin subcategorías en la categoría -->
         <p class="as-hint" *ngIf="!loadingSubcategories && selectedMainCategoryId && subcategoryOptions.length === 0">
-          <ion-icon name="alert-circle-outline"></ion-icon>
+          <app-iconify-icon icon="mdi:alert-circle"></app-iconify-icon>
           No hay subcategorías disponibles para esta categoría.
         </p>
 
@@ -135,7 +135,7 @@
 
         <!-- Sin servicios en la subcategoría -->
         <p class="as-hint" *ngIf="!loadingSubServices && selectedSubcategoryId && subServices.length === 0">
-          <ion-icon name="alert-circle-outline"></ion-icon>
+          <app-iconify-icon icon="mdi:alert-circle"></app-iconify-icon>
           No hay servicios disponibles para esta subcategoría.
         </p>
       </div>
@@ -144,7 +144,7 @@
       <div class="as-section">
         <div class="as-section-header">
           <div class="as-section-icon">
-            <ion-icon name="document-text-outline"></ion-icon>
+            <app-iconify-icon icon="mdi:file-document-outline"></app-iconify-icon>
           </div>
           <h2 class="as-section-title">Información del servicio</h2>
         </div>
@@ -315,7 +315,7 @@
           [class.as-file-upload-btn--disabled]="portfolioImages.length >= MAX_PORTFOLIO_IMAGES || uploadingImages"
           (click)="selectImageSource()"
           [disabled]="portfolioImages.length >= MAX_PORTFOLIO_IMAGES || uploadingImages">
-          <ion-icon name="camera-outline"></ion-icon>
+          <app-iconify-icon icon="mdi:camera-outline"></app-iconify-icon>
           <span *ngIf="!uploadingImages">Agregar foto</span>
           <span *ngIf="uploadingImages">Subiendo...</span>
         </button>
@@ -336,7 +336,7 @@
         </div>
 
         <p class="as-hint">
-          <ion-icon name="information-circle-outline"></ion-icon>
+          <app-iconify-icon icon="mdi:information-outline"></app-iconify-icon>
           Formatos: JPG, PNG, WEBP. Máximo 5 MB por imagen.
         </p>
       </div>
@@ -345,7 +345,7 @@
       <div class="as-section">
         <div class="as-section-header">
           <div class="as-section-icon">
-            <ion-icon name="time-outline"></ion-icon>
+            <app-iconify-icon icon="mdi:clock-outline"></app-iconify-icon>
           </div>
           <h2 class="as-section-title">Horario disponible</h2>
         </div>

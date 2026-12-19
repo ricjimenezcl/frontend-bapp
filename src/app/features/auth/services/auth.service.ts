@@ -1,7 +1,7 @@
 // auth.service.ts (versión corregida)
 import { Injectable, inject } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { Observable, BehaviorSubject, forkJoin } from 'rxjs';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { Observable, BehaviorSubject, forkJoin, throwError } from 'rxjs';
 import { tap, catchError, map } from 'rxjs/operators';
 import { environment } from '../../../../environments/environment';
 import { SocialAuthService, SocialUser } from '@abacritt/angularx-social-login';
@@ -450,7 +450,17 @@ export class AuthService {
 
     return this.http.post(`${this.apiUrl}/auth/login`, body).pipe(
       tap((response: any) => {
-        console.log('Login exitoso:', response);
+        console.log('Respuesta de login:', response);
+
+        if (!response || typeof response !== 'object' || !response.access_token) {
+          throw new HttpErrorResponse({
+            status: 401,
+            statusText: 'Unauthorized',
+            url: `${this.apiUrl}/auth/login`,
+            error: { detail: 'Email o contraseña incorrectos' }
+          });
+        }
+
         this.persistTokens(response.access_token, response.refresh_token);
         
         let tempUser: User;
@@ -487,7 +497,7 @@ export class AuthService {
       }),
       catchError((error) => {
         console.error('Error en login:', error);
-        throw error;
+        return throwError(() => error);
       })
     );
   }

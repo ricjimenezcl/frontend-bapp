@@ -9,7 +9,7 @@
         <p>Arrastra el mapa para posicionar el pin</p>
       </div>
       <button class="close-btn" (click)="cancelSelection()" type="button">
-        <ion-icon name="close-outline"></ion-icon>
+        <app-iconify-icon icon="mdi:close"></app-iconify-icon>
       </button>
     </div>
     
@@ -35,7 +35,7 @@
       
       <!-- Error alert -->
       <div class="error-alert" *ngIf="locationError()">
-        <ion-icon name="alert-circle"></ion-icon>
+        <app-iconify-icon icon="mdi:alert-circle"></app-iconify-icon>
         <p>{{ locationError() }}</p>
       </div>
       

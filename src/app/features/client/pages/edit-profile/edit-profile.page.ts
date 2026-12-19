@@ -11,13 +11,14 @@ import { DEFAULT_AVATAR_URL } from '../../../../core/constants/default-avatar';
 import { ClientService, ClientProfile } from '../../services/client.service';
 import { CameraService } from '../../../../shared/services/camera.service';
 import { ContentFilterService } from '../../../../shared/services/content-filter.service';
+import { IconifyIconComponent } from '../../../../shared/components/iconify-icon/iconify-icon.component';
 
 @Component({
   selector: 'app-edit-profile',
   templateUrl: './edit-profile.page.html',
   styleUrls: ['./edit-profile.page.scss'],
   standalone: true,
-  imports: [CommonModule, IonicModule, FormsModule]
+  imports: [CommonModule, IonicModule, FormsModule, IconifyIconComponent]
 })
 export class EditProfilePage implements OnInit {
   currentUser: any;

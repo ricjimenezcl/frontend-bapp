@@ -91,7 +91,7 @@ ion-content {
   &.selected {
     .tile-icon-wrap {
       border-color: var(--bapp-color-primary);
-      background: linear-gradient(135deg, rgba(253,215,53,0.2) 0%, rgba(240,165,0,0.12) 100%);
+      background: var(--bapp-color-primary-glow);
     }
 
     .tile-label {
@@ -104,8 +104,8 @@ ion-content {
     width: 100%;
     aspect-ratio: 1;
     border-radius: var(--bapp-radius-lg);
-    background: linear-gradient(135deg, rgba(253,215,53,0.14) 0%, rgba(240,165,0,0.08) 100%);
-    border: 1px solid rgba(253,215,53,0.2);
+    background: var(--bapp-color-primary-subtle);
+    border: 1px solid var(--bapp-border-primary);
     @include flex-center;
     overflow: hidden;
     transition: background var(--bapp-transition-fast), border-color var(--bapp-transition-fast);
@@ -128,7 +128,7 @@ ion-content {
 // ─── Subcategory section ───────────────────────────────────────────────────
 .subcategory-section {
   margin-top: var(--bapp-space-3);
-  border-top: 2px solid rgba(253,215,53,0.25);
+  border-top: 2px solid var(--bapp-border-primary);
   padding-top: var(--bapp-space-1);
   animation: slideDown 0.22s ease;
 }
@@ -173,8 +173,8 @@ ion-content {
   transition: border-color var(--bapp-transition-fast), background var(--bapp-transition-fast);
 
   &.selected {
-    border-color: rgba(253,215,53,0.4);
-    background: linear-gradient(135deg, rgba(253,215,53,0.08) 0%, rgba(240,165,0,0.04) 100%);
+    border-color: var(--bapp-border-primary);
+    background: var(--bapp-color-primary-subtle);
   }
 
   .service-card-header {
@@ -184,7 +184,7 @@ ion-content {
 
     ion-checkbox.service-checkbox {
       --color: var(--bapp-text-secondary);
-      --color-checked: #000;
+      --color-checked: var(--bapp-color-on-primary);
       --background-checked: var(--bapp-color-primary);
       --border-color: var(--bapp-border);
       --border-color-checked: var(--bapp-color-primary);
@@ -224,7 +224,7 @@ ion-content {
   @include flex-column-center;
   padding: var(--bapp-space-8) var(--bapp-space-5);
   text-align: center;
-  background: rgba(255,255,255,0.03);
+  background: var(--bapp-surface-hover);
   border-radius: var(--bapp-radius-lg);
   border: 1px dashed var(--bapp-border);
   margin: var(--bapp-space-3) var(--bapp-space-4);
@@ -251,8 +251,8 @@ ion-content {
   margin: var(--bapp-space-4) var(--bapp-space-4);
 
   .hint-card {
-    background: linear-gradient(135deg, rgba(253,215,53,0.1) 0%, rgba(240,165,0,0.05) 100%);
-    border: 1px solid rgba(253,215,53,0.2);
+    background: var(--bapp-color-primary-subtle);
+    border: 1px solid var(--bapp-border-primary);
     border-radius: var(--bapp-radius-xl);
     padding: var(--bapp-space-6) var(--bapp-space-4);
     text-align: center;
@@ -289,7 +289,7 @@ ion-footer {
   --background: var(--bapp-bg-card);
   background: var(--bapp-bg-card);
   border-top: 1px solid var(--bapp-border);
-  box-shadow: 0 -4px 20px rgba(0,0,0,0.35);
+  box-shadow: var(--bapp-shadow-md);
 
   ion-toolbar {
     --background: var(--bapp-bg-card);
@@ -321,9 +321,9 @@ ion-footer {
     }
 
     &.btn-confirm {
-      --background: linear-gradient(135deg, #FDE68A 0%, #f0a500 100%);
-      --color: #000;
-      --box-shadow: 0 4px 12px rgba(253,215,53,0.3);
+      --background: var(--bapp-gradient-primary);
+      --color: var(--bapp-color-on-primary);
+      --box-shadow: var(--bapp-shadow-primary);
     }
 
     &[disabled], &.button-disabled { opacity: 0.4; }

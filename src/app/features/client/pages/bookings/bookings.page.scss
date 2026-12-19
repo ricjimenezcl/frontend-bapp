@@ -24,7 +24,7 @@ ion-header.bk-header {
       --background: transparent;
       --background-checked: var(--bapp-color-primary);
       --color: var(--bapp-text-tertiary);
-      --color-checked: #000;
+      --color-checked: var(--bapp-bg-base);
       --border-radius: calc(var(--bapp-radius-lg) - 3px);
       --indicator-height: 0;
       --padding-top: 6px;
@@ -104,12 +104,12 @@ ion-content.bk-content { --background: var(--bapp-bg-page); }
     width: clamp(36px, 10vw, 48px);
     height: clamp(36px, 10vw, 48px);
     border-radius: var(--bapp-radius-xl);
-    background: rgba(253,215,53,0.1);
-    border: 1px solid rgba(253,215,53,0.25);
+    background: var(--bapp-color-primary-subtle);
+    border: 1px solid var(--bapp-border-primary);
     @include flex-center;
     flex-shrink: 0;
 
-    ion-icon { font-size: clamp(18px, 5vw, 22px); color: var(--bapp-color-primary); }
+    app-iconify-icon { font-size: clamp(18px, 5vw, 22px); color: var(--bapp-color-primary); }
   }
 
   .bk-service-info {
@@ -142,12 +142,12 @@ ion-content.bk-content { --background: var(--bapp-bg-page); }
   border-radius: var(--bapp-radius-full);
   flex-shrink: 0;
 
-  &[data-status="APPROVED"]   { background: rgba(34,197,94,0.15);  color: var(--bapp-color-success); }
-  &[data-status="CONFIRMED"]  { background: rgba(34,197,94,0.15);  color: var(--bapp-color-success); }
-  &[data-status="PENDING"]    { background: rgba(253,215,53,0.18); color: #C89800; }
-  &[data-status="COMPLETED"]  { background: rgba(14,165,233,0.15); color: var(--bapp-color-accent); }
-  &[data-status="REJECTED"]   { background: rgba(244,67,54,0.15);  color: var(--bapp-color-danger); }
-  &[data-status="CANCELLED"]  { background: rgba(244,67,54,0.15);  color: var(--bapp-color-danger); }
+  &[data-status="APPROVED"]   { background: var(--bapp-color-success-subtle); color: var(--bapp-color-success); }
+  &[data-status="CONFIRMED"]  { background: var(--bapp-color-success-subtle); color: var(--bapp-color-success); }
+  &[data-status="PENDING"]    { background: var(--bapp-color-warning-subtle); color: var(--bapp-text-warning); }
+  &[data-status="COMPLETED"]  { background: var(--bapp-color-accent-subtle); color: var(--bapp-color-accent); }
+  &[data-status="REJECTED"]   { background: var(--bapp-color-danger-subtle); color: var(--bapp-color-danger); }
+  &[data-status="CANCELLED"]  { background: var(--bapp-color-danger-subtle); color: var(--bapp-color-danger); }
 }
 
 .bk-divider {
@@ -210,28 +210,28 @@ ion-content.bk-content { --background: var(--bapp-bg-page); }
   transition: all var(--bapp-transition-fast);
   border: 1.5px solid transparent;
 
-  ion-icon { font-size: 15px; }
+  ion-icon, app-iconify-icon { font-size: 15px; }
   ion-spinner { width: 14px; height: 14px; }
 
   &:active { transform: scale(0.97); }
   &:disabled { opacity: 0.45; pointer-events: none; }
 
   &.bk-btn-chat {
-    background: rgba(253,215,53,0.1);
-    border-color: rgba(253,215,53,0.35);
-    color: #C89800;
+    background: var(--bapp-color-primary-subtle);
+    border-color: var(--bapp-border-primary);
+    color: var(--bapp-color-primary);
   }
 
   &.bk-btn-cancel {
-    background: rgba(244,67,54,0.08);
-    border-color: rgba(244,67,54,0.25);
+    background: rgba(var(--bapp-color-danger-rgb), 0.08);
+    border-color: rgba(var(--bapp-color-danger-rgb), 0.25);
     color: var(--bapp-color-danger);
   }
 
   &.bk-btn-review {
-    background: rgba(253,215,53,0.1);
-    border-color: rgba(253,215,53,0.35);
-    color: #C89800;
+    background: var(--bapp-color-primary-subtle);
+    border-color: var(--bapp-border-primary);
+    color: var(--bapp-color-primary);
     flex: 1;
   }
 }
@@ -241,10 +241,10 @@ ion-content.bk-content { --background: var(--bapp-bg-page); }
   gap: var(--bapp-space-2);
   font-size: var(--bapp-text-xs);
   font-weight: var(--bapp-weight-semibold);
-  color: var(--bapp-color-accent, #0ea5e9);
+  color: var(--bapp-color-accent);
   padding: var(--bapp-space-1) 0;
 
-  ion-icon { font-size: 14px; color: var(--bapp-color-primary); }
+  app-iconify-icon { font-size: 14px; color: var(--bapp-color-primary); }
 }
 
 // ── Empty state ───────────────────────────────────────────────────────────────
@@ -261,7 +261,7 @@ ion-content.bk-content { --background: var(--bapp-bg-page); }
     background: var(--bapp-surface-elevated);
     @include flex-center;
 
-    ion-icon { font-size: 36px; color: var(--bapp-text-disabled); opacity: 0.5; }
+    app-iconify-icon { font-size: 36px; color: var(--bapp-text-disabled); opacity: 0.5; }
   }
 
   .bk-empty-title {

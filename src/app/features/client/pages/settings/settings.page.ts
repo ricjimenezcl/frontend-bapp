@@ -7,13 +7,14 @@ import { I18nService } from '../../../../shared/services/i18n.service';
 import { UserSettingsService } from '../../../../shared/services/user-settings.service';
 import { AuthService } from '../../../../features/auth/services/auth.service';
 import { ApiService } from '../../../../shared/services/api.service';
+import { IconifyIconComponent } from '../../../../shared/components/iconify-icon/iconify-icon.component';
 
 @Component({
   selector: 'app-settings',
   templateUrl: './settings.page.html',
   styleUrls: ['./settings.page.scss'],
   standalone: true,
-  imports: [CommonModule, IonicModule, FormsModule]
+  imports: [CommonModule, IonicModule, FormsModule, IconifyIconComponent]
 })
 export class SettingsPage implements OnInit {
   currentLanguage = 'es';

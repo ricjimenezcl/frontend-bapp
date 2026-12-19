@@ -32,7 +32,7 @@ ion-modal {
   padding: 56px var(--bapp-space-6) var(--bapp-space-6);
   background: linear-gradient(
     180deg,
-    rgba(253, 215, 53, 0.10) 0%,
+    rgba(var(--bapp-color-primary-rgb), 0.10) 0%,
     var(--bapp-bg-page) 100%
   );
   border-bottom: 1px solid var(--bapp-border);
@@ -70,7 +70,7 @@ ion-modal {
   border-radius: 50%;
   object-fit: cover;
   border: 3px solid var(--bapp-color-primary);
-  box-shadow: 0 0 0 6px rgba(253, 215, 53, 0.15);
+  box-shadow: 0 0 0 6px rgba(var(--bapp-color-primary-rgb), 0.15);
   display: block;
 }
 
@@ -691,15 +691,15 @@ ion-modal {
   &.cal-day--disabled { opacity: 0.35; cursor: not-allowed; }
 
   &.cal-day--active {
-    border-color: rgba(253, 215, 53, 0.35);
-    background: rgba(253, 215, 53, 0.07);
+    border-color: var(--bapp-border-primary);
+    background: rgba(var(--bapp-color-primary-rgb), 0.07);
     cursor: pointer;
 
     .cal-num { color: var(--bapp-color-primary); }
     .cal-weekday, .cal-month { color: var(--bapp-text-secondary); }
 
     &:hover {
-      background: rgba(253, 215, 53, 0.15);
+      background: rgba(var(--bapp-color-primary-rgb), 0.15);
       border-color: var(--bapp-color-primary);
     }
   }
@@ -707,7 +707,7 @@ ion-modal {
   &.cal-day--selected {
     background: var(--bapp-color-primary);
     border-color: var(--bapp-color-primary);
-    box-shadow: 0 4px 14px rgba(253, 215, 53, 0.35);
+    box-shadow: 0 4px 14px rgba(var(--bapp-color-primary-rgb), 0.35);
 
     .cal-weekday, .cal-num, .cal-month { color: var(--bapp-text-inverse); }
   }
@@ -735,7 +735,7 @@ ion-modal {
   transition: all var(--bapp-transition-fast);
 
   &:hover:not(:disabled):not(.booked) {
-    background: rgba(253, 215, 53, 0.12);
+    background: rgba(var(--bapp-color-primary-rgb), 0.12);
     border-color: var(--bapp-color-primary);
   }
 
@@ -951,7 +951,7 @@ ion-modal {
   gap: var(--bapp-space-2);
   width: 100%;
   height: var(--bapp-button-h-md);
-  background: linear-gradient(135deg, rgba(253, 215, 53, 0.08) 0%, rgba(253, 215, 53, 0.02) 100%);
+  background: linear-gradient(135deg, rgba(var(--bapp-color-primary-rgb), 0.08) 0%, rgba(var(--bapp-color-primary-rgb), 0.02) 100%);
   border: 1.5px solid var(--bapp-color-primary);
   border-radius: var(--bapp-radius-xl);
   color: var(--bapp-color-primary);
@@ -965,7 +965,7 @@ ion-modal {
 
   &:active {
     transform: scale(0.98);
-    background: linear-gradient(135deg, rgba(253, 215, 53, 0.12) 0%, rgba(253, 215, 53, 0.04) 100%);
+    background: linear-gradient(135deg, rgba(var(--bapp-color-primary-rgb), 0.12) 0%, rgba(var(--bapp-color-primary-rgb), 0.04) 100%);
   }
 }
 

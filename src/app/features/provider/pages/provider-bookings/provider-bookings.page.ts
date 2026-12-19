@@ -8,13 +8,14 @@ import { ProviderBookingService } from '../../services/provider-booking.service'
 import { BookingResponse, BookingStatus } from '../../../../core/models/booking.model';
 import { ClientService } from '../../../../features/client/services/client.service';
 import { RouterModule } from '@angular/router';
+import { IconifyIconComponent } from '../../../../shared/components/iconify-icon/iconify-icon.component';
 
 @Component({
   selector: 'app-provider-bookings',
   templateUrl: './provider-bookings.page.html',
   styleUrls: ['./provider-bookings.page.scss'],
   standalone: true,
-  imports: [CommonModule, FormsModule, IonicModule, RouterModule]
+  imports: [CommonModule, FormsModule, IonicModule, RouterModule, IconifyIconComponent]
 })
 export class ProviderBookingsPage implements OnInit, OnDestroy {
   private readonly destroy$ = new Subject<void>();

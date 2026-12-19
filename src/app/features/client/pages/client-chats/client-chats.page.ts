@@ -11,13 +11,14 @@ import { ConversationUI, NotificationType } from '../../../../core/models/chat.m
 import { WebSocketService } from '../../../../core/services/websocket.service';
 import { AuthService } from '../../../../features/auth/services/auth.service';
 import { NotificationRealtimeService } from '../../../../core/services/notification-realtime.service';
+import { IconifyIconComponent } from '../../../../shared/components/iconify-icon/iconify-icon.component';
 
 @Component({
   selector: 'app-client-chats',
   templateUrl: './client-chats.page.html',
   styleUrls: ['./client-chats.page.scss'],
   standalone: true,
-  imports: [CommonModule, FormsModule, IonicModule]
+  imports: [CommonModule, FormsModule, IonicModule, IconifyIconComponent]
 })
 export class ClientChatsPage implements OnInit, OnDestroy {
   private readonly destroy$ = new Subject<void>();
