@@ -5,8 +5,8 @@
 
 .ep-header {
   .ep-toolbar {
-    --background: rgba(10, 17, 32, 0.96);
-    --border-color: transparent;
+    --background: var(--bapp-bg-page);
+    --border-width: 0;
   }
 
   .ep-back-btn {
@@ -20,7 +20,9 @@
   }
 }
 
-.ep-content { --background: var(--bapp-gradient-bg-page); }
+.ep-content {
+  --background: var(--bapp-gradient-bg-page);
+}
 
 .ep-wrapper {
   @include flex-column;
@@ -28,6 +30,7 @@
   max-width: 680px;
   margin: 0 auto;
   padding: var(--bapp-space-5) var(--bapp-space-4) calc(80px + env(safe-area-inset-bottom));
+  background: transparent;
 }
 
 .ep-avatar-section {
@@ -76,9 +79,10 @@
   gap: var(--bapp-space-4);
   margin-bottom: var(--bapp-space-5);
   padding: var(--bapp-space-4);
-  background: rgba(255, 255, 255, 0.035);
+  background: var(--bapp-bg-card);
   border: 1px solid var(--bapp-border);
-  border-radius: var(--bapp-radius-xl);
+  border-radius: var(--bapp-radius-2xl);
+  box-shadow: var(--bapp-shadow-card);
 }
 
 .ep-field-group {
@@ -98,9 +102,9 @@
 
 .ep-input-wrap {
   min-height: 56px;
-  background: var(--bapp-bg-card);
-  border: 1px solid var(--bapp-border);
-  border-radius: var(--bapp-radius-lg);
+  background: var(--bapp-bg-card-raised);
+  border: 1.5px solid var(--bapp-border);
+  border-radius: var(--bapp-radius-xl);
   transition: border-color var(--bapp-transition-fast), box-shadow var(--bapp-transition-fast);
 
   &:focus-within {
@@ -152,8 +156,8 @@
 
 .ep-btn-primary {
   border: 0;
-  background: var(--bapp-color-primary);
-  color: var(--bapp-color-on-primary);
+  background: var(--bapp-gradient-primary);
+  color: var(--bapp-text-primary);
   box-shadow: var(--bapp-shadow-primary);
 
   &:disabled { opacity: 0.45; }
@@ -161,6 +165,6 @@
 
 .ep-btn-ghost {
   border: 1px solid var(--bapp-border-medium);
-  background: transparent;
+  background: var(--bapp-bg-card);
   color: var(--bapp-text-primary);
 }

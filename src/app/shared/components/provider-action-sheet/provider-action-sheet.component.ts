@@ -89,7 +89,7 @@ export class ProviderActionSheetComponent implements OnInit {
   isCheckingDescription = false;
   descriptionError = '';
   providerEmail = '';
-  activeDetailTab: string = 'profile';
+  activeDetailTab: 'profile' | 'reviews' | 'contact' = 'profile';
   userLocation: { lat: number; lng: number } | null = null;
 
   private hasShownLocationPrompt = false;
@@ -477,6 +477,17 @@ export class ProviderActionSheetComponent implements OnInit {
   }
 
   openBookingModal() {
+    if (!this.authService.isAuthenticated()) {
+      void this.handleMissingAuthForGuestAction('booking');
+      return;
+    }
+
+    const currentUser = this.authService.getCurrentUser();
+    if (currentUser?.role !== 'CLIENT' && currentUser?.role !== 'PROVIDER') {
+      this.showToast('Las reservas requieren una cuenta cliente o proveedor.', 'warning');
+      return;
+    }
+
     this.showBookingModal = true;
     if (!this.hoursLoaded) {
       this.loadProviderWorkingHours(); // generateCalendarDays se llama al final del subscribe
@@ -1049,6 +1060,12 @@ export class ProviderActionSheetComponent implements OnInit {
       return;
     }
 
+    const currentUser = this.authService.getCurrentUser();
+    if (currentUser?.role !== 'CLIENT') {
+      this.showToast('Los mensajes deben iniciarse desde una cuenta cliente.', 'warning');
+      return;
+    }
+
     // provider_id = providers.id (FK esperado por el endpoint /chat/conversations/{provider_id})
     // id          = service_providers.id — NO usar como fallback, es un ID de tabla diferente
     const providerId = this.provider?.provider_id;
@@ -1065,12 +1082,21 @@ export class ProviderActionSheetComponent implements OnInit {
         this.modalCtrl.dismiss({ action: 'chat' });
         setTimeout(() => this.router.navigate(['/client/chat', conversation.id]), 300);
       }
-    } catch {
-      await this.presentGuestAccessModal({
-        message: 'No pudimos abrir el chat. Regístrate como cliente para contactar con proveedores.',
-        registerRoute: '/auth/login',
-        loginRoute: '/auth/login'
-      });
+    } catch (error: any) {
+      if (!this.authService.isAuthenticated() || error?.status === 401) {
+        await this.handleMissingAuthForGuestAction('chat');
+        return;
+      }
+
+      const detail = error?.error?.detail || error?.error?.message;
+      const detailText = typeof detail === 'string' ? detail : '';
+
+      if (error?.status === 403) {
+        this.showToast(detailText || 'Para abrir un nuevo chat necesitas activar tu plan Premium.', 'warning');
+        return;
+      }
+
+      this.showToast(detailText || 'No pudimos abrir el chat. Intenta nuevamente.', 'danger');
     } finally {
       this.isStartingChat = false;
     }

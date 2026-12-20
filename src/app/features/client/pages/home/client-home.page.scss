@@ -221,71 +221,99 @@ ion-content.ch-content {
   }
 }
 
-// ── Mini dashboard de reservas (BookingStats) ─────────────────────────────
+// ── Mini dashboard de reservas: Metric Cards BAPP ─────────────────────────
 .ch-stats-row {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1px;
-  background: var(--bapp-border);
-  border: 1px solid var(--bapp-border);
-  border-radius: var(--bapp-radius-lg);
-  overflow: hidden;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--bapp-space-2);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
   margin-bottom: var(--bapp-space-4);
 
   &--skeleton { pointer-events: none; }
 }
 
-.ch-stat-box {
-  background: var(--bapp-bg-card);
-  padding: var(--bapp-space-4) var(--bapp-space-2);
+.ch-stat-box.bapp-metric-card--booking {
+  position: relative;
+  min-height: 112px;
+  height: 112px;
+  align-items: center;
+  justify-content: center;
+  gap: var(--bapp-space-1);
+  padding: var(--bapp-space-3) var(--bapp-space-2);
   text-align: center;
+  background: var(--bapp-gradient-bg-dark);
+  border: 1px solid var(--bapp-border-primary);
+  border-radius: var(--bapp-radius-xl);
+  box-shadow: var(--bapp-shadow-card), inset 0 1px 0 var(--bapp-surface-hover);
+  overflow: hidden;
 
-  &--clickable {
-    cursor: pointer;
+  &::before {
+    content: '';
+    position: absolute;
+    width: 96px;
+    height: 96px;
+    top: -48px;
+    right: -48px;
+    border-radius: var(--bapp-radius-full);
+    background: var(--bapp-gradient-primary-radial);
+    opacity: 0.14;
+  }
+
+  h3,
+  p,
+  .ch-stat-icon {
+    position: relative;
+    z-index: 1;
   }
 
   h3 {
+    margin: 0;
+    color: var(--bapp-text-primary);
     font-size: var(--bapp-text-xl);
     font-weight: var(--bapp-font-extrabold);
-    color: var(--bapp-text-primary);
-    margin: 0 0 4px;
-  }
-
-  // Debe ir después de "h3" para sobrescribir su tamaño (misma especificidad)
-  &--plan h3 {
-    font-size: var(--bapp-text-xs);
-    line-height: 1.25;
-    overflow-wrap: break-word;
-    word-break: normal;
-    hyphens: auto;
+    line-height: 1;
   }
 
   p {
+    margin: 0;
+    color: var(--bapp-text-secondary);
     font-size: var(--bapp-text-xs);
     font-weight: var(--bapp-font-semibold);
-    color: var(--bapp-text-tertiary);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    margin: 0;
+    letter-spacing: 0;
+    text-transform: none;
   }
 }
 
-.ch-stat-box h3.ch-stat--success { color: var(--bapp-text-success); }
+.ch-stat-icon {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--bapp-border-primary);
+  border-radius: var(--bapp-radius-lg);
+  background: var(--bapp-color-primary-subtle);
+  color: var(--bapp-color-primary);
+  box-shadow: var(--bapp-shadow-sm);
 
-.ch-sk {
-  background: linear-gradient(90deg, rgba(255,255,255,0.05) 25%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0.05) 75%);
-  background-size: 200% 100%;
-  animation: ch-shimmer 1.4s ease-in-out infinite;
-  border-radius: var(--bapp-radius-sm);
-  margin: 0 auto;
-
-  &--val { width: 32px; height: 20px; margin-bottom: 6px; }
-  &--lbl { width: 48px; height: 10px; }
+  app-iconify-icon {
+    width: 18px;
+    height: 18px;
+  }
 }
 
-@keyframes ch-shimmer {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
+@media (max-width: 360px) {
+  .ch-stats-row {
+    gap: var(--bapp-space-1);
+  }
+
+  .ch-stat-box.bapp-metric-card--booking {
+    min-height: 104px;
+    height: 104px;
+  }
 }
 
 // ── Plan activo / Cuenta gratuita (panel completo, equivalente al plan-panel web) ──

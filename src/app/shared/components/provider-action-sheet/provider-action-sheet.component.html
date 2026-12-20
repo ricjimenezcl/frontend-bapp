@@ -1,5 +1,5 @@
 <!-- HERO SECTION -->
-<div class="pas-hero-section">
+<div class="pas-hero-section bapp-hero">
   <button class="pas-back-btn" (click)="dismiss()" type="button">
     <ion-icon name="arrow-back-outline"></ion-icon>
   </button>
@@ -20,7 +20,7 @@
 </div>
 
 <!-- STATS BAR -->
-<div class="pas-stats-bar">
+<div class="pas-stats-bar bapp-metrics-grid">
   <div class="pas-stat">
     <span class="pas-stat-val">{{ providerReviewCount }}</span>
     <span class="pas-stat-lbl">Reseñas</span>
@@ -50,13 +50,13 @@
   <div *ngIf="activeDetailTab==='profile'" class="pas-tab-body">
 
     <!-- Bio -->
-    <div class="pas-section">
+    <div class="pas-section bapp-card">
       <p class="pas-section-title">Sobre el proveedor</p>
       <p class="pas-desc">{{ providerDescription || 'Proveedor de servicios profesional. Contacta para más información.' }}</p>
     </div>
 
     <!-- Portafolio (dentro de perfil) -->
-    <div class="pas-section">
+    <div class="pas-section bapp-card">
       <p class="pas-section-title">Portafolio</p>
 
       <div *ngIf="isLoadingPortfolio" class="pas-loading">
@@ -84,7 +84,7 @@
     </div>
 
     <!-- Nuestros Servicios (dentro de perfil) -->
-    <div class="pas-section">
+    <div class="pas-section bapp-card">
       <p class="pas-section-title">Nuestros Servicios</p>
 
       <div *ngIf="isLoadingServices" class="pas-loading">
@@ -96,7 +96,7 @@
       </p>
 
       <div *ngIf="!isLoadingServices && otherProviderServices.length > 0" class="pas-services-list">
-        <div *ngFor="let svc of otherProviderServices" class="pas-service-card">
+        <div *ngFor="let svc of otherProviderServices" class="pas-service-card bapp-card">
           <h4 class="pas-service-name">{{ svc.business_name }}</h4>
         </div>
       </div>
@@ -188,7 +188,7 @@
 </ion-content>
 
 <!-- STICKY ACTION BAR -->
-<div class="pas-action-bar">
+<div class="pas-action-bar bapp-tab-bar">
   <button class="pas-btn pas-btn--outline" (click)="startChat()" [disabled]="isStartingChat" type="button">
     <ion-spinner *ngIf="isStartingChat" name="crescent" style="width:18px;height:18px"></ion-spinner>
     <ion-icon *ngIf="!isStartingChat" name="chatbubble-ellipses-outline"></ion-icon>

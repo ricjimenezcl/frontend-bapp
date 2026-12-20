@@ -1006,34 +1006,71 @@ ion-modal {
   }
 }
 
-// ══ CUSTOM ALERT STYLES (global scope) ══════════════════════════════════════
-::ng-deep {
-  .pas-image-viewer-alert {
-    .alert-wrapper {
-      max-width: 90vw;
-      max-height: 90vh;
-    }
+// ── BAPP provider action sheet final overrides ─────────────────────────────
+:host {
+  background: var(--bapp-bg-page);
+}
 
-    .alert-message {
-      max-height: 70vh;
-      overflow: hidden;
+ion-modal {
+  --background: var(--bapp-bg-page);
+  --border-radius: var(--bapp-radius-2xl) var(--bapp-radius-2xl) 0 0;
+  --box-shadow: var(--bapp-shadow-modal);
+}
 
-      img {
-        width: 100%;
-        height: auto;
-        display: block;
-      }
-    }
-  }
+.pas-hero-section {
+  background: var(--bapp-gradient-bg-darker);
+  border-bottom: 1px solid var(--bapp-border);
+}
 
-  .pas-premium-paywall-alert {
-    .alert-wrapper {
-      max-width: 400px;
-    }
+.pas-hero-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--bapp-gradient-primary-radial);
+  opacity: 0.10;
+  pointer-events: none;
+}
 
-    .alert-button-premium {
-      font-weight: 700;
-      color: var(--ion-color-warning) !important;
-    }
-  }
+.pas-hero-section > * {
+  position: relative;
+  z-index: 1;
+}
+
+.pas-stats-bar,
+.pas-tab-pills,
+.pas-action-bar {
+  background: var(--bapp-bg-card);
+  border-color: var(--bapp-border);
+}
+
+.pas-pill--active {
+  background: var(--bapp-gradient-primary);
+  color: var(--bapp-text-primary);
+  border-color: transparent;
+  box-shadow: var(--bapp-shadow-primary);
+}
+
+.pas-section,
+.pas-service-card,
+.pas-review-card,
+.pas-contact-wrapper,
+.bm-provider-summary,
+.bm-item {
+  background: var(--bapp-bg-card);
+  border: 1px solid var(--bapp-border);
+  border-radius: var(--bapp-radius-xl);
+  box-shadow: var(--bapp-shadow-card);
+}
+
+.pas-btn--primary {
+  background: var(--bapp-gradient-primary);
+  color: var(--bapp-text-primary);
+  border: 0;
+  box-shadow: var(--bapp-shadow-primary);
+}
+
+.pas-btn--outline {
+  background: var(--bapp-bg-card);
+  color: var(--bapp-color-primary);
+  border: 1px solid var(--bapp-border-primary);
 }

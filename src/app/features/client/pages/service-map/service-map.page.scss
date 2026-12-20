@@ -734,3 +734,46 @@ ion-content.map-content {
     bottom: calc(60px + env(safe-area-inset-bottom)) !important;
   }
 }
+
+// ── BAPP map final overrides ───────────────────────────────────────────────
+.map-wrapper,
+.map-element {
+  background: var(--bapp-bg-page);
+}
+
+.locate-button ion-fab-button,
+.zoom-controls ion-fab-button {
+  --background: var(--bapp-bg-card);
+  --background-activated: var(--bapp-surface-active);
+  --background-hover: var(--bapp-surface-hover);
+  --border-radius: var(--bapp-radius-lg);
+  --box-shadow: var(--bapp-shadow-card);
+  border: 1px solid var(--bapp-border);
+  backdrop-filter: blur(16px);
+}
+
+.style-selector {
+  background: var(--bapp-bg-card);
+  border: 1px solid var(--bapp-border);
+  box-shadow: var(--bapp-shadow-card);
+
+  ion-segment-button {
+    --background-checked: var(--bapp-gradient-primary);
+    --color-checked: var(--bapp-text-primary);
+  }
+}
+
+.selected-services-info ion-chip {
+  background: var(--bapp-bg-card);
+  border: 1px solid var(--bapp-border);
+  box-shadow: var(--bapp-shadow-card);
+}
+
+.loading-overlay,
+.no-location,
+.no-services {
+  background: var(--bapp-bg-card);
+  border: 1px solid var(--bapp-border);
+  border-radius: var(--bapp-radius-2xl);
+  box-shadow: var(--bapp-shadow-modal);
+}

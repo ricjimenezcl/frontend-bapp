@@ -1,4 +1,4 @@
-<ion-content class="ch-content" [fullscreen]="true">
+<ion-content class="ch-content bapp-app-screen" [fullscreen]="true">
 
   <!-- ── Saludo ───────────────────────────────────────────────────────── -->
   <div class="ch-greeting">
@@ -33,7 +33,7 @@
   </button>
 
   <!-- ── Resumen de actividad ─────────────────────────────────────────── -->
-  <section class="ch-dashboard" aria-label="Resumen de actividad">
+  <section class="ch-dashboard bapp-card--warm" aria-label="Resumen de actividad">
     <p class="ch-dashboard-eyebrow">Tu actividad</p>
     <h2 class="ch-dashboard-title">Resumen</h2>
     <div class="ch-dashboard-metrics">
@@ -64,7 +64,7 @@
     <div class="ch-sk ch-sk--line"></div>
   </div>
 
-  <div class="ch-plan-panel" *ngIf="!isGuestMode && !isLoadingPlan && activePlan">
+  <div class="ch-plan-panel bapp-card" *ngIf="!isGuestMode && !isLoadingPlan && activePlan">
     <h2 class="ch-plan-title">
       <app-iconify-icon icon="mdi:shield-check" aria-hidden="true"></app-iconify-icon>
       Plan activo: {{ activePlan.product?.name || 'Plan Premium' }}
@@ -82,7 +82,7 @@
     </button>
   </div>
 
-  <div class="ch-plan-panel" *ngIf="!isGuestMode && !isLoadingPlan && !activePlan">
+  <div class="ch-plan-panel bapp-card" *ngIf="!isGuestMode && !isLoadingPlan && !activePlan">
     <h2 class="ch-plan-title">
       <app-iconify-icon icon="mdi:shield-outline" aria-hidden="true"></app-iconify-icon>
       Cuenta Gratuita
@@ -108,16 +108,25 @@
   </div>
 
   <!-- ── Mini dashboard de reservas ───────────────────────────────────── -->
-  <div class="ch-stats-row" *ngIf="!isGuestMode && !isLoadingStats && stats">
-    <div class="ch-stat-box">
+  <div class="ch-stats-row bapp-metrics-grid" *ngIf="!isGuestMode && !isLoadingStats && stats">
+    <div class="ch-stat-box bapp-metric-card bapp-metric-card--booking">
+      <span class="ch-stat-icon" aria-hidden="true">
+        <app-iconify-icon icon="mdi:calendar-clock-outline"></app-iconify-icon>
+      </span>
       <h3>{{ stats.pending }}</h3>
       <p>Pendientes</p>
     </div>
-    <div class="ch-stat-box">
+    <div class="ch-stat-box bapp-metric-card bapp-metric-card--booking">
+      <span class="ch-stat-icon" aria-hidden="true">
+        <app-iconify-icon icon="mdi:check-circle-outline"></app-iconify-icon>
+      </span>
       <h3>{{ stats.confirmed }}</h3>
       <p>Confirmadas</p>
     </div>
-    <div class="ch-stat-box">
+    <div class="ch-stat-box bapp-metric-card bapp-metric-card--booking">
+      <span class="ch-stat-icon" aria-hidden="true">
+        <app-iconify-icon icon="mdi:trophy-outline"></app-iconify-icon>
+      </span>
       <h3 class="ch-stat--success">{{ stats.completed }}</h3>
       <p>Completadas</p>
     </div>
@@ -133,7 +142,7 @@
   <!-- ── Accesos rápidos ─────────────────────────────────────────────── -->
   <div class="ch-quick-access">
     <button
-      class="ch-quick-card"
+      class="ch-quick-card bapp-metric-card"
       type="button"
       *ngFor="let item of quickAccess"
       (click)="handleQuickAccess(item)">

@@ -35,7 +35,7 @@
 ion-content.ss-content {
   flex: 1;
   min-height: 0;
-  --background: var(--bapp-bg-page);
+  --background: var(--bapp-gradient-bg-page);
   --padding-bottom: var(--bapp-space-6);
 }
 
@@ -63,8 +63,9 @@ app-service-map {
 }
 
 .ss-header {
-  background: var(--bapp-bg-card);
+  background: var(--bapp-bg-page);
   border-bottom: 1px solid var(--bapp-border);
+  box-shadow: var(--bapp-shadow-sm);
   padding: var(--bapp-space-3) var(--bapp-space-4) 0;
 }
 
@@ -86,15 +87,16 @@ app-service-map {
   margin-bottom: 0;
 
   .filter-segment {
-    --background: rgba(255,255,255,0.06);
-    border-radius: var(--bapp-radius-lg) var(--bapp-radius-lg) 0 0;
-    padding: 3px 3px 0;
+    --background: var(--bapp-bg-card);
+    border: 1px solid var(--bapp-border);
+    border-radius: var(--bapp-radius-lg);
+    padding: var(--bapp-space-1);
 
     ion-segment-button {
       --background: transparent;
-      --background-checked: var(--bapp-color-primary);
+      --background-checked: var(--bapp-gradient-primary);
       --color: var(--bapp-text-tertiary);
-      --color-checked: #000;
+      --color-checked: var(--bapp-text-primary);
       --border-radius: var(--bapp-radius-md);
       --indicator-height: 0;
       --padding-top: clamp(5px, 1.5vw, 8px);
@@ -500,3 +502,67 @@ app-service-map {
 }
 
 .list-spacer { height: var(--bapp-space-6); }
+
+// ── BAPP search final overrides ────────────────────────────────────────────
+ion-content.ss-content {
+  --background: var(--bapp-gradient-bg-page);
+}
+
+.ss-header {
+  background: var(--bapp-bg-page);
+  border-bottom: 1px solid var(--bapp-border);
+  box-shadow: var(--bapp-shadow-sm);
+}
+
+.view-toggle-row {
+  background: var(--bapp-bg-card);
+  border: 1px solid var(--bapp-border);
+  border-radius: var(--bapp-radius-xl);
+  padding: var(--bapp-space-1);
+}
+
+.view-toggle-btn {
+  border: 0;
+  border-radius: var(--bapp-radius-lg);
+}
+
+.view-toggle-btn.active {
+  background: var(--bapp-gradient-primary);
+  color: var(--bapp-text-primary);
+  border-bottom: 0;
+  box-shadow: var(--bapp-shadow-primary);
+}
+
+.filter-segment {
+  --background: var(--bapp-bg-card);
+  border: 1px solid var(--bapp-border);
+  border-radius: var(--bapp-radius-lg);
+  padding: var(--bapp-space-1);
+}
+
+.filter-segment ion-segment-button {
+  --background-checked: var(--bapp-gradient-primary);
+  --color-checked: var(--bapp-text-primary);
+}
+
+.provider-card.bapp-provider-card {
+  background: var(--bapp-bg-card);
+  border: 1px solid var(--bapp-border);
+  border-radius: var(--bapp-radius-2xl);
+  box-shadow: var(--bapp-shadow-card);
+}
+
+.provider-card.bapp-provider-card:hover {
+  border-color: var(--bapp-border-primary);
+  box-shadow: var(--bapp-shadow-primary), var(--bapp-shadow-card);
+}
+
+.provider-avatar {
+  border: 2px solid var(--bapp-color-primary);
+  box-shadow: var(--bapp-shadow-sm);
+}
+
+.lock-overlay {
+  background: var(--bapp-bg-overlay);
+  backdrop-filter: blur(8px);
+}

@@ -4,13 +4,12 @@
   height: 100%;
 }
 
-.settings-header,
-ion-header {
-  ion-toolbar {
-    --background: rgba(10, 17, 32, 0.96);
-    --color: var(--bapp-text-primary);
-    --border-width: 0;
-  }
+// ── BAPP final surface overrides ────────────────────────────────────────────
+.settings-header ion-toolbar,
+ion-header ion-toolbar {
+  --background: var(--bapp-bg-page);
+  --color: var(--bapp-text-primary);
+  --border-width: 0;
 }
 
 ion-content {
@@ -24,9 +23,9 @@ ion-content {
   max-width: 680px;
   margin: 0 auto;
   padding: var(--bapp-space-4);
-  background: rgba(255, 255, 255, 0.035);
+  background: var(--bapp-bg-card);
   border: 1px solid var(--bapp-border);
-  border-radius: var(--bapp-radius-xl);
+  border-radius: var(--bapp-radius-2xl);
   box-shadow: var(--bapp-shadow-card);
 }
 
@@ -39,8 +38,11 @@ ion-content {
 
 .faq-item {
   border-bottom: 1px solid var(--bapp-border);
-  background: transparent;
-  padding: var(--bapp-space-3) 0;
+  background: var(--bapp-bg-card-raised);
+  border: 1px solid var(--bapp-border);
+  border-radius: var(--bapp-radius-lg);
+  margin-bottom: var(--bapp-space-2);
+  padding: var(--bapp-space-3) var(--bapp-space-4);
 
   &:last-of-type { border-bottom: 0; }
 
@@ -70,9 +72,10 @@ ion-content {
   margin-top: var(--bapp-space-4);
 
   ion-button {
-    --border-radius: var(--bapp-radius-xl);
-    --border-color: var(--bapp-border-medium);
+    --background: var(--bapp-bg-card);
     --color: var(--bapp-text-primary);
+    --border-color: var(--bapp-border-medium);
+    --border-radius: var(--bapp-radius-xl);
     height: 48px;
     margin: 0;
   }

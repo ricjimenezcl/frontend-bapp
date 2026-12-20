@@ -12,17 +12,17 @@
   padding: var(--bapp-space-3) var(--bapp-space-4);
   border: none;
   border-radius: var(--bapp-radius-full);
-  background: linear-gradient(135deg, #FFA05C 0%, #F06500 100%);
-  color: #FFFFFF;
+  background: var(--bapp-gradient-primary);
+  color: var(--bapp-text-primary);
+  box-shadow: var(--bapp-shadow-primary);
   font-size: var(--bapp-text-sm);
   font-weight: var(--bapp-font-semibold);
   cursor: pointer;
   transition: all var(--bapp-transition-normal);
-  box-shadow: 0 4px 16px rgba(255, 160, 92, 0.3);
 
   &:hover {
-    background: linear-gradient(135deg, #F06500 0%, #E88742 100%);
-    box-shadow: 0 6px 24px rgba(255, 160, 92, 0.4);
+    background: var(--bapp-gradient-primary-alt);
+    box-shadow: var(--bapp-shadow-primary);
     transform: translateY(-2px);
   }
 
@@ -58,12 +58,12 @@
   transition: all var(--bapp-transition-normal);
 
   &:hover {
-    background: rgba(255, 160, 92, 0.1);
+    background: var(--bapp-color-primary-subtle);
     transform: translateY(-2px);
   }
 
   &:active {
-    background: rgba(255, 160, 92, 0.15);
+    background: var(--bapp-border-primary);
     transform: scale(0.98);
   }
 
@@ -293,4 +293,28 @@
     height: 20px;
     order: 1;
   }
+}
+
+// ── Perfil/Settings: filas continuas ───────────────────────────────────────
+.bapp-btn-logout,
+.bapp-btn-danger {
+  width: 100%;
+  min-height: 88px;
+  justify-content: flex-start;
+  gap: var(--bapp-space-4);
+  padding: 0 var(--bapp-space-4);
+  border: 0;
+  border-bottom: 1px solid var(--bapp-border);
+  border-radius: 0;
+  background: var(--bapp-bg-card);
+  box-shadow: none;
+  font-size: var(--bapp-text-lg);
+}
+
+.bapp-btn-logout {
+  color: var(--bapp-text-primary);
+}
+
+.bapp-btn-danger {
+  color: var(--bapp-text-danger);
 }

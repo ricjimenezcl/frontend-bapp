@@ -6,8 +6,7 @@
 
 ion-header {
   ion-toolbar {
-    --background: rgba(10, 17, 32, 0.96);
-    --color: var(--bapp-text-primary);
+    --background: var(--bapp-bg-page);
     --border-width: 0;
   }
 }
@@ -22,9 +21,10 @@ ion-content {
   max-width: 680px;
   margin: 0 auto;
   padding: var(--bapp-space-4);
-  background: rgba(255, 255, 255, 0.035);
+  background: var(--bapp-bg-card);
   border: 1px solid var(--bapp-border);
-  border-radius: var(--bapp-radius-xl);
+  border-radius: var(--bapp-radius-2xl);
+  box-shadow: var(--bapp-shadow-card);
 }
 
 .language-copy {
@@ -37,11 +37,11 @@ ion-content {
 .language-option {
   width: 100%;
   min-height: 64px;
-  border: 1px solid var(--bapp-border);
-  border-radius: var(--bapp-radius-lg);
+  border: 1.5px solid var(--bapp-border);
+  border-radius: var(--bapp-radius-xl);
   padding: 0 var(--bapp-space-4);
   margin-bottom: var(--bapp-space-3);
-  background: rgba(255, 255, 255, 0.025);
+  background: var(--bapp-bg-card-raised);
   color: var(--bapp-text-primary);
   display: flex;
   align-items: center;

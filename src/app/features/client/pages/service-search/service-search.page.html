@@ -47,7 +47,7 @@
      ion-infinite-scroll to work. The height-measurement issue (display:none
      parent at connectedCallback time) is fixed by dispatching a resize event
      from tabs.page ngAfterViewInit after Angular's first change detection. -->
-<ion-content class="ss-content" [class.ss-view-hidden]="viewMode !== 'list'">
+<ion-content class="ss-content bapp-app-screen bapp-screen-content" [class.ss-view-hidden]="viewMode !== 'list'">
 
   <!-- Pull to refresh (must be slot="fixed" inside ion-content) -->
   <ion-refresher slot="fixed" (ionRefresh)="refresh($event)">
@@ -63,7 +63,7 @@
     <!-- ── Provider list ─────────────────────────────────────────────── -->
     <div class="providers-list" *ngIf="!isLoading && filteredProviders.length > 0">
       <div
-        class="provider-card"
+        class="provider-card bapp-provider-card"
         *ngFor="let provider of filteredProviders; let i = index"
         [class.provider-locked]="provider.locked"
         (click)="handleProviderInteraction(provider, i)">

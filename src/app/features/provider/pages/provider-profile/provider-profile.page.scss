@@ -8,11 +8,11 @@
 :host { display: flex; flex-direction: column; height: 100%; overflow: hidden; }
 
 ion-content.profile-content {
-  --background: var(--bapp-gradient-bg-darker);
+  --background: var(--bapp-gradient-bg-page);
 }
 
 .profile-wrapper {
-  background: var(--bapp-gradient-overlay-dark);
+  background: transparent;
   padding: clamp(var(--bapp-space-4), 3vw, var(--bapp-space-8)) var(--bapp-space-4) 0;
   max-width: min(440px, 95vw);
   margin: 0 auto;
@@ -31,6 +31,27 @@ ion-content.profile-content {
   margin-bottom: var(--bapp-space-6);
   text-align: center;
   filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.18));
+  min-height: 190px;
+  position: relative;
+  overflow: hidden;
+  padding: var(--bapp-space-5);
+  border: 1px solid var(--bapp-border);
+  border-radius: var(--bapp-radius-2xl);
+  background: var(--bapp-gradient-bg-darker);
+  box-shadow: var(--bapp-shadow-card);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--bapp-gradient-primary-radial);
+    opacity: 0.10;
+  }
+
+  > * {
+    position: relative;
+    z-index: 1;
+  }
 }
 
 .avatar-wrap {
@@ -78,9 +99,10 @@ ion-content.profile-content {
 
 // ── Premium box ───────────────────────────────────────────────────────────────
 .premium-box {
-  background: var(--bapp-gradient-primary-radial);
+  background: var(--bapp-gradient-bg-darker);
   border: 1px solid var(--bapp-border-primary);
-  border-radius: 28px;
+  border-radius: var(--bapp-radius-2xl);
+  box-shadow: var(--bapp-shadow-card);
   padding: clamp(var(--bapp-space-3), 3vw, var(--bapp-space-5));
   margin-bottom: var(--bapp-space-4);
 
@@ -124,7 +146,7 @@ ion-content.profile-content {
 // ── Responsive spacing ────────────────────────────────────────────────────────
 .stats-row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--bapp-space-3);
   margin-bottom: var(--bapp-space-5);
 }

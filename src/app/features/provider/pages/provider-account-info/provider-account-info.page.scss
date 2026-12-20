@@ -11,7 +11,7 @@
 // ── Header ────────────────────────────────────────────────────────────────────
 .ep-header {
   .ep-toolbar {
-    --background: var(--bapp-bg-base);
+    --background: var(--bapp-bg-page);
     --border-width: 0;
   }
 
@@ -25,7 +25,9 @@
 }
 
 // ── Content ────────────────────────────────────────────────────────────────────
-.ep-content { --background: var(--bapp-gradient-bg-darker); }
+.ep-content {
+  --background: var(--bapp-gradient-bg-page);
+}
 
 .ep-wrapper {
   @include flex-column;
@@ -33,6 +35,7 @@
   max-width: 680px;
   margin: 0 auto;
   padding: var(--bapp-space-5) var(--bapp-space-4) calc(80px + env(safe-area-inset-bottom));
+  background: transparent;
 }
 
 // ── Autofill override (iOS/web) ────────────────────────────────────────────
@@ -101,8 +104,10 @@ ion-input input {
   gap: var(--bapp-space-4);
   margin-bottom: var(--bapp-space-5);
   padding: var(--bapp-space-4);
-  background: var(--bapp-bg-card-raised);
+  background: var(--bapp-bg-card);
   border: 1px solid var(--bapp-border);
+  border-radius: var(--bapp-radius-2xl);
+  box-shadow: var(--bapp-shadow-card);
 }
 
 .ep-field-group {
@@ -124,9 +129,9 @@ ion-input input {
 
 .ep-input-wrap {
   min-height: 56px;
-  background: var(--bapp-bg-card);
-  border: 1px solid var(--bapp-border);
-  border-radius: var(--bapp-radius-lg);
+  background: var(--bapp-bg-card-raised);
+  border: 1.5px solid var(--bapp-border);
+  border-radius: var(--bapp-radius-xl);
 
   &:focus-within {
     border-color: var(--bapp-color-primary);
@@ -161,22 +166,20 @@ ion-input input {
 }
 
 .ep-btn-primary,
-.ep-btn-ghost {
+.ep-btn-verify {
   min-height: 48px;
   border-radius: var(--bapp-radius-xl);
   font-size: var(--bapp-text-sm);
   font-weight: var(--bapp-font-bold);
-}
-
-.ep-btn-primary {
-  background: var(--bapp-color-primary);
-  color: var(--bapp-color-on-primary);
+  background: var(--bapp-gradient-primary);
+  color: var(--bapp-text-primary);
+  border: 0;
   box-shadow: var(--bapp-shadow-primary);
 }
 
 .ep-btn-ghost {
   border: 1px solid var(--bapp-border-medium);
-  background: transparent;
+  background: var(--bapp-bg-card);
   color: var(--bapp-text-primary);
 }
 

@@ -1,8 +1,8 @@
 <ion-content class="profile-content">
-  <div class="profile-wrapper">
+  <div class="profile-wrapper bapp-profile-screen">
 
     <!-- ── Profile header ────────────────────────────────────────────── -->
-    <header class="profile-header">
+    <header class="profile-header bapp-profile-header">
       <div class="avatar-wrap" (click)="onPage('/provider/provider-account-info')">
         <img
           [src]="providerProfile?.avatar || 'https://res.cloudinary.com/dghwotofx/image/upload/v1769918403/default-avatar_e2c4t0.png'"
@@ -14,7 +14,7 @@
     </header>
 
     <!-- ── Premium box ───────────────────────────────────────────────── -->
-    <div class="premium-box" *ngIf="activePlan; else freePlanBox">
+    <div class="premium-box bapp-card" *ngIf="activePlan; else freePlanBox">
       <h2 class="premium-title">
         <app-iconify-icon icon="mdi:shield-check" class="premium-icon"></app-iconify-icon>
         Plan activo: {{ activePlan.product?.name || 'Plan Premium' }}
@@ -29,7 +29,7 @@
       </div>
     </div>
     <ng-template #freePlanBox>
-      <div class="premium-box">
+      <div class="premium-box bapp-card">
         <h2 class="premium-title">
           <app-iconify-icon icon="mdi:shield-outline" class="premium-icon"></app-iconify-icon>
           Cuenta Proveedor
@@ -53,13 +53,13 @@
     </ng-template>
 
     <!-- ── Stats row ─────────────────────────────────────────────────── -->
-    <div class="stats-row">
-      <div class="bapp-stat-card stat-card">
+    <div class="stats-row bapp-metrics-grid">
+      <div class="bapp-stat-card stat-card bapp-metric-card">
         <app-iconify-icon icon="mdi:briefcase-outline" class="bapp-menu-icon stat-icon"></app-iconify-icon>
         <span class="caption-strong stat-label">Estado</span>
         <span class="label-md stat-value">{{ providerProfile?.is_available ? 'Disponible' : 'Ocupado' }}</span>
       </div>
-      <div class="bapp-stat-card stat-card">
+      <div class="bapp-stat-card stat-card bapp-metric-card">
         <app-iconify-icon icon="mdi:star" class="bapp-menu-icon stat-icon"></app-iconify-icon>
         <span class="caption-strong stat-label">Valoración</span>
         <span class="label-md stat-value">{{ providerProfile?.rating_avg || '5.0' }}</span>

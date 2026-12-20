@@ -1,4 +1,4 @@
-<ion-content [fullscreen]="true">
+<ion-content class="bapp-app-screen bapp-screen-content" [fullscreen]="true">
 
   <!-- ══ TOPBAR ════════════════════════════════════════════════════ -->
   <div class="ms-topbar">
@@ -97,7 +97,7 @@
       </div>
 
       <div class="ms-grid">
-        <div class="ms-service-card" 
+        <div class="ms-service-card bapp-card"
           *ngFor="let svc of servicios; trackBy: trackById"
           [class.ms-service-card--inactive]="!svc.is_available">
 

@@ -24,34 +24,34 @@
     </div>
     <div class="premium-box" *ngIf="planReady && activePlan; else freePlanBox">
       <h2 class="premium-title">
-        <app-iconify-icon icon="mdi:shield-check" class="premium-icon"></app-iconify-icon>
+        <ion-icon name="shield-checkmark" class="premium-icon"></ion-icon>
         Plan activo: {{ activePlan.product?.name || 'Plan Premium' }}
       </h2>
       <div class="perk" *ngIf="activePlan.activated_at">
-        <app-iconify-icon icon="mdi:check-circle-outline" class="perk-check"></app-iconify-icon>
+        <ion-icon name="checkmark-circle" class="perk-check"></ion-icon>
         Inicio: {{ activePlan.activated_at | date:'dd/MM/yyyy' }}
       </div>
       <div class="perk" *ngIf="activePlan.expires_at">
-        <app-iconify-icon icon="mdi:check-circle-outline" class="perk-check"></app-iconify-icon>
+        <ion-icon name="checkmark-circle" class="perk-check"></ion-icon>
         Vence: {{ activePlan.expires_at | date:'dd/MM/yyyy' }} &mdash; {{ remainingDays(activePlan.expires_at) }} días restantes
       </div>
     </div>
     <ng-template #freePlanBox>
       <div class="premium-box" *ngIf="planReady">
         <h2 class="premium-title">
-          <app-iconify-icon icon="mdi:shield-outline" class="premium-icon"></app-iconify-icon>
+          <ion-icon name="shield-half-outline" class="premium-icon"></ion-icon>
           Cuenta Gratuita
         </h2>
         <div class="perk">
-          <app-iconify-icon icon="mdi:check-circle-outline" class="perk-check"></app-iconify-icon>
+          <ion-icon name="checkmark-circle" class="perk-check"></ion-icon>
           Acceso ilimitado a búsquedas
         </div>
         <div class="perk">
-          <app-iconify-icon icon="mdi:check-circle-outline" class="perk-check"></app-iconify-icon>
+          <ion-icon name="checkmark-circle" class="perk-check"></ion-icon>
           Sin límites de servicios guardados
         </div>
         <div class="perk">
-          <app-iconify-icon icon="mdi:check-circle-outline" class="perk-check"></app-iconify-icon>
+          <ion-icon name="checkmark-circle" class="perk-check"></ion-icon>
           Contacta proveedores ilimitados
         </div>
         <button class="bapp-btn-primary full-width btn-premium" *ngIf="canPurchase" (click)="goToCatalog()" type="button">
@@ -66,14 +66,14 @@
     <!-- ── Stats row ─────────────────────────────────────────────────── -->
     <div class="stats-row">
       <div class="bapp-stat-card stat-card">
-        <app-iconify-icon icon="mdi:phone" class="bapp-menu-icon stat-icon"></app-iconify-icon>
-        <span class="caption-strong stat-label">Teléfono</span>
-        <span class="label-md stat-value">{{ phone || 'Sin registrar' }}</span>
+        <ion-icon name="call" class="stat-icon"></ion-icon>
+        <span class="stat-label">Teléfono</span>
+        <span class="stat-value">{{ phone || 'Sin registrar' }}</span>
       </div>
       <div class="bapp-stat-card stat-card">
-        <app-iconify-icon icon="mdi:email-outline" class="bapp-menu-icon stat-icon"></app-iconify-icon>
-        <span class="caption-strong stat-label">Email</span>
-        <span class="label-md stat-value">{{ email }}</span>
+        <ion-icon name="mail" class="stat-icon"></ion-icon>
+        <span class="stat-label">Email</span>
+        <span class="stat-value">{{ email }}</span>
       </div>
     </div>
 
@@ -82,19 +82,19 @@
     <div class="bapp-menu-group menu-group">
 
       <button class="bapp-menu-item menu-item" (click)="goToEditProfile()" type="button">
-        <app-iconify-icon icon="mdi:account-outline" class="bapp-menu-icon menu-item-icon"></app-iconify-icon>
+        <ion-icon name="person-outline" class="bapp-menu-icon menu-item-icon"></ion-icon>
         <span class="bapp-menu-label menu-item-label">Editar perfil</span>
-        <app-iconify-icon icon="mdi:chevron-right" class="bapp-menu-chevron menu-chevron"></app-iconify-icon>
+        <ion-icon name="chevron-forward-outline" class="bapp-menu-chevron menu-chevron"></ion-icon>
       </button>
 
       <button class="bapp-menu-item menu-item" (click)="goToTransactions()" type="button">
-        <app-iconify-icon icon="mdi:receipt-text-outline" class="bapp-menu-icon menu-item-icon"></app-iconify-icon>
+        <ion-icon name="receipt-outline" class="bapp-menu-icon menu-item-icon"></ion-icon>
         <span class="bapp-menu-label menu-item-label">Mis Compras</span>
-        <app-iconify-icon icon="mdi:chevron-right" class="bapp-menu-chevron menu-chevron"></app-iconify-icon>
+        <ion-icon name="chevron-forward-outline" class="bapp-menu-chevron menu-chevron"></ion-icon>
       </button>
 
       <button class="bapp-menu-item menu-item" *ngIf="canPurchase && !activePlan" (click)="goToCatalog()" type="button">
-        <app-iconify-icon icon="mdi:storefront-outline" class="bapp-menu-icon menu-item-icon gold"></app-iconify-icon>
+        <ion-icon name="storefront-outline" class="bapp-menu-icon menu-item-icon gold"></ion-icon>
         <span class="bapp-menu-label menu-item-label">Tienda Premium</span>
         <div class="bapp-menu-tag menu-tag">PREMIUM</div>
       </button>
@@ -106,34 +106,34 @@
     <div class="bapp-menu-group menu-group">
 
       <button class="bapp-menu-item menu-item" (click)="goToSettings()" type="button">
-        <app-iconify-icon icon="mdi:cog-outline" class="bapp-menu-icon menu-item-icon"></app-iconify-icon>
+        <ion-icon name="settings-outline" class="bapp-menu-icon menu-item-icon"></ion-icon>
         <span class="bapp-menu-label menu-item-label">Configuración</span>
-        <app-iconify-icon icon="mdi:chevron-right" class="bapp-menu-chevron menu-chevron"></app-iconify-icon>
+        <ion-icon name="chevron-forward-outline" class="bapp-menu-chevron menu-chevron"></ion-icon>
       </button>
 
       <button class="bapp-menu-item menu-item" (click)="inviteFriends()" type="button">
-        <app-iconify-icon icon="mdi:gift-outline" class="bapp-menu-icon menu-item-icon"></app-iconify-icon>
+        <ion-icon name="gift-outline" class="bapp-menu-icon menu-item-icon"></ion-icon>
         <span class="bapp-menu-label menu-item-label">Invitar amigos</span>
-        <app-iconify-icon icon="mdi:chevron-right" class="bapp-menu-chevron menu-chevron"></app-iconify-icon>
+        <ion-icon name="chevron-forward-outline" class="bapp-menu-chevron menu-chevron"></ion-icon>
       </button>
 
       <button class="bapp-menu-item menu-item" (click)="goToTerms()" type="button">
-        <app-iconify-icon icon="mdi:file-document-outline" class="bapp-menu-icon menu-item-icon"></app-iconify-icon>
+        <ion-icon name="document-text-outline" class="bapp-menu-icon menu-item-icon"></ion-icon>
         <span class="bapp-menu-label menu-item-label">Términos y condiciones</span>
-        <app-iconify-icon icon="mdi:chevron-right" class="bapp-menu-chevron menu-chevron"></app-iconify-icon>
+        <ion-icon name="chevron-forward-outline" class="bapp-menu-chevron menu-chevron"></ion-icon>
       </button>
 
     </div>
 
     <!-- ── Logout ────────────────────────────────────────────────────── -->
     <button class="bapp-btn-logout btn-logout" (click)="goLogout()" type="button">
-      <app-iconify-icon icon="mdi:power"></app-iconify-icon>
+      <ion-icon name="power-outline"></ion-icon>
       Cerrar sesión
     </button>
 
     <!-- ── Eliminar cuenta ──────────────────────────────────────── -->
     <button class="bapp-btn-danger btn-logout btn-delete-account" (click)="confirmDeleteAccount()" type="button">
-      <app-iconify-icon icon="mdi:delete-outline"></app-iconify-icon>
+      <ion-icon name="trash-outline"></ion-icon>
       Eliminar cuenta
     </button>
 

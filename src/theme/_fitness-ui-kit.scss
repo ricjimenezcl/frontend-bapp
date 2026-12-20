@@ -1,0 +1,229 @@
+/*
+DEPRECATED: fuente consolidada en bapp-ui.scss.
+// Este archivo no se importa ni debe recibir nuevos estilos.
+
+// Fitness & Workout UI Kit — visual foundation for BAPP.
+// Based on the 3D Effect Community exports and existing --bapp-* tokens.
+
+.fitness-app-screen {
+  --fitness-radius-card: var(--bapp-radius-xl);
+  --fitness-radius-panel: var(--bapp-radius-2xl);
+  --fitness-progress-height: 12px;
+}
+
+.fitness-screen-content,
+.fitness-goals-screen,
+.fitness-tut-screen,
+.fitness-profile-screen,
+.fitness-exercise-form {
+  box-sizing: border-box;
+}
+
+.fitness-hero,
+.fitness-profile-header,
+.fitness-tut-header,
+.fitness-search-header {
+  position: relative;
+  overflow: hidden;
+  background: var(--bapp-gradient-bg-darker);
+  border: 1px solid var(--bapp-border);
+  border-radius: var(--bapp-radius-2xl);
+  box-shadow: var(--bapp-shadow-card);
+}
+
+.fitness-hero::before,
+.fitness-profile-header::before,
+.fitness-tut-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--bapp-gradient-primary-radial);
+  opacity: 0.10;
+  pointer-events: none;
+}
+
+.fitness-card,
+.fitness-plan-card,
+.fitness-workout-card,
+.fitness-provider-card,
+.ms-service-card,
+.booking-card,
+.provider-card {
+  background: var(--bapp-bg-card);
+  border: 1px solid var(--bapp-border);
+  border-radius: var(--fitness-radius-card, var(--bapp-radius-xl));
+  box-shadow: var(--bapp-shadow-card);
+}
+
+.fitness-card--warm,
+.fitness-plan-card,
+.fitness-workout-card,
+.fitness-provider-card--warm {
+  background: var(--bapp-gradient-primary-radial);
+  border-color: var(--bapp-border-primary);
+  box-shadow: var(--bapp-shadow-primary), var(--bapp-shadow-card);
+}
+
+.fitness-primary-button,
+.ch-search-cta,
+.ph-search-cta,
+.ms-btn-add,
+.btn-primary,
+.bapp-btn-primary {
+  --border-radius: var(--bapp-radius-md);
+  --box-shadow: var(--bapp-shadow-primary);
+  border: 0;
+  background: var(--bapp-gradient-primary) !important;
+  color: var(--bapp-text-primary) !important;
+  box-shadow: var(--bapp-shadow-primary);
+}
+
+.fitness-secondary-button,
+.bapp-btn-secondary,
+.ms-btn-upgrade {
+  --border-radius: var(--bapp-radius-md);
+  border: 1px solid var(--bapp-border-primary);
+  background: transparent;
+  color: var(--bapp-color-primary);
+}
+
+.fitness-progress {
+  width: 100%;
+  height: var(--fitness-progress-height);
+  overflow: hidden;
+  border-radius: var(--bapp-radius-full);
+  background: var(--bapp-bg-card-raised);
+  box-shadow: var(--bapp-shadow-inset);
+}
+
+.fitness-progress__bar {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--bapp-gradient-primary);
+  box-shadow: var(--bapp-shadow-primary);
+}
+
+.fitness-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--bapp-space-3);
+}
+
+.fitness-metric-card,
+.ch-dashboard-metric,
+.ch-stat-box,
+.ph-dashboard-metric,
+.ph-quick-card,
+.ch-quick-card,
+.stats-row .stat-card {
+  background: var(--bapp-bg-card);
+  border: 1px solid var(--bapp-border);
+  border-radius: var(--fitness-radius-card, var(--bapp-radius-xl));
+  box-shadow: var(--bapp-shadow-card);
+}
+
+.fitness-icon-badge,
+.ch-quick-icon,
+.ph-quick-icon,
+.ms-card-icon,
+.bk-service-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  border: 1px solid var(--bapp-border-primary);
+  border-radius: var(--bapp-radius-lg);
+  background: var(--bapp-color-primary-subtle);
+  color: var(--bapp-color-primary);
+  box-shadow: var(--bapp-shadow-sm);
+}
+
+.fitness-section-title {
+  margin: 0;
+  color: var(--bapp-text-primary);
+  font-size: var(--bapp-text-xl);
+  font-weight: var(--bapp-font-bold);
+  letter-spacing: -0.02em;
+}
+
+.fitness-tab-bar {
+  border-top: 1px solid var(--bapp-border-primary) !important;
+  background: color-mix(in srgb, var(--bapp-bg-base) 94%, transparent) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.28);
+}
+
+.fitness-tab-bar .tab-active {
+  color: var(--bapp-color-primary) !important;
+}
+
+.fitness-tab-bar .tab-active .tab-iconify,
+.fitness-tab-bar .tab-active ion-icon {
+  filter: drop-shadow(0 4px 10px var(--bapp-color-primary-glow));
+}
+
+.fitness-provider-card {
+  overflow: hidden;
+}
+
+.fitness-provider-card .provider-avatar {
+  border-radius: var(--bapp-radius-lg);
+  box-shadow: var(--bapp-shadow-md);
+}
+
+.fitness-profile-header {
+  min-height: 240px;
+  align-items: center;
+  justify-content: flex-end;
+  padding: var(--bapp-space-5);
+}
+
+.fitness-profile-header > * {
+  position: relative;
+  z-index: 1;
+}
+
+.fitness-profile-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--bapp-space-2);
+}
+
+.fitness-profile-gallery img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--bapp-radius-lg);
+  border: 1px solid var(--bapp-border);
+  box-shadow: var(--bapp-shadow-sm);
+}
+
+.fitness-exercise-form,
+.ms-body,
+.bk-list,
+.profile-wrapper,
+.ph-content,
+.ch-content,
+.pas-content,
+.salon-info-screen {
+  animation: fitness-enter 0.32s ease-out both;
+}
+
+@keyframes fitness-enter {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 480px) {
+  .fitness-metrics-grid {
+    gap: var(--bapp-space-2);
+  }
+
+  .fitness-profile-header {
+    min-height: 210px;
+  }
+}
+*/

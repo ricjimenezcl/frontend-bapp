@@ -1,8 +1,8 @@
 :host { display: flex; flex-direction: column; height: 100%; }
 
+.settings-header ion-toolbar,
 ion-header ion-toolbar {
-  --background: rgba(10, 17, 32, 0.96);
-  --color: var(--bapp-text-primary);
+  --background: var(--bapp-bg-page);
   --border-width: 0;
 }
 
@@ -62,9 +62,10 @@ ion-item {
   align-items: center;
   justify-content: center;
   gap: var(--bapp-space-5);
-  background: rgba(255, 255, 255, 0.035);
+  background: var(--bapp-bg-card);
   border: 1px solid var(--bapp-border);
-  border-radius: var(--bapp-radius-xl);
+  border-radius: var(--bapp-radius-2xl);
+  box-shadow: var(--bapp-shadow-card);
 }
 
 .avatar-preview {
@@ -74,6 +75,7 @@ ion-item {
   object-fit: cover;
   border: 3px solid var(--bapp-color-primary);
   margin: 0;
+  box-shadow: var(--bapp-shadow-primary);
 }
 
 input[type="file"] {
@@ -99,15 +101,16 @@ input[type="file"] {
   align-items: center;
   justify-content: center;
   font-size: 48px;
+  box-shadow: var(--bapp-shadow-primary);
 }
 
 .avatar-file-label {
   width: 100%;
   max-width: 360px;
   min-height: 48px;
-  border: 1px solid var(--bapp-border-medium);
+  border: 1.5px solid var(--bapp-border);
   border-radius: var(--bapp-radius-xl);
-  background: var(--bapp-bg-card);
+  background: var(--bapp-bg-card-raised);
   color: var(--bapp-text-primary);
   display: flex;
   align-items: center;
@@ -121,7 +124,8 @@ ion-button {
   width: 100%;
   max-width: 360px;
   --border-radius: var(--bapp-radius-xl);
-  --background: var(--bapp-color-primary);
-  --color: var(--bapp-color-on-primary);
+  --background: var(--bapp-gradient-primary);
+  --color: var(--bapp-text-primary);
   height: 48px;
+  box-shadow: var(--bapp-shadow-primary);
 }
