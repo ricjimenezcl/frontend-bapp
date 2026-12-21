@@ -175,6 +175,39 @@ export class ProviderBookingsPage implements OnInit, OnDestroy {
     await alert.present();
   }
 
+  async completeBooking(booking: BookingResponse) {
+    const alert = await this.alertCtrl.create({
+      header: 'Completar reserva',
+      message: '¿Confirmas que el servicio fue realizado?',
+      buttons: [
+        { text: 'Cancelar', role: 'cancel' },
+        {
+          text: 'Completar',
+          handler: async () => {
+            const loading = await this.loadingCtrl.create({ message: 'Completando...' });
+            await loading.present();
+
+            this.bookingService.completeBooking(Number(booking.id))
+              .pipe(takeUntil(this.destroy$))
+              .subscribe({
+                next: async () => {
+                  await loading.dismiss();
+                  this.showToast('Reserva completada', 'success');
+                  this.loadBookings();
+                },
+                error: async (err) => {
+                  await loading.dismiss();
+                  console.error(err);
+                  this.showToast('Error al completar la reserva', 'danger');
+                }
+              });
+          }
+        }
+      ]
+    });
+    await alert.present();
+  }
+
   async showToast(message: string, color: string) {
     const toast = await this.toastCtrl.create({
       message,

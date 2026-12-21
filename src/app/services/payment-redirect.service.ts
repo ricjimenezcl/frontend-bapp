@@ -19,6 +19,9 @@ import { Capacitor } from '@capacitor/core';
 import { AuthService } from '../features/auth/services/auth.service';
 import { ProductType } from '../core/models/payment.model';
 import { AppleIapService } from './apple-iap.service';
+import { HttpClient } from '@angular/common/http';
+import { firstValueFrom } from 'rxjs';
+import { environment } from '../../environments/environment';
 
 export interface PaymentRedirectOptions {
   /** Tipo de producto a comprar (debe coincidir con PRODUCT_TYPE_CONFIG del backend) */
@@ -41,6 +44,11 @@ export class PaymentRedirectService {
   private readonly appleIap   = inject(AppleIapService);
   private readonly loadingCtrl = inject(LoadingController);
   private readonly toastCtrl   = inject(ToastController);
+  private http: HttpClient;
+
+  constructor(http: HttpClient) {
+    this.http = http;
+  }
 
   /**
    * Abre el sitio de pago en el navegador del sistema con los parámetros
@@ -54,38 +62,54 @@ export class PaymentRedirectService {
       return;
     }
 
+    void this.openExternalPayment(options);
+  }
+
+  private async openExternalPayment(options: PaymentRedirectOptions): Promise<void> {
     const user = this.auth.getCurrentUser();
     const userId = user?.id ?? user?.user_id ?? '';
-    const role   = (user?.role ?? 'CLIENT').toUpperCase();
-    // ⚠️ No usar localStorage.getItem('token') directamente: en nativo (iOS/Android)
-    // el token se persiste solo en SQLite (ver AuthService.persistTokens), por lo que
-    // localStorage siempre devuelve null allí. AuthService.getToken() ya contempla
-    // el fallback correcto (currentUserSubject en memoria → localStorage en web).
-    const token  = this.auth.getToken() ?? '';
+    const role = (user?.role ?? 'CLIENT').toUpperCase();
 
-    const params = new URLSearchParams({
-      product_type: options.productType,
-      user_id:      String(userId),
-      role,
-    });
+    try {
+      const response = await firstValueFrom(
+        this.http.post<{ code: string; expires_in: number }>(
+          `${environment.apiUrl}/auth/payment-session-code`,
+          {},
+        ),
+      );
 
-    // returnTo como deep-link para que bappsearch.com redirija de vuelta a la app
-    if (options.returnTo) {
-      const returnDeepLink = `bapp://payment-result?returnTo=${encodeURIComponent(options.returnTo)}${options.action ? `&action=${encodeURIComponent(options.action)}` : ''}`;
-      params.set('returnTo', returnDeepLink);
-    }
+      const params = new URLSearchParams({
+        product_type: options.productType,
+        user_id:      String(userId),
+        role,
+      });
 
-    // El token va en el fragmento (#): el navegador no lo envía al servidor ni en
-    // la cabecera Referer, y por tanto no queda en logs de red ni de terceros.
-    const fragment = new URLSearchParams({ token });
-    const url = `${PAYMENT_BASE_URL}?${params.toString()}#${fragment.toString()}`;
+      // returnTo como deep-link para que bappsearch.com redirija de vuelta a la app
+      if (options.returnTo) {
+        const returnDeepLink = `bapp://payment-result?returnTo=${encodeURIComponent(options.returnTo)}${options.action ? `&action=${encodeURIComponent(options.action)}` : ''}`;
+        params.set('returnTo', returnDeepLink);
+      }
 
-    if (Capacitor.isNativePlatform()) {
-      // En nativo, window.open con _system abre el navegador del OS
-      window.open(url, '_system');
-    } else {
-      // En web, navegar en la misma pestaña como hace el PaymentComponent
-      window.location.href = url;
+      // El código temporal va en el fragmento (#): nunca se expone como JWT ni
+      // como token persistente y el servidor lo consume una sola vez.
+      const fragment = new URLSearchParams({ code: response.code });
+      const url = `${PAYMENT_BASE_URL}?${params.toString()}#${fragment.toString()}`;
+
+      if (Capacitor.isNativePlatform()) {
+        // En nativo, window.open con _system abre el navegador del OS
+        window.open(url, '_system');
+      } else {
+        // En web, navegar en la misma pestaña como hace el PaymentComponent
+        window.location.href = url;
+      }
+    } catch {
+      const toast = await this.toastCtrl.create({
+        message: 'No fue posible preparar la sesión de pago. Inicia sesión nuevamente.',
+        duration: 3000,
+        color: 'danger',
+        position: 'bottom',
+      });
+      await toast.present();
     }
   }
 

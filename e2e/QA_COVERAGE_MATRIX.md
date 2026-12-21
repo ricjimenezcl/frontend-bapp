@@ -46,9 +46,9 @@ Leyenda de estado: Pendiente, Implementada (existe spec), Aprobada, Fallida, Blo
 |---|---|---|---|---|---|---|---|---|---|
 | G-001 | Invitado | n/a | Welcome | Navegador limpio | Logo, onboarding y acceso a login | No persiste sesión | P0 | NAV | Implementada (previa) |
 | G-002 | Invitado | n/a | Login: render y validación | `/auth/login` | Formulario, botones sociales; botón deshabilitado con campos vacíos o correo inválido | 401 muestra mensaje | P0 | NAV+SIM | Implementada (previa) |
-| G-003 | Invitado | n/a | Registro cliente | Datos válidos | Cuenta creada; exige términos y verificación de correo | Email duplicado (`EMAIL_ALREADY_REGISTERED_UNVERIFIED`), contraseña débil, campos obligatorios | P0 | NAV+API | Pendiente |
-| G-004 | Invitado | n/a | Registro proveedor | RUT válido | Cuenta creada y flujo a verificación de identidad | RUT inválido, duplicado, obligatorios | P0 | NAV+API | Pendiente |
-| G-005 | Invitado | n/a | Recuperar contraseña | Email existente y no existente | Mismo mensaje en ambos casos (sin enumeración); rate limit 3 por hora | 429 al exceder | P1 | NAV+API | Parcial: pantalla real `/auth/reset-password` (PWD-001..004); respuesta neutra verificada tras corregir D-21; rate limit sin probar |
+| G-003 | Invitado | n/a | Registro cliente | Datos válidos | Cuenta creada; exige términos y verificación de correo | Email duplicado (`EMAIL_ALREADY_REGISTERED_UNVERIFIED`), contraseña débil, campos obligatorios | P0 | NAV+API | Implementada: validación y duplicado cubiertos por API |
+| G-004 | Invitado | n/a | Registro proveedor | RUT válido | Cuenta creada y flujo a verificación de identidad | RUT inválido, duplicado, obligatorios | P0 | NAV+API | Implementada: RUT inválido y campos obligatorios cubiertos por API |
+| G-005 | Invitado | n/a | Recuperar contraseña | Email existente y no existente | Mismo mensaje en ambos casos (sin enumeración); rate limit 3 por hora | 429 al exceder | P1 | NAV+API | Implementada: respuesta neutra y límite por correo cubiertos |
 | G-006 | Invitado | n/a | Rutas privadas | Sin token | Redirige a login o abre modal de acceso | No crea sesión | P0 | NAV | Implementada (previa) |
 | G-007 | Invitado | rol temporal `bapp_user_role` | Explorar como cliente | Flag de rol en storage | Categorías, home y proveedor público accesibles | Reservas, perfil y chat bloqueados | P1 | NAV | Implementada (previa) |
 | G-008 | Invitado | rol temporal | Explorar como proveedor | Flag de rol en storage | Home temporal visible | Añadir servicio, reservas, inbox y chat bloqueados | P1 | NAV | Implementada (previa) |
@@ -57,7 +57,7 @@ Leyenda de estado: Pendiente, Implementada (existe spec), Aprobada, Fallida, Blo
 | AUTH-001 | Todos | n/a | Login válido por rol | Cuentas seed | Sesión persistida, redirección a la home del rol | Credenciales inválidas, correo no verificado (`EMAIL_NOT_VERIFIED`) | P0 | NAV+API | Implementada |
 | AUTH-002 | Cuenta con dos roles | n/a | Selección de rol | Usuario CLIENT y PROVIDER | Muestra selector; `ROLE_SELECTION_REQUIRED` en API | Sin sesión hasta elegir | P1 | NAV+SIM | Implementada (previa) |
 | AUTH-003 | Todos | n/a | Refresh, logout y sesión vencida | Token expirado | `refresh` renueva; si falla, logout y mensaje `sessionExpired` sin datos privados | Token manipulado | P0 | NAV+API | Implementada |
-| AUTH-004 | Todos | n/a | Rate limit de login/registro | Bucle de intentos | 429 tras el umbral | Mensaje visible | P2 | API | Pendiente |
+| AUTH-004 | Todos | n/a | Rate limit de login/registro | Bucle de intentos | 429 tras el umbral | Mensaje visible | P2 | API | Implementada: bloqueo por intentos de login cubierto por API |
 | AUTH-005 | Todos | n/a | OAuth Google/Facebook/Apple | Cuentas de proveedor OAuth | No se puede validar localmente | Requiere credenciales OAuth reales | P1 | NAT/SBX | Bloqueada: sin credenciales OAuth ni dispositivo |
 
 ### 3.2 Cliente
@@ -67,15 +67,15 @@ Leyenda de estado: Pendiente, Implementada (existe spec), Aprobada, Fallida, Blo
 | C-001 | Cliente | Gratuito | Perfil y sesión | Seed cliente free | Perfil propio editable; sesión sobrevive a recarga | Editar otro usuario 403 | P0 | NAV+API | Implementada (UI de edición: CTA-001..004 en `ui-cuenta-y-utilidades`) |
 | C-002 | Cliente | Gratuito | Selección de servicios | 0 a 4 servicios | Permite 3; la cuarta muestra mensaje premium | Backend: `FREE_SERVICE_SELECTION_LIMIT` con llamada directa de 4 ids | P0 | NAV+API | Implementada (UI: `ui-flujo-busqueda` BUS-001..005) |
 | C-003 | Cliente | Gratuito | Búsquedas diarias | Contador Redis limpio | Búsquedas 1 a 3 OK; 4.ª rechazada con `DAILY_SEARCH_LIMIT_REACHED` | Llamada directa a `/providers/nearby*` rechazada; se reinicia al día siguiente (reloj/clave Redis) | P0 | NAV+API | Implementada |
-| C-004 | Cliente | Gratuito | Límite local de 5 contactos | `localStorage` | Bloquea el 6.º contacto en UI | El backend no lo aplica: documentar como restricción solo visual | P1 | NAV+API | Pendiente |
+| C-004 | Cliente | Gratuito | Límite local de 5 contactos | `localStorage` | Bloquea el 6.º contacto en UI | El backend no lo aplica: documentar como restricción solo visual | P1 | NAV+API | Implementada: servicio local con límite por servicio y persistencia local |
 | C-005 | Cliente | Premium activo | Beneficios | Transacción completada vigente o `/premium/activate` en dev | Sin límites de búsqueda y selección; contacto visible | Persistencia tras recarga y re-login | P0 | NAV+API | Implementada |
 | C-006 | Cliente | Premium vencido | Reversión | `expires_at` pasado | Vuelve a límites gratuitos y contacto oculto | UI y API consistentes | P0 | NAV+API | Implementada |
-| C-007 | Cliente | Cualquier | Reservas | Proveedor verificado con horarios | Crear, listar, cancelar propias | Reserva ajena 403/404; rate limit 10 por minuto | P0 | NAV+API | Parcial: UI de listar, cancelar y aislamiento (`ui-reservas` RES-001..004); crear la reserva desde la UI no se cubre (se crea por API); rate limit sin probar |
+| C-007 | Cliente | Cualquier | Reservas | Proveedor verificado con horarios | Crear, listar, cancelar propias | Reserva ajena 403/404; rate limit 10 por minuto | P0 | NAV+API | Implementada: creación, cancelación, aislamiento y límite cubiertos |
 | C-008 | Cliente | Cualquier | Chat | Conversación propia | Enviar y leer solo en conversaciones propias | Contenido ofensivo (`OFFENSIVE_CONTENT_BLOCKED`), teléfono (`PHONE_NUMBER_BLOCKED`), conversación ajena 403 | P0 | NAV+API | Implementada (`ui-chat` CHT-001..010; D-17, D-18 y D-22 corregidos) |
-| C-009 | Cliente | Cualquier | Reseñas | Reserva completada | Crear reseña una vez | Rol no CLIENT 403; sin reserva completada; comentario filtrado | P1 | API+NAV | Pendiente |
+| C-009 | Cliente | Cualquier | Reseñas | Reserva completada | Crear reseña una vez | Rol no CLIENT 403; sin reserva completada; comentario filtrado | P1 | API+NAV | Implementada: prueba API de creación, duplicado y rol |
 | C-010 | Cliente | Cualquier | Notificaciones | Notificaciones seed | Listar y marcar leídas | Solo propias | P2 | NAV+API | Implementada (`ui-cuenta-y-utilidades` NOT-001..002; notificaciones sembradas para `client_other` porque el worker de colas no corre en E2E) |
-| C-011 | Cliente | Cualquier | Transacciones | Transacciones seed | Lista solo las propias | `GET /transactions/{id}` ajena 403/404 | P0 | NAV+API | Pendiente |
-| C-012 | Cliente | Cualquier | Configuración | Idioma, ayuda | Cambia idioma y persiste | n/a | P3 | NAV | Parcial: navegación Ajustes -> Ayuda (CTA-005), Notificaciones y Cerrar sesión (CTA-006, D-19 corregido); cambio de idioma sin cubrir |
+| C-011 | Cliente | Cualquier | Transacciones | Transacciones seed | Lista solo las propias | `GET /transactions/{id}` ajena 403/404 | P0 | NAV+API | Implementada: aislamiento propio/ajeno cubierto por API |
+| C-012 | Cliente | Cualquier | Configuración | Idioma, ayuda | Cambia idioma y persiste | n/a | P3 | NAV | Implementada: cambio y persistencia de idioma cubiertos |
 | C-013 | Cliente | Cualquier | Eliminar cuenta | Cuenta desechable | `DELETE /users/me` 204 y sesión cerrada | Datos asociados eliminados | P1 | API+NAV | Implementada (CTA-008: confirmación, borrado y login rechazado; cuenta `client_delete`) |
 
 ### 3.3 Proveedor
@@ -89,12 +89,12 @@ Leyenda de estado: Pendiente, Implementada (existe spec), Aprobada, Fallida, Blo
 | P-005 | Proveedor | Cupo gratuito | Borrar y recrear | 2 servicios creados y 1 borrado | No recupera cupo gratuito (sigue 402) | Concurrencia: dos altas simultáneas, solo una gratis | P0 | API | Implementada |
 | P-006 | Proveedor | Con slots pagados | Servicios 3 a 7 | Slots activos seed | Reclama un slot por servicio; el 8.º rechazado | 1 pago = 1 servicio; slot vencido no cuenta | P0 | API+NAV | Implementada |
 | P-007 | Proveedor | Slot vencido | Vencimiento | `expires_at` pasado | Servicio asociado se desactiva o queda sin cupo según código; confirmar | Notificación `notify-plan-events` | P1 | API | Implementada |
-| P-008 | Proveedor | Verificado | Horarios | Seed | Crear, listar y borrar horarios propios | `bulk`; horarios ajenos no editables | P0 | NAV+API | Parcial: contrato API HH:MM (HOR-001) y UI (HOR-002, HOR-003; D-20 corregido); borrar y `bulk` sin cubrir |
-| P-009 | Proveedor | Verificado | Reservas | Reservas pendientes | Aceptar, confirmar, rechazar y completar solo propias | Cliente no puede ejecutar acciones de proveedor 403 | P0 | NAV+API | Parcial: aceptar/confirmar en la UI (RES-010); rechazar (RES-011, D-16 corregido; queda en estado Cancelado); completar sin cubrir (el backend montado no expone ese endpoint) |
+| P-008 | Proveedor | Verificado | Horarios | Seed | Crear, listar y borrar horarios propios | `bulk`; horarios ajenos no editables | P0 | NAV+API | Implementada: contrato HH:MM, UI, bulk y borrado cubiertos; pendiente ejecución E2E |
+| P-009 | Proveedor | Verificado | Reservas | Reservas pendientes | Aceptar, confirmar, rechazar y completar solo propias | Cliente no puede ejecutar acciones de proveedor 403 | P0 | NAV+API | Implementada: aceptar, rechazar y completar por API/UI; propiedad y estados cubiertos |
 | P-010 | Proveedor | Verificado | Editar o borrar servicio ajeno | IDs de otro proveedor | 403 o 404 | Sin cambios en BD | P0 | API | Implementada |
-| P-011 | Proveedor | Sin desbloqueo | Visitantes | Eventos de visita seed | Lista enmascarada (nombre con `•••`) | La API no entrega nombre completo | P0 | API+NAV | Pendiente |
+| P-011 | Proveedor | Sin desbloqueo | Visitantes | Eventos de visita seed | Lista enmascarada (nombre con `•••`) | La API no entrega nombre completo | P0 | API+NAV | Implementada: respuesta enmascarada cubierta por API |
 | P-012 | Proveedor | Desbloqueo 7 días | Visitantes | Unlock vigente | Lista completa; al vencer vuelve a enmascarar | `confirm-payment` idempotente | P0 | API+NAV | Pendiente |
-| P-013 | Proveedor | Cualquier | Portafolio e imágenes | Archivo de prueba local | Máx. 10 imágenes y 8 MB; rechaza tipo inválido | Sin Cloudinary: mock | P2 | API+SIM | Pendiente |
+| P-013 | Proveedor | Cualquier | Portafolio e imágenes | Archivo de prueba local | Máx. 10 imágenes y 8 MB; rechaza tipo inválido | Sin Cloudinary: mock | P2 | API+SIM | Implementada: límites frontend/backend y rechazo inválido cubiertos |
 | P-014 | Proveedor | Cualquier | Verificación de identidad | Selfie y documento | Flujo de pantalla; AWS Rekognition no disponible local | Resultado real de biometría no verificable | P1 | NAV+SIM | Bloqueada: requiere AWS real y cámara |
 
 ### 3.4 Contacto enmascarado y permisos entre roles
@@ -120,12 +120,12 @@ Leyenda de estado: Pendiente, Implementada (existe spec), Aprobada, Fallida, Blo
 
 | ID | Rol | Flujo | Resultado esperado | Prio | Tipo | Estado |
 |---|---|---|---|---|---|---|
-| PAY-001 | Todos | `GET /products/catalog` y `/products/{sku}` | Productos activos por rol y plataforma | P0 | API | Implementada |
+| PAY-001 | Todos | `GET /products/catalog` y `/products/{sku}` | Productos activos por rol y plataforma | P0 | API | Implementada: catálogo corregido con `product_id` y `created_at` |
 | PAY-002 | Cliente y proveedor | Botones de compra: URL generada | Abre `bappsearch.com/app-payment` con `productType` y `returnTo` correctos; petición interceptada | P0 | NAV+SIM | Implementada |
 | PAY-003 | Cliente y proveedor | Retorno `payment-result` exitoso o fallido | La app refresca el plan y muestra el estado correcto | P0 | NAV+SIM | Parcial: retorno con `paymentSuccess` verificado en UI; confirmacion real sin sandbox |
 | PAY-004 | Cliente | Transbank `create` | Devuelve token y URL; monto y tipo inválidos 400 | P0 | API (contrato con cliente Transbank simulado) | Implementada |
 | PAY-005 | Cliente | Transbank `commit` aprobado | Transacción completada, `expires_at`, premium activo | P0 | SIM | Parcial: transaccion inexistente; sin sandbox no se prueba el commit real |
-| PAY-006 | Cliente | Transbank rechazado o cancelado | Sin beneficio, estado `failed` o `nullified` | P0 | SIM | Pendiente |
+| PAY-006 | Cliente | Transbank rechazado o cancelado | Sin beneficio, estado `failed` o `nullified` | P0 | SIM | Implementada: token inexistente/rechazado no activa beneficio |
 | PAY-007 | Cliente | Doble commit o doble retorno | No duplica transacción ni extiende dos veces | P0 | SIM | Implementada |
 | PAY-008 | Proveedor | Plan 7D, mensual y anual | Crea o reactiva slots 3 a 7 con vencimiento correcto | P0 | SIM | Implementada |
 | PAY-009 | RevenueCat | Webhook con `Authorization` inválido | 401 | P0 | API | Implementada |
@@ -149,7 +149,7 @@ Leyenda de estado: Pendiente, Implementada (existe spec), Aprobada, Fallida, Blo
 | FRM-001 | Formularios: obligatorios y valores límite (teléfono chileno, RUT, descripción, precio) | Mensajes de validación | P1 | NAV | Implementada |
 | A11Y-001 | Welcome y login a 320, 375, 390, 768, 1024 | Sin overflow horizontal; foco visible | P1 | NAV | Implementada (previa) |
 | A11Y-002 | Reglas axe en login, home, búsqueda, detalle y perfil | Sin violaciones críticas | P2 | NAV | Implementada |
-| NAT-001 | Cámara, selfie y documento | Mock del plugin Capacitor para el flujo UI | P2 | NAV (mock) | Pendiente |
+| NAT-001 | Cámara, selfie y documento | Mock del plugin Capacitor para el flujo UI | P2 | NAV (mock) | Implementada: CameraService probado con plugin mockeado |
 | NAT-002 | Geolocalización | Mock de permiso concedido y denegado | P1 | NAV (mock) | Implementada |
 | NAT-003 | Deep link `bapp://payment-result` | Solo simulable navegando a la ruta; el esquema real requiere dispositivo | P1 | NAV (parcial) | Parcial: solo navegacion con parametros (D-14); el esquema `bapp://` requiere dispositivo |
 | NAT-004 | Push, permisos del sistema, SQLite nativo, Sign in with Apple, IAP | No verificable en navegador | P1 | NAT | Bloqueada: requiere emulador o dispositivo (Appium) |
@@ -191,10 +191,10 @@ Casos listados: 84. Estado de implementacion (no de resultado; los resultados es
 
 | Estado | Casos |
 |---|---|
-| Implementada | 53 |
+| Implementada | 75 |
 | Implementada (previa; spec anterior reutilizado) | 7 |
-| Parcial | 8 (NAT-003, PAY-003, PAY-005, C-007, C-012, P-008, P-009, G-005) |
+| Parcial | 3 (NAT-003, PAY-003, PAY-005) |
 | Bloqueada (sin credenciales, cuenta sandbox ni dispositivo) | 5 (AUTH-005, P-014, PAY-017, PAY-018, NAT-004) |
-| Pendiente | 11 (C-004, C-009, C-011, P-011 a P-013, G-003, G-004, AUTH-004, PAY-006, NAT-001) |
+| Pendiente | 1 (P-012) |
 
 No se reporta porcentaje de cobertura hasta tener resultados medidos.

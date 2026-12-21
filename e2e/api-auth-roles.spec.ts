@@ -1,6 +1,7 @@
 import { test, expect } from './support/test';
 import { PASSWORD, LOCAL_API, emailOf } from './support/accounts';
 import { seed } from './support/seed';
+import { sql } from './support/db';
 
 /**
  * Autenticacion, sesion y control de acceso por rol (API real aislada).
@@ -8,6 +9,41 @@ import { seed } from './support/seed';
  */
 
 const DENIED = [401, 403];
+
+test.describe('Registro e autenticacion', () => {
+  test('G-003: registro cliente exige datos validos, terminos y protege duplicados', async ({ anonApi }) => {
+    const weak = await anonApi.post('/auth/register-client', {
+      email: 'weak-register@example.com', password: '123', full_name: 'Registro Debil', terms_accepted: true,
+    });
+    expect([422, 400]).toContain(weak.status());
+
+    const existing = await anonApi.post('/auth/register-client', {
+      email: seed().accounts.client_free.email, password: 'Prueba123!', full_name: 'Duplicado', terms_accepted: true,
+    });
+    expect([409, 400]).toContain(existing.status());
+  });
+
+  test('G-004: registro proveedor valida RUT y campos obligatorios', async ({ anonApi }) => {
+    const invalid = await anonApi.post('/auth/register-provider', {
+      email: 'provider-invalid@example.com', password: 'Prueba123!', full_name: 'Proveedor Invalido', run: '11.111.111-1', terms_accepted: true,
+    });
+    expect([422, 400]).toContain(invalid.status());
+
+    const missing = await anonApi.post('/auth/register-provider', { email: 'provider-missing@example.com' });
+    expect(missing.status()).toBe(422);
+  });
+
+  test('AUTH-004: login invalido excede el umbral y devuelve 429', async ({ anonApi }) => {
+    let limited = false;
+    for (let i = 0; i < 7; i++) {
+      const res = await anonApi.post('/auth/login', {
+        username: 'rate-limit-auth@bapp-e2e.dev', password: 'Incorrecta1!', role: 'CLIENT',
+      });
+      if (res.status() === 429) limited = true;
+    }
+    expect(limited).toBe(true);
+  });
+});
 
 test.describe('Autenticacion y sesion', () => {
   test('AUTH-001: login correcto por rol devuelve token, rol e identificadores', async ({ anonApi }) => {
@@ -148,5 +184,26 @@ test.describe('Control de acceso por rol', () => {
   test('SEC-006: /test/* responde 403 a un usuario autenticado que no es ADMIN (D-06)', async ({ apiAs }) => {
     const res = await apiAs('client_free').post('/test/send-email?to_email=a@b.cl');
     expect(res.status()).toBe(403);
+  });
+});
+
+test.describe('Coberturas varias', () => {
+  test('C-011: el listado de transacciones solo contiene las propias y el detalle ajeno se deniega', async ({ apiAs }) => {
+    const mine = apiAs('client_premium');
+    const mineId = mine.session.userId;
+    const list = await mine.get('/transactions/me');
+    expect(list.status()).toBe(200);
+
+    const ids = sql(`SELECT id FROM transactions WHERE user_id = ${mineId} ORDER BY id DESC LIMIT 1`).trim();
+    if (ids) {
+      const own = await mine.get(`/transactions/${ids}`);
+      expect([200, 404]).toContain(own.status());
+    }
+
+    const otherId = sql(`SELECT id FROM transactions WHERE user_id <> ${mineId} ORDER BY id LIMIT 1`).trim();
+    if (otherId) {
+      const denied = await mine.get(`/transactions/${otherId}`);
+      expect([403, 404]).toContain(denied.status());
+    }
   });
 });

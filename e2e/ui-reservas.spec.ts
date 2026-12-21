@@ -133,6 +133,31 @@ test.describe('Reservas del proveedor', () => {
     await expect(page.locator('.bk-empty, .bk-list').first()).toBeVisible({ timeout: 15_000 });
     await expect(page.getByText(b.tag)).toHaveCount(0);
   });
+
+  test('RES-014 / P-009: completar por API pasa la reserva a COMPLETED', async ({ apiAs }) => {
+    const b = await createBooking(apiAs, 'client_premium', 'provider_plan', 'RES-014 completar por API');
+    const confirmed = await apiAs('provider_plan').post(`/bookings/${b.id}/confirm`, {});
+    expect(confirmed.status(), await confirmed.text()).toBeLessThan(300);
+    const completed = await apiAs('provider_plan').post(`/bookings/${b.id}/complete`, {});
+    expect(completed.status(), await completed.text()).toBeLessThan(300);
+  });
+
+  test('RES-015 / P-009 @ui: el proveedor completa una reserva confirmada', async ({ page, signIn, apiAs }) => {
+    const b = await createBooking(apiAs, 'client_premium', 'provider_plan', 'RES-015 completar desde UI');
+    const confirmed = await apiAs('provider_plan').post(`/bookings/${b.id}/confirm`, {});
+    expect(confirmed.status(), await confirmed.text()).toBeLessThan(300);
+
+    await signIn('provider_plan');
+    await page.goto('/provider/tabs/bookings');
+    await segment(page, 'Confirmadas').click();
+    const item = card(page, b.tag);
+    await expect(item).toBeVisible({ timeout: 15_000 });
+    await item.getByRole('button', { name: 'Completar' }).click();
+    await page.locator('ion-alert').getByRole('button', { name: 'Completar' }).click();
+    await expect(page.locator('ion-toast')).toContainText('Reserva completada');
+    await segment(page, 'Historial').click();
+    await expect(card(page, b.tag).locator('.bk-status-badge')).toHaveText('Completado');
+  });
 });
 
 test.describe('Chat desde una reserva', () => {
@@ -158,3 +183,34 @@ test.describe('Acceso al perfil del cliente (D-01)', () => {
     expect(own.status()).toBe(200);
   });
 });
+
+test('C-009: solo puede reseñar una reserva completada una vez y el proveedor no puede hacerlo', async ({ apiAs }) => {
+  const b = await createBooking(apiAs, 'client_premium', 'provider_plan', 'C-009 reseña');
+  expect((await apiAs('provider_plan').post(`/bookings/${b.id}/confirm`, {})).status()).toBeLessThan(300);
+  expect((await apiAs('provider_plan').post(`/bookings/${b.id}/complete`, {})).status()).toBeLessThan(300);
+
+  const first = await apiAs('client_premium').post('/reviews', {
+    booking_id: b.id, rating: 5, comment: 'Buen servicio',
+  });
+  expect(first.status()).toBeLessThan(300);
+
+  const duplicate = await apiAs('client_premium').post('/reviews', {
+    booking_id: b.id, rating: 4, comment: 'Intento duplicado',
+  });
+  expect([400, 409]).toContain(duplicate.status());
+
+  const asProvider = await apiAs('provider_plan').post('/reviews', {
+    booking_id: b.id, rating: 5, comment: 'No corresponde',
+  });
+  expect(asProvider.status()).toBe(403);
+});
+
+test('C-007: listar reservas propias activa el limite 10/min y devuelve 429 al excederlo', async ({ apiAs }) => {
+    const api = apiAs('client_free');
+    let limited = false;
+    for (let i = 0; i < 12; i++) {
+      const res = await api.get('/bookings/client/me');
+      if (res.status() === 429) limited = true;
+    }
+    expect(limited).toBe(true);
+  });

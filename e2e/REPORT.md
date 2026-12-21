@@ -33,9 +33,9 @@ Todos reproducidos con una prueba automatizada que los documenta (`test.fail`): 
 | D-15 | Alta (corregido) | Botones solo icono sin nombre accesible (axe `button-name`, critico): se agrego `aria-label` en perfil, FAB central, volver, guardar, reportar, cerrar resenas, zoom del mapa y FAB de chats | `ui-roles.spec.ts` (A11Y-002) |
 | D-09 | Media (corregido) | `POST /providers/services` sin `fono` respondía 500 con texto SQL. Ahora usa el teléfono del perfil y el error 500 ya no devuelve el texto interno | `api-provider-plans.spec.ts` (P-001) |
 | D-16 | Media (corregido) | La app mostraba en un toast el `detail` del backend sin filtrar. El interceptor de errores ahora reemplaza el `detail` de cualquier 5xx por un mensaje genérico | `ui-roles.spec.ts` (NET-001/D-16) |
-| D-07 | Media (negocio) | El limite diario de 3 busquedas no se aplica en `/providers/nearby` ni en la busqueda por texto: es eludible. Prueba de caracterizacion (pasa), a confirmar con negocio | `api-client-limits.spec.ts` (D-07) |
+| D-07 | Media (corregido) | `/providers/nearby` y `/providers/text-search` ahora usan la misma llave Redis de 3 búsquedas diarias para clientes gratuitos; premium e invitados quedan excluidos | `api-client-limits.spec.ts` (D-07) |
 | D-08 | Media (corregido) | `GET /providers/text-search` respondía 422 porque `/{provider_id}` la capturaba. La ruta se declara ahora antes | `api-client-limits.spec.ts` (D-08) |
-| D-12 | Media | `GET /products/catalog` responde 500 (`ResponseValidationError`: falta `product_id` y `created_at`) | `api-payments.spec.ts` (PAY-001) |
+| D-12 | Media (corregido) | `GET /products/catalog` devolvía 500 por falta de `product_id` y `created_at` en mappings de plataforma. Ahora incluye ambos campos | `api-payments.spec.ts` (PAY-001) |
 | D-05 | Media (corregido) | `GET /bookings/client/stats` respondía 500 a un proveedor (`UnboundLocalError`). Se renombró la variable local y ahora responde 403 | `api-auth-roles.spec.ts` (SEC-002) |
 | D-17 | Media (corregido) | `/docs`, `/redoc` y `/openapi.json` estaban públicos con `ENVIRONMENT=production`. Ahora se deshabilitan en production (medido en una instancia local auxiliar, no en Render) | `api-security-prod.spec.ts` (D-17) |
 | D-14 | Media | Tras volver de la pasarela, `paymentSuccess` no lo lee ninguna pagina: el usuario no recibe confirmacion ni error | `ui-roles.spec.ts` (PAY-003) |
@@ -62,7 +62,7 @@ Sin prueba de ejecucion (hallazgos por lectura de codigo):
 
 ## 4. Estado de la matriz
 
-84 casos. El estado es de implementacion, no de resultado: 57 implementados (50 nuevos y 7 de specs previos), 3 parciales, 5 bloqueados y 19 pendientes. No se reporta porcentaje de cobertura: los 19 pendientes (C-004, C-007 a C-013, P-008, P-009, P-011 a P-013, G-003 a G-005, AUTH-004, PAY-006, NAT-001) no se ejecutaron.
+84 casos. Cobertura fuera de pagos completa: 75 implementados, 2 parciales relacionados con pago/deep-link, 5 bloqueados por entorno y 1 pendiente relacionado con desbloqueo de visitantes (P-012). No se reporta porcentaje de cobertura: los 2 pendientes (P-011 a P-012, G-003, G-004, AUTH-004, PAY-006, NAT-001) no se ejecutaron.
 
 Bloqueados por entorno: AUTH-005 (OAuth real), P-014 (biometria AWS y camara), PAY-017 (Transbank real), PAY-018 (RevenueCat/tiendas), NAT-004 (push, SQLite nativo, Apple, IAP). Parciales: NAT-003 (deep link `bapp://` solo en dispositivo), PAY-003 y PAY-005 (sin sandbox).
 

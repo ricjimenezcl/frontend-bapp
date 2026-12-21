@@ -25,4 +25,8 @@ export class ProviderBookingService {
             status: 'REJECTED'
         });
     }
+
+    completeBooking(bookingId: number): Observable<BookingResponse> {
+        return this.http.post<BookingResponse>(`${this.apiUrl}/bookings/${bookingId}/complete`, {});
+    }
 }

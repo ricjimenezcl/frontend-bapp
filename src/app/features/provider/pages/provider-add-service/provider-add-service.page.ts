@@ -164,7 +164,7 @@ export class ProviderAddServicePage implements OnInit, OnDestroy {
   private readonly actionSheetCtrl = inject(ActionSheetController);
   private readonly cdr = inject(ChangeDetectorRef);
   private readonly geoLocationService = inject(GeoLocationService);
-  readonly MAX_PORTFOLIO_IMAGES = 5;
+  readonly MAX_PORTFOLIO_IMAGES = 10;
   // ═══════════════════════════════════════════════════════════════════
 
   constructor() {

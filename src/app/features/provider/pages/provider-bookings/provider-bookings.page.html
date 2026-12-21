@@ -94,6 +94,14 @@
         </button>
       </div>
 
+      <!-- Action buttons for confirmed -->
+      <div class="bk-actions" *ngIf="(booking.status | uppercase) === 'APPROVED' || (booking.status | uppercase) === 'CONFIRMED' || (booking.status | uppercase) === 'IN_PROGRESS'">
+        <button class="bk-btn bk-btn-chat" (click)="completeBooking(booking)" type="button">
+          <ion-icon name="checkmark-done-circle-outline"></ion-icon>
+          <span>Completar</span>
+        </button>
+      </div>
+
     </div><!-- end booking-card -->
 
   </div><!-- end bk-list -->

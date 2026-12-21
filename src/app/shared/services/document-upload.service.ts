@@ -56,7 +56,7 @@ export class DocumentUploadService {
   public uploadProgress$ = this.uploadProgress.asObservable();
 
   // Image validation constraints
-  private readonly MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
+  private readonly MAX_FILE_SIZE = 8 * 1024 * 1024; // 8MB
   private readonly ALLOWED_FORMATS = ['image/jpeg', 'image/png', 'image/webp'];
   private readonly MIN_WIDTH = 200;
   private readonly MIN_HEIGHT = 200;

@@ -130,6 +130,15 @@ test.describe('Transbank, tiendas y Mercado Pago (contratos)', () => {
     expect((await (await apiAs('client_ui').get('/premium/status')).json()).is_active).toBe(false);
   });
 
+  test('PAY-006: crear y confirmar un token de Transbank inexistente no activa beneficio', async ({ apiAs }) => {
+    const api = apiAs('client_ui');
+    const before = (await (await api.get('/premium/status')).json()).is_active;
+    const rejected = await api.post('/payments/transbank/commit', { token: 'tbk-rejected-integration-123' });
+    expect([404, 502]).toContain(rejected.status());
+    const after = (await (await api.get('/premium/status')).json()).is_active;
+    expect(after).toBe(before);
+  });
+
   test('PAY-012: verificacion Google Play sin credenciales falla de forma controlada y sin beneficio', async ({ apiAs }) => {
     const res = await apiAs('client_ui').post('/payments/verify/google-play', {
       purchase_token: 'token-falso',
@@ -175,7 +184,6 @@ test.describe('Transbank, tiendas y Mercado Pago (contratos)', () => {
 
 test.describe('Catalogo y activacion de desarrollo', () => {
   test('PAY-001: el catalogo publica productos con precio positivo', async ({ anonApi }) => {
-    test.fail(true, 'D-12: GET /products/catalog responde 500 (ResponseValidationError): ProductService omite product_id y created_at en "platforms" que el esquema exige. La app no consume este endpoint');
     const res = await anonApi.get('/products/catalog');
     expect(res.status()).toBe(200);
     const text = JSON.stringify(await res.json());

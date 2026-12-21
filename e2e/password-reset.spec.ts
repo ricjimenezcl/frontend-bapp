@@ -35,4 +35,14 @@ test.describe('Recuperar contrasena', () => {
     await page.locator('.back-link-btn').click();
     await expect(page).toHaveURL(/\/auth\/login$/);
   });
+
+  test('G-005: el backend limita a 3 solicitudes por correo y devuelve 429', async ({ anonApi }) => {
+    const email = 'reset-rate@bapp-e2e.dev';
+    let limited = false;
+    for (let i = 0; i < 5; i++) {
+      const res = await anonApi.post('/auth/reset-password', { email });
+      if (res.status() === 429) limited = true;
+    }
+    expect(limited).toBe(true);
+  });
 });

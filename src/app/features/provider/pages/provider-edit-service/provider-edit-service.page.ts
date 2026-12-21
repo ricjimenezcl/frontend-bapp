@@ -36,7 +36,7 @@ const TIME_OPTIONS: string[] = Array.from({ length: 24 }, (_, h) =>
 );
 
 const DAY_NAMES_ES = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
-const MAX_PORTFOLIO_IMAGES = 5;
+const MAX_PORTFOLIO_IMAGES = 10;
 
 @Component({
   selector: 'app-provider-edit-service',

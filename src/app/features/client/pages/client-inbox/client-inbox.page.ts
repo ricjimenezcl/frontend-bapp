@@ -120,7 +120,7 @@ export class ClientInboxPage implements OnInit, OnDestroy {
   }
 
   openConversation(conversation: ConversationUI): void {
-    this.router.navigate(['/chat', conversation.id]);
+    this.router.navigate(['/client/chat', conversation.id]);
   }
 
   trackByConversation(_: number, conversation: ConversationUI): number {

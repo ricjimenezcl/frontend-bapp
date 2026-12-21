@@ -1,6 +1,7 @@
 import { test, expect } from './support/test';
 import { newServiceBody, seed } from './support/seed';
 import { sql } from './support/db';
+import { LOCAL_API } from './support/accounts';
 
 /**
  * Proveedor: perfil, verificacion, cupo gratuito permanente y slots de pago (API real aislada).
@@ -157,5 +158,57 @@ test.describe('Aislamiento entre proveedores', () => {
     expect(sql(`SELECT count(*) FROM service_providers WHERE id = ${spId}`)).toBe('1');
     expect(sql(`SELECT is_available FROM service_providers WHERE id = ${spId}`)).toBe('t');
     expect(sql(`SELECT bio FROM providers WHERE id = ${victim.provider_id}`)).not.toBe('Hackeado');
+  });
+});
+
+test.describe('Visitantes del proveedor', () => {
+  test('P-011: sin desbloqueo, la lista de visitantes existe y enmascara nombre y telefono', async ({ apiAs }) => {
+    const api = apiAs('provider_free');
+    const providerId = api.session.providerId;
+    const viewerId = apiAs('client_premium').session.userId;
+    const spId = api.session.providerId
+      ? seed().accounts.provider_free.service_provider_ids?.[0]
+      : undefined;
+
+    sql(`DELETE FROM provider_service_view_unlocks WHERE provider_id = ${providerId}`);
+    sql(`INSERT INTO service_view_events (provider_id, service_provider_id, viewer_user_id, viewed_at)
+         VALUES (${providerId}, ${spId ?? 'NULL'}, ${viewerId}, now())`);
+
+    const status = await api.get('/providers/service-viewers/status');
+    expect(status.status()).toBe(200);
+    const statusBody = await status.json();
+    expect(statusBody.is_unlocked).toBe(false);
+
+    const res = await api.get('/providers/service-viewers/clients');
+    expect(res.status(), await res.text()).toBe(200);
+    const body = await res.json();
+    expect(body.is_unlocked).toBe(false);
+    expect(body.clients.length).toBeGreaterThanOrEqual(1);
+    expect(body.clients.every((c: any) => c.is_masked === true)).toBe(true);
+    expect(body.clients.every((c: any) => c.phone === '***')).toBe(true);
+  });
+});
+
+test.describe('Portafolio de imágenes', () => {
+  test('P-013: rechaza formato invalido y el 11.º archivo supera el limite', async ({ apiAs, request }) => {
+    const api = apiAs('provider_free');
+    const spId = seed().accounts.provider_free.service_provider_ids?.[0];
+    expect(spId).toBeTruthy();
+
+    const invalid = await request.post(`${LOCAL_API}/provider/images/portfolio/${spId}`, {
+      headers: { Authorization: `Bearer ${api.session.accessToken}` },
+      multipart: { file: { name: 'archivo.txt', mimeType: 'text/plain', buffer: new TextEncoder().encode('texto') } },
+      failOnStatusCode: false,
+    });
+    expect(invalid.status()).toBe(400);
+
+    sql(`UPDATE service_providers SET portfolio_images = '[${Array.from({ length: 10 }, (_, i) => `{"id":"p${i}","url":"https://example.test/p${i}.jpg","public_id":"p${i}"}`).join(',')}]'::jsonb WHERE id = ${spId}`);
+
+    const over = await request.post(`${LOCAL_API}/provider/images/portfolio/${spId}`, {
+      headers: { Authorization: `Bearer ${api.session.accessToken}` },
+      multipart: { file: { name: 'foto.png', mimeType: 'image/png', buffer: new Uint8Array([137, 80, 78, 71]) } },
+      failOnStatusCode: false,
+    });
+    expect(over.status()).toBe(400);
   });
 });

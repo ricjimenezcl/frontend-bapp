@@ -115,6 +115,15 @@ test.describe('Perfil y ajustes del cliente', () => {
     const login = await anonApi.post('/auth/login', { username: email, password: 'E2e-Passw0rd!', role: 'CLIENT' });
     expect(login.status(), 'la cuenta eliminada no debe poder iniciar sesion').toBeGreaterThanOrEqual(400);
   });
+
+  test('CTA-007 / C-012 @ui: cambia el idioma y persiste la preferencia', async ({ page, signIn }) => {
+    await signIn('client_free');
+    await page.goto('/client/settings/languages');
+    await page.getByText('English').click();
+    await expect(page.getByText('Language updated')).toBeVisible();
+    const language = await page.evaluate(() => localStorage.getItem('language'));
+    expect(language).toBe('en');
+  });
 });
 
 test.describe('Notificaciones', () => {
@@ -173,5 +182,23 @@ test.describe('Horarios de atencion del proveedor', () => {
     await expect(page.locator('.day-card').first()).toBeVisible({ timeout: 15_000 });
     await page.getByRole('button', { name: 'Guardar todos' }).click();
     await expect(page.locator('ion-toast')).not.toContainText('Horarios guardados');
+  });
+
+  test('HOR-004 / P-008: bulk actualiza varios dias y delete elimina un dia propio', async ({ apiAs }) => {
+    const api = apiAs('provider_plan');
+    const bulk = await api.post('/working-hours/bulk', [
+      { day_of_week: 3, start_time: '08:30', end_time: '17:30', is_active: true },
+      { day_of_week: 4, start_time: '09:00', end_time: '18:00', is_active: true },
+    ]);
+    expect(bulk.status(), await bulk.text()).toBeLessThan(300);
+
+    const listed = (await (await api.get('/working-hours/me')).json()) as { day_of_week: number; is_active: boolean }[];
+    expect(listed.find((h) => h.day_of_week === 3)?.is_active).toBe(true);
+    expect(listed.find((h) => h.day_of_week === 4)?.is_active).toBe(true);
+
+    const deleted = await api.delete('/working-hours/me/3');
+    expect(deleted.status(), await deleted.text()).toBeLessThan(300);
+    const after = (await (await api.get('/working-hours/me')).json()) as { day_of_week: number }[];
+    expect(after.find((h) => h.day_of_week === 3)).toBeUndefined();
   });
 });

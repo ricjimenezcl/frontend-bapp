@@ -62,6 +62,7 @@
 			<array>
 				<!-- Reversed Client ID del OAuth Client iOS de Google (requerido por GoogleSignIn nativo) -->
 				<string>com.googleusercontent.apps.713984511036-127bv18q2b0kemnj20fsf4v6h741v2mm</string>
+				<string>bapp</string>
 			</array>
 		</dict>
 	</array>

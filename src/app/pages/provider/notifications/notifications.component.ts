@@ -313,7 +313,7 @@ export class NotificationsComponent implements OnInit, OnDestroy {
 
     // Navigate based on type
     if (notification.notificationType === NotificationType.MESSAGE && notification.relatedEntityId) {
-      this.router.navigate(['/chat', notification.relatedEntityId]);
+      this.router.navigate(['/provider/chat', notification.relatedEntityId]);
     } else if (notification.relatedEntityId) {
       // Could navigate to booking, review, etc.
       console.log('Navigate to:', notification.notificationType, notification.relatedEntityId);
