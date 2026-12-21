@@ -93,7 +93,6 @@ test.describe('Control de acceso por rol', () => {
   });
 
   test('SEC-002: /bookings/client/stats responde 403 a un proveedor (D-05)', async ({ apiAs }) => {
-    test.fail(true, 'D-05: el backend devuelve 500 UnboundLocalError (la variable local `status` oculta el modulo status en bookings.py)');
     const res = await apiAs('provider_free').get('/bookings/client/stats');
     expect(res.status()).toBe(403);
   });
@@ -115,8 +114,7 @@ test.describe('Control de acceso por rol', () => {
     expect(JSON.stringify(txBody)).not.toContain(emailOf('client_premium'));
   });
 
-  test('SEC-004: el perfil de otro cliente no expone email ni telefono a un cliente ajeno (D-01)', async ({ apiAs }) => {
-    test.fail(true, 'D-01: GET /clients/{user_id} devuelve email y telefono de cualquier cliente a cualquier usuario autenticado (enumerable por id secuencial)');
+  test('SEC-004: el perfil de otro cliente no expone email ni telefono a un cliente ajeno (D-01 corregido)', async ({ apiAs }) => {
     const victim = seed().accounts.client_premium;
     const res = await apiAs('client_other').get(`/clients/${victim.user_id}`);
     if (DENIED.includes(res.status()) || res.status() === 404) return; // acceso denegado: correcto
@@ -147,8 +145,7 @@ test.describe('Control de acceso por rol', () => {
     expect((await anonApi.post('/test/send-email?to_email=a@b.cl')).status()).toBe(401);
   });
 
-  test('SEC-006: /test/* responde 403 a un usuario autenticado sin DEBUG (D-06)', async ({ apiAs }) => {
-    test.fail(true, 'D-06: settings.DEBUG no existe en Settings; la ruta responde 500 AttributeError (falla cerrada por accidente, sin enviar correo)');
+  test('SEC-006: /test/* responde 403 a un usuario autenticado que no es ADMIN (D-06)', async ({ apiAs }) => {
     const res = await apiAs('client_free').post('/test/send-email?to_email=a@b.cl');
     expect(res.status()).toBe(403);
   });

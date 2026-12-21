@@ -64,7 +64,6 @@ export class PaymentRedirectService {
     const token  = this.auth.getToken() ?? '';
 
     const params = new URLSearchParams({
-      token,
       product_type: options.productType,
       user_id:      String(userId),
       role,
@@ -76,7 +75,10 @@ export class PaymentRedirectService {
       params.set('returnTo', returnDeepLink);
     }
 
-    const url = `${PAYMENT_BASE_URL}?${params.toString()}`;
+    // El token va en el fragmento (#): el navegador no lo envía al servidor ni en
+    // la cabecera Referer, y por tanto no queda en logs de red ni de terceros.
+    const fragment = new URLSearchParams({ token });
+    const url = `${PAYMENT_BASE_URL}?${params.toString()}#${fragment.toString()}`;
 
     if (Capacitor.isNativePlatform()) {
       // En nativo, window.open con _system abre el navegador del OS

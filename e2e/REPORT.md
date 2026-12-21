@@ -27,19 +27,19 @@ Todos reproducidos con una prueba automatizada que los documenta (`test.fail`): 
 
 | ID | Sev. | Defecto | Evidencia |
 |---|---|---|---|
-| D-10 | Critica | `PUT /providers/{provider_id}/services/{service_id}` no exige autenticacion ni propiedad: un anonimo o un tercero modifica servicios ajenos | `api-provider-plans.spec.ts` (P-010) |
-| D-01 | Alta | `GET /clients/{user_id}` devuelve email y telefono de cualquier cliente a cualquier usuario autenticado | `api-auth-roles.spec.ts` (SEC-004) |
-| D-13 | Alta | El JWT viaja como query string en la URL de pago `https://bappsearch.com/app-payment` (queda en historial, logs y cabeceras Referer) | `ui-roles.spec.ts` (D-13) |
-| D-15 | Alta (accesibilidad) | Botones solo icono sin nombre accesible (axe `button-name`, critico) en home cliente, perfil, detalle de proveedor y home proveedor; igual en los 3 viewports | `ui-roles.spec.ts` (A11Y-002) |
-| D-09 | Media | `POST /providers/services` sin `fono` responde 500 con texto SQL en `detail` | `api-provider-plans.spec.ts` (P-001) |
-| D-16 | Media | La app muestra en un toast el `detail` del backend sin filtrar; con D-09 expone SQL al usuario final | `ui-roles.spec.ts` (NET-001/D-16) |
+| D-10 | Critica (corregido) | `PUT /providers/{provider_id}/services/{service_id}` no exigia autenticacion ni propiedad. Ahora exige sesion y que el proveedor sea del usuario (403 si no) | `api-provider-plans.spec.ts` (P-010) |
+| D-01 | Alta (corregido) | `GET /clients/{user_id}` devolvia email y telefono a cualquier autenticado. Ahora solo el propio cliente, ADMIN o un proveedor con una reserva con ese cliente (403 en otro caso) | `api-auth-roles.spec.ts` (SEC-004), `ui-reservas.spec.ts` (RES-015) |
+| D-13 | Alta (corregido) | El JWT viajaba como query string en la URL de pago `https://bappsearch.com/app-payment`. Ahora va en el fragmento (`#token=`), que no se envia al servidor ni en `Referer`; el bridge de `web-bapp` lo lee de ahi (con respaldo a `?token=` para apps antiguas) y lo borra del historial | `ui-roles.spec.ts` (D-13) |
+| D-15 | Alta (corregido) | Botones solo icono sin nombre accesible (axe `button-name`, critico): se agrego `aria-label` en perfil, FAB central, volver, guardar, reportar, cerrar resenas, zoom del mapa y FAB de chats | `ui-roles.spec.ts` (A11Y-002) |
+| D-09 | Media (corregido) | `POST /providers/services` sin `fono` respondía 500 con texto SQL. Ahora usa el teléfono del perfil y el error 500 ya no devuelve el texto interno | `api-provider-plans.spec.ts` (P-001) |
+| D-16 | Media (corregido) | La app mostraba en un toast el `detail` del backend sin filtrar. El interceptor de errores ahora reemplaza el `detail` de cualquier 5xx por un mensaje genérico | `ui-roles.spec.ts` (NET-001/D-16) |
 | D-07 | Media (negocio) | El limite diario de 3 busquedas no se aplica en `/providers/nearby` ni en la busqueda por texto: es eludible. Prueba de caracterizacion (pasa), a confirmar con negocio | `api-client-limits.spec.ts` (D-07) |
-| D-08 | Media | `GET /providers/text-search` responde 422: la ruta `/{provider_id}` declarada antes la captura. El frontend la usa (`core.service.ts`) | `api-client-limits.spec.ts` (D-08) |
+| D-08 | Media (corregido) | `GET /providers/text-search` respondía 422 porque `/{provider_id}` la capturaba. La ruta se declara ahora antes | `api-client-limits.spec.ts` (D-08) |
 | D-12 | Media | `GET /products/catalog` responde 500 (`ResponseValidationError`: falta `product_id` y `created_at`) | `api-payments.spec.ts` (PAY-001) |
-| D-05 | Media | `GET /bookings/client/stats` responde 500 a un proveedor (`UnboundLocalError`: la variable `status` oculta el modulo) en lugar de 403 | `api-auth-roles.spec.ts` (SEC-002) |
-| D-17 | Media | `/docs` y `/openapi.json` publicos con `ENVIRONMENT=production` (medido en una instancia local auxiliar, no en Render) | `api-security-prod.spec.ts` (D-17) |
+| D-05 | Media (corregido) | `GET /bookings/client/stats` respondía 500 a un proveedor (`UnboundLocalError`). Se renombró la variable local y ahora responde 403 | `api-auth-roles.spec.ts` (SEC-002) |
+| D-17 | Media (corregido) | `/docs`, `/redoc` y `/openapi.json` estaban públicos con `ENVIRONMENT=production`. Ahora se deshabilitan en production (medido en una instancia local auxiliar, no en Render) | `api-security-prod.spec.ts` (D-17) |
 | D-14 | Media | Tras volver de la pasarela, `paymentSuccess` no lo lee ninguna pagina: el usuario no recibe confirmacion ni error | `ui-roles.spec.ts` (PAY-003) |
-| D-06 | Baja | `settings.DEBUG` no existe: `/test/*` responde 500 (`AttributeError`) a cualquier usuario autenticado. Falla cerrada por accidente, pero no es una regla de acceso. Ocurre tambien con `ENVIRONMENT=production` | `api-auth-roles.spec.ts`, `api-security-prod.spec.ts` (SEC-006) |
+| D-06 | Baja (corregido) | `settings.DEBUG` no existía: `/test/*` respondía 500. Ahora responde 403 salvo a un ADMIN fuera de production | `api-auth-roles.spec.ts`, `api-security-prod.spec.ts` (SEC-006) |
 | D-02 | Baja | `POST /payments/confirm` responde 200 para cualquier `payment_intent_id` y no valida pertenencia | `api-payments.spec.ts` (D-02) |
 | D-03 | Baja | `POST /payments/webhook` acepta cualquier payload sin autenticacion ni firma (hoy es un stub sin efecto) | `api-payments.spec.ts` (D-03) |
 
@@ -78,9 +78,9 @@ Bloqueados por entorno: AUTH-005 (OAuth real), P-014 (biometria AWS y camara), P
 
 ## 6. Acciones pendientes que requieren decision
 
-1. D-10 y D-01: corregir en `backend-bapp` con prioridad; verificar primero si el despliegue de Render los tiene.
+1. D-10 y D-01: corregidos en `backend-bapp` (pendiente de commit y despliegue); verificar si el despliegue de Render los tenia.
 2. El cambio de enmascarado de contacto en `backend-bapp/app/api/v1/endpoints/providers.py` sigue sin commit.
-3. D-15 y D-13 requieren cambios en `src/` (`aria-label` en botones solo icono; no enviar el JWT en la URL). No se toca `src/` sin confirmacion.
+3. D-13 y D-15 corregidos en `src/` y en `web-bapp` (pendiente de commit). Orden de despliegue de D-13: primero `web-bapp` (lee fragmento y query) y despues la app; una app nueva contra un bridge antiguo no encontraria el token.
 4. Confirmar con negocio D-07 (limite en `/nearby` y texto).
 5. Verificar D-11 en la base real.
 

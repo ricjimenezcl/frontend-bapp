@@ -3,6 +3,7 @@
   [color]="color"
   [size]="size"
   (click)="openReportModal()"
+  [attr.aria-label]="buttonStyle === 'icon' ? 'Reportar' : null"
   class="report-button">
   <ion-icon 
     [name]="buttonStyle === 'icon' ? 'flag-outline' : 'flag'" 

@@ -97,6 +97,7 @@ let isRefreshing = false;
 let refreshToken$ = new BehaviorSubject<string | null>(null);
 let isShowingSessionAlert = false;
 const REFRESH_FAILED_SENTINEL = '__refresh_failed__';
+const SERVER_ERROR_MESSAGE = 'Ocurrió un error en el servidor. Intenta nuevamente en unos minutos.';
 
 /**
  * Verifica si el token JWT almacenado está expirado (decodificación client-side, no criptográfica).
@@ -244,6 +245,17 @@ export const errorInterceptor: HttpInterceptorFn = (
       }
       if (error.status === 0) {
         console.error('🔴 Error de red: Sin conexión al servidor');
+      }
+
+      // Un 5xx puede traer texto interno (SQL, trazas) en `detail`: no debe llegar a la UI.
+      if (error.status >= 500 && !isExternal) {
+        return throwError(() => new HttpErrorResponse({
+          error: { detail: SERVER_ERROR_MESSAGE },
+          headers: error.headers,
+          status: error.status,
+          statusText: error.statusText,
+          url: error.url ?? undefined,
+        }));
       }
 
       return throwError(() => error);

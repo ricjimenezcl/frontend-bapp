@@ -168,7 +168,7 @@
         Reseñas recibidas
         <span class="ph-rv-count" *ngIf="reviews.length > 0">({{ reviews.length }})</span>
       </h3>
-      <ion-button fill="clear" size="small" class="ph-rv-close" (click)="closeReviews()">
+      <ion-button fill="clear" size="small" class="ph-rv-close" (click)="closeReviews()" aria-label="Cerrar reseñas">
         <ion-icon name="close" slot="icon-only"></ion-icon>
       </ion-button>
     </div>

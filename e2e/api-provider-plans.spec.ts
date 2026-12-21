@@ -121,7 +121,6 @@ test.describe.serial('Slots de pago', () => {
   });
 
   test('P-001: omitir el telefono opcional (fono) no provoca un 500 con detalle SQL (D-09)', async ({ apiAs }) => {
-    test.fail(true, 'D-09: fono es opcional en el esquema pero service_providers.phone es NOT NULL; el backend responde 500 y expone el error SQL en `detail`');
     const api = apiAs('provider_plan_expired');
     sql(
       `INSERT INTO provider_service_slots (provider_id, slot_number, is_free, service_provider_id, is_active, activated_at, expires_at)
@@ -135,8 +134,7 @@ test.describe.serial('Slots de pago', () => {
 });
 
 test.describe('Aislamiento entre proveedores', () => {
-  test('P-010: la edicion de un servicio ajeno o sin sesion se rechaza (D-10)', async ({ apiAs, anonApi }) => {
-    test.fail(true, 'D-10 CRITICO: PUT /providers/{provider_id}/services/{service_id} no exige autenticacion ni propiedad; cualquiera (incluso sin sesion) modifica nombre, direccion, telefono y coordenadas');
+  test('P-010: la edicion de un servicio ajeno o sin sesion se rechaza (D-10 corregido)', async ({ apiAs, anonApi }) => {
     const victim = seed().accounts.provider_plan_expired;
     const spId = victim.service_provider_ids![0];
     const body = { business_name: 'Hackeado' };

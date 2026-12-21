@@ -16,3 +16,18 @@ export function sql(query: string): string {
     { encoding: 'utf-8' },
   ).trim();
 }
+
+const REDIS_PORT = process.env['E2E_REDIS_PORT'] ?? '56379';
+
+/**
+ * Borra los contadores del limite diario de busquedas de todos los clientes (solo Redis E2E aislado).
+ * Permite que pruebas de otros temas (p. ej. enmascarado) hagan varias busquedas con cuentas gratuitas.
+ */
+export function resetDailySearchLimits(): void {
+  if (REDIS_PORT === '6379') throw new Error('ABORTADO: el puerto 6379 no es el Redis E2E aislado.');
+  execFileSync(
+    'redis-cli',
+    ['-p', REDIS_PORT, 'EVAL', "local k=redis.call('keys',ARGV[1]) for i=1,#k do redis.call('del',k[i]) end return #k", '0', 'rate:client:provider-search:*'],
+    { encoding: 'utf-8' },
+  );
+}

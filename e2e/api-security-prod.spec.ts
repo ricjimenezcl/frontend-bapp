@@ -47,13 +47,11 @@ test.describe('Backend en modo production (instancia auxiliar aislada)', () => {
     expect(await testEmailStatus(request)).toBeGreaterThanOrEqual(400);
   });
 
-  test('SEC-006 / D-06: /test/* deberia responder 403 (hoy 500 por settings.DEBUG inexistente)', async ({ request }) => {
-    test.fail(true, 'D-06: el chequeo usa settings.DEBUG, atributo inexistente: la peticion se bloquea por un AttributeError (500), no por una regla de acceso');
+  test('SEC-006 / D-06: /test/* responde 403 por regla de acceso (no solo ADMIN, nunca en production)', async ({ request }) => {
     expect(await testEmailStatus(request)).toBe(403);
   });
 
-  test('D-17: la documentacion interactiva (/docs, /openapi.json) no deberia estar publica en production', async ({ request }) => {
-    test.fail(true, 'D-17: FastAPI se crea sin deshabilitar docs_url/openapi_url; en production exponen el esquema completo de la API');
+  test('D-17: la documentacion interactiva (/docs, /openapi.json) no esta publica en production', async ({ request }) => {
     for (const path of ['/docs', '/openapi.json']) {
       const res = await request.get(`${AUX}${path}`, { failOnStatusCode: false });
       expect(res.status(), path).not.toBe(200);

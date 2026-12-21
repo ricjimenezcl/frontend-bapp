@@ -145,3 +145,16 @@ test.describe('Chat desde una reserva', () => {
     await expect(page).toHaveURL(/\/client\/chat\/\d+/, { timeout: 10_000 });
   });
 });
+
+test.describe('Acceso al perfil del cliente (D-01)', () => {
+  test('RES-015 / SEC-004: solo el proveedor con una reserva con ese cliente ve su perfil', async ({ apiAs }) => {
+    await createBooking(apiAs, 'client_premium', 'provider_plan', 'RES-015 vinculo proveedor-cliente');
+    const clientId = seed().accounts.client_premium.user_id;
+    const linked = await apiAs('provider_plan').get(`/clients/${clientId}`);
+    expect(linked.status(), await linked.text()).toBe(200);
+    const unrelated = await apiAs('provider_free_full').get(`/clients/${clientId}`);
+    expect(unrelated.status()).toBe(403);
+    const own = await apiAs('client_premium').get(`/clients/${clientId}`);
+    expect(own.status()).toBe(200);
+  });
+});

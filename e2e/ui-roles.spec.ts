@@ -89,12 +89,12 @@ test.describe('Pagos: salida a la pasarela y retorno', () => {
     expect(url.searchParams.get('product_type')).toBe('CLIENT_UNLOCK_30');
   });
 
-  test('D-13: la sesion (JWT) no deberia viajar en la URL de la pasarela', async ({ page, signIn }) => {
-    test.fail(true, 'D-13: PaymentRedirectService agrega el access token como query string de https://bappsearch.com/app-payment (historial, Referer y logs de terceros)');
+  test('D-13: la sesion (JWT) no viaja en la query string de la pasarela', async ({ page, signIn }) => {
     await signIn('client_free');
     await page.goto('/client/tabs/home');
     const url = await captureCheckout(page, () => page.getByText(/Desbloquear acceso 7 días/).first().click());
     expect(url.searchParams.get('token')).toBeNull();
+    expect(url.search).not.toMatch(/eyJ/);
   });
 
   test('PAY-003 (parcial) / D-14: volver con ?paymentSuccess no muestra ningun resultado al usuario', async ({ page, signIn }) => {
@@ -167,7 +167,6 @@ test.describe('Robustez de red y estados vacios', () => {
   });
 
   test('NET-001 / D-16: el detalle interno de un 500 no se muestra al usuario', async ({ page, signIn }) => {
-    test.fail(true, 'D-16: la app muestra en un toast el campo detail del backend tal cual; combinado con D-09 (detail con SQL) filtra internos de la BD al usuario final');
     await signIn('client_ui');
     await page.route(/backend-bapp\.onrender\.com\/api\/v1\/bookings\/client/, (route) =>
       route.fulfill({ status: 500, contentType: 'application/json', body: '{"detail":"Internal server error: OperationalError SELECT * FROM bookings"}' }),
@@ -211,7 +210,6 @@ test.describe('Accesibilidad (axe)', () => {
   ];
   for (const t of targets) {
     test(`A11Y-002 @ui: ${t.name} no tiene violaciones criticas`, async ({ page, signIn }, info) => {
-      if (t.key) test.fail(true, 'D-15: botones solo-icono sin nombre accesible (axe button-name, critico): .profile-btn, ion-fab-button, .ph-rv-close, .top-btn, .header-right-buttons, .report-button');
       if (t.key) await signIn(t.key);
       await page.goto(t.route());
       await expect(page.locator(t.ready).first()).toBeVisible();

@@ -1,6 +1,7 @@
 import { test, expect, ApiClient } from './support/test';
 import { AccountKey } from './support/accounts';
 import { HIDDEN, SANTIAGO, seed } from './support/seed';
+import { resetDailySearchLimits } from './support/db';
 
 /**
  * Plan gratuito vs premium del cliente y enmascarado de datos de contacto (API real aislada).
@@ -90,16 +91,31 @@ test.describe('Limites del plan gratuito del cliente', () => {
     for (let i = 1; i <= 5; i++) expect((await searchOne(api, sid)).status()).toBe(200);
   });
 
-  test('D-07: la busqueda /providers/nearby (sin id de servicio) no consume el limite diario', async ({ apiAs }) => {
-    // Observacion de negocio: el limite de 3 busquedas solo se aplica a nearby/service/{id} y nearby/services.
+  test('D-07: /providers/nearby y /providers/text-search consumen el mismo limite diario (3) del cliente gratuito', async ({ apiAs }) => {
+    resetDailySearchLimits();
     const api = apiAs('client_limit');
-    for (let i = 0; i < 5; i++) {
-      expect((await api.get('/providers/nearby', { params: { ...near } })).status()).toBe(200);
+    expect((await api.get('/providers/nearby', { params: { ...near } })).status(), 'nearby 1').toBe(200);
+    expect((await api.get('/providers/text-search', { params: { q: 'Gasfiteria' } })).status(), 'texto 2').toBe(200);
+    expect((await api.get('/providers/nearby', { params: { ...near } })).status(), 'nearby 3').toBe(200);
+    const nearby = await api.get('/providers/nearby', { params: { ...near } });
+    expect(nearby.status()).toBe(403);
+    expect(await errorCode(nearby)).toBe('DAILY_SEARCH_LIMIT_REACHED');
+    const text = await api.get('/providers/text-search', { params: { q: 'Gasfiteria' } });
+    expect(text.status()).toBe(403);
+    expect(await errorCode(text)).toBe('DAILY_SEARCH_LIMIT_REACHED');
+  });
+
+  test('D-07: el cliente premium y el invitado buscan por /nearby y texto sin limite', async ({ apiAs, anonApi }) => {
+    resetDailySearchLimits();
+    for (const api of [apiAs('client_premium'), anonApi]) {
+      for (let i = 0; i < 5; i++) {
+        expect((await api.get('/providers/nearby', { params: { ...near } })).status()).toBe(200);
+        expect((await api.get('/providers/text-search', { params: { q: 'Gasfiteria' } })).status()).toBe(200);
+      }
     }
   });
 
   test('D-08: la busqueda por texto responde 200 (la ruta /text-search no queda tapada por /{provider_id})', async ({ apiAs }) => {
-    test.fail(true, 'D-08: GET /providers/text-search devuelve 422 porque la ruta /{provider_id} (declarada antes) la captura; el frontend la usa en core.service.ts');
     const res = await apiAs('client_ui').get('/providers/text-search', { params: { q: 'Gasfiteria' } });
     expect(res.status()).toBe(200);
   });
@@ -125,6 +141,9 @@ async function fromNearby(api: ApiClient) {
 }
 
 test.describe('Enmascarado de datos de contacto', () => {
+  // Las busquedas por /nearby cuentan para el limite diario: se reinicia para que estas pruebas no dependan del orden.
+  test.beforeEach(() => resetDailySearchLimits());
+
   const hiddenViewers: AccountKey[] = ['client_free', 'client_expired', 'client_other', 'provider_free'];
 
   for (const who of hiddenViewers) {

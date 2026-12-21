@@ -111,7 +111,7 @@ Leyenda de estado: Pendiente, Implementada (existe spec), Aprobada, Fallida, Blo
 | SEC-001 | Cliente | Cualquier | Endpoints de proveedor (`/bookings/provider`, crear servicio, horarios) | 403 | P0 | API | Implementada |
 | SEC-002 | Proveedor | Cualquier | Endpoints de cliente (`/bookings/client/*`, reseñas) | 403 | P0 | API | Implementada |
 | SEC-003 | Cliente A | Cualquier | Reservas, chats, transacciones y notificaciones de cliente B | 403 o 404 sin datos | P0 | API | Implementada |
-| SEC-004 | Cliente y proveedor | Cualquier | `GET /clients/{id}` de otro cliente | Hoy devuelve teléfono y correo a cualquier autenticado: ver D-01 | P0 | API | Implementada |
+| SEC-004 | Cliente y proveedor | Cualquier | `GET /clients/{id}` de otro cliente | Solo el propio cliente, ADMIN o un proveedor con una reserva con ese cliente (403 en otro caso; D-01 corregido, RES-015) | P0 | API | Implementada |
 | SEC-005 | No ADMIN | Cualquier | `POST /categories/cache/invalidate` y `admin/banned-words` | 403 | P1 | API | Implementada |
 | SEC-006 | Todos | Cualquier | `/test/*` con `DEBUG=false` | 403 | P1 | API | Implementada |
 | SEC-007 | Todos | Cualquier | `/premium/activate` con `ENVIRONMENT != development` | 403 (se prueba levantando una segunda instancia o parcheando settings) | P0 | API | Implementada |
@@ -170,7 +170,7 @@ Nota NAT-003: el esquema `bapp://` no se resuelve en un navegador; se validará 
 
 ## 5. Candidatos a defecto (hipótesis, NO confirmados; se validan en Fase 3/4)
 
-- D-01 `GET /clients/{client_id}`: cualquier usuario autenticado obtiene teléfono y correo de cualquier cliente (el `run` sí viene en `None`). Posible exposición horizontal de datos personales; verificar si existe un caso de negocio legítimo (por ejemplo proveedor con reserva con ese cliente).
+- D-01 (corregido, backend) `GET /clients/{client_id}` ahora solo responde al propio cliente, a un ADMIN o a un proveedor con una reserva con ese cliente; en otro caso 403. Spec: SEC-004, RES-015.
 - D-02 `POST /payments/confirm`: marca como `completed` el pago con el `payment_intent_id` indicado sin comprobar que pertenezca al usuario autenticado. Verificar y confirmar si el flujo legado sigue en uso.
 - D-03 `POST /payments/webhook` (legado): acepta cualquier payload sin autenticación; hoy solo registra (bajo riesgo, posible inyección de logs).
 - D-04 Rutas `provider-info/:id` y `categories` sin guard: confirmar que son públicas por diseño y que no filtran datos con la nueva política de contacto.
