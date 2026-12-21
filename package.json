@@ -7,7 +7,6 @@
   "private": true,
   "scripts": {
     "ng": "ng",
-    "postinstall": "patch-package",
     "set-env": "node scripts/set-env.js",
     "start": "npm run set-env && ng serve",
     "build": "npm run set-env && ng build",
