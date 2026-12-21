@@ -48,7 +48,7 @@ Leyenda de estado: Pendiente, Implementada (existe spec), Aprobada, Fallida, Blo
 | G-002 | Invitado | n/a | Login: render y validación | `/auth/login` | Formulario, botones sociales; botón deshabilitado con campos vacíos o correo inválido | 401 muestra mensaje | P0 | NAV+SIM | Implementada (previa) |
 | G-003 | Invitado | n/a | Registro cliente | Datos válidos | Cuenta creada; exige términos y verificación de correo | Email duplicado (`EMAIL_ALREADY_REGISTERED_UNVERIFIED`), contraseña débil, campos obligatorios | P0 | NAV+API | Pendiente |
 | G-004 | Invitado | n/a | Registro proveedor | RUT válido | Cuenta creada y flujo a verificación de identidad | RUT inválido, duplicado, obligatorios | P0 | NAV+API | Pendiente |
-| G-005 | Invitado | n/a | Recuperar contraseña | Email existente y no existente | Mismo mensaje en ambos casos (sin enumeración); rate limit 3 por hora | 429 al exceder | P1 | NAV+API | Parcial: pantalla real `/auth/reset-password` (PWD-001..004); PWD-003 documenta D-21 (el backend enumera usuarios); rate limit sin probar |
+| G-005 | Invitado | n/a | Recuperar contraseña | Email existente y no existente | Mismo mensaje en ambos casos (sin enumeración); rate limit 3 por hora | 429 al exceder | P1 | NAV+API | Parcial: pantalla real `/auth/reset-password` (PWD-001..004); respuesta neutra verificada tras corregir D-21; rate limit sin probar |
 | G-006 | Invitado | n/a | Rutas privadas | Sin token | Redirige a login o abre modal de acceso | No crea sesión | P0 | NAV | Implementada (previa) |
 | G-007 | Invitado | rol temporal `bapp_user_role` | Explorar como cliente | Flag de rol en storage | Categorías, home y proveedor público accesibles | Reservas, perfil y chat bloqueados | P1 | NAV | Implementada (previa) |
 | G-008 | Invitado | rol temporal | Explorar como proveedor | Flag de rol en storage | Home temporal visible | Añadir servicio, reservas, inbox y chat bloqueados | P1 | NAV | Implementada (previa) |
@@ -71,11 +71,11 @@ Leyenda de estado: Pendiente, Implementada (existe spec), Aprobada, Fallida, Blo
 | C-005 | Cliente | Premium activo | Beneficios | Transacción completada vigente o `/premium/activate` en dev | Sin límites de búsqueda y selección; contacto visible | Persistencia tras recarga y re-login | P0 | NAV+API | Implementada |
 | C-006 | Cliente | Premium vencido | Reversión | `expires_at` pasado | Vuelve a límites gratuitos y contacto oculto | UI y API consistentes | P0 | NAV+API | Implementada |
 | C-007 | Cliente | Cualquier | Reservas | Proveedor verificado con horarios | Crear, listar, cancelar propias | Reserva ajena 403/404; rate limit 10 por minuto | P0 | NAV+API | Parcial: UI de listar, cancelar y aislamiento (`ui-reservas` RES-001..004); crear la reserva desde la UI no se cubre (se crea por API); rate limit sin probar |
-| C-008 | Cliente | Cualquier | Chat | Conversación propia | Enviar y leer solo en conversaciones propias | Contenido ofensivo (`OFFENSIVE_CONTENT_BLOCKED`), teléfono (`PHONE_NUMBER_BLOCKED`), conversación ajena 403 | P0 | NAV+API | Implementada (`ui-chat` CHT-001..010; D-17, D-18, D-22 abiertos como `test.fail`) |
+| C-008 | Cliente | Cualquier | Chat | Conversación propia | Enviar y leer solo en conversaciones propias | Contenido ofensivo (`OFFENSIVE_CONTENT_BLOCKED`), teléfono (`PHONE_NUMBER_BLOCKED`), conversación ajena 403 | P0 | NAV+API | Implementada (`ui-chat` CHT-001..010; D-17, D-18 y D-22 corregidos) |
 | C-009 | Cliente | Cualquier | Reseñas | Reserva completada | Crear reseña una vez | Rol no CLIENT 403; sin reserva completada; comentario filtrado | P1 | API+NAV | Pendiente |
 | C-010 | Cliente | Cualquier | Notificaciones | Notificaciones seed | Listar y marcar leídas | Solo propias | P2 | NAV+API | Implementada (`ui-cuenta-y-utilidades` NOT-001..002; notificaciones sembradas para `client_other` porque el worker de colas no corre en E2E) |
 | C-011 | Cliente | Cualquier | Transacciones | Transacciones seed | Lista solo las propias | `GET /transactions/{id}` ajena 403/404 | P0 | NAV+API | Pendiente |
-| C-012 | Cliente | Cualquier | Configuración | Idioma, ayuda | Cambia idioma y persiste | n/a | P3 | NAV | Parcial: navegación Ajustes -> Ayuda (CTA-005) y D-19 (Logout sin acción); cambio de idioma sin cubrir |
+| C-012 | Cliente | Cualquier | Configuración | Idioma, ayuda | Cambia idioma y persiste | n/a | P3 | NAV | Parcial: navegación Ajustes -> Ayuda (CTA-005), Notificaciones y Cerrar sesión (CTA-006, D-19 corregido); cambio de idioma sin cubrir |
 | C-013 | Cliente | Cualquier | Eliminar cuenta | Cuenta desechable | `DELETE /users/me` 204 y sesión cerrada | Datos asociados eliminados | P1 | API+NAV | Implementada (CTA-008: confirmación, borrado y login rechazado; cuenta `client_delete`) |
 
 ### 3.3 Proveedor
@@ -89,8 +89,8 @@ Leyenda de estado: Pendiente, Implementada (existe spec), Aprobada, Fallida, Blo
 | P-005 | Proveedor | Cupo gratuito | Borrar y recrear | 2 servicios creados y 1 borrado | No recupera cupo gratuito (sigue 402) | Concurrencia: dos altas simultáneas, solo una gratis | P0 | API | Implementada |
 | P-006 | Proveedor | Con slots pagados | Servicios 3 a 7 | Slots activos seed | Reclama un slot por servicio; el 8.º rechazado | 1 pago = 1 servicio; slot vencido no cuenta | P0 | API+NAV | Implementada |
 | P-007 | Proveedor | Slot vencido | Vencimiento | `expires_at` pasado | Servicio asociado se desactiva o queda sin cupo según código; confirmar | Notificación `notify-plan-events` | P1 | API | Implementada |
-| P-008 | Proveedor | Verificado | Horarios | Seed | Crear, listar y borrar horarios propios | `bulk`; horarios ajenos no editables | P0 | NAV+API | Parcial: contrato API HH:MM (HOR-001) y UI (HOR-002, HOR-003) con defecto D-20; borrar y `bulk` sin cubrir |
-| P-009 | Proveedor | Verificado | Reservas | Reservas pendientes | Aceptar, confirmar, rechazar y completar solo propias | Cliente no puede ejecutar acciones de proveedor 403 | P0 | NAV+API | Parcial: aceptar/confirmar en la UI (RES-010); rechazar con defecto D-16 (RES-011); completar sin cubrir (el backend montado no expone ese endpoint) |
+| P-008 | Proveedor | Verificado | Horarios | Seed | Crear, listar y borrar horarios propios | `bulk`; horarios ajenos no editables | P0 | NAV+API | Parcial: contrato API HH:MM (HOR-001) y UI (HOR-002, HOR-003; D-20 corregido); borrar y `bulk` sin cubrir |
+| P-009 | Proveedor | Verificado | Reservas | Reservas pendientes | Aceptar, confirmar, rechazar y completar solo propias | Cliente no puede ejecutar acciones de proveedor 403 | P0 | NAV+API | Parcial: aceptar/confirmar en la UI (RES-010); rechazar (RES-011, D-16 corregido; queda en estado Cancelado); completar sin cubrir (el backend montado no expone ese endpoint) |
 | P-010 | Proveedor | Verificado | Editar o borrar servicio ajeno | IDs de otro proveedor | 403 o 404 | Sin cambios en BD | P0 | API | Implementada |
 | P-011 | Proveedor | Sin desbloqueo | Visitantes | Eventos de visita seed | Lista enmascarada (nombre con `•••`) | La API no entrega nombre completo | P0 | API+NAV | Pendiente |
 | P-012 | Proveedor | Desbloqueo 7 días | Visitantes | Unlock vigente | Lista completa; al vencer vuelve a enmascarar | `confirm-payment` idempotente | P0 | API+NAV | Pendiente |
@@ -175,15 +175,15 @@ Nota NAT-003: el esquema `bapp://` no se resuelve en un navegador; se validará 
 - D-03 `POST /payments/webhook` (legado): acepta cualquier payload sin autenticación; hoy solo registra (bajo riesgo, posible inyección de logs).
 - D-04 Rutas `provider-info/:id` y `categories` sin guard: confirmar que son públicas por diseño y que no filtran datos con la nueva política de contacto.
 
-Defectos documentados con `test.fail()` en los specs nuevos (reproducidos, sin corregir; requieren confirmación antes de tocar `src/**/*.ts` o el backend):
+Defectos D-16 a D-22 (reproducidos con `test.fail()` y **corregidos**; los specs ya no llevan la anotación). Pendiente de commit en frontend y backend:
 
-- D-16 `PUT /bookings/{id}/status` con `rejected` responde 400: el backend monta `app/modules/bookings/endpoints.py` y usa un `reason` fuera del enum (debe ser `PROVIDER_REQUEST`). El proveedor no puede rechazar reservas. Spec: RES-011.
-- D-17 El chat cachea la lista (180 s) y los mensajes (300 s) en Redis sin invalidar al enviar o crear conversación. Spec: CHT.
-- D-18 `ChatPage.isMyMessage` compara `senderId` (user_id) con el `id` de sesión, que para proveedores es el `provider_id`: el proveedor ve sus mensajes como ajenos. Spec: CHT.
-- D-19 `/client/settings`: Logout, Notificaciones, Feedback y Report Bugs no tienen handler y sus etiquetas están en inglés. Spec: CTA-006.
-- D-20 La UI de horarios envía `HH:MM:SS` y el backend exige `HH:MM`; `saveAll()` traga el error y siempre muestra "Horarios guardados". Spec: HOR-002, HOR-003.
-- D-21 `/auth/reset-password` revela si el correo existe (enumeración de usuarios). Spec: PWD-003.
-- D-22 El botón Chat de una reserva navega a `/chat/:id`; la ruta real es `/client/chat/:id`. Spec: RES-014.
+- D-16 (corregido, backend) `PUT /bookings/{id}/status` con `rejected` respondía 400 por un `reason` fuera del enum; ahora usa `PROVIDER_REQUEST`. La reserva queda `CANCELLED` (la UI del proveedor la rotula "Cancelado"). Spec: RES-011.
+- D-17 (corregido, backend) Cache del chat (lista 180 s, mensajes 300 s) se invalida al enviar, crear conversación y marcar como leído (`invalidate_chat_cache`). Spec: CHT-008, CHT-010.
+- D-18 (corregido, frontend) `ChatPage` compara `senderId` con `user_id` de sesión. Spec: CHT-009.
+- D-19 (corregido, frontend) `/client/settings`: etiquetas en español, Notificaciones y Cerrar sesión con acción; se retiraron Feedback y Report Bugs (sin destino). Spec: CTA-005, CTA-006.
+- D-20 (corregido, frontend) Horarios envían `HH:MM` y `saveAll()` informa los errores. Spec: HOR-002, HOR-003.
+- D-21 (corregido, backend) `/auth/reset-password` responde igual exista o no el correo. Spec: PWD-003.
+- D-22 (corregido, frontend) `bookings.page` navega a `/client/chat/:id`. Spec: RES-014. Quedan sin revisar `client-inbox.page.ts` y `pages/provider/notifications/notifications.component.ts`, que aún navegan a `/chat/:id`.
 
 ## 6. Resumen de estado (solo recuento, sin cobertura total)
 
