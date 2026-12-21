@@ -17,7 +17,7 @@
         <div class="pf-icon-box">
           <app-iconify-icon icon="mdi:account-outline" class="pf-icon"></app-iconify-icon>
         </div>
-        <span class="pf-item-label">Account</span>
+        <span class="pf-item-label">Cuenta</span>
         <app-iconify-icon icon="mdi:chevron-right" class="pf-chevron"></app-iconify-icon>
       </button>
 
@@ -25,7 +25,7 @@
         <div class="pf-icon-box">
           <app-iconify-icon icon="mdi:lock-outline" class="pf-icon"></app-iconify-icon>
         </div>
-        <span class="pf-item-label">Password</span>
+        <span class="pf-item-label">Contraseña</span>
         <app-iconify-icon icon="mdi:chevron-right" class="pf-chevron"></app-iconify-icon>
       </button>
 
@@ -33,41 +33,25 @@
         <div class="pf-icon-box">
           <app-iconify-icon icon="mdi:help-circle-outline" class="pf-icon"></app-iconify-icon>
         </div>
-        <span class="pf-item-label">Help</span>
+        <span class="pf-item-label">Ayuda</span>
         <app-iconify-icon icon="mdi:chevron-right" class="pf-chevron"></app-iconify-icon>
       </button>
 
-      <button type="button" class="pf-item">
+      <button type="button" class="pf-item" (click)="onNotifications()">
         <div class="pf-icon-box">
           <app-iconify-icon icon="mdi:bell-outline" class="pf-icon"></app-iconify-icon>
         </div>
-        <span class="pf-item-label">Notifications</span>
-        <app-iconify-icon icon="mdi:chevron-right" class="pf-chevron"></app-iconify-icon>
-      </button>
-
-      <button type="button" class="pf-item">
-        <div class="pf-icon-box">
-          <app-iconify-icon icon="mdi:message-text-outline" class="pf-icon"></app-iconify-icon>
-        </div>
-        <span class="pf-item-label">Feedback</span>
-        <app-iconify-icon icon="mdi:chevron-right" class="pf-chevron"></app-iconify-icon>
-      </button>
-
-      <button type="button" class="pf-item">
-        <div class="pf-icon-box">
-          <app-iconify-icon icon="mdi:bug-outline" class="pf-icon"></app-iconify-icon>
-        </div>
-        <span class="pf-item-label">Report Bugs</span>
+        <span class="pf-item-label">Notificaciones</span>
         <app-iconify-icon icon="mdi:chevron-right" class="pf-chevron"></app-iconify-icon>
       </button>
     </div>
 
     <div class="pf-group pf-group--session">
-      <button type="button" class="pf-item pf-item--danger">
+      <button type="button" class="pf-item pf-item--danger" (click)="onLogout()">
         <div class="pf-icon-box">
           <app-iconify-icon icon="mdi:logout" class="pf-icon"></app-iconify-icon>
         </div>
-        <span class="pf-item-label">Logout</span>
+        <span class="pf-item-label">Cerrar sesión</span>
       </button>
     </div>
 

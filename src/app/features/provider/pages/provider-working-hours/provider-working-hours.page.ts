@@ -85,8 +85,8 @@ export class ProviderWorkingHoursPage implements OnInit {
     this.isSaving = true;
     const payload = {
       day_of_week: day.dayOfWeek,
-      start_time: day.startTime + ':00',
-      end_time: day.endTime + ':00',
+      start_time: day.startTime.substring(0, 5),
+      end_time: day.endTime.substring(0, 5),
       is_active: day.isActive,
     };
     this.http.post(`${this.apiUrl}/working-hours/me`, payload).subscribe({
@@ -107,18 +107,19 @@ export class ProviderWorkingHoursPage implements OnInit {
     await loading.present();
     const requests = this.days.map(day => ({
       day_of_week: day.dayOfWeek,
-      start_time: day.startTime + ':00',
-      end_time: day.endTime + ':00',
+      start_time: day.startTime.substring(0, 5),
+      end_time: day.endTime.substring(0, 5),
       is_active: day.isActive,
     }));
-    let completed = 0;
+    let failed = 0;
     for (const req of requests) {
       await this.http.post(`${this.apiUrl}/working-hours/me`, req).toPromise()
-        .catch(() => {});
-      completed++;
+        .catch(() => { failed++; });
     }
     await loading.dismiss();
-    await this.showToast('Horarios guardados');
+    await this.showToast(failed === 0
+      ? 'Horarios guardados'
+      : `No se pudieron guardar ${failed} días. Revisa los horarios e intenta de nuevo.`);
   }
 
   goBack() {

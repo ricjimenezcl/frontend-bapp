@@ -267,7 +267,7 @@ export class ClientBookingsPage implements OnInit, OnDestroy {
     this.chatService.startConversationWithProvider(providerId).subscribe({
       next: (conversation) => {
         this.chatOpeningBookingId = null;
-        this.router.navigate(['/chat', conversation.id], {
+        this.router.navigate(['/client/chat', conversation.id], {
           state: { bookingId: booking.id }
         });
       },

@@ -44,8 +44,14 @@ async function installIsolation(context: BrowserContext, hits: ExternalHit[]): P
     }
     const target = LOCAL_API.replace(/\/api\/v1$/, '') + url.pathname + url.search;
     hits.push({ url: url.href, action: 'redirected' });
-    const response = await route.fetch({ url: target });
-    return route.fulfill({ response });
+    try {
+      const response = await route.fetch({ url: target });
+      return await route.fulfill({ response });
+    } catch (e) {
+      // Peticion en vuelo cuando el test termina y el contexto se cierra: no es un fallo de la prueba.
+      if (/disposed|closed|Target page|Test ended/i.test(String(e))) return;
+      throw e;
+    }
   });
   await context.route(/^https:\/\/([\w-]+\.)*bappsearch\.com\//, async (route) => {
     hits.push({ url: route.request().url(), action: 'stubbed' });

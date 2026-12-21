@@ -1,21 +1,38 @@
 import { test, expect } from './support/test';
 
 /**
- * password-reset.spec.ts — frontend-bapp (mobile)
- * Flujo de recuperación de contraseña en mobile.
+ * password-reset.spec.ts — pantalla real /auth/reset-password (la ruta /auth/forgot-password no existe).
  */
 
-test.describe('Recuperar contraseña Mobile', () => {
-  test('página de recuperación carga correctamente', async ({ page }) => {
-    await page.goto('/auth/forgot-password');
-    await expect(page.locator('ion-app')).toBeVisible({ timeout: 10_000 });
-    await expect(page).not.toHaveURL(/500|error/);
+test.describe('Recuperar contrasena', () => {
+  test('PWD-001: la pantalla carga con su formulario y el boton bloqueado', async ({ page }) => {
+    await page.goto('/auth/reset-password');
+    await expect(page).toHaveURL(/\/auth\/reset-password$/);
+    await expect(page.getByText('Restablecer contraseña')).toBeVisible();
+    await expect(page.locator('ion-input[type="email"]')).toBeVisible();
+    await expect(page.locator('ion-button.submit-btn')).toHaveClass(/button-disabled/);
   });
 
-  test('tiene input de email', async ({ page }) => {
-    await page.goto('/auth/forgot-password');
-    await expect(
-      page.locator('input[type="email"], ion-input[type="email"]').first()
-    ).toBeVisible({ timeout: 8_000 });
+  test('PWD-002: un correo invalido muestra el error y no habilita el envio', async ({ page }) => {
+    await page.goto('/auth/reset-password');
+    const input = page.locator('ion-input[type="email"] input').first();
+    await input.fill('correo-invalido');
+    await input.blur();
+    await expect(page.getByText('Ingresa un correo válido')).toBeVisible();
+    await expect(page.locator('ion-button.submit-btn')).toHaveClass(/button-disabled/);
+  });
+
+  // D-21 (corregido): el backend responde de forma neutra para correos desconocidos (sin enumeracion de usuarios).
+  test('PWD-003: un correo desconocido recibe la respuesta neutra', async ({ page }) => {
+    await page.goto('/auth/reset-password');
+    await page.locator('ion-input[type="email"] input').first().fill('nadie.e2e@bapp-e2e.dev');
+    await page.locator('ion-button.submit-btn').click();
+    await expect(page.locator('.success-alert')).toContainText('Si el correo existe, recibirás instrucciones');
+  });
+
+  test('PWD-004: "Volver al inicio de sesion" lleva al login', async ({ page }) => {
+    await page.goto('/auth/reset-password');
+    await page.locator('.back-link-btn').click();
+    await expect(page).toHaveURL(/\/auth\/login$/);
   });
 });

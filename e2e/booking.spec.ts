@@ -1,48 +1,30 @@
 import { test, expect } from './support/test';
 
 /**
- * booking.spec.ts — frontend-bapp (mobile)
- * Flujo de reservas en emulación de dispositivos móviles.
+ * booking.spec.ts — guards de las rutas de reservas y chat del cliente (rutas reales).
+ * Con sesion se cubren en ui-reservas.spec.ts, ui-chat.spec.ts y ui-flujo-busqueda.spec.ts.
  */
 
-test.describe('Reservas Mobile — guards', () => {
-  test('reservas del cliente redirigen a login', async ({ page }) => {
-    await page.goto('/client/tabs/bookings');
-    await expect(page).toHaveURL(/login|auth/);
-  });
+const CLIENT_PROTECTED = [
+  '/client/tabs/bookings',
+  '/client/tabs/chats',
+  '/client/tabs/profile',
+  '/client/chat/1',
+  '/client/edit-profile',
+  '/client/settings',
+];
 
-  test('reservas del proveedor redirigen a login', async ({ page }) => {
-    await page.goto('/provider/tabs/provider-bookings');
-    await expect(page).toHaveURL(/login|auth/);
-  });
+test.describe('Reservas y chat del cliente: guards', () => {
+  for (const route of CLIENT_PROTECTED) {
+    test(`BKG-GUARD ${route} sin sesion redirige a /auth/login conservando returnUrl`, async ({ page }) => {
+      await page.goto(route);
+      await expect(page).toHaveURL((url) => url.pathname === '/auth/login' && url.searchParams.get('returnUrl') === route);
+      await expect(page.locator('.login-card')).toBeVisible();
+    });
+  }
 
-  test('detalle de proveedor redirige a login', async ({ page }) => {
-    await page.goto('/client/tabs/provider-info/1');
-    await expect(page).toHaveURL(/login|auth/);
+  test('BKG-GUARD el detalle de proveedor es publico (invitado) y no redirige', async ({ page }) => {
+    await page.goto('/client/provider-info/1');
+    await expect(page).toHaveURL(/\/client\/provider-info\/1$/);
   });
 });
-
-test.describe('Pago Mobile', () => {
-  test('flujo de pago redirige a login sin sesión', async ({ page }) => {
-    await page.goto('/payment');
-    await expect(page).toHaveURL(/login|auth/);
-  });
-});
-
-// ── Con sesión (descomentar tras generar storageState) ───────────────────────
-//
-// test.describe('Reservas Mobile — cliente autenticado', () => {
-//   test.use({ storageState: 'e2e/.auth/client.json' });
-//
-//   test('lista de reservas carga en mobile', async ({ page }) => {
-//     await page.goto('/client/tabs/bookings');
-//     await expect(page.locator('ion-app')).toBeVisible();
-//     await expect(page).not.toHaveURL(/login/);
-//   });
-//
-//   test('puede contactar a un proveedor desde búsqueda', async ({ page }) => {
-//     await page.goto('/client/tabs/service-search');
-//     await page.locator('ion-card').first().click();
-//     await expect(page).toHaveURL(/provider-info/);
-//   });
-// });

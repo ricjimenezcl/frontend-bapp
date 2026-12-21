@@ -12,7 +12,13 @@ Suite de QA por rol, plan y pago, ejecutada contra un backend local aislado. Nun
 | `api-payments.spec.ts` | RevenueCat (simulado), Transbank/Play/Apple/Mercado Pago (contrato), cron, endpoints heredados | mobile-390 |
 | `api-security-prod.spec.ts` | `/premium/activate` y `/test/*` con `ENVIRONMENT=production` (instancia auxiliar) | mobile-390 |
 | `ui-roles.spec.ts` | UI por rol/plan, salida a la pasarela, guards, red, geolocalizacion, axe | mobile-390 y `@ui` en mobile-360 y desktop |
-| `access-auth-modal`, `auth`, `booking`, `navigation`, `password-reset`, `provider-flow`, `qa-coverage` | Specs previos de UI | mobile-390 |
+| `ui-restricciones-inicio.spec.ts` | Avisos de visitante/plan gratuito al inicio del flujo (categorias, perfil de proveedor); limite diario simulado | mobile-390 y `@ui` |
+| `ui-flujo-busqueda.spec.ts` | Seleccion de servicios (limite gratuito/premium), busqueda y detalle del proveedor (BUS-001..005) | mobile-390 y `@ui` |
+| `ui-reservas.spec.ts` | Reservas del cliente y gestion del proveedor, chat desde una reserva (RES-001..004, 010..014) | mobile-390 y `@ui` |
+| `ui-chat.spec.ts` | Chat cliente/proveedor: hilo, lista, bandeja, filtro de contenido (CHT-001..010) | mobile-390 y `@ui` |
+| `ui-cuenta-y-utilidades.spec.ts` | Editar perfil, ajustes, cerrar sesion, eliminar cuenta, notificaciones, horarios (CTA, NOT, HOR) | mobile-390 y `@ui` |
+| `booking`, `navigation`, `password-reset`, `provider-flow` | Guards por ruta real (`returnUrl`), navegacion y recuperacion de contrasena; reescritos con aserciones estrictas | mobile-390 |
+| `access-auth-modal`, `auth`, `qa-coverage` | Specs previos de UI | mobile-390 |
 
 Matriz de casos, estados y defectos: [QA_COVERAGE_MATRIX.md](QA_COVERAGE_MATRIX.md). Informe de la ultima ejecucion: [REPORT.md](REPORT.md).
 
@@ -49,7 +55,8 @@ bash e2e/infra/aux_backend.sh start && E2E_SKIP_INFRA=1 npx playwright test e2e/
 
 Notas:
 
-- Los specs mutan el estado (contadores, transacciones): **reseembre (`npm run e2e:infra:up`) antes de repetir una corrida**.
+- Los specs mutan el estado (contadores, transacciones): **reseembre (`npm run e2e:infra:up`) antes de repetir una corrida**. `client_delete` se consume en CTA-008 (la cuenta se elimina) y `client_other` tiene 2 notificaciones sembradas que NOT-002 marca como leidas.
+- **No lance dos corridas de Playwright ni un reseed mientras otra corrida esta activa** (provoca `ECONNREFUSED` y fallos en cascada). Ejecute `pkill -f "playwright test"` antes de reseembrar.
 - El login tiene rate limit; si se lanzan corridas seguidas `globalSetup` espera hasta 3 minutos a que se libere.
 - Las cuentas sembradas (`e2e.<clave>@bapp-e2e.dev`, contrasena `E2e-Passw0rd!`) estan definidas en `infra/seed.py` y `support/accounts.ts`.
 - Defectos conocidos se codifican con `test.fail(true, 'D-xx: ...')`: la prueba pasa mientras el defecto exista y **falla cuando se corrija** (entonces hay que retirar la anotacion).

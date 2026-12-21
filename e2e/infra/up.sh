@@ -28,6 +28,8 @@ if ! redis-cli -p "$E2E_REDIS_PORT" ping >/dev/null 2>&1; then
   redis-server --port "$E2E_REDIS_PORT" --bind 127.0.0.1 --save "" --appendonly no \
     --dir "$E2E_STATE_DIR" --daemonize yes --logfile "$E2E_STATE_DIR/redis.log" >/dev/null
 fi
+# Cada ejecucion parte de cache vacia: los ids reseembrados se reutilizan y la cache (chat, reservas) quedaria obsoleta.
+redis-cli -p "$E2E_REDIS_PORT" flushall >/dev/null
 
 # --- Esquema (antes del backend, para que sus migraciones de arranque encuentren las tablas) ---
 (

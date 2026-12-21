@@ -48,7 +48,7 @@ Leyenda de estado: Pendiente, Implementada (existe spec), Aprobada, Fallida, Blo
 | G-002 | Invitado | n/a | Login: render y validación | `/auth/login` | Formulario, botones sociales; botón deshabilitado con campos vacíos o correo inválido | 401 muestra mensaje | P0 | NAV+SIM | Implementada (previa) |
 | G-003 | Invitado | n/a | Registro cliente | Datos válidos | Cuenta creada; exige términos y verificación de correo | Email duplicado (`EMAIL_ALREADY_REGISTERED_UNVERIFIED`), contraseña débil, campos obligatorios | P0 | NAV+API | Pendiente |
 | G-004 | Invitado | n/a | Registro proveedor | RUT válido | Cuenta creada y flujo a verificación de identidad | RUT inválido, duplicado, obligatorios | P0 | NAV+API | Pendiente |
-| G-005 | Invitado | n/a | Recuperar contraseña | Email existente y no existente | Mismo mensaje en ambos casos (sin enumeración); rate limit 3 por hora | 429 al exceder | P1 | NAV+API | Pendiente |
+| G-005 | Invitado | n/a | Recuperar contraseña | Email existente y no existente | Mismo mensaje en ambos casos (sin enumeración); rate limit 3 por hora | 429 al exceder | P1 | NAV+API | Parcial: pantalla real `/auth/reset-password` (PWD-001..004); PWD-003 documenta D-21 (el backend enumera usuarios); rate limit sin probar |
 | G-006 | Invitado | n/a | Rutas privadas | Sin token | Redirige a login o abre modal de acceso | No crea sesión | P0 | NAV | Implementada (previa) |
 | G-007 | Invitado | rol temporal `bapp_user_role` | Explorar como cliente | Flag de rol en storage | Categorías, home y proveedor público accesibles | Reservas, perfil y chat bloqueados | P1 | NAV | Implementada (previa) |
 | G-008 | Invitado | rol temporal | Explorar como proveedor | Flag de rol en storage | Home temporal visible | Añadir servicio, reservas, inbox y chat bloqueados | P1 | NAV | Implementada (previa) |
@@ -64,19 +64,19 @@ Leyenda de estado: Pendiente, Implementada (existe spec), Aprobada, Fallida, Blo
 
 | ID | Rol | Plan/estado | Flujo | Precondiciones y datos | Resultado esperado | Error / límite | Prio | Tipo | Estado |
 |---|---|---|---|---|---|---|---|---|---|
-| C-001 | Cliente | Gratuito | Perfil y sesión | Seed cliente free | Perfil propio editable; sesión sobrevive a recarga | Editar otro usuario 403 | P0 | NAV+API | Implementada |
-| C-002 | Cliente | Gratuito | Selección de servicios | 0 a 4 servicios | Permite 3; la cuarta muestra mensaje premium | Backend: `FREE_SERVICE_SELECTION_LIMIT` con llamada directa de 4 ids | P0 | NAV+API | Implementada |
+| C-001 | Cliente | Gratuito | Perfil y sesión | Seed cliente free | Perfil propio editable; sesión sobrevive a recarga | Editar otro usuario 403 | P0 | NAV+API | Implementada (UI de edición: CTA-001..004 en `ui-cuenta-y-utilidades`) |
+| C-002 | Cliente | Gratuito | Selección de servicios | 0 a 4 servicios | Permite 3; la cuarta muestra mensaje premium | Backend: `FREE_SERVICE_SELECTION_LIMIT` con llamada directa de 4 ids | P0 | NAV+API | Implementada (UI: `ui-flujo-busqueda` BUS-001..005) |
 | C-003 | Cliente | Gratuito | Búsquedas diarias | Contador Redis limpio | Búsquedas 1 a 3 OK; 4.ª rechazada con `DAILY_SEARCH_LIMIT_REACHED` | Llamada directa a `/providers/nearby*` rechazada; se reinicia al día siguiente (reloj/clave Redis) | P0 | NAV+API | Implementada |
 | C-004 | Cliente | Gratuito | Límite local de 5 contactos | `localStorage` | Bloquea el 6.º contacto en UI | El backend no lo aplica: documentar como restricción solo visual | P1 | NAV+API | Pendiente |
 | C-005 | Cliente | Premium activo | Beneficios | Transacción completada vigente o `/premium/activate` en dev | Sin límites de búsqueda y selección; contacto visible | Persistencia tras recarga y re-login | P0 | NAV+API | Implementada |
 | C-006 | Cliente | Premium vencido | Reversión | `expires_at` pasado | Vuelve a límites gratuitos y contacto oculto | UI y API consistentes | P0 | NAV+API | Implementada |
-| C-007 | Cliente | Cualquier | Reservas | Proveedor verificado con horarios | Crear, listar, cancelar propias | Reserva ajena 403/404; rate limit 10 por minuto | P0 | NAV+API | Pendiente |
-| C-008 | Cliente | Cualquier | Chat | Conversación propia | Enviar y leer solo en conversaciones propias | Contenido ofensivo (`OFFENSIVE_CONTENT_BLOCKED`), teléfono (`PHONE_NUMBER_BLOCKED`), conversación ajena 403 | P0 | NAV+API | Pendiente |
+| C-007 | Cliente | Cualquier | Reservas | Proveedor verificado con horarios | Crear, listar, cancelar propias | Reserva ajena 403/404; rate limit 10 por minuto | P0 | NAV+API | Parcial: UI de listar, cancelar y aislamiento (`ui-reservas` RES-001..004); crear la reserva desde la UI no se cubre (se crea por API); rate limit sin probar |
+| C-008 | Cliente | Cualquier | Chat | Conversación propia | Enviar y leer solo en conversaciones propias | Contenido ofensivo (`OFFENSIVE_CONTENT_BLOCKED`), teléfono (`PHONE_NUMBER_BLOCKED`), conversación ajena 403 | P0 | NAV+API | Implementada (`ui-chat` CHT-001..010; D-17, D-18, D-22 abiertos como `test.fail`) |
 | C-009 | Cliente | Cualquier | Reseñas | Reserva completada | Crear reseña una vez | Rol no CLIENT 403; sin reserva completada; comentario filtrado | P1 | API+NAV | Pendiente |
-| C-010 | Cliente | Cualquier | Notificaciones | Notificaciones seed | Listar y marcar leídas | Solo propias | P2 | NAV+API | Pendiente |
+| C-010 | Cliente | Cualquier | Notificaciones | Notificaciones seed | Listar y marcar leídas | Solo propias | P2 | NAV+API | Implementada (`ui-cuenta-y-utilidades` NOT-001..002; notificaciones sembradas para `client_other` porque el worker de colas no corre en E2E) |
 | C-011 | Cliente | Cualquier | Transacciones | Transacciones seed | Lista solo las propias | `GET /transactions/{id}` ajena 403/404 | P0 | NAV+API | Pendiente |
-| C-012 | Cliente | Cualquier | Configuración | Idioma, ayuda | Cambia idioma y persiste | n/a | P3 | NAV | Pendiente |
-| C-013 | Cliente | Cualquier | Eliminar cuenta | Cuenta desechable | `DELETE /users/me` 204 y sesión cerrada | Datos asociados eliminados | P1 | API+NAV | Pendiente |
+| C-012 | Cliente | Cualquier | Configuración | Idioma, ayuda | Cambia idioma y persiste | n/a | P3 | NAV | Parcial: navegación Ajustes -> Ayuda (CTA-005) y D-19 (Logout sin acción); cambio de idioma sin cubrir |
+| C-013 | Cliente | Cualquier | Eliminar cuenta | Cuenta desechable | `DELETE /users/me` 204 y sesión cerrada | Datos asociados eliminados | P1 | API+NAV | Implementada (CTA-008: confirmación, borrado y login rechazado; cuenta `client_delete`) |
 
 ### 3.3 Proveedor
 
@@ -89,8 +89,8 @@ Leyenda de estado: Pendiente, Implementada (existe spec), Aprobada, Fallida, Blo
 | P-005 | Proveedor | Cupo gratuito | Borrar y recrear | 2 servicios creados y 1 borrado | No recupera cupo gratuito (sigue 402) | Concurrencia: dos altas simultáneas, solo una gratis | P0 | API | Implementada |
 | P-006 | Proveedor | Con slots pagados | Servicios 3 a 7 | Slots activos seed | Reclama un slot por servicio; el 8.º rechazado | 1 pago = 1 servicio; slot vencido no cuenta | P0 | API+NAV | Implementada |
 | P-007 | Proveedor | Slot vencido | Vencimiento | `expires_at` pasado | Servicio asociado se desactiva o queda sin cupo según código; confirmar | Notificación `notify-plan-events` | P1 | API | Implementada |
-| P-008 | Proveedor | Verificado | Horarios | Seed | Crear, listar y borrar horarios propios | `bulk`; horarios ajenos no editables | P0 | NAV+API | Pendiente |
-| P-009 | Proveedor | Verificado | Reservas | Reservas pendientes | Aceptar, confirmar, rechazar y completar solo propias | Cliente no puede ejecutar acciones de proveedor 403 | P0 | NAV+API | Pendiente |
+| P-008 | Proveedor | Verificado | Horarios | Seed | Crear, listar y borrar horarios propios | `bulk`; horarios ajenos no editables | P0 | NAV+API | Parcial: contrato API HH:MM (HOR-001) y UI (HOR-002, HOR-003) con defecto D-20; borrar y `bulk` sin cubrir |
+| P-009 | Proveedor | Verificado | Reservas | Reservas pendientes | Aceptar, confirmar, rechazar y completar solo propias | Cliente no puede ejecutar acciones de proveedor 403 | P0 | NAV+API | Parcial: aceptar/confirmar en la UI (RES-010); rechazar con defecto D-16 (RES-011); completar sin cubrir (el backend montado no expone ese endpoint) |
 | P-010 | Proveedor | Verificado | Editar o borrar servicio ajeno | IDs de otro proveedor | 403 o 404 | Sin cambios en BD | P0 | API | Implementada |
 | P-011 | Proveedor | Sin desbloqueo | Visitantes | Eventos de visita seed | Lista enmascarada (nombre con `•••`) | La API no entrega nombre completo | P0 | API+NAV | Pendiente |
 | P-012 | Proveedor | Desbloqueo 7 días | Visitantes | Unlock vigente | Lista completa; al vencer vuelve a enmascarar | `confirm-payment` idempotente | P0 | API+NAV | Pendiente |
@@ -163,7 +163,7 @@ Nota NAT-003: el esquema `bapp://` no se resuelve en un navegador; se validará 
 | F-01 | Límite de 5 contactos solo en `localStorage` | Eludible con la API; documentar |
 | F-02 | Mercado Pago, `/payments/create-intent` y `/confirm` existen en backend sin UI móvil | Superficie sin cobertura de UI |
 | F-03 | La app no integra Transbank; delega en la web externa | E2E de pago real requiere esa web |
-| F-04 | `app.routes.ts` no tiene `/payment`; pruebas antiguas lo mencionaban | Eliminar referencias obsoletas |
+| F-04 | `app.routes.ts` no tiene `/payment`; pruebas antiguas lo mencionaban | Resuelto: `navigation`, `booking`, `provider-flow` y `password-reset` reescritos con rutas reales |
 | F-05 | Endpoints de `admin.py` comentados; no hay UI de ADMIN | ADMIN solo por API |
 | F-06 | Documentación previa de límites por plan (2, 3, 7 servicios) vs código actual (2 gratis + slots 3 a 7) | Confirmar con el catálogo antes de fijar expectativas |
 | F-07 | `environment.ts` apunta a producción en desarrollo | Riesgo de pruebas contra producción: se mitiga con interceptación |
@@ -175,16 +175,26 @@ Nota NAT-003: el esquema `bapp://` no se resuelve en un navegador; se validará 
 - D-03 `POST /payments/webhook` (legado): acepta cualquier payload sin autenticación; hoy solo registra (bajo riesgo, posible inyección de logs).
 - D-04 Rutas `provider-info/:id` y `categories` sin guard: confirmar que son públicas por diseño y que no filtran datos con la nueva política de contacto.
 
+Defectos documentados con `test.fail()` en los specs nuevos (reproducidos, sin corregir; requieren confirmación antes de tocar `src/**/*.ts` o el backend):
+
+- D-16 `PUT /bookings/{id}/status` con `rejected` responde 400: el backend monta `app/modules/bookings/endpoints.py` y usa un `reason` fuera del enum (debe ser `PROVIDER_REQUEST`). El proveedor no puede rechazar reservas. Spec: RES-011.
+- D-17 El chat cachea la lista (180 s) y los mensajes (300 s) en Redis sin invalidar al enviar o crear conversación. Spec: CHT.
+- D-18 `ChatPage.isMyMessage` compara `senderId` (user_id) con el `id` de sesión, que para proveedores es el `provider_id`: el proveedor ve sus mensajes como ajenos. Spec: CHT.
+- D-19 `/client/settings`: Logout, Notificaciones, Feedback y Report Bugs no tienen handler y sus etiquetas están en inglés. Spec: CTA-006.
+- D-20 La UI de horarios envía `HH:MM:SS` y el backend exige `HH:MM`; `saveAll()` traga el error y siempre muestra "Horarios guardados". Spec: HOR-002, HOR-003.
+- D-21 `/auth/reset-password` revela si el correo existe (enumeración de usuarios). Spec: PWD-003.
+- D-22 El botón Chat de una reserva navega a `/chat/:id`; la ruta real es `/client/chat/:id`. Spec: RES-014.
+
 ## 6. Resumen de estado (solo recuento, sin cobertura total)
 
 Casos listados: 84. Estado de implementacion (no de resultado; los resultados estan en `REPORT.md`):
 
 | Estado | Casos |
 |---|---|
-| Implementada | 50 |
+| Implementada | 53 |
 | Implementada (previa; spec anterior reutilizado) | 7 |
-| Parcial | 3 (NAT-003, PAY-003, PAY-005) |
+| Parcial | 8 (NAT-003, PAY-003, PAY-005, C-007, C-012, P-008, P-009, G-005) |
 | Bloqueada (sin credenciales, cuenta sandbox ni dispositivo) | 5 (AUTH-005, P-014, PAY-017, PAY-018, NAT-004) |
-| Pendiente | 19 (C-004, C-007 a C-013, P-008, P-009, P-011 a P-013, G-003 a G-005, AUTH-004, PAY-006, NAT-001) |
+| Pendiente | 11 (C-004, C-009, C-011, P-011 a P-013, G-003, G-004, AUTH-004, PAY-006, NAT-001) |
 
 No se reporta porcentaje de cobertura hasta tener resultados medidos.

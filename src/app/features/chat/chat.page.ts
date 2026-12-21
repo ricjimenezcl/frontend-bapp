@@ -39,7 +39,9 @@ export class ChatPage implements OnInit, OnDestroy {
   ) {
     // Obtener el usuario actual al inicializar
     this.chatService.getCurrentUser().subscribe(user => {
-      this.currentUserId = user?.id ? Number(user.id) : null;
+      // senderId del backend es User.id: se compara con user_id (id puede ser provider_id en proveedores)
+      const authorId = user?.user_id ?? user?.id;
+      this.currentUserId = authorId ? Number(authorId) : null;
       console.log('🔑 Current user ID:', this.currentUserId, 'User:', user);
     });
   }

@@ -29,6 +29,7 @@ for _m in pkgutil.iter_modules(_models_pkg.__path__):
     importlib.import_module(f"app.models.{_m.name}")
 
 from app.models.document import ProviderVerification, UserDocument  # noqa: E402
+from app.models.notification import Notification  # noqa: E402
 from app.models.product import Product  # noqa: E402
 from app.models.provider import Provider, ServiceProvider  # noqa: E402
 from app.models.provider_service_slot import ProviderServiceSlot  # noqa: E402
@@ -96,6 +97,13 @@ async def main() -> None:
         # --- limpieza (solo cuentas e2e) ---
         old = (await db.execute(select(User.id).where(User.email.like(f"e2e.%@{DOMAIN}")))).scalars().all()
         if old:
+            # La BD E2E es dedicada: las pruebas de UI crean reservas, chats y notificaciones que referencian a las
+            # cuentas sembradas; se vacian (con CASCADE) antes de reseembrar para no violar claves foraneas.
+            existing = set((await db.execute(text("SELECT tablename FROM pg_tables WHERE schemaname = 'public'"))).scalars().all())
+            wanted = [t for t in ("bookings", "chat_conversations", "conversations", "notifications", "reviews",
+                                  "payments", "service_view_events", "reports") if t in existing]
+            if wanted:
+                await db.execute(text(f"TRUNCATE TABLE {', '.join(wanted)} RESTART IDENTITY CASCADE"))
             prov_ids = (await db.execute(select(Provider.id).where(Provider.user_id.in_(old)))).scalars().all()
             if prov_ids:
                 for tbl in ("provider_service_slots", "provider_verification", "service_providers"):
@@ -221,6 +229,11 @@ async def main() -> None:
                 "email": email(key), "role": "PROVIDER", "user_id": user.id, "provider_id": prov.id,
                 "service_provider_ids": [sp.id for sp in created_services], "phone": cfg["phone"],
             }
+
+        # Notificaciones sin leer para client_other (la creacion de reservas las encola en un worker que el E2E no levanta)
+        other_id = summary["accounts"]["client_other"]["user_id"]
+        db.add(Notification(user_id=other_id, notification_type="booking_confirmed", title="Reserva confirmada E2E", content="Tu reserva fue confirmada por el proveedor", is_read=False))
+        db.add(Notification(user_id=other_id, notification_type="plan_activated", title="Plan activado E2E", content="Tu plan fue activado correctamente", is_read=False))
 
         await db.commit()
 

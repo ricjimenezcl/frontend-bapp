@@ -52,7 +52,7 @@ test.describe('Autenticacion y sesion', () => {
   });
 
   test('AUTH-003: logout invalida el token (lista negra)', async ({ anonApi, request }) => {
-    const login = await anonApi.post('/auth/login', { username: emailOf('client_delete'), password: PASSWORD, role: 'CLIENT' });
+    const login = await anonApi.post('/auth/login', { username: emailOf('client_idem'), password: PASSWORD, role: 'CLIENT' });
     expect(login.status()).toBe(200);
     const { access_token } = await login.json();
     const headers = { Authorization: `Bearer ${access_token}` };

@@ -49,6 +49,11 @@ export default async function globalSetup(): Promise<void> {
       await new Promise((r) => setTimeout(r, 62_000));
       res = await login(key);
     }
+    if (!res.ok && key === 'client_delete' && res.status === 401) {
+      // Cuenta desechable: ui-cuenta-y-utilidades la elimina. Sin re-sembrar solo falla ese test (CTA-008).
+      console.warn('[e2e] client_delete ya fue eliminada: re-sembrar (down.sh + up.sh) para repetir CTA-008.');
+      continue;
+    }
     if (!res.ok) throw new Error(`Login del seed fallo para ${key}: ${res.status} ${await res.text()}`);
     const data = (await res.json()) as Record<string, any>;
     sessions[key] = {

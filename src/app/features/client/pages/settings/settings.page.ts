@@ -49,6 +49,28 @@ export class SettingsPage implements OnInit {
     this.router.navigate([`/client/settings/${page}`]);
   }
 
+  onNotifications(): void {
+    this.router.navigate(['/notifications']);
+  }
+
+  async onLogout(): Promise<void> {
+    const alert = await this.alertCtrl.create({
+      header: 'Cerrar Sesión',
+      message: '¿Estás seguro de que deseas cerrar sesión?',
+      buttons: [
+        { text: 'Cancelar', role: 'cancel' },
+        {
+          text: 'Sí, salir',
+          handler: () => {
+            this.authService.logout();
+            this.router.navigate(['/auth/login'], { replaceUrl: true });
+          }
+        }
+      ]
+    });
+    await alert.present();
+  }
+
   async onChangeAvatar(): Promise<void> {
     const alert = await this.alertCtrl.create({
       header: 'Cambiar Foto de Perfil',
