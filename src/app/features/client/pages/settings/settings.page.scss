@@ -1,3 +1,6 @@
+// settings.page.scss — homogéneo con client/tabs/profile (Workout History / Workout Cards)
+@import '../../../../../theme/mixins';
+
 :host {
   display: flex;
   flex-direction: column;
@@ -5,154 +8,88 @@
   overflow: hidden;
 }
 
-.settings-header {
-  flex: 0 0 96px;
-  height: 96px;
+ion-header.settings-header { @include tabs-like-header; }
 
-  ion-toolbar.settings-toolbar {
-    --background: var(--bapp-bg-page);
-    --color: var(--bapp-text-primary);
-    --border-width: 0;
-    height: 96px;
-    min-height: 96px;
-  }
-
-  ion-title {
-    height: 96px;
-    display: flex;
-    align-items: flex-start;
-    justify-content: center;
-    padding: 22px 48px 0;
-    color: var(--bapp-text-primary);
-    font-family: var(--bapp-font-sans);
-    font-size: var(--bapp-text-xl);
-    font-weight: var(--bapp-font-medium);
-    letter-spacing: 0;
-  }
-
-  .settings-back {
-    --color: var(--bapp-text-primary);
-    --background-hover: var(--bapp-surface-hover);
-    width: 48px;
-    height: 48px;
-    margin: 32px 0 0 4px;
-
-    app-iconify-icon {
-      width: 24px;
-      height: 24px;
-      font-size: 24px;
-    }
-  }
-}
-
-.settings-content {
+ion-content.settings-content {
   --background: var(--bapp-bg-page);
+  --color: var(--bapp-text-primary);
   --padding-top: 0;
-  --padding-bottom: calc(24px + env(safe-area-inset-bottom));
+  --padding-bottom: calc(var(--bapp-space-8) + env(safe-area-inset-bottom));
   --padding-start: 0;
   --padding-end: 0;
 }
 
-.settings-shell {
-  width: 100%;
-  max-width: none;
-  min-height: 100%;
-  margin: 0;
-  background: var(--bapp-bg-page);
+.settings-wrapper {
+  padding: var(--bapp-space-5) var(--bapp-space-4) 0;
+  max-width: 440px;
+  margin: 0 auto;
+  @include flex-column;
 }
 
-.settings-list {
+.pf-group {
+  @include pf-group-surface;
+  @include flex-column;
+  gap: var(--bapp-space-2);
+  margin-bottom: var(--bapp-space-4);
+
+  &--session { margin-top: var(--bapp-space-5); }
+}
+
+.pf-item {
+  @include pf-row-card;
   display: flex;
-  flex-direction: column;
-  width: 100%;
-  gap: 0;
-  padding: 0;
-}
-
-.settings-item {
-  display: grid;
-  grid-template-columns: 48px minmax(0, 1fr);
   align-items: center;
-  gap: 40px;
+  gap: var(--bapp-space-3);
   width: 100%;
-  min-height: 88px;
-  height: 88px;
-  padding: 0 20px;
-  border: 0;
-  border-bottom: 1px solid var(--bapp-border);
-  border-radius: 0;
-  background: var(--bapp-bg-page);
-  box-shadow: none;
-  color: var(--bapp-text-primary);
+  padding: var(--bapp-space-3);
   text-align: left;
   cursor: pointer;
-  transition: background var(--bapp-transition-fast);
-
-  &:active {
-    background: var(--bapp-surface-hover);
-  }
 
   &:focus-visible {
     outline: 2px solid var(--bapp-color-primary);
-    outline-offset: -2px;
+    outline-offset: 2px;
+  }
+
+  &--danger {
+    border-color: rgba(var(--bapp-color-danger-rgb), 0.3);
+
+    &:hover {
+      border-color: rgba(var(--bapp-color-danger-rgb), 0.5);
+      box-shadow: 0 6px 24px rgba(var(--bapp-color-danger-rgb), 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    &:active {
+      box-shadow: 0 2px 8px rgba(var(--bapp-color-danger-rgb), 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .pf-icon-box {
+      background: linear-gradient(135deg, rgba(var(--bapp-color-danger-rgb), 0.15), rgba(var(--bapp-color-danger-rgb), 0.05));
+      border-color: rgba(var(--bapp-color-danger-rgb), 0.3);
+    }
+    .pf-icon,
+    .pf-item-label { color: var(--bapp-color-danger); }
   }
 }
 
-.settings-item-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 48px;
-  height: 48px;
-  border: 0;
-  border-radius: var(--bapp-radius-lg);
-  background: transparent;
+.pf-icon-box { @include pf-icon-box-surface; }
+
+.pf-icon {
+  display: inline-flex;
+  font-size: 20px;
   color: var(--bapp-color-primary);
-
-  app-iconify-icon {
-    width: 28px;
-    height: 28px;
-    font-size: 28px;
-  }
 }
 
-.settings-item-icon app-iconify-icon,
-.settings-row-icon-svg {
-  width: 28px;
-  height: 28px;
-  display: block;
-}
-
-.settings-item-label {
+.pf-item-label {
+  flex: 1;
   min-width: 0;
-  padding: 0;
+  font-size: var(--bapp-text-sm);
+  font-weight: var(--bapp-font-semibold);
   color: var(--bapp-text-primary);
-  font-family: var(--bapp-font-sans);
-  font-size: var(--bapp-text-xl);
-  font-weight: var(--bapp-font-regular);
-  line-height: 1.2;
-  letter-spacing: 0;
 }
 
-.settings-item-chevron {
-  display: none;
-}
-
-.settings-item--logout {
-  color: var(--bapp-text-danger);
-}
-
-.settings-item--logout .settings-item-icon,
-.settings-item--logout .settings-item-label {
-  color: var(--bapp-text-danger);
-}
-
-@media (min-width: 768px) {
-  .settings-shell {
-    max-width: 680px;
-  }
-
-  .settings-item {
-    gap: 48px;
-  }
+.pf-chevron {
+  display: inline-flex;
+  font-size: 18px;
+  color: var(--bapp-color-primary);
+  flex-shrink: 0;
 }

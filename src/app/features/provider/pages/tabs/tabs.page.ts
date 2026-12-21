@@ -5,6 +5,7 @@ import { Router, RouterModule, NavigationEnd } from '@angular/router';
 import {
   IonHeader,
   IonToolbar,
+  IonButtons,
   IonIcon,
   IonRouterOutlet,
   IonTabBar,
@@ -14,6 +15,8 @@ import {
 import { Subject } from 'rxjs';
 import { filter, takeUntil } from 'rxjs/operators';
 import { AuthService } from '../../../../features/auth/services/auth.service';
+import { ProviderService } from '../../services/provider.service';
+import { resolveAvatarUrl } from '../../../../shared/utils/avatar.util';
 import { AccessAuthModalComponent } from '../../../../shared/components/access-auth-modal/access-auth-modal.component';
 
 @Component({
@@ -34,6 +37,7 @@ import { AccessAuthModalComponent } from '../../../../shared/components/access-a
     AccessAuthModalComponent,
     IonHeader,
     IonToolbar,
+    IonButtons,
     IonIcon,
     IonRouterOutlet,
     IonTabBar,
@@ -45,6 +49,7 @@ export class ProviderTabsPage implements OnInit, OnDestroy {
   @ViewChild(AccessAuthModalComponent) accessAuthModal?: AccessAuthModalComponent;
 
   activeTab: string = 'home';
+  avatarUrl: string | null = null;
   private readonly destroy$ = new Subject<void>();
 
   // Maps tab names to child route segments
@@ -58,7 +63,8 @@ export class ProviderTabsPage implements OnInit, OnDestroy {
 
   constructor(
     private router: Router,
-    private authService: AuthService
+    private authService: AuthService,
+    private providerService: ProviderService
   ) {}
 
   ngOnInit() {
@@ -67,11 +73,24 @@ export class ProviderTabsPage implements OnInit, OnDestroy {
     this.router.events
       .pipe(filter(e => e instanceof NavigationEnd), takeUntil(this.destroy$))
       .subscribe((e: NavigationEnd) => {
-        this.updateActiveTabFromUrl(e.urlAfterRedirects || e.url);
+        const url = e.urlAfterRedirects || e.url;
+        this.updateActiveTabFromUrl(url);
+        if (url.includes('/tabs/profile')) this.loadAvatar();
       });
 
     // Sync with current URL on init
     this.updateActiveTabFromUrl(this.router.url);
+    this.loadAvatar();
+  }
+
+  private loadAvatar() {
+    if (!this.authService.isAuthenticated()) return;
+    this.providerService.getMyProfile()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: profile => { this.avatarUrl = resolveAvatarUrl(profile?.avatar); },
+        error: () => {}
+      });
   }
 
   ngOnDestroy() {

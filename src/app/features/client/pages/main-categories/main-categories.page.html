@@ -24,6 +24,13 @@
         </div>
       </div>
 
+      <!-- Restricciones del plan gratuito: se informan al inicio del flujo -->
+      <div class="mc-plan-notice" *ngIf="isFreeClient" role="status" data-testid="plan-notice">
+        <ion-icon name="lock-closed-outline"></ion-icon>
+        <p *ngIf="isDailyLimitBlocked">Ya usaste tus {{ freeDailySearchLimit }} búsquedas gratuitas de hoy. Contrata un plan para seguir buscando.</p>
+        <p *ngIf="!isDailyLimitBlocked">Plan gratuito: hasta {{ freeDailySearchLimit }} búsquedas al día<ng-container *ngIf="remainingSearches !== null"> (te quedan {{ remainingSearches }})</ng-container> y {{ maxFreeServices }} servicios por búsqueda.</p>
+      </div>
+
       <!-- Location pill -->
       <button class="location-pill" (click)="toggleLocationSearch()" type="button">
         <div class="loc-pill-left">
@@ -103,7 +110,8 @@
                [src]="cat.icon"
                [alt]="cat.name" />
           <i *ngIf="isFontAwesomeIcon(cat.icon)" class="{{ cat.icon }}" aria-hidden="true"></i>
-          <ion-icon *ngIf="!isImageUrl(cat.icon) && !isFontAwesomeIcon(cat.icon)"
+          <app-iconify-icon *ngIf="isIconifyIcon(cat.icon)" [icon]="cat.icon"></app-iconify-icon>
+          <ion-icon *ngIf="!isImageUrl(cat.icon) && !isFontAwesomeIcon(cat.icon) && !isIconifyIcon(cat.icon)"
                     [name]="cat.icon || getCategoryIcon(cat.name)"></ion-icon>
         </div>
         <div class="autocomplete-info">
@@ -157,12 +165,15 @@
             <div class="category-card-icon">
               <img *ngIf="isImageUrl(cat.icon)" [src]="cat.icon" alt="" class="category-card-img" loading="lazy" />
               <i *ngIf="isFontAwesomeIcon(cat.icon)" class="category-card-glyph {{ cat.icon }}" aria-hidden="true"></i>
-              <ion-icon *ngIf="cat.icon && !isImageUrl(cat.icon) && !isFontAwesomeIcon(cat.icon)"
+              <app-iconify-icon *ngIf="isIconifyIcon(cat.icon)" [icon]="cat.icon"
+                                class="category-card-glyph"></app-iconify-icon>
+              <ion-icon *ngIf="cat.icon && !isImageUrl(cat.icon) && !isFontAwesomeIcon(cat.icon) && !isIconifyIcon(cat.icon)"
                         [name]="cat.icon" class="category-card-glyph" aria-hidden="true"></ion-icon>
               <app-iconify-icon *ngIf="!cat.icon" [icon]="getCategoryIconifyName(cat.name)"
                                 class="category-card-glyph"></app-iconify-icon>
             </div>
             <span class="category-card-label">{{ cat.name }}</span>
+            <span class="category-card-desc" *ngIf="cat.description">{{ cat.description }}</span>
           </button>
         </div>
 
@@ -214,12 +225,15 @@
               <div class="category-card-icon">
                 <img *ngIf="isImageUrl(sub.icon)" [src]="sub.icon" alt="" class="category-card-img" loading="lazy" />
                 <i *ngIf="isFontAwesomeIcon(sub.icon)" class="category-card-glyph {{ sub.icon }}" aria-hidden="true"></i>
-                <ion-icon *ngIf="sub.icon && !isImageUrl(sub.icon) && !isFontAwesomeIcon(sub.icon)"
+                <app-iconify-icon *ngIf="isIconifyIcon(sub.icon)" [icon]="sub.icon!"
+                                  class="category-card-glyph"></app-iconify-icon>
+                <ion-icon *ngIf="sub.icon && !isImageUrl(sub.icon) && !isFontAwesomeIcon(sub.icon) && !isIconifyIcon(sub.icon)"
                           [name]="sub.icon" class="category-card-glyph" aria-hidden="true"></ion-icon>
                 <app-iconify-icon *ngIf="!sub.icon" [icon]="getCategoryIconifyName(sub.name)"
                                   class="category-card-glyph"></app-iconify-icon>
               </div>
               <span class="category-card-label">{{ sub.name }}</span>
+              <span class="category-card-desc" *ngIf="sub.description">{{ sub.description }}</span>
             </button>
           </div>
         </div>
@@ -236,11 +250,12 @@
             class="service-item"
             *ngFor="let svc of subcategories"
             [class.service-item-checked]="isServiceSelected(svc)"
+            [attr.aria-pressed]="isServiceSelected(svc)"
             (click)="toggleService(svc)"
             type="button">
             <div class="svc-check-icon">
               <ion-icon
-                [name]="isServiceSelected(svc) ? 'checkmark-circle' : 'radio-button-off-outline'">
+                [name]="isServiceSelected(svc) ? 'checkbox' : 'square-outline'">
               </ion-icon>
             </div>
             <span class="svc-name">{{ svc.name }}</span>

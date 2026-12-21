@@ -11,13 +11,14 @@ import { DocumentUploadService } from '../../../../shared/services/document-uplo
 import { ContentFilterService } from '../../../../shared/services/content-filter.service';
 import { firstValueFrom } from 'rxjs';
 import { DEFAULT_AVATAR_URL } from '../../../../core/constants/default-avatar';
+import { IconifyIconComponent } from '../../../../shared/components/iconify-icon/iconify-icon.component';
 
 @Component({
   selector: 'app-provider-account-info',
   templateUrl: './provider-account-info.page.html',
   styleUrls: ['./provider-account-info.page.scss'],
   standalone: true,
-  imports: [CommonModule, FormsModule, IonicModule]
+  imports: [CommonModule, FormsModule, IonicModule, IconifyIconComponent]
 })
 export class ProviderAccountInfoPage implements OnInit {
 
@@ -105,7 +106,9 @@ export class ProviderAccountInfoPage implements OnInit {
     }
   }
 
-  goToVerification() {
+  async goToVerification() {
+    // Cierra el modal para que al volver de la verificación se llegue al perfil del proveedor
+    await this.modalController.dismiss(null, 'cancel');
     this.router.navigate(['/auth/verify-identity']);
   }
 

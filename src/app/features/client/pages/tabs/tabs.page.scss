@@ -79,7 +79,10 @@ ion-header.tabs-header {
   @include flex-center;
   cursor: pointer;
   transition: background var(--bapp-transition-fast);
+  overflow: hidden;
+  padding: 0;
 
+  .profile-btn-img { width: 100%; height: 100%; object-fit: cover; display: block; }
   ion-icon { font-size: 18px; color: var(--bapp-text-secondary); }
   &:active { background: var(--bapp-surface-active); }
 

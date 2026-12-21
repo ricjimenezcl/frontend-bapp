@@ -1,121 +1,75 @@
-// ============================================================================
-// TERMS PAGE - Alineado con BAPP Design System v2.0
-// ============================================================================
+// terms.page.scss — homogéneo con client/tabs/profile
+@import '../../../../theme/mixins';
 
 :host {
-  display: block;
+  display: flex;
+  flex-direction: column;
   height: 100%;
+  overflow: hidden;
 }
 
-// ── HEADER ──────────────────────────────────────────────────────────────────
-.legal-header {
-  background: var(--bapp-bg-page);
-  border-bottom: 1px solid var(--bapp-border);
-}
+ion-header.legal-header { @include tabs-like-header; }
 
-.legal-toolbar {
-  --background: var(--bapp-bg-page);
-  --border-color: transparent;
-  --padding-start: var(--bapp-space-4);
-  --padding-end: var(--bapp-space-4);
-}
-
-.legal-title {
-  font-size: var(--bapp-text-lg);
-  font-weight: var(--bapp-font-semibold);
-  color: var(--bapp-text-primary);
-}
-
-.close-btn {
-  --color: var(--bapp-text-secondary);
-  --padding-start: 0;
-  --padding-end: 0;
-  margin: 0;
-  width: 40px;
-  height: 40px;
-
-  app-iconify-icon {
-    font-size: 24px;
-  }
-
-  &:hover {
-    --color: var(--bapp-text-primary);
-  }
-}
-
-// ── CONTENT ─────────────────────────────────────────────────────────────────
 .legal-page {
   --background: var(--bapp-bg-page);
+  --color: var(--bapp-text-primary);
 }
 
 .legal-container {
-  max-width: 720px;
+  max-width: 440px;
   margin: 0 auto;
-  padding: var(--bapp-space-6) var(--bapp-space-5);
+  padding: var(--bapp-space-5) var(--bapp-space-4) calc(var(--bapp-space-8) + env(safe-area-inset-bottom));
 }
 
 .legal-hero {
-  margin-bottom: var(--bapp-space-8);
+  margin-bottom: var(--bapp-space-4);
   text-align: left;
-  padding-bottom: var(--bapp-space-6);
-  border-bottom: 2px solid var(--bapp-border);
 }
 
 .legal-hero-title {
-  font-size: var(--bapp-text-3xl);
+  font-size: var(--bapp-text-xl);
   font-weight: var(--bapp-font-bold);
   color: var(--bapp-text-primary);
   line-height: 1.2;
-  margin: 0 0 var(--bapp-space-3) 0;
+  margin: 0 0 var(--bapp-space-1);
   letter-spacing: -0.02em;
 }
 
 .legal-last-updated {
-  font-size: var(--bapp-text-sm);
-  color: var(--bapp-text-tertiary);
+  font-size: var(--bapp-text-xs);
+  color: var(--bapp-text-secondary);
   margin: 0;
-  display: flex;
-  align-items: center;
-  gap: var(--bapp-space-2);
-
-  &::before {
-    content: '📅';
-    font-size: var(--bapp-text-base);
-  }
 }
 
 .legal-content {
-  display: flex;
-  flex-direction: column;
-  gap: var(--bapp-space-6);
+  @include pf-group-surface;
+  @include flex-column;
+  gap: var(--bapp-space-2);
 }
 
 .legal-section {
-  background: var(--bapp-bg-card);
-  border-radius: var(--bapp-radius-xl);
-  padding: var(--bapp-space-5);
-  border: 1px solid var(--bapp-border);
-  transition: all 0.2s ease;
+  @include pf-row-card;
+  padding: var(--bapp-space-3) var(--bapp-space-4);
 
-  &:hover {
-    border-color: var(--bapp-color-primary-alpha);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-  }
+  &:hover,
+  &:active { transform: none; }
 }
 
 .legal-section-title {
-  font-size: var(--bapp-text-lg);
+  font-size: var(--bapp-text-sm);
   font-weight: var(--bapp-font-semibold);
   color: var(--bapp-text-primary);
-  margin: 0 0 var(--bapp-space-3) 0;
+  margin: 0 0 var(--bapp-space-2);
   line-height: 1.4;
 }
 
 .legal-section-text {
-  font-size: var(--bapp-text-base);
+  font-size: var(--bapp-text-xs);
   color: var(--bapp-text-secondary);
-  line-height: 1.6;
+  line-height: var(--bapp-leading-relaxed);
   margin: 0;
+  padding-top: var(--bapp-space-2);
+  border-top: 1px solid rgba(var(--bapp-color-primary-rgb), 0.1);
 
   strong {
     color: var(--bapp-color-primary);
@@ -124,8 +78,8 @@
 }
 
 .legal-official-note {
-  margin: var(--bapp-space-6) 0 0 0;
-  font-size: var(--bapp-text-sm);
+  margin: var(--bapp-space-4) 0 0;
+  font-size: var(--bapp-text-xs);
   color: var(--bapp-text-tertiary);
   text-align: center;
 
@@ -133,28 +87,5 @@
     color: var(--bapp-color-primary);
     font-weight: var(--bapp-font-semibold);
     text-decoration: none;
-  }
-}
-
-// ── RESPONSIVE ──────────────────────────────────────────────────────────────
-@media (max-width: 430px) {
-  .legal-container {
-    padding: var(--bapp-space-5) var(--bapp-space-4);
-  }
-
-  .legal-hero-title {
-    font-size: var(--bapp-text-2xl);
-  }
-
-  .legal-section {
-    padding: var(--bapp-space-4);
-  }
-
-  .legal-section-title {
-    font-size: var(--bapp-text-base);
-  }
-
-  .legal-section-text {
-    font-size: var(--bapp-text-sm);
   }
 }

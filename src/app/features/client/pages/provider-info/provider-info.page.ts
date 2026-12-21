@@ -99,9 +99,7 @@ export class ProviderInfoPage implements OnInit {
 
   /** true si el cliente autenticado tiene un plan premium activo */
   get hasPremium(): boolean {
-    const currentUser = this.authService.getCurrentUser();
-    const profile = this.authService.getUserProfile();
-    return Boolean(currentUser?.has_premium || profile?.has_premium || this.productService.hasActivePlanSync());
+    return this.productService.hasActivePlanSync();
   }
 
   /** Número de teléfono del proveedor listo para link de WhatsApp (wa.me) */
@@ -115,6 +113,18 @@ export class ProviderInfoPage implements OnInit {
 
   goToPremium(): void {
     this.paymentRedirect.openClientUnlock30(this.router.url);
+  }
+
+  /** true si el visitante no ha iniciado sesión */
+  get isGuest(): boolean {
+    return !this.authService.isAuthenticated();
+  }
+
+  /** Abre el acceso (registro) desde el aviso de restricción inicial */
+  openGuestAuth(): void {
+    void this.presentGuestAccessModal({
+      message: 'Crea tu cuenta de cliente para reservar, enviar mensajes y ver el contacto.'
+    });
   }
 
   async presentGuestAccessModal(options?: {

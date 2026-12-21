@@ -19,7 +19,10 @@
       </div>
       <!-- Profile button -->
       <button class="profile-btn" [class.profile-btn-active]="activeTab === 'client-profile'" (click)="changeTab('client-profile')" type="button">
-        <ion-icon [name]="activeTab === 'client-profile' ? 'person' : 'person-outline'"></ion-icon>
+        <img *ngIf="avatarUrl; else profileIcon" class="profile-btn-img" [src]="avatarUrl" alt="Perfil" (error)="avatarUrl = null" />
+        <ng-template #profileIcon>
+          <ion-icon [name]="activeTab === 'client-profile' ? 'person' : 'person-outline'"></ion-icon>
+        </ng-template>
       </button>
     </ion-buttons>
 

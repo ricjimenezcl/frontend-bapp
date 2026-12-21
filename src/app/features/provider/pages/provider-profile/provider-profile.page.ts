@@ -177,11 +177,11 @@ export class ProviderProfilePage implements OnInit, OnDestroy {
   }
 
   goToLanguages() {
-    this.router.navigate(['/client/settings/languages']);
+    this.router.navigate(['/provider/settings/languages']);
   }
 
   goToHelp() {
-    this.router.navigate(['/client/settings/help']);
+    this.router.navigate(['/provider/settings/help']);
   }
 
   goToTerms() {

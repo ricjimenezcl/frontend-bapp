@@ -10,6 +10,15 @@
       <span class="tabs-title" *ngIf="activeTab === 'profile'">Mi Perfil</span>
     </div>
 
+    <ion-buttons slot="end">
+      <button class="profile-btn" [class.profile-btn-active]="activeTab === 'profile'" (click)="changeTab('profile')" type="button">
+        <img *ngIf="avatarUrl; else profileIcon" class="profile-btn-img" [src]="avatarUrl" alt="Perfil" (error)="avatarUrl = null" />
+        <ng-template #profileIcon>
+          <ion-icon [name]="activeTab === 'profile' ? 'person' : 'person-outline'"></ion-icon>
+        </ng-template>
+      </button>
+    </ion-buttons>
+
 
 
   </ion-toolbar>

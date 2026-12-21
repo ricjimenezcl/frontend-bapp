@@ -5,6 +5,8 @@ import { ProductService, Transaction } from '../../services/product.service';
 import { PaymentRedirectService } from '../../services/payment-redirect.service';
 import { PlatformDetectionService } from '../../services/platform-detection.service';
 import { parseUtcDate } from '../../shared/utils/date.util';
+import { AuthService } from '../../features/auth/services/auth.service';
+import { profileRouteFor } from '../../shared/utils/profile-route.util';
 
 @Component({
   selector: 'app-transactions',
@@ -32,8 +34,18 @@ export class TransactionsPage implements OnInit {
     private loadingCtrl: LoadingController,
     private toastCtrl: ToastController,
     private paymentRedirect: PaymentRedirectService,
-    private platformDetection: PlatformDetectionService
+    private platformDetection: PlatformDetectionService,
+    private authService: AuthService
   ) {}
+
+  /** Ruta del perfil según el rol (cliente o proveedor) */
+  get profileRoute(): string {
+    return profileRouteFor(this.authService.getCurrentUser()?.role);
+  }
+
+  goBack() {
+    this.router.navigate([this.profileRoute]);
+  }
 
   ngOnInit() {
     this.canPurchase = this.platformDetection.canPurchaseInApp();
@@ -196,6 +208,6 @@ export class TransactionsPage implements OnInit {
     // Evita reabrir el flujo de compra si ya hay un plan activo (el backend
     // igualmente lo bloquearía con 409, pero así no se le ofrece la opción).
     if (this.transactions.some(t => this.isActive(t))) return;
-    this.paymentRedirect.openPayment({ productType: 'PROVIDER_PLAN_MONTHLY', returnTo: '/tabs/profile' });
+    this.paymentRedirect.openPayment({ productType: 'PROVIDER_PLAN_MONTHLY', returnTo: this.profileRoute });
   }
 }

@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './support/test';
 
 /**
  * provider-flow.spec.ts — frontend-bapp (mobile)

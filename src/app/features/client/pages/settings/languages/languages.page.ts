@@ -6,6 +6,8 @@ import { IonicModule, ToastController } from '@ionic/angular';
 import { I18nService } from '../../../../../shared/services/i18n.service';
 import { UserSettingsService } from '../../../../../shared/services/user-settings.service';
 import { IconifyIconComponent } from '../../../../../shared/components/iconify-icon/iconify-icon.component';
+import { AuthService } from '../../../../auth/services/auth.service';
+import { profileRouteFor } from '../../../../../shared/utils/profile-route.util';
 
 @Component({
   selector: 'app-languages',
@@ -20,6 +22,7 @@ export class LanguagesPage implements OnInit {
 
   constructor(
     private readonly router: Router,
+    private readonly authService: AuthService,
     private readonly i18nService: I18nService,
     private readonly userSettingsService: UserSettingsService,
     private readonly toastCtrl: ToastController,
@@ -49,7 +52,7 @@ export class LanguagesPage implements OnInit {
   }
 
   goBack(): void {
-    this.router.navigate(['/client/settings']);
+    this.router.navigate([profileRouteFor(this.authService.getCurrentUser()?.role)]);
   }
 
   private resolveLanguageName(languageCode: string): string {

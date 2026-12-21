@@ -1,7 +1,19 @@
-// transactions.page.scss — "Mis Compras" (diseño homogéneo con la vista "Mis pagos" de la web)
+// transactions.page.scss — "Mis Compras" (homogéneo con client/tabs/profile)
 @import '../../../theme/mixins';
 
-ion-content.tx-content { --background: var(--bapp-bg-page); }
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+ion-header.tx-header { @include tabs-like-header; }
+
+ion-content.tx-content {
+  --background: var(--bapp-bg-page);
+  --color: var(--bapp-text-primary);
+}
 
 .tx-wrapper {
   padding: var(--bapp-space-5) var(--bapp-space-4) 0;
@@ -12,13 +24,12 @@ ion-content.tx-content { --background: var(--bapp-bg-page); }
 
 // ── Encabezado de vista ───────────────────────────────────────────────────────
 .view-header {
-  margin-bottom: var(--bapp-space-5);
+  margin-bottom: var(--bapp-space-4);
 
   h2 {
-    font-size: var(--bapp-text-xl);
-    font-weight: var(--bapp-font-extrabold);
+    font-size: var(--bapp-text-md);
+    font-weight: var(--bapp-font-semibold);
     color: var(--bapp-text-primary);
-    letter-spacing: -0.02em;
     margin: 0 0 var(--bapp-space-1);
   }
 
@@ -48,15 +59,13 @@ ion-content.tx-content { --background: var(--bapp-bg-page); }
 
 // ── Empty ─────────────────────────────────────────────────────────────────────
 .empty-state {
+  @include pf-group-surface;
   text-align: center;
-  padding: var(--bapp-space-12) var(--bapp-space-5);
-  border: 1px dashed var(--bapp-border-medium);
-  border-radius: var(--bapp-radius-lg);
-  background: var(--bapp-bg-card);
+  padding: var(--bapp-space-8) var(--bapp-space-4);
 
   .empty-icon {
-    font-size: 48px;
-    color: var(--bapp-text-tertiary);
+    font-size: 40px;
+    color: var(--bapp-color-primary);
     margin: 0 auto;
     display: block;
   }
@@ -65,13 +74,13 @@ ion-content.tx-content { --background: var(--bapp-bg-page); }
     font-size: var(--bapp-text-md);
     font-weight: var(--bapp-font-semibold);
     color: var(--bapp-text-primary);
-    margin: var(--bapp-space-4) 0 var(--bapp-space-2);
+    margin: var(--bapp-space-3) 0 var(--bapp-space-1);
   }
 
   p {
-    font-size: var(--bapp-text-sm);
+    font-size: var(--bapp-text-xs);
     color: var(--bapp-text-secondary);
-    margin: 0 0 var(--bapp-space-6);
+    margin: 0 0 var(--bapp-space-4);
   }
 }
 
@@ -81,39 +90,37 @@ ion-content.tx-content { --background: var(--bapp-bg-page); }
   @include flex-center;
   gap: var(--bapp-space-2);
   width: 100%;
-  padding: 16px;
-  border-radius: 18px;
+  padding: var(--bapp-space-3) var(--bapp-space-4);
+  border-radius: var(--bapp-radius-lg);
   font-size: var(--bapp-text-sm);
-  font-weight: var(--bapp-font-bold);
+  font-weight: var(--bapp-font-semibold);
   line-height: 1.3;
   cursor: pointer;
-  transition: opacity var(--bapp-transition-fast);
+  transition: opacity var(--bapp-duration-fast) var(--bapp-ease-default);
 
   &:active { opacity: 0.85; }
   ion-icon { font-size: 18px; }
 }
 
 .btn-primary {
-  background: var(--bapp-color-primary);
-  color: var(--bapp-color-on-primary);
+  background: var(--bapp-gradient-primary);
+  color: var(--bapp-bg-page);
   border: none;
 }
 
 .btn-outline {
   background: transparent;
   color: var(--bapp-color-primary);
-  border: 1.5px solid var(--bapp-color-primary);
+  border: 1px solid rgba(var(--bapp-color-primary-rgb), 0.3);
   margin-top: var(--bapp-space-4);
 }
 
 // ── Resumen ───────────────────────────────────────────────────────────────────
 .purchase-summary {
+  @include pf-group-surface;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  background: var(--bapp-bg-card);
-  border: 1px solid var(--bapp-border);
-  border-radius: var(--bapp-radius-lg);
-  padding: var(--bapp-space-4) 0;
+  padding: var(--bapp-space-3) 0;
   margin-bottom: var(--bapp-space-4);
 }
 
@@ -127,8 +134,8 @@ ion-content.tx-content { --background: var(--bapp-bg-page); }
 
 .sum-val {
   display: block;
-  font-size: var(--bapp-text-2xl);
-  font-weight: var(--bapp-font-extrabold);
+  font-size: var(--bapp-text-xl);
+  font-weight: var(--bapp-font-bold);
   color: var(--bapp-text-primary);
   margin-bottom: var(--bapp-space-1);
 
@@ -156,37 +163,41 @@ ion-content.tx-content { --background: var(--bapp-bg-page); }
 }
 
 .chip {
-  padding: 8px 14px;
-  background: var(--bapp-bg-card);
-  border: 1px solid var(--bapp-border);
+  padding: var(--bapp-space-2) var(--bapp-space-3);
+  background: var(--bapp-gradient-bg-dark);
+  border: 1px solid rgba(var(--bapp-color-primary-rgb), 0.18);
   border-radius: var(--bapp-radius-full);
   color: var(--bapp-text-secondary);
   font-size: var(--bapp-text-xs);
   font-weight: var(--bapp-font-semibold);
   cursor: pointer;
-  transition: background var(--bapp-transition-fast), color var(--bapp-transition-fast);
+  transition: all 0.3s ease;
+
+  &:hover { border-color: rgba(var(--bapp-color-primary-rgb), 0.3); }
 
   &--active {
-    background: var(--bapp-color-primary);
+    background: var(--bapp-gradient-primary);
     border-color: var(--bapp-color-primary);
-    color: var(--bapp-color-on-primary);
+    color: var(--bapp-bg-page);
     font-weight: var(--bapp-font-bold);
   }
 }
 
 // ── Lista de transacciones ────────────────────────────────────────────────────
 .transactions-list {
+  @include pf-group-surface;
   @include flex-column;
-  gap: var(--bapp-space-3);
+  gap: var(--bapp-space-2);
 }
 
 .transaction-item {
-  background: var(--bapp-bg-card);
-  border: 1px solid var(--bapp-border);
-  border-radius: var(--bapp-radius-lg);
-  padding: var(--bapp-space-4);
+  @include pf-row-card;
+  padding: var(--bapp-space-3);
   @include flex-column;
   gap: var(--bapp-space-3);
+
+  &:hover,
+  &:active { transform: none; }
 }
 
 .transaction-main {
@@ -196,9 +207,9 @@ ion-content.tx-content { --background: var(--bapp-bg-page); }
 }
 
 .transaction-icon {
-  width: 42px;
-  height: 42px;
-  border-radius: var(--bapp-radius-md);
+  width: 40px;
+  height: 40px;
+  border-radius: var(--bapp-radius-sm);
   @include flex-center;
   flex-shrink: 0;
   background: var(--bapp-color-primary-subtle);
@@ -221,7 +232,7 @@ ion-content.tx-content { --background: var(--bapp-bg-page); }
 
 .transaction-name {
   font-size: var(--bapp-text-sm);
-  font-weight: var(--bapp-font-bold);
+  font-weight: var(--bapp-font-semibold);
   color: var(--bapp-text-primary);
   line-height: 1.25;
   overflow-wrap: break-word;
@@ -241,7 +252,7 @@ ion-content.tx-content { --background: var(--bapp-bg-page); }
 
 .transaction-amount {
   font-size: var(--bapp-text-sm);
-  font-weight: var(--bapp-font-extrabold);
+  font-weight: var(--bapp-font-bold);
   color: var(--bapp-text-primary);
   white-space: nowrap;
 }
@@ -261,7 +272,7 @@ ion-content.tx-content { --background: var(--bapp-bg-page); }
 
 // ── Metadatos (plataforma / ID) ───────────────────────────────────────────────
 .transaction-meta {
-  border-top: 1px solid var(--bapp-border);
+  border-top: 1px solid rgba(var(--bapp-color-primary-rgb), 0.1);
   padding-top: var(--bapp-space-3);
   @include flex-column;
   gap: var(--bapp-space-2);
@@ -317,7 +328,7 @@ ion-content.tx-content { --background: var(--bapp-bg-page); }
 // ── Sin resultados ────────────────────────────────────────────────────────────
 .no-results {
   text-align: center;
-  padding: var(--bapp-space-10) var(--bapp-space-5);
+  padding: var(--bapp-space-8) var(--bapp-space-4);
 
   ion-icon {
     font-size: 40px;

@@ -159,7 +159,7 @@ export class EditProfilePage implements OnInit {
 
 
   goBack() {
-    this.router.navigate(['/client/tabs'], { state: { activeTab: 'client-profile' } });
+    this.router.navigate(['/client/tabs/profile']);
   }
 
   onPhotoSelect(event: Event) {
@@ -205,7 +205,7 @@ export class EditProfilePage implements OnInit {
         });
         this.isSaving = false;
         await this.showAlert('¡Perfil actualizado!', 'Tus datos se guardaron correctamente.');
-        this.router.navigate(['/client/tabs'], { state: { activeTab: 'client-profile' } });
+        this.router.navigate(['/client/tabs/profile']);
       },
       error: async () => {
         this.isSaving = false;
@@ -262,7 +262,7 @@ export class EditProfilePage implements OnInit {
   }
 
   cancel() {
-    this.router.navigate(['/client/tabs'], { state: { activeTab: 'client-profile' } });
+    this.router.navigate(['/client/tabs/profile']);
   }
 
   updateField(fieldName: string, event: any) {
@@ -441,7 +441,7 @@ export class EditProfilePage implements OnInit {
       this.isEditing = false;
 
       await this.presentToast('Perfil actualizado correctamente', 'success');
-      this.router.navigate(['/client/tabs'], { state: { activeTab: 'client-profile' } });
+      this.router.navigate(['/client/tabs/profile']);
 
     } catch (error: any) {
       console.error('[EditProfile] Error en PATCH:', error);

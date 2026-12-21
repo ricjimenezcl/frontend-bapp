@@ -228,7 +228,7 @@ app-service-map {
   backdrop-filter: blur(3px);
   @include flex-center;
   border-radius: inherit;
-  z-index: 5;
+  z-index: 10;
 
   .lock-content {
     @include flex-column-center;
@@ -565,4 +565,15 @@ ion-content.ss-content {
 .lock-overlay {
   background: var(--bapp-bg-overlay);
   backdrop-filter: blur(8px);
+}
+
+// Proveedor bloqueado (sin plan / sin cupos): contenido no seleccionable y desenfocado
+.provider-card.provider-locked {
+  user-select: none;
+  -webkit-user-select: none;
+
+  .card-main,
+  .provider-desc {
+    filter: blur(6px);
+  }
 }

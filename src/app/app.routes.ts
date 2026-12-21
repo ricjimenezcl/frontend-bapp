@@ -179,6 +179,14 @@ export const routes: Routes = [
         loadComponent: () => import('./features/provider/pages/provider-account-info/provider-account-info.page').then(m => m.ProviderAccountInfoPage)
       },
       {
+        path: 'settings/languages',
+        loadComponent: () => import('./features/client/pages/settings/languages/languages.page').then(m => m.LanguagesPage)
+      },
+      {
+        path: 'settings/help',
+        loadComponent: () => import('./features/client/pages/settings/help/help.page').then(m => m.HelpPage)
+      },
+      {
         path: 'working-hours',
         canActivate: [providerVerificationGuard],
         loadComponent: () => import('./features/provider/pages/provider-working-hours/provider-working-hours.page').then(m => m.ProviderWorkingHoursPage)

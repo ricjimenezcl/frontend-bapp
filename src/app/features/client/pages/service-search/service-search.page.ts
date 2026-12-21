@@ -94,9 +94,7 @@ export class ServiceSearchPage implements OnInit, OnDestroy {
 
   /** true si el cliente autenticado tiene un plan premium activo (igual que provider-info.page / web) */
   hasPremiumAccess(): boolean {
-    const currentUser = this.authService.getCurrentUser() as any;
-    const profile = this.authService.getUserProfile() as any;
-    return Boolean(currentUser?.has_premium || profile?.has_premium || this.productService.hasActivePlanSync());
+    return this.productService.hasActivePlanSync();
   }
 
   /**

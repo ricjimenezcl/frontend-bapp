@@ -84,6 +84,14 @@
 
     <div class="break"></div>
 
+    <!-- Restricciones del perfil (visitante / plan gratuito): se informan al inicio del flujo -->
+    <div class="pi-access-notice" *ngIf="isGuest || !hasPremium" role="status" data-testid="access-notice">
+      <ion-icon [name]="isGuest ? 'person-circle-outline' : 'lock-closed-outline'"></ion-icon>
+      <p *ngIf="isGuest">Como visitante no puedes reservar, enviar mensajes ni ver el contacto. Crea una cuenta para continuar.</p>
+      <p *ngIf="!isGuest">Con plan gratuito el teléfono, correo y dirección permanecen ocultos. Contrata un plan para verlos.</p>
+      <button *ngIf="isGuest" type="button" class="pi-access-notice__cta" (click)="openGuestAuth()">Crear cuenta</button>
+    </div>
+
     <!-- Tabs coherentes con web -->
     <div class="tabs-wrap">
       <ion-segment [value]="activeTab" (ionChange)="setActiveTab($any($event.detail.value))">
@@ -170,7 +178,7 @@
                 <ion-icon name="logo-whatsapp" class="whatsapp-icon"></ion-icon>
               </a>
               <ng-template #plainPhone>
-                <span class="value">{{ provider.phone }}</span>
+                <span class="value">{{ hasPremium ? provider.phone : '+•• • •••• ••••' }}</span>
               </ng-template>
             </div>
           </div>
@@ -179,7 +187,7 @@
             <ion-icon name="mail-outline" color="primary"></ion-icon>
             <div class="contact-info">
               <span class="label">Email</span>
-              <span class="value">{{ provider.email }}</span>
+              <span class="value">{{ hasPremium ? provider.email : '••••••@••••••.•••' }}</span>
             </div>
           </div>
 
@@ -187,7 +195,7 @@
             <ion-icon name="location" color="primary"></ion-icon>
             <div class="contact-info">
               <span class="label">Ubicación</span>
-              <span class="value">{{ provider.address || 'No disponible' }}</span>
+              <span class="value">{{ hasPremium ? (provider.address || 'No disponible') : '••••••••••••••••' }}</span>
             </div>
           </div>
         </div>

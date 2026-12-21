@@ -118,7 +118,6 @@ export class ProviderActionSheetComponent implements OnInit {
 
   // Campos normalizados del proveedor (cubre distintos nombres de campo)
   get providerName(): string {
-    console.log("INFO PROVIDER : ", this.provider);
     return this.provider?.business_name || this.provider?.full_name || '';
   }
 
@@ -253,9 +252,7 @@ export class ProviderActionSheetComponent implements OnInit {
 
   /** true si el cliente autenticado tiene un plan premium activo (igual que provider-info.page) */
   get hasPremium(): boolean {
-    const currentUser = this.authService.getCurrentUser();
-    const profile = this.authService.getUserProfile();
-    return Boolean((currentUser as any)?.has_premium || (profile as any)?.has_premium || this.productService.hasActivePlanSync());
+    return this.productService.hasActivePlanSync();
   }
 
   /** Número de teléfono del proveedor listo para link de WhatsApp (wa.me) */

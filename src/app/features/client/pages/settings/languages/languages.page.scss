@@ -1,63 +1,79 @@
+// languages.page.scss — homogéneo con client/tabs/profile
+@import '../../../../../../theme/mixins';
+
 :host {
   display: flex;
   flex-direction: column;
   height: 100%;
+  overflow: hidden;
 }
 
-ion-header {
-  ion-toolbar {
-    --background: var(--bapp-bg-page);
-    --border-width: 0;
-  }
+ion-header.languages-header { @include tabs-like-header; }
+
+ion-content.languages-content {
+  --background: var(--bapp-bg-page);
+  --color: var(--bapp-text-primary);
+  --padding-top: 0;
+  --padding-bottom: calc(var(--bapp-space-8) + env(safe-area-inset-bottom));
+  --padding-start: 0;
+  --padding-end: 0;
 }
 
-ion-content {
-  --background: var(--bapp-gradient-bg-page);
-  --padding-top: var(--bapp-space-4);
-  --padding-bottom: calc(32px + env(safe-area-inset-bottom));
-}
-
-.language-card {
-  max-width: 680px;
+.languages-wrapper {
+  padding: var(--bapp-space-5) var(--bapp-space-4) 0;
+  max-width: 440px;
   margin: 0 auto;
-  padding: var(--bapp-space-4);
-  background: var(--bapp-bg-card);
-  border: 1px solid var(--bapp-border);
-  border-radius: var(--bapp-radius-2xl);
-  box-shadow: var(--bapp-shadow-card);
+  @include flex-column;
 }
 
 .language-copy {
-  margin: 0 0 var(--bapp-space-4);
+  margin: 0 0 var(--bapp-space-3);
   color: var(--bapp-text-secondary);
-  font-size: var(--bapp-text-sm);
+  font-size: var(--bapp-text-xs);
   line-height: var(--bapp-leading-relaxed);
 }
 
-.language-option {
-  width: 100%;
-  min-height: 64px;
-  border: 1.5px solid var(--bapp-border);
-  border-radius: var(--bapp-radius-xl);
-  padding: 0 var(--bapp-space-4);
-  margin-bottom: var(--bapp-space-3);
-  background: var(--bapp-bg-card-raised);
-  color: var(--bapp-text-primary);
+.pf-group {
+  @include pf-group-surface;
+  @include flex-column;
+  gap: var(--bapp-space-2);
+}
+
+.pf-item {
+  @include pf-row-card;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: var(--bapp-space-3);
+  width: 100%;
+  padding: var(--bapp-space-3);
+  text-align: left;
   cursor: pointer;
 
-  &:active { background: var(--bapp-surface-hover); }
+  &:focus-visible {
+    outline: 2px solid var(--bapp-color-primary);
+    outline-offset: 2px;
+  }
 }
 
-.language-name {
+.pf-icon-box { @include pf-icon-box-surface; }
+
+.pf-icon {
+  display: inline-flex;
+  font-size: 20px;
+  color: var(--bapp-color-primary);
+}
+
+.pf-item-label {
+  flex: 1;
+  min-width: 0;
   font-size: var(--bapp-text-sm);
   font-weight: var(--bapp-font-semibold);
+  color: var(--bapp-text-primary);
 }
 
-.language-selected-icon {
-  width: 22px;
-  height: 22px;
+.pf-chevron {
+  display: inline-flex;
+  font-size: 18px;
   color: var(--bapp-color-primary);
+  flex-shrink: 0;
 }

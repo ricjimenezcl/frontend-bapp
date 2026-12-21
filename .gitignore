@@ -76,3 +76,9 @@ Thumbs.db
 .env.local
 .env.*.local
 .env.stress
+
+# E2E (artefactos locales y sesiones sinteticas)
+/e2e/.auth/
+/e2e/test-results/
+/e2e/playwright-report/
+.env.e2e

@@ -1,5 +1,5 @@
-<!-- HERO SECTION -->
-<div class="pas-hero-section bapp-hero">
+<!-- HERO: portada + avatar (Profile UI Kit) -->
+<div class="pas-hero-section">
   <button class="pas-back-btn" (click)="dismiss()" type="button">
     <ion-icon name="arrow-back-outline"></ion-icon>
   </button>
@@ -17,30 +17,47 @@
     <span class="pas-dot" *ngIf="providerDistance !== null">·</span>
     <span class="pas-dist" *ngIf="providerDistance !== null">{{ providerDistance | number:'1.1-1' }} km</span>
   </div>
+
+  <!-- Métricas (fila de estadísticas del Profile UI Kit) -->
+  <div class="pas-stats-bar">
+    <div class="pas-stat">
+      <span class="pas-stat-val">{{ providerReviewCount }}</span>
+      <span class="pas-stat-lbl">Reseñas</span>
+    </div>
+    <div class="pas-stat">
+      <span class="pas-stat-val">{{ providerRating }}</span>
+      <span class="pas-stat-lbl">Calificación</span>
+    </div>
+    <div class="pas-stat">
+      <span class="pas-stat-val" *ngIf="providerHourlyRate">${{ providerHourlyRate | number }}</span>
+      <span class="pas-stat-val" *ngIf="!providerHourlyRate">—</span>
+      <span class="pas-stat-lbl">Por hora</span>
+    </div>
+  </div>
 </div>
 
-<!-- STATS BAR -->
-<div class="pas-stats-bar bapp-metrics-grid">
-  <div class="pas-stat">
-    <span class="pas-stat-val">{{ providerReviewCount }}</span>
-    <span class="pas-stat-lbl">Reseñas</span>
-  </div>
-  <div class="pas-stat pas-stat--sep">
-    <span class="pas-stat-val">{{ providerRating }}</span>
-    <span class="pas-stat-lbl">Calificación</span>
-  </div>
-  <div class="pas-stat">
-    <span class="pas-stat-val" *ngIf="providerHourlyRate">${{ providerHourlyRate | number }}</span>
-    <span class="pas-stat-val" *ngIf="!providerHourlyRate">—</span>
-    <span class="pas-stat-lbl">Por hora</span>
-  </div>
-</div>
-
-<!-- TAB PILLS (3 tabs igual que web) -->
+<!-- Tabs (bapp-kit-toolbar) -->
 <div class="pas-tab-pills">
-  <button class="pas-pill" [class.pas-pill--active]="activeDetailTab==='profile'" (click)="activeDetailTab='profile'" type="button">Perfil y servicios</button>
-  <button class="pas-pill" [class.pas-pill--active]="activeDetailTab==='reviews'" (click)="activeDetailTab='reviews'" type="button">Reseñas</button>
-  <button class="pas-pill" [class.pas-pill--active]="activeDetailTab==='contact'" (click)="activeDetailTab='contact'" type="button">Contacto</button>
+  <button class="pas-pill" [class.pas-pill--active]="activeDetailTab==='profile'" (click)="activeDetailTab='profile'" type="button">
+    <ion-icon name="person-outline"></ion-icon>
+    <span>Perfil y servicios</span>
+  </button>
+  <button class="pas-pill" [class.pas-pill--active]="activeDetailTab==='reviews'" (click)="activeDetailTab='reviews'" type="button">
+    <ion-icon name="star-outline"></ion-icon>
+    <span>Reseñas</span>
+  </button>
+  <button class="pas-pill" [class.pas-pill--active]="activeDetailTab==='contact'" (click)="activeDetailTab='contact'" type="button">
+    <ion-icon name="call-outline"></ion-icon>
+    <span>Contacto</span>
+  </button>
+</div>
+
+<!-- Restricciones del perfil (visitante / plan gratuito): se informan al inicio del flujo -->
+<div class="pas-access-notice" *ngIf="isGuestMode || !hasPremium" role="status" data-testid="access-notice">
+  <ion-icon [name]="isGuestMode ? 'person-circle-outline' : 'lock-closed-outline'"></ion-icon>
+  <p *ngIf="isGuestMode">Como visitante no puedes reservar, enviar mensajes ni ver el contacto. Crea una cuenta para continuar.</p>
+  <p *ngIf="!isGuestMode">Con plan gratuito el teléfono, correo y dirección permanecen ocultos. Contrata un plan para verlos.</p>
+  <button *ngIf="isGuestMode" type="button" class="pas-access-notice__cta" (click)="openGuestContactAuth()">Crear cuenta</button>
 </div>
 
 <!-- SCROLLABLE CONTENT -->
@@ -50,13 +67,13 @@
   <div *ngIf="activeDetailTab==='profile'" class="pas-tab-body">
 
     <!-- Bio -->
-    <div class="pas-section bapp-card">
+    <div class="pas-section">
       <p class="pas-section-title">Sobre el proveedor</p>
       <p class="pas-desc">{{ providerDescription || 'Proveedor de servicios profesional. Contacta para más información.' }}</p>
     </div>
 
     <!-- Portafolio (dentro de perfil) -->
-    <div class="pas-section bapp-card">
+    <div class="pas-section">
       <p class="pas-section-title">Portafolio</p>
 
       <div *ngIf="isLoadingPortfolio" class="pas-loading">
@@ -84,7 +101,7 @@
     </div>
 
     <!-- Nuestros Servicios (dentro de perfil) -->
-    <div class="pas-section bapp-card">
+    <div class="pas-section">
       <p class="pas-section-title">Nuestros Servicios</p>
 
       <div *ngIf="isLoadingServices" class="pas-loading">
@@ -96,7 +113,10 @@
       </p>
 
       <div *ngIf="!isLoadingServices && otherProviderServices.length > 0" class="pas-services-list">
-        <div *ngFor="let svc of otherProviderServices" class="pas-service-card bapp-card">
+        <div *ngFor="let svc of otherProviderServices" class="pas-service-card">
+          <div class="pas-service-icon">
+            <ion-icon name="construct-outline"></ion-icon>
+          </div>
           <h4 class="pas-service-name">{{ svc.business_name }}</h4>
         </div>
       </div>
@@ -112,20 +132,34 @@
     <p *ngIf="!isLoadingReviews && reviews.length === 0" class="pas-empty">Sin reseñas aún</p>
     <div *ngFor="let review of reviews" class="pas-review-card">
       <div class="pas-review-header">
-        <span class="pas-reviewer">{{ review.client_name || 'Cliente' }}</span>
-        <div class="pas-stars">
-          <ion-icon *ngFor="let s of [1,2,3,4,5]" [name]="s <= review.rating ? 'star' : 'star-outline'" color="warning"></ion-icon>
+        <div class="pas-review-heading">
+          <h4 class="pas-reviewer">{{ review.client_name || 'Cliente' }}</h4>
+          <p class="pas-review-date">{{ review.created_at | date:'mediumDate' }}</p>
+        </div>
+        <span class="bapp-badge bapp-badge-warning">
+          <ion-icon name="star"></ion-icon>
+          {{ review.rating }}
+        </span>
+      </div>
+      <div class="pas-review-panel">
+        <div class="pas-review-panel-row">
+          <span class="pas-review-panel-lbl">Calificación</span>
+          <div class="pas-stars">
+            <ion-icon *ngFor="let s of [1,2,3,4,5]" [name]="s <= review.rating ? 'star' : 'star-outline'" color="warning"></ion-icon>
+          </div>
+        </div>
+        <div class="progress-container pas-progress">
+          <div class="progress-fill" [style.width.%]="review.rating * 20"></div>
         </div>
       </div>
       <p class="pas-review-text" *ngIf="review.comment">{{ review.comment }}</p>
-      <p class="pas-review-date">{{ review.created_at | date:'mediumDate' }}</p>
     </div>
   </div>
 
   <!-- Contact tab -->
   <div *ngIf="activeDetailTab==='contact'" class="pas-tab-body">
     <div class="pas-contact-wrapper">
-      <div class="pas-contact-list" [hidden]="isGuestMode" [class.pas-contact-list--locked]="!hasPremium || isGuestMode">
+      <div class="pas-contact-list" *ngIf="!isGuestMode" [class.pas-contact-list--locked]="!hasPremium">
         <div class="pas-contact-item" *ngIf="providerPhone">
           <div class="pas-contact-icon">
             <ion-icon name="call-outline"></ion-icon>
@@ -139,7 +173,7 @@
               <ion-icon name="logo-whatsapp" class="pas-whatsapp-icon"></ion-icon>
             </a>
             <ng-template #pasPlainPhone>
-              <span class="pas-contact-val">{{ providerPhone }}</span>
+              <span class="pas-contact-val">{{ hasPremium ? providerPhone : '+•• • •••• ••••' }}</span>
             </ng-template>
           </div>
         </div>
@@ -149,7 +183,7 @@
           </div>
           <div class="pas-contact-info">
             <span class="pas-contact-lbl">Email</span>
-            <span class="pas-contact-val">{{ providerMail }}</span>
+            <span class="pas-contact-val">{{ hasPremium ? providerMail : '••••••@••••••.•••' }}</span>
           </div>
         </div>
         <div class="pas-contact-item">
@@ -158,7 +192,7 @@
           </div>
           <div class="pas-contact-info">
             <span class="pas-contact-lbl">Dirección</span>
-            <span class="pas-contact-val">{{ providerAddress }}</span>
+            <span class="pas-contact-val">{{ hasPremium ? providerAddress : '••••••••••••••••' }}</span>
           </div>
         </div>
       </div>
@@ -187,14 +221,16 @@
 
 </ion-content>
 
-<!-- STICKY ACTION BAR -->
-<div class="pas-action-bar bapp-tab-bar">
-  <button class="pas-btn pas-btn--outline" (click)="startChat()" [disabled]="isStartingChat" type="button">
-    <ion-spinner *ngIf="isStartingChat" name="crescent" style="width:18px;height:18px"></ion-spinner>
-    <ion-icon *ngIf="!isStartingChat" name="chatbubble-ellipses-outline"></ion-icon>
-    Mensaje
+<!-- BARRA DE ACCIONES FIJA -->
+<div class="pas-action-bar">
+  <button class="pas-action" (click)="startChat()" [disabled]="isStartingChat" type="button">
+    <span class="pas-action-circle">
+      <ion-spinner *ngIf="isStartingChat" name="crescent" class="pas-btn-spinner"></ion-spinner>
+      <ion-icon *ngIf="!isStartingChat" name="chatbubble-ellipses-outline"></ion-icon>
+    </span>
+    <span class="pas-action-label">Mensaje</span>
   </button>
-  <button class="pas-btn pas-btn--primary" (click)="openBookingModal()" type="button">
+  <button class="pas-btn-primary" (click)="openBookingModal()" type="button">
     <ion-icon name="calendar-outline"></ion-icon>
     Reservar
   </button>
@@ -211,7 +247,7 @@
 >
   <ng-template>
     <ion-header>
-      <ion-toolbar color="primary">
+      <ion-toolbar class="bm-toolbar">
         <ion-title>Reservar Servicio</ion-title>
         <ion-buttons slot="end">
           <ion-button (click)="closeBookingModal()">
@@ -225,8 +261,10 @@
 
       <!-- Resumen proveedor -->
       <div class="bm-provider-summary">
-        <ion-icon name="business" color="primary" class="bm-biz-icon"></ion-icon>
-        <div>
+        <div class="bm-biz-box">
+          <ion-icon name="business" class="bm-biz-icon"></ion-icon>
+        </div>
+        <div class="bm-provider-text">
           <div class="bm-provider-name">{{ providerName }}</div>
           <div class="bm-provider-rate" *ngIf="providerHourlyRate">${{ providerHourlyRate | number }}/hora</div>
         </div>
@@ -384,10 +422,11 @@
         expand="block"
         color="primary"
         size="large"
+        class="bm-confirm-btn"
         (click)="confirmBooking()"
         [disabled]="!isBookingValid || isConfirmingBooking || isCheckingDescription"
       >
-        <ion-spinner *ngIf="isConfirmingBooking" name="crescent" slot="start" style="width:18px;height:18px"></ion-spinner>
+        <ion-spinner *ngIf="isConfirmingBooking" name="crescent" slot="start" class="bm-btn-spinner"></ion-spinner>
         <ion-icon *ngIf="!isConfirmingBooking" name="checkmark-circle" slot="start"></ion-icon>
         {{ isConfirmingBooking ? 'Confirmando...' : 'Confirmar Reserva' }}
       </ion-button>

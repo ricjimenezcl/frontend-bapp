@@ -330,9 +330,11 @@ ion-datetime {
       margin-bottom: 0;
 
       &--locked {
-        filter: blur(6px);
+        filter: blur(8px);
+        opacity: 0.55;
         pointer-events: none;
         user-select: none;
+        -webkit-user-select: none;
       }
     }
   }
@@ -363,8 +365,9 @@ ion-datetime {
     gap: 10px;
     text-align: center;
     padding: 24px;
-    background: rgba(15, 15, 20, 0.6);
+    background: rgba(15, 15, 20, 0.78);
     border-radius: 12px;
+    z-index: 2;
 
     .contact-locked-icon {
       font-size: 32px;
@@ -1077,6 +1080,42 @@ ion-modal.booking-modal {
 @keyframes lb-scaleIn {
   from { transform: scale(0.88); opacity: 0; }
   to   { transform: scale(1);    opacity: 1; }
+}
+
+.pi-access-notice {
+  display: flex;
+  align-items: center;
+  gap: var(--bapp-space-2);
+  margin: 0 var(--bapp-space-4) var(--bapp-space-3);
+  padding: var(--bapp-space-3);
+  background: var(--bapp-color-warning-subtle);
+  border: 1px solid var(--bapp-color-warning);
+  border-radius: var(--bapp-radius-md);
+
+  ion-icon {
+    flex-shrink: 0;
+    font-size: var(--bapp-text-lg);
+    color: var(--bapp-color-warning);
+  }
+
+  p {
+    flex: 1;
+    margin: 0;
+    font-size: var(--bapp-text-xs);
+    color: var(--bapp-text-primary);
+  }
+
+  &__cta {
+    flex-shrink: 0;
+    padding: var(--bapp-space-1) var(--bapp-space-3);
+    border: 0;
+    border-radius: var(--bapp-radius-md);
+    background: var(--bapp-gradient-primary);
+    color: var(--bapp-text-primary);
+    font-size: var(--bapp-text-xs);
+    font-weight: var(--bapp-font-semibold);
+    cursor: pointer;
+  }
 }
 
 /* Tabs: Perfil y servicios / Reseñas / Contacto */

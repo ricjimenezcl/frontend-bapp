@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './support/test';
 
 /**
  * password-reset.spec.ts — frontend-bapp (mobile)
@@ -8,7 +8,7 @@ import { test, expect } from '@playwright/test';
 test.describe('Recuperar contraseña Mobile', () => {
   test('página de recuperación carga correctamente', async ({ page }) => {
     await page.goto('/auth/forgot-password');
-    await expect(page.locator('ion-app, app-root')).toBeVisible({ timeout: 10_000 });
+    await expect(page.locator('ion-app')).toBeVisible({ timeout: 10_000 });
     await expect(page).not.toHaveURL(/500|error/);
   });
 

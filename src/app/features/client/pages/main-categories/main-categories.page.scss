@@ -32,6 +32,30 @@ ion-content.mc-content {
   margin-bottom: var(--bapp-space-4);
 }
 
+// Aviso de restricciones del plan gratuito (inicio del flujo)
+.mc-plan-notice {
+  display: flex;
+  align-items: center;
+  gap: var(--bapp-space-2);
+  margin-bottom: var(--bapp-space-4);
+  padding: var(--bapp-space-3);
+  background: var(--bapp-color-warning-subtle);
+  border: 1px solid var(--bapp-color-warning);
+  border-radius: var(--bapp-radius-md);
+
+  ion-icon {
+    flex-shrink: 0;
+    font-size: var(--bapp-text-lg);
+    color: var(--bapp-color-warning);
+  }
+
+  p {
+    margin: 0;
+    font-size: var(--bapp-text-xs);
+    color: var(--bapp-text-primary);
+  }
+}
+
 .greeting-text {
   .greeting-label {
     font-size: clamp(10px, 3vw, 13px);
@@ -229,21 +253,33 @@ ion-content.mc-content {
 // Search bar
 .search-wrap {
   .mc-searchbar {
-    --background: var(--bapp-bg-input);
-    --border-radius: var(--bapp-radius-xl);
+    --background: var(--bapp-gradient-bg-dark);
+    --border-radius: var(--bapp-radius-md);
     --color: var(--bapp-text-primary);
-    --placeholder-color: var(--bapp-text-disabled);
-    --icon-color: var(--bapp-text-tertiary);
+    --placeholder-color: var(--bapp-text-secondary);
+    --placeholder-opacity: 1;
+    --icon-color: var(--bapp-color-primary);
     --clear-button-color: var(--bapp-text-tertiary);
     --box-shadow: none;
     padding: 0;
-    border: 1.5px solid var(--bapp-border);
-    border-radius: var(--bapp-radius-xl);
+    border: 1px solid rgba(var(--bapp-color-primary-rgb), 0.18);
+    border-radius: var(--bapp-radius-md);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.06);
     font-size: var(--bapp-text-sm);
     font-family: var(--bapp-font-sans);
-    transition: border-color var(--bapp-transition-fast);
+    transition: border-color var(--bapp-transition-fast), box-shadow var(--bapp-transition-fast);
 
-    &.searchbar-focused { border-color: var(--bapp-color-primary); }
+    &.searchbar-has-focus,
+    &.searchbar-focused {
+      border-color: rgba(var(--bapp-color-primary-rgb), 0.3);
+      box-shadow: 0 6px 24px rgba(var(--bapp-color-primary-rgb), 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+  }
+
+  // Texto y placeholder del input (Ionic fija 16px): homogéneo con los demás inputs (text-sm).
+  ::ng-deep .mc-searchbar .searchbar-input {
+    font-size: var(--bapp-text-sm);
+    font-family: var(--bapp-font-sans);
   }
 }
 
@@ -492,27 +528,24 @@ ion-content.mc-content {
 .category-card-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-auto-rows: 136px;
+  grid-auto-rows: auto;
+  align-items: stretch;
   column-gap: var(--bapp-space-3);
   row-gap: var(--bapp-space-3);
 }
 
 .category-card {
-  @include flex-column-center;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
   justify-content: flex-start;
   gap: var(--bapp-space-2);
   width: 100%;
-  height: 136px;
   min-width: 0;
-  padding: var(--bapp-space-1) var(--bapp-space-1) 0;
-  border: 1px solid transparent;
-  border-radius: var(--bapp-radius-lg);
-  background: transparent;
-  color: var(--bapp-text-primary);
+  padding: var(--bapp-space-3) var(--bapp-space-2);
+  text-align: left;
+  @include pf-row-card;
   cursor: pointer;
-  transition: background-color var(--bapp-transition-fast), border-color var(--bapp-transition-fast), transform var(--bapp-transition-fast), color var(--bapp-transition-fast);
-
-  &:active { transform: scale(0.96); }
 
   &:focus-visible {
     outline: 2px solid var(--bapp-color-primary);
@@ -520,29 +553,20 @@ ion-content.mc-content {
   }
 
   .category-card-icon {
-    width: 76px;
-    height: 76px;
-    border-radius: var(--bapp-radius-sm);
-    background: var(--bapp-bg-base);
-    border: 2px solid transparent;
+    width: 100%;
+    height: 44px;
+    padding: 0 var(--bapp-space-3);
+    margin-bottom: var(--bapp-space-1);
+    border-radius: var(--bapp-radius-md);
+    background: linear-gradient(135deg, rgba(var(--bapp-color-primary-rgb), 0.1), rgba(var(--bapp-color-primary-rgb), 0.05));
+    border: 1px solid rgba(var(--bapp-color-primary-rgb), 0.18);
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     color: var(--bapp-color-primary);
-    box-shadow: var(--bapp-shadow-inset);
-    transition: background-color var(--bapp-transition-fast), border-color var(--bapp-transition-fast), color var(--bapp-transition-fast), box-shadow var(--bapp-transition-fast), transform var(--bapp-transition-fast);
     position: relative;
     overflow: hidden;
     flex-shrink: 0;
-
-    &::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: var(--bapp-gradient-primary-radial);
-      opacity: 0.32;
-      pointer-events: none;
-    }
   }
 
   .category-card-glyph {
@@ -551,48 +575,55 @@ ion-content.mc-content {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 36px;
-    height: 36px;
-    font-size: 36px;
+    width: 20px;
+    height: 20px;
+    font-size: 20px;
+    font-weight: 900;
     color: inherit;
-    transition: transform var(--bapp-transition-fast);
+    // Bold: trazo grueso en Ionicons y contorno extra en SVG rellenos (Iconify).
+    --ionicon-stroke-width: 56px;
+    stroke: currentColor;
+    stroke-width: 1.4px;
+    stroke-linejoin: round;
+    stroke-linecap: round;
   }
 
   .category-card-img {
     position: relative;
     z-index: 1;
-    width: 36px;
-    height: 36px;
+    width: 20px;
+    height: 20px;
     object-fit: contain;
   }
 
   .category-card-label {
     display: block;
-    height: auto;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
+    // Título completo: salta de línea solo entre palabras, nunca dentro de una palabra.
+    white-space: normal;
+    overflow: visible;
     overflow-wrap: normal;
     word-break: normal;
-    font-size: clamp(10px, 2.8vw, var(--bapp-text-xs));
-    font-weight: var(--bapp-font-medium);
-    color: var(--bapp-text-secondary);
-    text-align: center;
+    hyphens: none;
+    font-size: calc(var(--bapp-text-sm) - 2px);
+    font-weight: var(--bapp-font-semibold);
+    color: var(--bapp-text-primary);
     line-height: var(--bapp-leading-snug);
     width: 100%;
   }
 
-  &:hover {
-    .category-card-icon {
-      border-color: var(--bapp-color-primary);
-      color: var(--bapp-color-primary);
-      box-shadow: var(--bapp-shadow-primary);
-    }
+  .category-card-desc {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: calc(var(--bapp-text-xs) - 2px);
+    font-weight: var(--bapp-font-medium);
+    color: var(--bapp-text-secondary);
+    line-height: var(--bapp-leading-snug);
+  }
 
-    .category-card-label {
-      color: var(--bapp-color-primary);
-      font-weight: var(--bapp-font-semibold);
-    }
+  &:hover .category-card-label {
+    color: var(--bapp-color-primary);
   }
 }
 
@@ -603,17 +634,11 @@ ion-content.mc-content {
   }
 
   .category-card {
-    height: 124px;
+    padding: var(--bapp-space-2);
 
     .category-card-icon {
-      width: 64px;
-      height: 64px;
-    }
-
-    .category-card-glyph {
-      width: 32px;
-      height: 32px;
-      font-size: 32px;
+      height: 40px;
+      padding: 0 var(--bapp-space-2);
     }
   }
 }
@@ -643,16 +668,17 @@ ion-content.mc-content {
   @include flex-start;
   gap: var(--bapp-space-3);
   margin: 0 var(--bapp-space-4) var(--bapp-space-4);
-  padding: var(--bapp-space-4);
-  background: var(--bapp-gradient-primary-radial);
-  border: 1px solid rgba(var(--bapp-color-primary-rgb), 0.2);
-  border-radius: var(--bapp-radius-xl);
+  align-items: center;
+  padding: var(--bapp-space-3);
+  @include pf-row-card;
+
+  // Tarjeta informativa: sin efecto de elevación.
+  &:hover,
+  &:active { transform: none; }
 
   .hint-icon {
-    font-size: 24px;
-    color: var(--bapp-color-primary);
-    flex-shrink: 0;
-    animation: hint-wave 2.5s ease-in-out infinite;
+    @include pf-icon-box-surface;
+    font-size: 20px;
   }
 
   .hint-body {
@@ -749,23 +775,18 @@ ion-content.mc-content {
   width: 100%;
   text-align: left;
   padding: var(--bapp-space-3) var(--bapp-space-4);
-  background: var(--bapp-bg-card-raised);
-  border: 1.5px solid var(--bapp-border);
-  border-radius: var(--bapp-radius-xl);
+  @include pf-row-card;
   cursor: pointer;
-  transition: all var(--bapp-transition-fast);
-
-  &:active { transform: scale(0.98); }
 
   &.service-item-checked {
+    border-color: rgba(var(--bapp-color-primary-rgb), 0.55);
     background: var(--bapp-gradient-primary-radial);
-    border-color: rgba(var(--bapp-color-primary-rgb), 0.45);
   }
 
   .svc-check-icon {
-    font-size: 22px;
+    font-size: 26px;
     flex-shrink: 0;
-    color: var(--bapp-border);
+    color: var(--bapp-text-secondary);
     transition: color var(--bapp-transition-fast);
 
     ion-icon { display: block; }

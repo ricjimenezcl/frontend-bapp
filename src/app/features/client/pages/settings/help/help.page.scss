@@ -1,82 +1,105 @@
+// help.page.scss — homogéneo con client/tabs/profile
+@import '../../../../../../theme/mixins';
+
 :host {
   display: flex;
   flex-direction: column;
   height: 100%;
+  overflow: hidden;
 }
 
-// ── BAPP final surface overrides ────────────────────────────────────────────
-.settings-header ion-toolbar,
-ion-header ion-toolbar {
+ion-header.help-header { @include tabs-like-header; }
+
+ion-content.help-content {
   --background: var(--bapp-bg-page);
   --color: var(--bapp-text-primary);
-  --border-width: 0;
+  --padding-top: 0;
+  --padding-bottom: calc(var(--bapp-space-8) + env(safe-area-inset-bottom));
+  --padding-start: 0;
+  --padding-end: 0;
 }
 
-ion-content {
-  --background: var(--bapp-gradient-bg-page);
-  --padding-top: var(--bapp-space-4);
-  --padding-bottom: calc(32px + env(safe-area-inset-bottom));
-}
-
-.help-card {
-  width: 100%;
-  max-width: 680px;
+.help-wrapper {
+  padding: var(--bapp-space-5) var(--bapp-space-4) 0;
+  max-width: 440px;
   margin: 0 auto;
-  padding: var(--bapp-space-4);
-  background: var(--bapp-bg-card);
-  border: 1px solid var(--bapp-border);
-  border-radius: var(--bapp-radius-2xl);
-  box-shadow: var(--bapp-shadow-card);
+  @include flex-column;
 }
 
 .help-title {
-  margin: 0 0 var(--bapp-space-4);
-  font-size: var(--bapp-text-lg);
-  font-weight: var(--bapp-font-bold);
+  margin: 0 0 var(--bapp-space-3);
+  font-size: var(--bapp-text-md);
+  font-weight: var(--bapp-font-semibold);
   color: var(--bapp-text-primary);
 }
 
+.pf-group {
+  @include pf-group-surface;
+  @include flex-column;
+  gap: var(--bapp-space-2);
+  margin-bottom: var(--bapp-space-4);
+}
+
+.pf-item,
 .faq-item {
-  border-bottom: 1px solid var(--bapp-border);
-  background: var(--bapp-bg-card-raised);
-  border: 1px solid var(--bapp-border);
-  border-radius: var(--bapp-radius-lg);
-  margin-bottom: var(--bapp-space-2);
-  padding: var(--bapp-space-3) var(--bapp-space-4);
+  @include pf-row-card;
+  width: 100%;
+  padding: var(--bapp-space-3);
+}
 
-  &:last-of-type { border-bottom: 0; }
+.pf-item {
+  display: flex;
+  align-items: center;
+  gap: var(--bapp-space-3);
+  text-align: left;
+  cursor: pointer;
 
-  summary {
-    min-height: 44px;
-    display: flex;
-    align-items: center;
-    font-size: var(--bapp-text-sm);
-    font-weight: var(--bapp-font-semibold);
-    color: var(--bapp-text-primary);
-    cursor: pointer;
-  }
-
-  p {
-    margin: 0;
-    padding: 0 0 var(--bapp-space-2);
-    color: var(--bapp-text-secondary);
-    font-size: var(--bapp-text-sm);
-    line-height: var(--bapp-leading-relaxed);
+  &:focus-visible {
+    outline: 2px solid var(--bapp-color-primary);
+    outline-offset: 2px;
   }
 }
 
-.help-actions {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--bapp-space-3);
-  margin-top: var(--bapp-space-4);
+.pf-icon-box { @include pf-icon-box-surface; }
 
-  ion-button {
-    --background: var(--bapp-bg-card);
-    --color: var(--bapp-text-primary);
-    --border-color: var(--bapp-border-medium);
-    --border-radius: var(--bapp-radius-xl);
-    height: 48px;
-    margin: 0;
+.pf-icon {
+  display: inline-flex;
+  font-size: 20px;
+  color: var(--bapp-color-primary);
+}
+
+.pf-item-label {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--bapp-text-sm);
+  font-weight: var(--bapp-font-semibold);
+  color: var(--bapp-text-primary);
+}
+
+.pf-chevron {
+  display: inline-flex;
+  font-size: 18px;
+  color: var(--bapp-color-primary);
+  flex-shrink: 0;
+}
+
+.faq-item {
+  summary {
+    display: flex;
+    align-items: center;
+    gap: var(--bapp-space-3);
+    list-style: none;
+    cursor: pointer;
+
+    &::-webkit-details-marker { display: none; }
+  }
+
+  p {
+    margin: var(--bapp-space-3) 0 0;
+    padding-top: var(--bapp-space-3);
+    border-top: 1px solid rgba(var(--bapp-color-primary-rgb), 0.1);
+    color: var(--bapp-text-secondary);
+    font-size: var(--bapp-text-xs);
+    line-height: var(--bapp-leading-relaxed);
   }
 }

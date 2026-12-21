@@ -1,8 +1,8 @@
 <ion-header class="ion-no-border ep-header">
   <ion-toolbar class="ep-toolbar">
     <ion-buttons slot="start">
-      <ion-button (click)="cancel()" (keydown.enter)="cancel()" (keydown.space)="cancel()" class="ep-close-btn">
-        <ion-icon name="close" slot="icon-only"></ion-icon>
+      <ion-button (click)="cancel()" (keydown.enter)="cancel()" (keydown.space)="cancel()" class="ep-back-btn" aria-label="Cerrar">
+        <app-iconify-icon icon="mdi:close" slot="icon-only" aria-hidden="true"></app-iconify-icon>
       </ion-button>
     </ion-buttons>
     <ion-title class="ep-title">Mi Perfil</ion-title>
@@ -18,8 +18,8 @@
         <img [src]="avatar || 'https://res.cloudinary.com/dghwotofx/image/upload/v1769918403/default-avatar_e2c4t0.png'" class="ep-avatar"
              alt="Avatar"
              (error)="$any($event.target).src='https://res.cloudinary.com/dghwotofx/image/upload/v1769918403/default-avatar_e2c4t0.png'" />
-        <button class="ep-camera-btn" *ngIf="isEditing" (click)="changeAvatar()" type="button">
-          <ion-icon name="camera"></ion-icon>
+        <button class="ep-camera-btn" *ngIf="isEditing" (click)="changeAvatar()" type="button" aria-label="Cambiar foto de perfil">
+          <app-iconify-icon icon="mdi:camera-outline" aria-hidden="true"></app-iconify-icon>
         </button>
       </div>
       <p class="ep-avatar-hint" *ngIf="isEditing">Toca la cámara para cambiar tu foto</p>
@@ -31,7 +31,7 @@
       <!-- Nombre completo -->
       <div class="ep-field-group">
         <div class="ep-label">
-          <ion-icon name="person-outline"></ion-icon>
+          <app-iconify-icon icon="mdi:account-outline" aria-hidden="true"></app-iconify-icon>
           Nombre completo
         </div>
         <div class="ep-input-wrap" [class.ep-input-disabled]="!isEditing">
@@ -45,11 +45,11 @@
           </ion-input>
         </div>
         <div class="ep-error" *ngIf="fieldTouched['name'] && fieldErrors['name']">
-          <ion-icon name="alert-circle-outline"></ion-icon>
+          <app-iconify-icon icon="mdi:alert-circle" aria-hidden="true"></app-iconify-icon>
           {{ fieldErrors['name'] }}
         </div>
         <div class="ep-error" *ngIf="contentError && isEditing">
-          <ion-icon name="alert-circle-outline"></ion-icon>
+          <app-iconify-icon icon="mdi:alert-circle" aria-hidden="true"></app-iconify-icon>
           {{ contentError }}
         </div>
       </div>
@@ -57,7 +57,7 @@
       <!-- RUN -->
       <div class="ep-field-group">
         <div class="ep-label">
-          <ion-icon name="finger-print-outline"></ion-icon>
+          <app-iconify-icon icon="mdi:reader-outline" aria-hidden="true"></app-iconify-icon>
           RUN
         </div>
         <div class="ep-input-wrap" [class.ep-input-disabled]="!isEditing">
@@ -72,7 +72,7 @@
           </ion-input>
         </div>
         <div class="ep-error" *ngIf="fieldTouched['run'] && fieldErrors['run']">
-          <ion-icon name="alert-circle-outline"></ion-icon>
+          <app-iconify-icon icon="mdi:alert-circle" aria-hidden="true"></app-iconify-icon>
           {{ fieldErrors['run'] }}
         </div>
       </div>
@@ -80,7 +80,7 @@
       <!-- Teléfono -->
       <div class="ep-field-group">
         <div class="ep-label">
-          <ion-icon name="call-outline"></ion-icon>
+          <app-iconify-icon icon="mdi:phone-outline" aria-hidden="true"></app-iconify-icon>
           Teléfono
         </div>
         <div class="ep-input-wrap" [class.ep-input-disabled]="!isEditing">
@@ -95,7 +95,7 @@
           </ion-input>
         </div>
         <div class="ep-error" *ngIf="fieldTouched['fono'] && fieldErrors['fono']">
-          <ion-icon name="alert-circle-outline"></ion-icon>
+          <app-iconify-icon icon="mdi:alert-circle" aria-hidden="true"></app-iconify-icon>
           {{ fieldErrors['fono'] }}
         </div>
       </div>
@@ -103,7 +103,7 @@
       <!-- Email -->
       <div class="ep-field-group">
         <div class="ep-label">
-          <ion-icon name="mail-outline"></ion-icon>
+          <app-iconify-icon icon="mdi:email-outline" aria-hidden="true"></app-iconify-icon>
           Email
         </div>
         <div class="ep-input-wrap ep-input-disabled">
@@ -119,7 +119,7 @@
       <!-- Biografía -->
       <div class="ep-field-group">
         <div class="ep-label">
-          <ion-icon name="document-text-outline"></ion-icon>
+          <app-iconify-icon icon="mdi:file-document-outline" aria-hidden="true"></app-iconify-icon>
           Sobre mí
         </div>
         <div class="ep-input-wrap" [class.ep-input-disabled]="!isEditing">
@@ -132,7 +132,7 @@
           </ion-input>
         </div>
         <div class="ep-error" *ngIf="fieldTouched['bio'] && fieldErrors['bio']">
-          <ion-icon name="alert-circle-outline"></ion-icon>
+          <app-iconify-icon icon="mdi:alert-circle" aria-hidden="true"></app-iconify-icon>
           {{ fieldErrors['bio'] }}
         </div>
         <div class="ep-hint" *ngIf="isCheckingContent">
@@ -143,7 +143,7 @@
       <!-- ── Verificación de Identidad ── -->
       <div class="ep-field-group ep-verification-section">
         <div class="ep-label">
-          <ion-icon name="shield-checkmark-outline"></ion-icon>
+          <app-iconify-icon icon="mdi:shield-check" aria-hidden="true"></app-iconify-icon>
           Estado de Verificación
         </div>
         <div class="ep-verification-card" [class]="validationStatus">
@@ -160,7 +160,7 @@
             type="button">
             {{ validationStatus === 'rejected' ? 'Reintentar' : 'Verificar' }}
           </button>
-          <ion-icon *ngIf="validationStatus === 'approved'" name="checkmark-circle" class="ep-vc-done"></ion-icon>
+          <app-iconify-icon *ngIf="validationStatus === 'approved'" icon="mdi:check-circle-outline" class="ep-vc-done"></app-iconify-icon>
         </div>
       </div>
 
@@ -171,7 +171,7 @@
 
       <!-- View mode: single Edit button -->
       <button class="ep-btn-primary" *ngIf="!isEditing" (click)="onPin()" type="button">
-        <ion-icon name="create-outline"></ion-icon>
+        <app-iconify-icon icon="mdi:pencil-outline" aria-hidden="true"></app-iconify-icon>
         Editar perfil
       </button>
 
@@ -185,7 +185,7 @@
           (click)="confirmEdit()"
           [disabled]="!isFormValid || isCheckingContent"
           type="button">
-          <ion-icon name="checkmark-circle-outline"></ion-icon>
+          <app-iconify-icon icon="mdi:check" aria-hidden="true"></app-iconify-icon>
           Confirmar
         </button>
       </div>

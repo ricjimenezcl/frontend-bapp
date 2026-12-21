@@ -65,7 +65,7 @@
           <ion-icon name="person-outline"></ion-icon>
         </div>
         <div class="svm-client-info">
-          <span class="svm-client-name svm-blurred">{{ client.display_name }}</span>
+          <span class="svm-client-name svm-blurred">{{ (client.display_name || ' ').charAt(0) }}•••••••</span>
           <span class="svm-client-service">{{ client.service_viewed }}</span>
           <span class="svm-client-time">{{ timeAgo(client.viewed_at) }}</span>
         </div>

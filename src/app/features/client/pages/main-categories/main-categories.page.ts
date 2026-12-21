@@ -3,6 +3,7 @@ import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
+import { HttpClient } from '@angular/common/http';
 import { AlertController, IonicModule } from '@ionic/angular';
 import { CoreService, MainCategory, ServiceCategory, Subcategory } from '../../../../shared/services/core.service';
 import { SelectionService } from '../../../../shared/services/selection.service';
@@ -17,7 +18,8 @@ import { PaymentRedirectService } from '../../../../services/payment-redirect.se
 import { PlatformDetectionService } from '../../../../services/platform-detection.service';
 import { ProductService } from '../../../../services/product.service';
 import { IconifyIconComponent } from '../../../../shared/components/iconify-icon/iconify-icon.component';
-import { isFontAwesomeIcon, isImageIcon } from '../../../../shared/utils/icon-kind.util';
+import { isFontAwesomeIcon, isIconifyName, isImageIcon } from '../../../../shared/utils/icon-kind.util';
+import { environment } from '../../../../../environments/environment';
 
 @Component({
   selector: 'app-main-categories',
@@ -58,9 +60,14 @@ export class MainCategoriesPage implements OnInit, OnDestroy {
   readonly maxFreeServices = 3;
   readonly freeDailySearchLimit = 3;
 
+  /** Búsquedas realizadas hoy (solo cliente autenticado sin plan) */
+  searchesToday: number | null = null;
+  private dailySearchLimit: number | null = null;
+
   constructor(
     private router: Router,
     private route: ActivatedRoute,
+    private http: HttpClient,
     private alertCtrl: AlertController,
     private coreService: CoreService,
     private selectionService: SelectionService,
@@ -88,6 +95,11 @@ export class MainCategoriesPage implements OnInit, OnDestroy {
   /** true cuando el icono viene como clase(s) de Font Awesome (ej. "fa-solid fa-house") */
   isFontAwesomeIcon(icon: string | null | undefined): boolean {
     return isFontAwesomeIcon(icon);
+  }
+
+  /** true cuando el icono viene como nombre Iconify con prefijo (ej. "mdi:spa") */
+  isIconifyIcon(icon: string | null | undefined): boolean {
+    return isIconifyName(icon);
   }
 
   ngOnInit() {
@@ -127,6 +139,47 @@ export class MainCategoriesPage implements OnInit, OnDestroy {
   ionViewWillEnter() {
     // Limpiar selecciones previas al entrar
     this.selectionService.clearSelectedServices();
+    // Restricciones del plan gratuito: se informan al inicio del flujo, no al final
+    this.loadSearchStats();
+  }
+
+  /** Cliente autenticado sin plan activo (aplican límites del plan gratuito) */
+  get isFreeClient(): boolean {
+    return this.authService.isAuthenticated() && !this.hasPremiumAccess();
+  }
+
+  /** true cuando el cliente gratuito ya agotó sus búsquedas diarias */
+  get isDailyLimitBlocked(): boolean {
+    return this.isFreeClient
+      && this.dailySearchLimit !== null
+      && this.searchesToday !== null
+      && this.searchesToday >= this.dailySearchLimit;
+  }
+
+  get remainingSearches(): number | null {
+    if (this.dailySearchLimit === null || this.searchesToday === null) return null;
+    return Math.max(0, this.dailySearchLimit - this.searchesToday);
+  }
+
+  private loadSearchStats(): void {
+    if (!this.authService.isAuthenticated()) return;
+
+    this.http
+      .get<{ searches_today: number; daily_limit: number | null }>(`${environment.apiUrl}/users/me/search-stats`)
+      .subscribe({
+        next: (res) => {
+          this.searchesToday = res?.searches_today ?? 0;
+          this.dailySearchLimit = res?.daily_limit ?? null;
+          // Si llegó por redirección ya se muestra el aviso desde el query param
+          const fromRedirect = !!this.route.snapshot.queryParamMap.get('premium_reason');
+          if (this.isDailyLimitBlocked && !fromRedirect) {
+            void this.presentPremiumLimitAlert('DAILY_SEARCH_LIMIT_REACHED');
+          }
+        },
+        error: () => {
+          // Sin datos de uso: el backend sigue validando el límite al buscar
+        }
+      });
   }
 
   async loadMainCategories() {
@@ -282,9 +335,7 @@ export class MainCategoriesPage implements OnInit, OnDestroy {
   }
 
   private hasPremiumAccess(): boolean {
-    const currentUser = this.authService.getCurrentUser() as any;
-    const profile = this.authService.getUserProfile() as any;
-    return Boolean(currentUser?.has_premium || profile?.has_premium || this.productService.hasActivePlanSync());
+    return this.productService.hasActivePlanSync();
   }
 
   private handlePremiumReasonFromQuery(): void {
@@ -346,6 +397,11 @@ export class MainCategoriesPage implements OnInit, OnDestroy {
 
   async confirmSelection() {
     if (!this.selectedMainCategory || this.selectedServices.length === 0) {
+      return;
+    }
+
+    if (this.isDailyLimitBlocked) {
+      await this.presentPremiumLimitAlert('DAILY_SEARCH_LIMIT_REACHED');
       return;
     }
 

@@ -1,4 +1,6 @@
-import { test as base, expect, APIRequestContext } from '@playwright/test';
+import { APIRequestContext } from '@playwright/test';
+import { test, expect } from '../support/test';
+import { LOCAL_API } from '../support/accounts';
 
 export interface QaEnv {
   apiUrl: string;
@@ -9,7 +11,7 @@ export interface QaEnv {
 }
 
 export const qaEnv: QaEnv = {
-  apiUrl: process.env.QA_API_URL ?? 'http://127.0.0.1:8000/api/v1',
+  apiUrl: process.env.QA_API_URL ?? LOCAL_API,
   clientEmail: process.env.E2E_CLIENT_EMAIL,
   clientPassword: process.env.E2E_CLIENT_PASSWORD,
   providerEmail: process.env.E2E_PROVIDER_EMAIL,
@@ -22,5 +24,4 @@ export async function loginByApi(request: APIRequestContext, email: string, pass
   });
 }
 
-export const test = base;
-export { expect };
+export { test, expect };

@@ -1,4 +1,5 @@
-import { expect, test, Page } from '@playwright/test';
+import { Page } from '@playwright/test';
+import { expect, test } from './support/test';
 
 async function openGuestHome(page: Page, role: 'client' | 'provider'): Promise<string> {
   await page.addInitScript((guestRole) => localStorage.setItem('bapp_user_role', guestRole), role);

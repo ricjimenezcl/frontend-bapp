@@ -1,4 +1,4 @@
-<ion-header class="ion-no-border">
+<ion-header class="help-header ion-no-border">
   <ion-toolbar>
     <ion-buttons slot="start">
       <ion-button fill="clear" (click)="goBack()" (keydown.enter)="goBack()" (keydown.space)="goBack()" [attr.aria-label]="i18n.translate('help.backToSettings')">
@@ -9,18 +9,38 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="bapp-app-screen bapp-screen-content ion-padding">
-  <div class="help-card">
+<ion-content class="help-content bapp-app-screen bapp-screen-content">
+  <div class="help-wrapper">
     <h2 class="help-title">{{ i18n.translate('help.faqTitle') }}</h2>
 
-    <details class="faq-item" *ngFor="let item of faqs">
-      <summary>{{ i18n.translate(item.questionKey) }}</summary>
-      <p>{{ i18n.translate(item.answerKey) }}</p>
-    </details>
+    <div class="pf-group">
+      <details class="faq-item" *ngFor="let item of faqs">
+        <summary>
+          <span class="pf-icon-box">
+            <app-iconify-icon icon="mdi:help-circle-outline" class="pf-icon"></app-iconify-icon>
+          </span>
+          <span class="pf-item-label">{{ i18n.translate(item.questionKey) }}</span>
+        </summary>
+        <p>{{ i18n.translate(item.answerKey) }}</p>
+      </details>
+    </div>
 
-    <div class="help-actions">
-      <ion-button expand="block" fill="outline" (click)="goToTerms()" (keydown.enter)="goToTerms()" (keydown.space)="goToTerms()">{{ i18n.translate('help.termsButton') }}</ion-button>
-      <ion-button expand="block" fill="outline" (click)="goToPrivacy()" (keydown.enter)="goToPrivacy()" (keydown.space)="goToPrivacy()">{{ i18n.translate('help.privacyButton') }}</ion-button>
+    <div class="pf-group">
+      <button type="button" class="pf-item" (click)="goToTerms()">
+        <div class="pf-icon-box">
+          <app-iconify-icon icon="mdi:file-document-outline" class="pf-icon"></app-iconify-icon>
+        </div>
+        <span class="pf-item-label">{{ i18n.translate('help.termsButton') }}</span>
+        <app-iconify-icon icon="mdi:chevron-right" class="pf-chevron"></app-iconify-icon>
+      </button>
+
+      <button type="button" class="pf-item" (click)="goToPrivacy()">
+        <div class="pf-icon-box">
+          <app-iconify-icon icon="mdi:shield-outline" class="pf-icon"></app-iconify-icon>
+        </div>
+        <span class="pf-item-label">{{ i18n.translate('help.privacyButton') }}</span>
+        <app-iconify-icon icon="mdi:chevron-right" class="pf-chevron"></app-iconify-icon>
+      </button>
     </div>
   </div>
 </ion-content>

@@ -88,8 +88,8 @@
           <div class="provider-avatar-wrap">
             <img
               class="provider-avatar"
-              [src]="provider.avatar | providerImage"
-              [alt]="provider.business_name || provider.full_name" />
+              [src]="provider.locked ? 'assets/images/default-avatar.png' : (provider.avatar | providerImage)"
+              [alt]="provider.locked ? 'Proveedor Premium' : (provider.business_name || provider.full_name)" />
             <div class="online-dot"></div>
           </div>
 
@@ -98,7 +98,7 @@
             <!-- Name + Rate -->
             <div class="provider-top">
               <div class="provider-name-line">
-                <h3 class="provider-name">{{ provider.business_name || provider.full_name }}</h3>
+                <h3 class="provider-name">{{ provider.locked ? 'Proveedor Premium' : (provider.business_name || provider.full_name) }}</h3>
                 
                 <!-- ✅ BADGE VERIFICADO - Verde con texto -->
                 <span class="verification-badge verified" *ngIf="provider.validation_status === 'approved'">
@@ -136,7 +136,7 @@
         </div><!-- end card-main -->
 
         <!-- Description (opcional) -->
-        <p class="provider-desc" *ngIf="provider.description">
+        <p class="provider-desc" *ngIf="provider.description && !provider.locked">
           {{ provider.description.length > 80 ? provider.description.substring(0,80) + '…' : provider.description }}
         </p>
 

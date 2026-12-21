@@ -1,7 +1,7 @@
-<ion-header class="ion-no-border">
+<ion-header class="languages-header ion-no-border">
   <ion-toolbar>
     <ion-buttons slot="start">
-      <ion-button fill="clear" (click)="goBack()" (keydown.enter)="goBack()" (keydown.space)="goBack()" aria-label="Volver a configuración">
+      <ion-button fill="clear" (click)="goBack()" (keydown.enter)="goBack()" (keydown.space)="goBack()" aria-label="Volver al perfil">
         <app-iconify-icon icon="mdi:arrow-left" slot="icon-only"></app-iconify-icon>
       </ion-button>
     </ion-buttons>
@@ -9,20 +9,23 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding">
-  <div class="language-card">
+<ion-content class="languages-content bapp-app-screen">
+  <div class="languages-wrapper">
     <p class="language-copy">Elige cómo quieres ver la interfaz en esta sesión y en futuros ingresos.</p>
 
-    <ion-list lines="none">
+    <div class="pf-group">
       <button
         type="button"
-        class="language-option"
+        class="pf-item"
         *ngFor="let language of availableLanguages"
         (click)="applyLanguage(language.code)"
       >
-        <span class="language-name">{{ language.name }}</span>
-        <app-iconify-icon *ngIf="isSelected(language.code)" icon="mdi:check" class="language-selected-icon"></app-iconify-icon>
+        <div class="pf-icon-box">
+          <app-iconify-icon icon="mdi:language" class="pf-icon"></app-iconify-icon>
+        </div>
+        <span class="pf-item-label">{{ language.name }}</span>
+        <app-iconify-icon *ngIf="isSelected(language.code)" icon="mdi:check" class="pf-chevron"></app-iconify-icon>
       </button>
-    </ion-list>
+    </div>
   </div>
 </ion-content>

@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './support/test';
 
 /**
  * navigation.spec.ts — frontend-bapp (mobile)
@@ -8,7 +8,7 @@ import { test, expect } from '@playwright/test';
 test.describe('Navegación Mobile', () => {
   test('home page carga correctamente', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('ion-app, app-root')).toBeVisible({ timeout: 10_000 });
+    await expect(page.locator('ion-app')).toBeVisible({ timeout: 10_000 });
     await expect(page).not.toHaveURL(/error|500/);
   });
 
