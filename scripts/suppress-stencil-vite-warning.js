@@ -21,4 +21,4 @@ for (const relativePath of files) {
   }
 }
 
-// No se modifica node_modules; esta advertencia es informativa y no bloquea el servidor.
+// Este script quedó obsoleto. No modifica node_modules ni aplica parches de Stencil/Ionic.
