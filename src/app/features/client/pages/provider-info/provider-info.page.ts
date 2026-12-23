@@ -24,6 +24,7 @@ import { ReportedEntityType } from '../../../../core/models/report.model';
 import { ContentFilterService } from '../../../../shared/services/content-filter.service';
 import { PaymentRedirectService } from '../../../../services/payment-redirect.service';
 import { ProductService } from '../../../../services/product.service';
+import { ContactLimitService } from '../../../../core/services/contact-limit.service';
 
 @Component({
   selector: 'app-provider-info',
@@ -170,7 +171,8 @@ export class ProviderInfoPage implements OnInit {
     private contentFilterService: ContentFilterService,
     private paymentRedirect: PaymentRedirectService,
     private productService: ProductService,
-    private location: Location
+    private location: Location,
+    private contactLimitService: ContactLimitService
   ) { }
 
   ngOnInit() {
@@ -598,6 +600,19 @@ export class ProviderInfoPage implements OnInit {
       return;
     }
 
+    if (!this.hasPremium && this.provider) {
+      const providerId = Number(this.provider.provider_id || this.provider.id || 0);
+      if (!this.contactLimitService.isProviderContactedToday(providerId) && this.contactLimitService.hasReachedDailyContactLimit()) {
+        const alert = await this.alertCtrl.create({
+          header: 'Límite diario alcanzado',
+          message: `Ya contactaste a 3 proveedores distintos hoy. Podrás volver a contactar en ${this.contactLimitService.resetRemainingLabel()} cuando se restablezca la cuota diaria.`,
+          buttons: [{ text: 'Entendido', role: 'cancel' }],
+        });
+        await alert.present();
+        return;
+      }
+    }
+
     // Validate provider
     if (!this.provider) {
       this.showToast('No se ha seleccionado un proveedor');
@@ -703,6 +718,7 @@ export class ProviderInfoPage implements OnInit {
           this.showBookingModal = false;
           this.bookingAttempted = false;
           this.selectionService.clearAll();
+          this.contactLimitService.recordDailyContact(resolvedProviderId);
           await this.showAlert('¡Reserva enviada!', 'Tu solicitud fue enviada exitosamente al proveedor.');
           this.router.navigate(['/client/tabs']);
         },
@@ -757,13 +773,12 @@ export class ProviderInfoPage implements OnInit {
       const conversation = await this.chatService.startConversationWithProvider(this.provider.provider_id).toPromise();
       
       if (conversation && conversation.id) {
-        const conversationId = conversation.id;
-        console.log('✅ Conversation started:', conversationId);
+        this.contactLimitService.recordDailyContact(Number(this.provider?.provider_id || this.provider?.id || 0));
         this.showToast('Chat abierto', 'success');
         
         // Navigate to chat page
         setTimeout(() => {
-          this.router.navigate(['/client/chat', conversationId]);
+          this.router.navigate(['/client/chat', conversation.id]);
         }, 500);
       }
     } catch (error) {

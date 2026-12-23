@@ -22,6 +22,7 @@ import { PaymentRedirectService } from '../../../services/payment-redirect.servi
 import { ProductService } from '../../../services/product.service';
 import { AccessAuthModalComponent } from '../access-auth-modal/access-auth-modal.component';
 import { environment } from '../../../../environments/environment';
+import { ContactLimitService } from '../../../core/services/contact-limit.service';
 
 interface CalendarDay {
   dateStr: string;      // YYYY-MM-DD
@@ -97,6 +98,7 @@ export class ProviderActionSheetComponent implements OnInit {
   private readonly searchTerms = new Subject<string>();
   private readonly destroy$ = new Subject<void>();
   private readonly socialAuthService = inject(SocialAuthService);
+  private readonly contactLimit = inject(ContactLimitService);
 
   showAccessAuthModal = false;
   accessAuthMode: 'login' | 'register' = 'login';
@@ -289,7 +291,8 @@ export class ProviderActionSheetComponent implements OnInit {
     private alertCtrl: AlertController,
     private paymentRedirect: PaymentRedirectService,
     private contentFilterService: ContentFilterService,
-    private productService: ProductService
+    private productService: ProductService,
+    private contactLimitService: ContactLimitService
   ) {}
 
   ngOnInit() {
@@ -473,7 +476,7 @@ export class ProviderActionSheetComponent implements OnInit {
     });
   }
 
-  openBookingModal() {
+  async openBookingModal() {
     if (!this.authService.isAuthenticated()) {
       void this.handleMissingAuthForGuestAction('booking');
       return;
@@ -482,6 +485,12 @@ export class ProviderActionSheetComponent implements OnInit {
     const currentUser = this.authService.getCurrentUser();
     if (currentUser?.role !== 'CLIENT' && currentUser?.role !== 'PROVIDER') {
       this.showToast('Las reservas requieren una cuenta cliente o proveedor.', 'warning');
+      return;
+    }
+
+    const providerId = this.provider?.provider_id ?? this.provider?.id;
+    if (!this.hasPremium && providerId && !this.contactLimit.isProviderContactedToday(Number(providerId)) && this.contactLimit.hasReachedDailyContactLimit()) {
+      await this.showDailyContactLimitAlert();
       return;
     }
 
@@ -842,6 +851,7 @@ export class ProviderActionSheetComponent implements OnInit {
           this.isConfirmingBooking = false;
           this.showBookingModal = false;
           await this.showAlert('¡Reserva enviada!', 'Tu solicitud fue enviada exitosamente al proveedor.');
+          this.contactLimit.recordDailyContact(resolvedProviderId);
           this.modalCtrl.dismiss({ action: 'booked' });
         },
         error: async (err) => {
@@ -1071,10 +1081,16 @@ export class ProviderActionSheetComponent implements OnInit {
       return;
     }
 
+    if (!this.hasPremium && !this.contactLimit.isProviderContactedToday(providerId) && this.contactLimit.hasReachedDailyContactLimit()) {
+      await this.showDailyContactLimitAlert();
+      return;
+    }
+
     this.isStartingChat = true;
     try {
       const conversation = await this.chatService.startConversationWithProvider(providerId).toPromise();
       if (conversation?.id) {
+        this.contactLimit.recordDailyContact(providerId);
         this.showToast('Chat abierto', 'success');
         this.modalCtrl.dismiss({ action: 'chat' });
         setTimeout(() => this.router.navigate(['/client/chat', conversation.id]), 300);
@@ -1225,6 +1241,21 @@ export class ProviderActionSheetComponent implements OnInit {
             this.showToast('Próximamente: Suscripción Premium', 'warning');
             // this.router.navigate(['/premium-subscription']);
           }
+        }
+      ]
+    });
+    await alert.present();
+  }
+
+  private async showDailyContactLimitAlert(): Promise<void> {
+    const alert = await this.alertCtrl.create({
+      header: 'Límite diario alcanzado',
+      message: `Ya contactaste a 3 proveedores distintos hoy. Podrás contactar nuevamente en ${this.contactLimit.resetRemainingLabel()} cuando se restablezca la cuota diaria.`,
+      buttons: [
+        { text: 'Más tarde', role: 'cancel' },
+        {
+          text: 'Ver Premium',
+          handler: () => this.goToPremium()
         }
       ]
     });

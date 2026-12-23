@@ -103,32 +103,19 @@ export class ServiceSearchPage implements OnInit, OnDestroy {
    * si no, se respetan los slots gratuitos por servicio y los proveedores ya contactados.
    */
   private applyContactLocks(): void {
+    if (!this.authService.isAuthenticated()) {
+      this.filteredProviders.forEach(p => { p.locked = false; });
+      return;
+    }
+
     if (this.hasPremiumAccess()) {
       this.filteredProviders.forEach(p => { p.locked = false; });
       return;
     }
 
-    const slotsMap = new Map<number, number>();
-    this.filteredProviders.forEach(provider => {
-      const svcId = provider.service_id ?? provider.serviceId ?? 0;
-      const providerId = provider.provider_id ?? provider.id;
-      const contacted = this.contactLimit.contactedProviders(svcId);
-
-      if (contacted.includes(providerId)) {
-        provider.locked = false;
-        return;
-      }
-
-      if (!slotsMap.has(svcId)) {
-        slotsMap.set(svcId, this.contactLimit.remaining(svcId));
-      }
-      const slots = slotsMap.get(svcId)!;
-      if (slots > 0) {
-        slotsMap.set(svcId, slots - 1);
-        provider.locked = false;
-      } else {
-        provider.locked = true;
-      }
+    const limit = this.contactLimit.FREE_PROVIDER_LIMIT_VALUE;
+    this.filteredProviders.forEach((provider, index) => {
+      provider.locked = index >= limit;
     });
   }
 
@@ -423,6 +410,11 @@ export class ServiceSearchPage implements OnInit, OnDestroy {
   }
 
   async handleProviderInteraction(provider: any, index: number) {
+    if (!this.authService.isAuthenticated()) {
+      await this.openProviderDetails(provider);
+      return;
+    }
+
     if (provider.locked) {
       const alert = await this.alertCtrl.create({
         header: 'Acceso premium',
@@ -443,7 +435,6 @@ export class ServiceSearchPage implements OnInit, OnDestroy {
 
     const svcId = provider.service_id ?? provider.serviceId ?? 0;
     const providerId = provider.provider_id ?? provider.id;
-    this.contactLimit.recordContact(svcId, providerId);
     await this.openProviderDetails(provider);
   }
 

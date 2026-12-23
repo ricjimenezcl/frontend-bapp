@@ -98,7 +98,7 @@ export class WelcomePage implements OnInit {
       return;
     }
 
-    this.router.navigate(['/client/categories']);
+    this.router.navigate(['/client/tabs/service-search']);
   }
 
   goToLogin(): void {

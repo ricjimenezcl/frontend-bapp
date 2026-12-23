@@ -3,10 +3,13 @@ import { Observable, of } from 'rxjs';
 
 // { [serviceId]: [providerId, providerId, ...] }
 type ContactMap = Record<number, number[]>;
+type DailyContactMap = { date: string, providerIds: number[] };
 
 const STORAGE_KEY = 'bapp_contacts_v2';
 const OLD_KEY     = 'bapp_contacted_providers';
-export const FREE_CONTACT_LIMIT = 5;
+export const FREE_CONTACT_LIMIT = 3;
+export const FREE_PROVIDER_LIMIT = 5;
+const DAILY_CONTACT_KEY = 'bapp_daily_contacts_v2';
 
 /**
  * Respuesta de límite de contacto (API compatible)
@@ -28,8 +31,11 @@ export interface ContactLimitResponse {
 @Injectable({ providedIn: 'root' })
 export class ContactLimitService {
   private contactMap = signal<ContactMap>(this.loadFromStorage());
+  private readonly dailyContactMap = signal<DailyContactMap>(this.loadDailyContacts());
 
   readonly FREE_LIMIT = FREE_CONTACT_LIMIT;
+  readonly DAILY_FREE_LIMIT = FREE_CONTACT_LIMIT;
+  readonly FREE_PROVIDER_LIMIT_VALUE = FREE_PROVIDER_LIMIT;
 
   // ─── API nueva (synchronous, igual que web) ─────────────────────
 
@@ -64,50 +70,33 @@ export class ContactLimitService {
     const updated = { ...current, [serviceId]: [...forService, providerId] };
     this.contactMap.set(updated);
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(updated)); } catch { /* safari private */ }
+    this.recordDailyContact(providerId);
   }
 
-  // ─── API legada (Observable) para compatibilidad con código existente ─
-
-  /**
-   * Verificar si el cliente puede contactar a un proveedor
-   * @deprecated Usar canContact(serviceId, providerId) directamente
-   */
-  canContactProvider(providerId: number, serviceId: number = 0): Observable<ContactLimitResponse> {
-    const can = this.canContact(serviceId, providerId);
-    const contacted = (this.contactMap()[serviceId] ?? []).length;
-    return of({
-      can_contact: can,
-      contacts_made_today: contacted,
-      max_daily_contacts: FREE_CONTACT_LIMIT,
-      reason: can ? undefined : `Has alcanzado el límite de ${FREE_CONTACT_LIMIT} contactos para este servicio.`
-    });
+  /** Contactos restantes hoy */
+  remainingContacts(): number {
+    const current = this.dailyContactMap();
+    if (current.date !== this.todayKey()) return FREE_CONTACT_LIMIT;
+    return Math.max(0, FREE_CONTACT_LIMIT - current.providerIds.length);
   }
 
-  /**
-   * Registrar un nuevo contacto
-   * @deprecated Usar recordContact(serviceId, providerId) directamente
-   */
-  registerContact(providerId: number, serviceId: number = 0): Observable<ContactLimitResponse> {
-    this.recordContact(serviceId, providerId);
-    const contacted = (this.contactMap()[serviceId] ?? []).length;
-    return of({
-      can_contact: true,
-      contacts_made_today: contacted,
-      max_daily_contacts: FREE_CONTACT_LIMIT
-    });
+  /** true si se alcanzó el límite diario de contactos */
+  hasReachedDailyContactLimit(): boolean {
+    return this.remainingContacts() === 0;
   }
 
-  /**
-   * Verificar y registrar contacto en una sola operación
-   * @deprecated Usar canContact() + recordContact() directamente
-   */
-  checkAndRegisterContact(providerId: number, serviceId: number = 0): Observable<boolean> {
-    if (!this.canContact(serviceId, providerId)) {
-      const msg = `Has alcanzado el límite de ${FREE_CONTACT_LIMIT} contactos gratuitos para este servicio.`;
-      return new Observable(obs => { obs.error(new Error(msg)); });
-    }
-    this.recordContact(serviceId, providerId);
-    return of(true);
+  /** Registrar contacto diario; retorna true si se registró con éxito */
+  recordDailyContact(providerId: number): boolean {
+    const today = this.todayKey();
+    const current = this.dailyContactMap();
+    const providerIds = current.date === today ? current.providerIds : [];
+    if (providerIds.includes(providerId)) return true;
+    if (providerIds.length >= FREE_CONTACT_LIMIT) return false;
+
+    const updated = { date: today, providerIds: [...providerIds, providerId] };
+    this.dailyContactMap.set(updated);
+    try { localStorage.setItem(DAILY_CONTACT_KEY, JSON.stringify(updated)); } catch { /* no-op */ }
+    return true;
   }
 
   /** Formatear mensaje de estado */
@@ -117,6 +106,34 @@ export class ContactLimitService {
     }
     return response.reason ??
       `Has alcanzado el límite de ${response.max_daily_contacts} contactos gratuitos.`;
+  }
+
+  /** Clave para el día de hoy (formato YYYY-MM-DD) */
+  private todayKey(): string {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  /** Segundos hasta el reinicio diario a la medianoche UTC */
+  private secondsUntilUtcReset(): number {
+    const now = new Date();
+    const next = new Date(now);
+    next.setUTCHours(24, 0, 0, 0);
+    return Math.max(0, Math.floor((next.getTime() - now.getTime()) / 1000));
+  }
+
+  /** Etiqueta para el tiempo restante hasta el reinicio diario */
+  resetRemainingLabel(resetSeconds?: number): string {
+    const seconds = resetSeconds ?? this.secondsUntilUtcReset();
+    const hours = Math.floor(seconds / 3600);
+    const minutes = Math.max(0, Math.ceil((seconds % 3600) / 60));
+    if (hours > 0) return `${hours} h ${minutes} min`;
+    return `${minutes} min`;
+  }
+
+  /** Consulta si el proveedor ya fue contactado hoy */
+  isProviderContactedToday(providerId: number): boolean {
+    const current = this.dailyContactMap();
+    return current.date === this.todayKey() && current.providerIds.includes(providerId);
   }
 
   // ─── Carga desde localStorage ─────────────────────────────────────
@@ -140,6 +157,17 @@ export class ContactLimitService {
       const parsed = raw ? JSON.parse(raw) : {};
       return (typeof parsed === 'object' && parsed !== null) ? parsed as ContactMap : {};
     } catch { return {}; }
+  }
+
+  private loadDailyContacts(): DailyContactMap {
+    try {
+      const raw = localStorage.getItem(DAILY_CONTACT_KEY);
+      const parsed = raw ? JSON.parse(raw) : null;
+      if (parsed?.date === this.todayKey() && Array.isArray(parsed.providerIds)) {
+        return parsed as DailyContactMap;
+      }
+    } catch { /* no-op */ }
+    return { date: this.todayKey(), providerIds: [] };
   }
 }
 

@@ -353,7 +353,7 @@ export class MainCategoriesPage implements OnInit, OnDestroy {
     const isDailyLimit = reason === 'DAILY_SEARCH_LIMIT_REACHED';
     const header = isDailyLimit ? 'Límite diario alcanzado' : 'Límite de selección gratuita';
     const message = isDailyLimit
-      ? `Ya usaste tus ${this.freeDailySearchLimit} búsquedas gratuitas del día. Desbloquea Premium para seguir buscando.`
+      ? `Ya usaste tus ${this.freeDailySearchLimit} búsquedas gratuitas del día. Podrás buscar nuevamente en ${this.remainingSearchResetLabel}. Desbloquea Premium para seguir buscando sin esperas.`
       : `Con plan gratuito puedes seleccionar hasta ${this.maxFreeServices} servicios. Desbloquea Premium para seleccionar más.`;
 
     const alert = await this.alertCtrl.create({
@@ -608,5 +608,15 @@ export class MainCategoriesPage implements OnInit, OnDestroy {
         event.target.complete();
       }
     });
+  }
+
+  get remainingSearchResetLabel(): string {
+    const now = new Date();
+    const next = new Date(now);
+    next.setUTCHours(24, 0, 0, 0);
+    const seconds = Math.max(0, Math.floor((next.getTime() - now.getTime()) / 1000));
+    const hours = Math.floor(seconds / 3600);
+    const minutes = Math.max(0, Math.ceil((seconds % 3600) / 60));
+    return hours > 0 ? `${hours} h ${minutes} min` : `${minutes} min`;
   }
 }

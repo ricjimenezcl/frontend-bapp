@@ -55,7 +55,7 @@
     </div>
 
     <!-- Bottom Content - Action Buttons -->
-    <div class="bottom-content">
+    <div class="bottom-content" *ngIf="!isGuest">
       <div class="content" (click)="openBookingActionSheet()">
         <div class="circle">
           <ion-icon name="globe-outline" color="primary"></ion-icon>
@@ -101,7 +101,7 @@
         <ion-segment-button value="reviews">
           <ion-label>Reseñas</ion-label>
         </ion-segment-button>
-        <ion-segment-button value="contact">
+        <ion-segment-button *ngIf="!isGuest" value="contact">
           <ion-label>Contacto</ion-label>
         </ion-segment-button>
       </ion-segment>

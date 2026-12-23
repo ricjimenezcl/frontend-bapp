@@ -46,7 +46,7 @@
     <ion-icon name="star-outline"></ion-icon>
     <span>Reseñas</span>
   </button>
-  <button class="pas-pill" [class.pas-pill--active]="activeDetailTab==='contact'" (click)="activeDetailTab='contact'" type="button">
+  <button *ngIf="!isGuestMode" class="pas-pill" [class.pas-pill--active]="activeDetailTab==='contact'" (click)="activeDetailTab='contact'" type="button">
     <ion-icon name="call-outline"></ion-icon>
     <span>Contacto</span>
   </button>
@@ -222,7 +222,7 @@
 </ion-content>
 
 <!-- BARRA DE ACCIONES FIJA -->
-<div class="pas-action-bar">
+<div class="pas-action-bar" *ngIf="!isGuestMode">
   <button class="pas-action" (click)="startChat()" [disabled]="isStartingChat" type="button">
     <span class="pas-action-circle">
       <ion-spinner *ngIf="isStartingChat" name="crescent" class="pas-btn-spinner"></ion-spinner>

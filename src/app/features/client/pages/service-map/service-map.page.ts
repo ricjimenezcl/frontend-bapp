@@ -15,6 +15,7 @@ import { GeoJSONFeatureCollection } from '../../../../core/models/geo-provider.m
 import { MapboxService } from '../../../../shared/services/mapbox.service';
 import { ProviderActionSheetComponent } from '../../../../shared/components/provider-action-sheet/provider-action-sheet.component';
 import { GeoLocationService } from '../../../../shared/services/geo-location.service';
+import { AuthService } from '../../../../features/auth/services/auth.service';
 
 @Component({
   selector: 'app-service-map',
@@ -76,7 +77,8 @@ export class ServiceMapPage implements OnInit, OnDestroy {
     private toastCtrl: ToastController,
     private modalCtrl: ModalController,
     private geoLocationService: GeoLocationService,
-    private alertCtrl: AlertController
+    private alertCtrl: AlertController,
+    private authService: AuthService
   ) {}
 
   ngOnInit() {
@@ -454,9 +456,9 @@ export class ServiceMapPage implements OnInit, OnDestroy {
         break;
     }
 
-    // Marcar proveedores bloqueados (índice >= 5)
+    const isGuest = !this.authService.isAuthenticated();
     this.providers.forEach((provider, index) => {
-      provider.isLocked = index >= this.freeProviderLimit;
+      provider.isLocked = !isGuest && index >= this.freeProviderLimit;
     });
   }
 
@@ -506,6 +508,16 @@ export class ServiceMapPage implements OnInit, OnDestroy {
   // ============ Navegación y eventos ============
 
   async openProviderDetails(provider: any) {
+    if (!this.authService.isAuthenticated()) {
+      const modal = await this.modalCtrl.create({
+        component: ProviderActionSheetComponent,
+        componentProps: { provider, serviceId: provider.service_id },
+        cssClass: 'provider-profile-modal'
+      });
+      await modal.present();
+      return;
+    }
+
     // Validar si el proveedor está bloqueado
     if (provider.isLocked) {
       await this.showPremiumAlert();
