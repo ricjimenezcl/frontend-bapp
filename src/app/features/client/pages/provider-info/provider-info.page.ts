@@ -19,12 +19,12 @@ import { BookingCreate } from '../../../../core/models/booking.model';
 import { ChatService } from '../../../../core/services/chat.service';
 import { Review, TimeSlot } from '../../../../shared/services/core.service';
 import { ReportButtonComponent } from '../../../../shared/components/report-button/report-button.component';
-import { ProviderActionSheetComponent } from '../../../../shared/components/provider-action-sheet/provider-action-sheet.component';
 import { ReportedEntityType } from '../../../../core/models/report.model';
 import { ContentFilterService } from '../../../../shared/services/content-filter.service';
 import { PaymentRedirectService } from '../../../../services/payment-redirect.service';
 import { ProductService } from '../../../../services/product.service';
 import { ContactLimitService } from '../../../../core/services/contact-limit.service';
+import { AccessAuthModalComponent } from '../../../../shared/components/access-auth-modal/access-auth-modal.component';
 
 @Component({
   selector: 'app-provider-info',
@@ -87,6 +87,7 @@ export class ProviderInfoPage implements OnInit {
 
   // Chat
   isStartingChat = false;
+  private guestAccessModalPending = false;
 
   // Validación de reserva
   bookingAttempted = false;
@@ -133,25 +134,20 @@ export class ProviderInfoPage implements OnInit {
     registerRoute?: string;
     loginRoute?: string;
   }) {
-    const modal = await this.modalCtrl.create({
-      component: ProviderActionSheetComponent,
-      componentProps: {
-        provider: { business_name: 'Bappsearch' }
-      },
-      backdropDismiss: true,
-      initialBreakpoint: 0.75,
-      breakpoints: [0, 0.42, 0.65, 0.75]
-    });
-
-    const instance = (modal as any).componentInstance as ProviderActionSheetComponent | undefined;
-    if (instance) {
-      await instance.presentGuestAccessModal({
-        mode: 'register',
-        message: options?.message ?? 'Para realizar esta acción debes crear tu cuenta de cliente.'
+    if (this.guestAccessModalPending) return;
+    this.guestAccessModalPending = true;
+    try {
+      const modal = await this.modalCtrl.create({
+        component: AccessAuthModalComponent,
+        componentProps: { externallyPresented: true, mode: 'register', role: 'client' },
+        backdropDismiss: true,
+        cssClass: 'access-auth-modal'
       });
+      await modal.present();
+      await modal.onDidDismiss();
+    } finally {
+      this.guestAccessModalPending = false;
     }
-
-    await modal.present();
   }
 
   constructor(
@@ -375,7 +371,12 @@ export class ProviderInfoPage implements OnInit {
 
   // ── Métodos del lightbox de portafolio ──────────────────────────
 
-  setActiveTab(tab: 'profile' | 'reviews' | 'contact') {
+  setActiveTab(tab: 'profile' | 'reviews' | 'contact', segment?: HTMLIonSegmentElement) {
+    if (tab === 'contact' && this.isGuest) {
+      if (segment) segment.value = this.activeTab;
+      this.openGuestAuth();
+      return;
+    }
     this.activeTab = tab;
   }
 
@@ -821,6 +822,10 @@ export class ProviderInfoPage implements OnInit {
   // ==================== BOOKING MODAL METHODS ====================
 
   openBookingActionSheet() {
+    if (this.isGuest) {
+      this.openGuestAuth();
+      return;
+    }
     console.log('📋 Opening booking modal');
     this.showBookingModal = true;
     // Cargar slots para la fecha actualmente seleccionada

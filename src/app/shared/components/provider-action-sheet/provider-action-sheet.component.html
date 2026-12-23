@@ -46,7 +46,7 @@
     <ion-icon name="star-outline"></ion-icon>
     <span>Reseñas</span>
   </button>
-  <button *ngIf="!isGuestMode" class="pas-pill" [class.pas-pill--active]="activeDetailTab==='contact'" (click)="activeDetailTab='contact'" type="button">
+  <button class="pas-pill" [class.pas-pill--active]="activeDetailTab==='contact'" (click)="isGuestMode ? openGuestContactAuth() : activeDetailTab='contact'" type="button">
     <ion-icon name="call-outline"></ion-icon>
     <span>Contacto</span>
   </button>
@@ -222,15 +222,15 @@
 </ion-content>
 
 <!-- BARRA DE ACCIONES FIJA -->
-<div class="pas-action-bar" *ngIf="!isGuestMode">
-  <button class="pas-action" (click)="startChat()" [disabled]="isStartingChat" type="button">
+<div class="pas-action-bar">
+  <button class="pas-action" (click)="isGuestMode ? openGuestContactAuth() : startChat()" [disabled]="isStartingChat" type="button">
     <span class="pas-action-circle">
       <ion-spinner *ngIf="isStartingChat" name="crescent" class="pas-btn-spinner"></ion-spinner>
       <ion-icon *ngIf="!isStartingChat" name="chatbubble-ellipses-outline"></ion-icon>
     </span>
     <span class="pas-action-label">Mensaje</span>
   </button>
-  <button class="pas-btn-primary" (click)="openBookingModal()" type="button">
+  <button class="pas-btn-primary" (click)="isGuestMode ? openGuestContactAuth() : openBookingModal()" type="button">
     <ion-icon name="calendar-outline"></ion-icon>
     Reservar
   </button>

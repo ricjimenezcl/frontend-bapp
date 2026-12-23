@@ -55,7 +55,7 @@
     </div>
 
     <!-- Bottom Content - Action Buttons -->
-    <div class="bottom-content" *ngIf="!isGuest">
+    <div class="bottom-content">
       <div class="content" (click)="openBookingActionSheet()">
         <div class="circle">
           <ion-icon name="globe-outline" color="primary"></ion-icon>
@@ -68,13 +68,13 @@
         </div>
         <ion-label class="title">Mensaje</ion-label>
       </div>
-      <div class="content">
+      <div class="content" *ngIf="!isGuest">
         <div class="circle">
           <ion-icon name="call" color="primary"></ion-icon>
         </div>
         <ion-label class="title">Llamar</ion-label>
       </div>
-      <div class="content">
+      <div class="content" *ngIf="!isGuest">
         <div class="circle">
           <ion-icon name="navigate-circle" color="primary"></ion-icon>
         </div>
@@ -94,14 +94,14 @@
 
     <!-- Tabs coherentes con web -->
     <div class="tabs-wrap">
-      <ion-segment [value]="activeTab" (ionChange)="setActiveTab($any($event.detail.value))">
+      <ion-segment [value]="activeTab" (ionChange)="setActiveTab($any($event.detail.value), $any($event.target))">
         <ion-segment-button value="profile">
           <ion-label>Perfil y servicios</ion-label>
         </ion-segment-button>
         <ion-segment-button value="reviews">
           <ion-label>Reseñas</ion-label>
         </ion-segment-button>
-        <ion-segment-button *ngIf="!isGuest" value="contact">
+        <ion-segment-button value="contact">
           <ion-label>Contacto</ion-label>
         </ion-segment-button>
       </ion-segment>
@@ -147,7 +147,7 @@
             </span>
           </div>
           <p class="service-desc" *ngIf="svc.description">{{ svc.description }}</p>
-          <p class="service-address" *ngIf="svc.address">
+          <p class="service-address" *ngIf="svc.address && !isGuest">
             <ion-icon name="location-outline"></ion-icon>
             {{ svc.address }}
           </p>
@@ -160,7 +160,7 @@
     </div>
 
     <!-- TAB: Contacto -->
-    <div *ngIf="activeTab === 'contact'">
+    <div *ngIf="activeTab === 'contact' && !isGuest">
       <div class="main-title">
         <ion-label class="title">Información de Contacto</ion-label>
       </div>
