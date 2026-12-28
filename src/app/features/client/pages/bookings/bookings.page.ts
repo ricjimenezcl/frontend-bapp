@@ -91,7 +91,6 @@ export class ClientBookingsPage implements OnInit, OnDestroy {
 
   loadBookings() {
     const currentUser = this.authService.getCurrentUser();
-    console.log('📋 [ClientBookings] loadBookings - currentUser:', currentUser);
     if (!currentUser) {
       console.warn('⚠️ [ClientBookings] No hay usuario autenticado, abortando carga');
       this.isLoading = false;
@@ -99,18 +98,9 @@ export class ClientBookingsPage implements OnInit, OnDestroy {
     }
 
     this.isLoading = true;
-    // Diagnóstico: mostrar exactamente qué IDs están disponibles y cuál se usa
-    console.log('📋 [ClientBookings] IDs disponibles:', {
-      client_id: currentUser.client_id,
-      user_id: currentUser.user_id,
-      id: currentUser.id,
-      usandoId: currentUser.client_id ?? currentUser.user_id ?? currentUser.id
-    });
     const clientId = Number(currentUser.client_id || currentUser.user_id || currentUser.id);
-    console.log('📋 [ClientBookings] Solicitando bookings para client_id:', clientId);
     this.coreService.getClientBookings(clientId).subscribe({
       next: (response: any) => {
-        console.log('✅ [ClientBookings] Response:', response);
         // El backend devuelve { items: [...], total: X, page: 1, size: Y }
         const bookingsArray = Array.isArray(response) ? response : (response?.items || response || []);
         this.bookings = bookingsArray;
@@ -118,7 +108,7 @@ export class ClientBookingsPage implements OnInit, OnDestroy {
         this.isLoading = false;
       },
       error: (error: any) => {
-        console.error('❌ [ClientBookings] Error loading bookings:', error);
+        console.error('❌ [ClientBookings] Error loading bookings');
         this.isLoading = false;
         // ✅ Manejo mejorado de errores
         let errorMsg = 'Error al cargar reservas';
@@ -272,7 +262,7 @@ export class ClientBookingsPage implements OnInit, OnDestroy {
         });
       },
       error: (error) => {
-        console.error('Error al abrir el chat:', error);
+        console.error('Error al abrir el chat');
         this.chatOpeningBookingId = null;
         this.showToast('No pudimos abrir el chat. Intenta nuevamente.');
       }

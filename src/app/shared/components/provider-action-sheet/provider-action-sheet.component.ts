@@ -1113,6 +1113,11 @@ export class ProviderActionSheetComponent implements OnInit {
       const detail = error?.error?.detail || error?.error?.message;
       const detailText = typeof detail === 'string' ? detail : '';
 
+      if (error?.status === 403 && detail?.code === 'CHAT_UNAVAILABLE') {
+        this.showToast('Esta conversación no está disponible para enviar mensajes.', 'warning');
+        return;
+      }
+
       if (error?.status === 403) {
         this.showToast(detailText || 'Para abrir un nuevo chat necesitas activar tu plan Premium.', 'warning');
         return;
@@ -1185,7 +1190,7 @@ export class ProviderActionSheetComponent implements OnInit {
             
             // Por ahora, solo mostramos confirmación
             await this.showToast('Denuncia enviada. Gracias por tu reporte.', 'success');
-            console.log(`Proveedor ${providerId} denunciado por: ${reason}`);
+            console.log('Denuncia enviada');
             return true;
           }
         }

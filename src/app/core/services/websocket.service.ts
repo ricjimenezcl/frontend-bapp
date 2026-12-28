@@ -133,7 +133,7 @@ export class WebSocketService {
 
         const wsUrl = this.buildWebSocketUrl(`/api/v1/ws/chat/${conversationId}?token=${token}`);
 
-        console.log(`📡 Connecting to chat: ${conversationId}`);
+        console.log('📡 Connecting to chat');
         this.intentionalChatClose = false;
         this.chatWebSocket = new WebSocket(wsUrl);
 
@@ -151,13 +151,13 @@ export class WebSocketService {
         };
 
         this.chatWebSocket.onerror = (error) => {
-          console.error('✗ Chat WebSocket error:', error);
+          console.error('✗ Chat WebSocket error');
           this.errors$.next({ connection: 'chat', error });
           reject(error);
         };
 
         this.chatWebSocket.onclose = (event) => {
-          console.log(`✗ Chat WebSocket closed. Code: ${event.code}, Reason: ${event.reason}`);
+          console.log(`✗ Chat WebSocket closed. Code: ${event.code}`);
           this.chatConnected$.next(false);
 
           // Código 4401: auth failure confirmada por el backend (token expirado/inválido)
@@ -173,7 +173,7 @@ export class WebSocketService {
         };
 
       } catch (error) {
-        console.error('Error connecting to chat:', error);
+        console.error('Error connecting to chat');
         reject(error);
       }
     });
@@ -236,13 +236,13 @@ export class WebSocketService {
         };
 
         this.notificationWebSocket.onerror = (error) => {
-          console.error('✗ Notifications WebSocket error:', error);
+          console.error('✗ Notifications WebSocket error');
           this.errors$.next({ connection: 'notification', error });
           reject(error);
         };
 
         this.notificationWebSocket.onclose = (event) => {
-          console.log(`✗ Notifications WebSocket closed. Code: ${event.code}, Reason: ${event.reason}`);
+          console.log(`✗ Notifications WebSocket closed. Code: ${event.code}`);
           this.notificationConnected$.next(false);
 
           // Código 4401: auth failure confirmada por el backend (token expirado/inválido)
@@ -258,7 +258,7 @@ export class WebSocketService {
         };
 
       } catch (error) {
-        console.error('Error connecting to notifications:', error);
+        console.error('Error connecting to notifications');
         reject(error);
       }
     });
@@ -286,7 +286,7 @@ export class WebSocketService {
       this.chatWebSocket.send(JSON.stringify(message));
       console.log('✓ Message sent');
     } catch (error) {
-      console.error('Error sending message:', error);
+      console.error('Error sending message');
       this.errors$.next({ connection: 'chat', error });
     }
   }
@@ -310,7 +310,7 @@ export class WebSocketService {
     try {
       this.chatWebSocket.send(JSON.stringify(message));
     } catch (error) {
-      console.error('Error sending typing indicator:', error);
+      console.error('Error sending typing indicator');
     }
   }
 
@@ -330,7 +330,7 @@ export class WebSocketService {
     try {
       this.chatWebSocket.send(JSON.stringify(message));
     } catch (error) {
-      console.error('Error marking message as read:', error);
+      console.error('Error marking message as read');
     }
   }
 
@@ -350,7 +350,7 @@ export class WebSocketService {
     try {
       this.chatWebSocket.send(JSON.stringify(message));
     } catch (error) {
-      console.error('Error updating presence:', error);
+      console.error('Error updating presence');
     }
   }
 
@@ -484,10 +484,10 @@ export class WebSocketService {
           break;
 
         default:
-          console.log('Unknown message type:', message.type);
+          console.log('Unknown message type');
       }
     } catch (error) {
-      console.error('Error parsing chat message:', error);
+      console.error('Error parsing chat message');
     }
   }
 
@@ -508,7 +508,7 @@ export class WebSocketService {
         console.log('📍 Pong received');
       }
     } catch (error) {
-      console.error('Error parsing notification message:', error);
+      console.error('Error parsing notification message');
     }
   }
 
@@ -587,7 +587,7 @@ export class WebSocketService {
         return;
       }
       this.connectToChat(conversationId).catch(error => {
-        console.error('Chat reconnect failed:', error);
+        console.error('Chat reconnect failed');
       });
     }, delay);
   }
@@ -621,7 +621,7 @@ export class WebSocketService {
         return;
       }
       this.connectToNotifications().catch(error => {
-        console.error('Notification reconnect failed:', error);
+        console.error('Notification reconnect failed');
       });
     }, delay);
   }
@@ -788,7 +788,7 @@ export class WebSocketService {
     try {
       this.unifiedWebSocket.send(JSON.stringify(payload));
     } catch (err) {
-      console.error('Unified WS send error:', err);
+      console.error('Unified WS send error');
     }
   }
 
@@ -809,7 +809,7 @@ export class WebSocketService {
         this.handleNotificationMessage(data);  // reutiliza el handler existente
       }
     } catch (err) {
-      console.error('Unified WS parse error:', err);
+      console.error('Unified WS parse error');
     }
   }
 

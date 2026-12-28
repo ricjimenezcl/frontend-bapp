@@ -101,7 +101,7 @@ export class ClientChatsPage implements OnInit, OnDestroy {
           this.completeRefresher(event);
         },
         error: error => {
-          console.error('ClientChatsPage: failed to load conversations', error);
+          console.error('ClientChatsPage: failed to load conversations');
           if (!silent) {
             this.error.set('No pudimos cargar tus conversaciones. Intenta nuevamente.');
           }
@@ -124,7 +124,6 @@ export class ClientChatsPage implements OnInit, OnDestroy {
   }
 
   openConversation(conversation: ConversationUI): void {
-    console.log('Opening conversation:', conversation);
     this.router.navigate(['/client/chat', conversation.id]);
   }
 
@@ -206,6 +205,5 @@ export class ClientChatsPage implements OnInit, OnDestroy {
   deleteConversation(conversationId: number, event: Event): void {
     event.stopPropagation();
     // TODO: llamar al servicio para eliminar la conversación
-    console.log('deleteConversation', conversationId);
   }
 }

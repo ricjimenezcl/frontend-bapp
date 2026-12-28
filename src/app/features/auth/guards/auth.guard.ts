@@ -8,12 +8,12 @@ import { AccessAuthModalComponent } from '../../../shared/components/access-auth
 let guestAccessModalPending = false;
 
 const openGuestAccessModal = async (
+  modalCtrl: ModalController,
   mode: 'login' | 'register' = 'register',
   guestRole: 'client' | 'provider' = 'client'
 ) => {
   if (guestAccessModalPending) return;
   guestAccessModalPending = true;
-  const modalCtrl = inject(ModalController);
   try {
     const modal = await modalCtrl.create({
       component: AccessAuthModalComponent,
@@ -33,16 +33,22 @@ const openGuestAccessModal = async (
  * Guard que requiere autenticación
  * Redirige a login si no está autenticado
  */
-export const authGuard: CanActivateFn = (
+export const authGuard: CanActivateFn = async (
   route: ActivatedRouteSnapshot,
   state: RouterStateSnapshot
 ) => {
   const authService = inject(AuthService);
   const router = inject(Router);
+  const modalCtrl = inject(ModalController);
+  await authService.waitForSessionReady();
   
   if (authService.isAuthenticated()) {
     console.log('✅ authGuard: Usuario autenticado');
     return true;
+  }
+
+  if (authService.needsReauthentication()) {
+    return router.createUrlTree(['/auth/login'], { queryParams: { returnUrl: state.url, reauthenticationRequired: 'true' } });
   }
 
   const guestRole = localStorage.getItem('bapp_user_role');
@@ -57,7 +63,7 @@ export const authGuard: CanActivateFn = (
     }
 
     console.log('⚠️ authGuard: Invitado proveedor intentando entrar a ruta restringida, se abre modal de acceso');
-    void openGuestAccessModal('register', 'provider');
+    void openGuestAccessModal(modalCtrl, 'register', 'provider');
     return false;
   }
 
@@ -69,13 +75,16 @@ export const authGuard: CanActivateFn = (
     }
 
     console.log('⚠️ authGuard: Invitado cliente intentando entrar a ruta restringida, se abre modal de acceso');
-    void openGuestAccessModal('register', 'client');
+    void openGuestAccessModal(modalCtrl, 'register', 'client');
     return false;
   }
   
   console.log('❌ authGuard: Usuario no autenticado, redirigiendo a login');
   router.navigate(['/auth/login'], { 
-    queryParams: { returnUrl: state.url } 
+    queryParams: {
+      returnUrl: state.url,
+      ...(authService.needsReauthentication() ? { reauthenticationRequired: 'true' } : {})
+    }
   });
   return false;
 };
@@ -84,12 +93,13 @@ export const authGuard: CanActivateFn = (
  * Guard que requiere NO estar autenticado
  * Redirige al dashboard si ya está autenticado
  */
-export const noAuthGuard: CanActivateFn = (
+export const noAuthGuard: CanActivateFn = async (
   route: ActivatedRouteSnapshot,
   state: RouterStateSnapshot
 ) => {
   const authService = inject(AuthService);
   const router = inject(Router);
+  await authService.waitForSessionReady();
   
   if (!authService.isAuthenticated()) {
     console.log('✅ noAuthGuard: Usuario no autenticado, acceso permitido');
@@ -115,11 +125,16 @@ export const noAuthGuard: CanActivateFn = (
  * Guard que verifica un rol específico
  */
 export const roleGuard = (allowedRoles: string[]): CanActivateFn => {
-  return (route: ActivatedRouteSnapshot, state: RouterStateSnapshot) => {
+  return async (route: ActivatedRouteSnapshot, state: RouterStateSnapshot) => {
     const authService = inject(AuthService);
     const router = inject(Router);
+    const modalCtrl = inject(ModalController);
+    await authService.waitForSessionReady();
     
     if (!authService.isAuthenticated()) {
+      if (authService.needsReauthentication()) {
+        return router.createUrlTree(['/auth/login'], { queryParams: { returnUrl: state.url, reauthenticationRequired: 'true' } });
+      }
       const guestRole = localStorage.getItem('bapp_user_role');
       const isGuestProviderAccess = state.url.startsWith('/provider') && guestRole === 'provider';
       const isGuestClientAccess = state.url.startsWith('/client') && guestRole === 'client';
@@ -132,7 +147,7 @@ export const roleGuard = (allowedRoles: string[]): CanActivateFn => {
         }
 
         console.log('⚠️ roleGuard: Invitado proveedor bloqueado en ruta restringida, se abre modal de acceso');
-        void openGuestAccessModal('register', 'provider');
+        void openGuestAccessModal(modalCtrl, 'register', 'provider');
         return false;
       }
 
@@ -144,13 +159,16 @@ export const roleGuard = (allowedRoles: string[]): CanActivateFn => {
         }
 
         console.log('⚠️ roleGuard: Invitado cliente bloqueado en ruta restringida, se abre modal de acceso');
-        void openGuestAccessModal('register', 'client');
+        void openGuestAccessModal(modalCtrl, 'register', 'client');
         return false;
       }
 
       console.log('❌ roleGuard: No autenticado');
       router.navigate(['/auth/login'], { 
-        queryParams: { returnUrl: state.url } 
+        queryParams: {
+          returnUrl: state.url,
+          ...(authService.needsReauthentication() ? { reauthenticationRequired: 'true' } : {})
+        }
       });
       return false;
     }

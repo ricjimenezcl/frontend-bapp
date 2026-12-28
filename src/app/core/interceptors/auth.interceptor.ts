@@ -12,6 +12,7 @@ import { Observable, throwError, from, BehaviorSubject } from 'rxjs';
 import { catchError, switchMap, filter, take } from 'rxjs/operators';
 import { Router } from '@angular/router';
 import { StorageService } from '../storage/storage.service';
+import { AuthService } from '../../features/auth/services/auth.service';
 import { AlertController } from '@ionic/angular';
 import { environment } from '../../../environments/environment';
 
@@ -32,6 +33,7 @@ export const authInterceptor: HttpInterceptorFn = (
   next: HttpHandlerFn
 ): Observable<HttpEvent<unknown>> => {
   const storageService = inject(StorageService);
+  const authService = inject(AuthService);
 
   // Si es una API externa, pasar sin token
   const isExternal = EXTERNAL_DOMAINS.some(domain => req.url.includes(domain));
@@ -62,9 +64,12 @@ export const authInterceptor: HttpInterceptorFn = (
   }
   
   // Priorizar token persistido en SQLite (nativo) y mantener fallback legacy localStorage.
-  return from(storageService.getAccessToken()).pipe(
+  const tokenPromise = storageService.isSecureSessionBound()
+    ? authService.waitForSessionReady().then(() => storageService.isSecureModeReady() ? storageService.getAccessToken() : null)
+    : storageService.getAccessToken();
+  return from(tokenPromise).pipe(
     switchMap(asyncToken => {
-      const token = asyncToken || localStorage.getItem('token');
+      const token = storageService.isSecureSessionBound() ? asyncToken : asyncToken || localStorage.getItem('token');
       if (asyncToken) {
         const authReq = req.clone({
           setHeaders: {
@@ -118,9 +123,10 @@ function isTokenExpired(token: string): boolean {
  *   - null    → token expirado y refresh falló (mostrar alert de sesión)
  *   - 'skip'  → endpoint de refresh no existe (404/405) — NO cerrar sesión
  */
-async function attemptTokenRefresh(http: HttpClient, storageService: StorageService): Promise<string | null | 'skip'> {
-  const currentToken = await storageService.getAccessToken() || localStorage.getItem('token');
-  const refreshToken = await storageService.getRefreshToken() || localStorage.getItem('refresh_token');
+async function attemptTokenRefresh(http: HttpClient, storageService: StorageService, authService: AuthService): Promise<string | null | 'skip'> {
+  const secureMode = storageService.isSecureSessionBound();
+  const currentToken = await storageService.getAccessToken() || (!secureMode ? localStorage.getItem('token') : null);
+  const refreshToken = await storageService.getRefreshToken() || (!secureMode ? localStorage.getItem('refresh_token') : null);
   if (!currentToken) return null;
   try {
     const response: any = await http.post(
@@ -131,11 +137,15 @@ async function attemptTokenRefresh(http: HttpClient, storageService: StorageServ
     const newToken: string = response?.access_token;
     const newRefreshToken: string | undefined = response?.refresh_token;
     if (newToken) {
-      localStorage.setItem('token', newToken);
-      await storageService.setAccessToken(newToken);
-      if (newRefreshToken) {
-        localStorage.setItem('refresh_token', newRefreshToken);
-        await storageService.setRefreshToken(newRefreshToken);
+      if (secureMode) {
+        await authService.persistRefreshedCredentials(newToken, newRefreshToken, currentToken);
+      } else {
+        localStorage.setItem('token', newToken);
+        await storageService.setAccessToken(newToken);
+        if (newRefreshToken) {
+          localStorage.setItem('refresh_token', newRefreshToken);
+          await storageService.setRefreshToken(newRefreshToken);
+        }
       }
       return newToken;
     }
@@ -165,8 +175,10 @@ export const errorInterceptor: HttpInterceptorFn = (
 ): Observable<HttpEvent<unknown>> => {
   const router = inject(Router);
   const storageService = inject(StorageService);
+  const authService = inject(AuthService);
   const alertController = inject(AlertController);
   const http = inject(HttpClient);
+  const nativeSecureMode = storageService.isSecureSessionBound();
 
   // No aplicar refresh en APIs externas, refresh o login
   const isExternal = EXTERNAL_DOMAINS.some(domain => req.url.includes(domain));
@@ -174,13 +186,13 @@ export const errorInterceptor: HttpInterceptorFn = (
 
   return next(req).pipe(
     catchError((error: HttpErrorResponse) => {
-      console.error('🔴 HTTP Error:', error.status, error.url);
-      if (error.status === 422) {
-        console.error('🔴 422 body:', JSON.stringify(error.error));
-      }
+      console.error('🔴 HTTP Error:', error.status);
 
       if (error.status === 401 && !isAuthCall && !isExternal) {
-        const hasLocalSession = storageService.hasToken() || !!localStorage.getItem('token') || !!localStorage.getItem('refresh_token');
+        if (nativeSecureMode && authService.needsReauthentication()) {
+          return throwError(() => error);
+        }
+        const hasLocalSession = storageService.hasToken() || (!storageService.isSecureSessionBound() && (!!localStorage.getItem('token') || !!localStorage.getItem('refresh_token')));
         if (!hasLocalSession) {
           return throwError(() => error);
         }
@@ -203,7 +215,7 @@ export const errorInterceptor: HttpInterceptorFn = (
         isRefreshing = true;
         refreshToken$.next(null);
 
-        return from(attemptTokenRefresh(http, storageService)).pipe(
+        return from(attemptTokenRefresh(http, storageService, authService)).pipe(
           switchMap(result => {
             isRefreshing = false;
             if (typeof result === 'string' && result !== 'skip') {
@@ -219,7 +231,7 @@ export const errorInterceptor: HttpInterceptorFn = (
             }
             // null → token verdaderamente expirado → mostrar alert y limpiar sesión
             refreshToken$.next(REFRESH_FAILED_SENTINEL);
-            return from(showSessionExpiredAlert(alertController, storageService, router)).pipe(
+            return from(showSessionExpiredAlert(alertController, storageService, authService, router)).pipe(
               switchMap(() => throwError(() => error))
             );
           }),
@@ -230,7 +242,7 @@ export const errorInterceptor: HttpInterceptorFn = (
             if (refreshErr === error) {
               return throwError(() => refreshErr);
             }
-            return from(showSessionExpiredAlert(alertController, storageService, router)).pipe(
+            return from(showSessionExpiredAlert(alertController, storageService, authService, router)).pipe(
               switchMap(() => throwError(() => refreshErr))
             );
           })
@@ -266,11 +278,18 @@ export const errorInterceptor: HttpInterceptorFn = (
 async function showSessionExpiredAlert(
   alertController: AlertController,
   storageService: StorageService,
+  authService: AuthService,
   router: Router
 ): Promise<void> {
   if (router.url.includes('/auth/login') || isShowingSessionAlert) return;
   isShowingSessionAlert = true;
-  await storageService.clearSession();
+  if (storageService.isSecureSessionBound()) {
+    authService.handleSecureRefreshFailure();
+    await authService.waitForSessionReady().catch(() => undefined);
+  } else {
+    await authService.logout().catch(() => undefined);
+    await storageService.clearSession();
+  }
   const alert = await alertController.create({
     header: 'Sesión expirada',
     message: 'Tu sesión ha finalizado por inactividad. Por favor, inicia sesión nuevamente.',
@@ -279,7 +298,12 @@ async function showSessionExpiredAlert(
       text: 'Aceptar',
       handler: () => {
         isShowingSessionAlert = false;
-        router.navigate(['/auth/login'], { replaceUrl: true, queryParams: { sessionExpired: 'true' } });
+        router.navigate(['/auth/login'], {
+          replaceUrl: true,
+          queryParams: authService.needsReauthentication()
+            ? { reauthenticationRequired: 'true' }
+            : { sessionExpired: 'true' },
+        });
       }
     }]
   });
@@ -295,12 +319,12 @@ export const loggingInterceptor: HttpInterceptorFn = (
 ): Observable<HttpEvent<unknown>> => {
   const startTime = Date.now();
   
-  console.log(`📤 [${req.method}] ${req.url}`);
+  console.log(`📤 [${req.method}]`);
   
   return next(req).pipe(
     catchError((error) => {
       const duration = Date.now() - startTime;
-      console.log(`📥 [${req.method}] ${req.url} - ${error.status} (${duration}ms)`);
+      console.log(`📥 [${req.method}] ${error.status} (${duration}ms)`);
       return throwError(() => error);
     })
   );

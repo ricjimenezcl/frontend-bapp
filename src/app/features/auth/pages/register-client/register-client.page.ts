@@ -23,7 +23,6 @@ import { SignInWithApple } from '@capacitor-community/apple-sign-in';
 import { environment } from '../../../../../environments/environment';
 import { ContentFilterService } from '../../../../shared/services/content-filter.service';
 import { offensiveContentAsyncValidator } from '../../../../shared/validators/content-filter.validators';
-import { logGoogleIdTokenPayload } from '../../../../shared/utils/jwt-debug.util';
 import { PhoneFormatter } from '../../../../shared/formatters';
 import { IconifyIconComponent } from '../../../../shared/components/iconify-icon/iconify-icon.component';
 
@@ -320,8 +319,6 @@ export class RegisterClientPage {
           await this.showAlert('Error', `Google no devolvió un idToken válido para ${isAndroid ? 'Android' : 'iOS'}.`);
           return;
         }
-
-        logGoogleIdTokenPayload(googleIdToken, isAndroid ? 'register-client-android' : 'register-client-ios');
 
         this.authService.loginWithGoogle(googleIdToken, 'CLIENT').subscribe({
           next: (response) => {

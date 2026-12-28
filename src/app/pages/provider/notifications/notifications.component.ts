@@ -152,7 +152,7 @@ export class NotificationsComponent implements OnInit, OnDestroy {
           this.cdr.markForCheck();
         },
         error: (error: unknown) => {
-          console.error('Error loading notifications:', error);
+          console.error('Error loading notifications');
           this.error.set('Error cargando notificaciones');
           this.isLoading.set(false);
           this.cdr.markForCheck();
@@ -174,7 +174,7 @@ export class NotificationsComponent implements OnInit, OnDestroy {
         console.log('✓ Notifications WebSocket connected');
       })
       .catch((error: unknown) => {
-        console.error('Failed to connect notifications WebSocket:', error);
+        console.error('Failed to connect notifications WebSocket');
         this.isConnecting.set(false);
         this.cdr.markForCheck();
       });
@@ -206,7 +206,7 @@ export class NotificationsComponent implements OnInit, OnDestroy {
         takeUntil(this.destroy$)
       )
       .subscribe((err: any) => {
-        console.error('WebSocket error:', err.error);
+        console.error('WebSocket error');
       });
   }
 
@@ -265,7 +265,7 @@ export class NotificationsComponent implements OnInit, OnDestroy {
           this.cdr.markForCheck();
         },
         error: (error: unknown) => {
-          console.error('Error marking notification as read:', error);
+          console.error('Error marking notification as read');
         }
       });
   }
@@ -316,7 +316,6 @@ export class NotificationsComponent implements OnInit, OnDestroy {
       this.router.navigate(['/provider/chat', notification.relatedEntityId]);
     } else if (notification.relatedEntityId) {
       // Could navigate to booking, review, etc.
-      console.log('Navigate to:', notification.notificationType, notification.relatedEntityId);
     }
   }
 

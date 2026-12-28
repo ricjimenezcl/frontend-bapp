@@ -20,7 +20,7 @@ export class ErrorHandlerService {
   constructor(private toastCtrl: ToastController) {}
 
   handleError(error: HttpErrorResponse | any): AppError {
-    console.error('❌ Error capturado:', error);
+    console.error('❌ Error capturado');
 
     if (error instanceof HttpErrorResponse) {
       return this.handleHttpError(error);

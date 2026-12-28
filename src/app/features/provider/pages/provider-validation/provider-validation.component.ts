@@ -66,7 +66,7 @@ export class ProviderValidationComponent implements OnInit, OnDestroy {
       await this.faceDetectionService.initializeModel();
       console.log('[PROVIDER_VALIDATION] Face detection model ready');
     } catch (error) {
-      console.warn('[PROVIDER_VALIDATION] Face detection model initialization failed:', error);
+      console.warn('[PROVIDER_VALIDATION] Face detection model initialization failed');
       // Continue without face detection if it fails
     }
   }
@@ -123,15 +123,15 @@ export class ProviderValidationComponent implements OnInit, OnDestroy {
         this.selfieFaceValid = true;
         this.selfieFaceConfidence = result.confidence;
         this.selfieError = null;
-        console.log(`[VALIDATION] Selfie valid with ${result.confidence}% confidence`);
+        console.log('[VALIDATION] Selfie valid');
       } else {
         this.selfieFaceValid = false;
         this.selfieFaceConfidence = 0;
         this.selfieError = result.message;
-        console.warn(`[VALIDATION] Selfie validation failed: ${result.message}`);
+        console.warn('[VALIDATION] Selfie validation failed');
       }
     } catch (error) {
-      console.warn('[VALIDATION] Selfie face detection error:', error);
+      console.warn('[VALIDATION] Selfie face detection error');
       // If face detection fails, allow user to continue (might not have model)
       this.selfieFaceValid = true;
       this.selfieError = null;
@@ -149,15 +149,15 @@ export class ProviderValidationComponent implements OnInit, OnDestroy {
         this.docFaceValid = true;
         this.docFaceConfidence = result.confidence;
         this.docError = null;
-        console.log(`[VALIDATION] Document valid with ${result.confidence}% confidence`);
+        console.log('[VALIDATION] Document valid');
       } else {
         this.docFaceValid = false;
         this.docFaceConfidence = 0;
         this.docError = result.message;
-        console.warn(`[VALIDATION] Document validation failed: ${result.message}`);
+        console.warn('[VALIDATION] Document validation failed');
       }
     } catch (error) {
-      console.warn('[VALIDATION] Document face detection error:', error);
+      console.warn('[VALIDATION] Document face detection error');
       // If face detection fails, allow user to continue (might not have model)
       this.docFaceValid = true;
       this.docError = null;
@@ -192,7 +192,7 @@ export class ProviderValidationComponent implements OnInit, OnDestroy {
       this.isLoading = true;
       this.verificationState = VerificationState.VALIDATING;
 
-      console.log('[PROVIDER_VALIDATION] Sending validation for provider:', providerId);
+      console.log('[PROVIDER_VALIDATION] Sending validation');
 
       // Upload documents and initiate verification
       const response = await this.validationService.validateIdentity(
@@ -229,7 +229,7 @@ export class ProviderValidationComponent implements OnInit, OnDestroy {
       .subscribe({
         next: () => this.checkVerificationStatus(verificationId),
         error: (err) => {
-          console.error('[POLLING] Polling error:', err);
+          console.error('[POLLING] Polling error');
           this.stopStatusPolling();
         }
       });
@@ -240,7 +240,6 @@ export class ProviderValidationComponent implements OnInit, OnDestroy {
     // For now, we'll assume the service has a method to get verification status
     this.validationService.getVerificationStatus(verificationId).subscribe({
       next: (result: any) => {
-        console.log('[POLLING] Verification status:', result.face_match_status);
 
         switch (result.face_match_status) {
           case 'APPROVED':
@@ -262,11 +261,11 @@ export class ProviderValidationComponent implements OnInit, OnDestroy {
             break;
 
           default:
-            console.warn('[POLLING] Unknown status:', result.face_match_status);
+            console.warn('[POLLING] Unknown verification status');
         }
       },
       error: (err) => {
-        console.warn('[POLLING] Failed to check status:', err);
+        console.warn('[POLLING] Failed to check status');
         // Continue polling even if this check fails
       }
     });

@@ -25,13 +25,15 @@ import { PaymentRedirectService } from '../../../../services/payment-redirect.se
 import { ProductService } from '../../../../services/product.service';
 import { ContactLimitService } from '../../../../core/services/contact-limit.service';
 import { AccessAuthModalComponent } from '../../../../shared/components/access-auth-modal/access-auth-modal.component';
+import { BlockButtonComponent } from '../../../../shared/components/block-button/block-button.component';
+import { canonicalUserId, CHAT_UNAVAILABLE_MESSAGE, isChatUnavailable } from '../../../../core/services/chat-identity';
 
 @Component({
   selector: 'app-provider-info',
   templateUrl: './provider-info.page.html',
   styleUrls: ['./provider-info.page.scss'],
   standalone: true,
-  imports: [CommonModule, FormsModule, IonicModule, ReportButtonComponent]
+  imports: [CommonModule, FormsModule, IonicModule, ReportButtonComponent, BlockButtonComponent]
 })
 export class ProviderInfoPage implements OnInit {
 
@@ -39,6 +41,7 @@ export class ProviderInfoPage implements OnInit {
   readonly ReportedEntityType = ReportedEntityType;
 
   provider: ServiceProvider | null = null;
+  providerUserId: number | null = null;
   providerServices: ServiceProvider[] = [];
   portfolioImages: string[] = [];
   activeTab: 'profile' | 'reviews' | 'contact' = 'profile';
@@ -88,6 +91,7 @@ export class ProviderInfoPage implements OnInit {
   // Chat
   isStartingChat = false;
   private guestAccessModalPending = false;
+  private providerLoadGeneration = 0;
 
   // Validación de reserva
   bookingAttempted = false;
@@ -226,7 +230,6 @@ export class ProviderInfoPage implements OnInit {
     this.searchTerms.pipe(
       distinctUntilChanged(),
       switchMap((term: string) => {
-        console.log('[DEBUG] searchTerms received term:', term);
         this.addressSuggestions = [];
         this.showAddressSuggestions = false;
         if (term.trim().length < 4) {
@@ -241,14 +244,13 @@ export class ProviderInfoPage implements OnInit {
       })
     ).subscribe({
       next: (suggestions: any[]) => {
-        console.log('[DEBUG] Suggestions received:', suggestions.length, suggestions);
         this.addressSuggestions = suggestions;
         this.showAddressSuggestions = suggestions.length > 0;
         this.isSearching = false;
         console.log('[DEBUG] showAddressSuggestions:', this.showAddressSuggestions);
       },
       error: (error) => {
-        console.error('[DEBUG] Error en autocompletado:', error);
+        console.error('[DEBUG] Error en autocompletado');
         this.addressSuggestions = [];
         this.showAddressSuggestions = false;
         this.isSearching = false;
@@ -300,6 +302,8 @@ export class ProviderInfoPage implements OnInit {
 
   loadProvider(providerId: number, serviceId: number | null = null) {
     this.isLoading = true;
+    this.providerUserId = null;
+    const generation = ++this.providerLoadGeneration;
 
     // Siempre usar /detailed para obtener email + address + servicios completos
     forkJoin({
@@ -307,8 +311,10 @@ export class ProviderInfoPage implements OnInit {
       reviews: this.coreService.getProviderReviews(providerId).pipe(catchError(() => of([])))
     }).subscribe({
       next: ({ providerData, reviews }) => {
+        if (generation !== this.providerLoadGeneration) return;
         if (providerData) {
           const pd: any = providerData;
+          this.providerUserId = canonicalUserId(pd.user_id);
           const services: ServiceProvider[] = Array.isArray(pd.services) ? pd.services : [];
           this.providerServices = services;
 
@@ -365,6 +371,7 @@ export class ProviderInfoPage implements OnInit {
         this.isLoading = false;
       },
       error: () => {
+        if (generation !== this.providerLoadGeneration) return;
         this.isLoading = false;
         this.showToast('Error al cargar información del proveedor');
       }
@@ -425,7 +432,6 @@ export class ProviderInfoPage implements OnInit {
       
       // Load user location from state
       const savedLoc = this.stateService.getUserLocation();
-      console.log('[DEBUG] savedLoc from stateService:', savedLoc);
       if (savedLoc) {
         this.userLocation = { lat: savedLoc.latitude, lng: savedLoc.longitude };
       }
@@ -451,7 +457,6 @@ export class ProviderInfoPage implements OnInit {
     }
 
     const query = event.target.value;
-    console.log('[DEBUG] Query value:', query, 'length:', query.length);
     
     this.selectedAddressText = query;
     this.locationAddress = query;
@@ -681,14 +686,14 @@ export class ProviderInfoPage implements OnInit {
       if (!resolvedProviderId || resolvedProviderId <= 0) {
         this.isBookingLoading = false;
         this.showToast('Error: No se pudo identificar al proveedor', 'danger');
-        console.error('provider_id is invalid:', { provider_id: this.provider.provider_id, id: this.provider.id });
+        console.error('provider_id is invalid');
         return;
       }
 
       if (!resolvedServiceId || resolvedServiceId <= 0) {
         this.isBookingLoading = false;
         this.showToast('Error: No se pudo identificar el servicio', 'danger');
-        console.error('service_id is invalid:', { selectedServiceId: this.selectedServiceId, provider: this.provider });
+        console.error('service_id is invalid');
         return;
       }
 
@@ -718,12 +723,9 @@ export class ProviderInfoPage implements OnInit {
         service_category: resolvedServiceCategory
       };
 
-      console.log('📤 Sending booking data:', JSON.stringify(bookingData, null, 2));
-
       this.clientBookingService.createBooking(bookingData).subscribe({
         next: async (response) => {
           this.isBookingLoading = false;
-          console.log('✅ Booking created successfully:', response);
           this.showBookingModal = false;
           this.bookingAttempted = false;
           this.selectionService.clearAll();
@@ -733,7 +735,7 @@ export class ProviderInfoPage implements OnInit {
         },
         error: async (err) => {
           this.isBookingLoading = false;
-          console.error('❌ Booking error:', err);
+          console.error('❌ Booking error');
           let errorMsg = 'Error al crear la reserva';
           if (err.error?.detail) errorMsg = err.error.detail;
           else if (err.error?.message) errorMsg = err.error.message;
@@ -744,7 +746,7 @@ export class ProviderInfoPage implements OnInit {
 
     } catch (e) {
       this.isBookingLoading = false;
-      console.error('❌ Exception:', e);
+      console.error('❌ Booking exception');
       this.showToast('Error procesando la solicitud', 'danger');
     }
   }
@@ -764,10 +766,6 @@ export class ProviderInfoPage implements OnInit {
       return;
     }
 
-    console.log('🔍 [startChat] Provider object:', this.provider);
-    console.log('🔍 [startChat] provider.provider_id:', this.provider.provider_id);
-    console.log('🔍 [startChat] provider.user_id:', this.provider.user_id);
-
     if (!this.provider.provider_id) {
       console.error('❌ [startChat] ERROR: provider_id is undefined or null');
       this.showToast('Error: ID de proveedor no disponible', 'danger');
@@ -778,7 +776,6 @@ export class ProviderInfoPage implements OnInit {
 
     try {
       // Start conversation with provider using provider_id (OPCIÓN B: providers.id, not user_id)
-      console.log(`📞 [startChat] Iniciando conversación con provider_id=${this.provider.provider_id}`);
       const conversation = await this.chatService.startConversationWithProvider(this.provider.provider_id).toPromise();
       
       if (conversation && conversation.id) {
@@ -791,12 +788,14 @@ export class ProviderInfoPage implements OnInit {
         }, 500);
       }
     } catch (error) {
-      console.error('❌ Error starting chat:', error);
-      await this.presentGuestAccessModal({
-        message: 'No pudimos abrir el chat. Puedes continuar con el modal de autenticación para ingresar o registrarte.',
-        registerRoute: '/auth/login',
-        loginRoute: '/auth/login'
-      });
+      console.error('❌ Error starting chat');
+      if (isChatUnavailable(error)) {
+        await this.showToast(CHAT_UNAVAILABLE_MESSAGE, 'warning');
+      } else if (!this.authService.isAuthenticated() || (error as any)?.status === 401) {
+        await this.presentGuestAccessModal({ registerRoute: '/auth/login', loginRoute: '/auth/login' });
+      } else {
+        await this.showToast('No pudimos abrir el chat. Intenta nuevamente.', 'danger');
+      }
     } finally {
       this.isStartingChat = false;
     }

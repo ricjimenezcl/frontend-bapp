@@ -21,7 +21,8 @@ import {
 import {
   Subject,
   takeUntil,
-  filter
+  filter,
+  forkJoin
 } from 'rxjs';
 import { CommonModule, Location } from '@angular/common';
 import { FormsModule, ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
@@ -29,6 +30,8 @@ import { IonicModule } from '@ionic/angular';
 
 import { ChatService } from '../../../core/services/chat.service';
 import { WebSocketService } from '../../../core/services/websocket.service';
+import { BlockButtonComponent } from '../../../shared/components/block-button/block-button.component';
+import { CHAT_UNAVAILABLE_MESSAGE, conversationPeerUserId, isChatUnavailable, sessionUserId } from '../../../core/services/chat-identity';
 import {
   ChatConversation,
   ChatMessage,
@@ -43,7 +46,7 @@ import {
   styleUrls: ['./chat.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
-  imports: [CommonModule, FormsModule, ReactiveFormsModule, IonicModule]
+  imports: [CommonModule, FormsModule, ReactiveFormsModule, IonicModule, BlockButtonComponent]
 })
 export class ChatComponent implements OnInit, OnDestroy {
   @ViewChild('messagesContainer', { static: false }) messagesContainer: ElementRef | null = null;
@@ -59,11 +62,12 @@ export class ChatComponent implements OnInit, OnDestroy {
   isSending = signal(false);
   typingUsers = signal<Set<number>>(new Set());
   error = signal<string | null>(null);
+  peerUserId = signal<number | null>(null);
 
   // Computed
   displayName = computed(() => {
     const other = this.otherUser();
-    return other ? `${other.firstName} ${other.lastName}` : 'Chat';
+    return other?.displayName || (other ? `${other.firstName} ${other.lastName}`.trim() : '') || 'Chat';
   });
 
   isTyping = computed(() => this.typingUsers().size > 0);
@@ -107,24 +111,26 @@ export class ChatComponent implements OnInit, OnDestroy {
    * Initialize component
    */
   private initializeComponent(): void {
+    this.chatService.getCurrentUser()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(user => {
+        this.currentUserId = sessionUserId(user);
+        const conversation = this.conversation();
+        if (conversation) this.peerUserId.set(conversationPeerUserId(conversation, this.currentUserId));
+      });
+
     // Get conversation ID from route
     this.route.params
       .pipe(takeUntil(this.destroy$))
       .subscribe(params => {
-        this.conversationId = params['id'];
+        this.conversationId = Number(params['id']) || null;
+        this.conversation.set(null);
+        this.peerUserId.set(null);
         if (this.conversationId) {
           this.loadConversation();
         }
       });
 
-    // Get current user ID
-    this.chatService.getCurrentUser()
-      .pipe(takeUntil(this.destroy$))
-      .subscribe(user => {
-        if (user) {
-          this.currentUserId = typeof user.id === 'string' ? parseInt(user.id, 10) : user.id;
-        }
-      });
   }
 
   /**
@@ -132,15 +138,21 @@ export class ChatComponent implements OnInit, OnDestroy {
    */
   loadConversation(): void {
     if (!this.conversationId) return;
+    const conversationId = this.conversationId;
 
     this.isLoading.set(true);
 
-    this.chatService.getConversation(this.conversationId, { setActive: true })
+    forkJoin({
+      conversation: this.chatService.getConversation(conversationId, { setActive: true }),
+      messages: this.chatService.getMessages(conversationId)
+    })
       .pipe(takeUntil(this.destroy$))
       .subscribe({
-        next: (conversation) => {
+        next: ({ conversation, messages }) => {
+          if (conversationId !== this.conversationId) return;
           this.conversation.set(conversation);
-          this.messages.set(conversation.messages || []);
+          this.messages.set(messages);
+          this.peerUserId.set(conversationPeerUserId(conversation, this.currentUserId));
 
           // Determine other user
           const other = this.currentUserId === conversation.clientId
@@ -155,7 +167,8 @@ export class ChatComponent implements OnInit, OnDestroy {
           // this.connectWebSocket();
         },
         error: (error) => {
-          console.error('Error loading conversation:', error);
+          if (conversationId !== this.conversationId) return;
+          console.error('Error loading conversation');
           this.error.set('Error cargando conversación');
           this.isLoading.set(false);
           this.cdr.markForCheck();
@@ -179,7 +192,7 @@ export class ChatComponent implements OnInit, OnDestroy {
         console.log('✓ WebSocket connected');
       })
       .catch(error => {
-        console.error('Failed to connect WebSocket:', error);
+        console.error('Failed to connect WebSocket');
         this.error.set('Error conectando a WebSocket');
         this.isConnecting.set(false);
         this.cdr.markForCheck();
@@ -211,7 +224,7 @@ export class ChatComponent implements OnInit, OnDestroy {
         takeUntil(this.destroy$)
       )
       .subscribe(err => {
-        console.error('WebSocket error:', err.error);
+        console.error('WebSocket error');
         this.error.set('Error de conexión');
         this.cdr.markForCheck();
       });
@@ -319,11 +332,11 @@ export class ChatComponent implements OnInit, OnDestroy {
         setTimeout(() => this.scrollToBottom());
       },
       error: (err) => {
-        console.error('❌ Error sending message:', err);
+        console.error('❌ Error sending message');
         // Remove optimistic msg and restore input so user can retry
         this.messages.update(msgs => msgs.filter(m => m.id !== tempId));
         this.messageForm.patchValue({ content });
-        this.error.set('Error al enviar mensaje. Intenta de nuevo.');
+        this.error.set(isChatUnavailable(err) ? CHAT_UNAVAILABLE_MESSAGE : 'Error al enviar mensaje. Intenta de nuevo.');
         this.isSending.set(false);
         this.cdr.markForCheck();
       }

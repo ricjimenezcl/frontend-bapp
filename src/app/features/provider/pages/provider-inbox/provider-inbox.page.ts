@@ -101,7 +101,7 @@ export class ProviderInboxPage implements OnInit, OnDestroy {
           this.completeRefresher(event);
         },
         error: error => {
-          console.error('ProviderInboxPage: failed to load conversations', error);
+          console.error('ProviderInboxPage: failed to load conversations');
           if (!silent) {
             this.error.set('No pudimos cargar tus conversaciones. Intenta nuevamente.');
           }
@@ -158,7 +158,7 @@ export class ProviderInboxPage implements OnInit, OnDestroy {
       });
 
     this.webSocketService.connectToNotifications().catch(error =>
-      console.error('ProviderInboxPage: error connecting to notifications socket', error)
+      console.error('ProviderInboxPage: error connecting to notifications socket')
     );
 
     this.webSocketService.getNotifications$()
@@ -220,6 +220,5 @@ export class ProviderInboxPage implements OnInit, OnDestroy {
   deleteConversation(conversationId: number, event: Event): void {
     event.stopPropagation();
     // TODO: llamar al servicio para eliminar la conversación
-    console.log('deleteConversation', conversationId);
   }
 }

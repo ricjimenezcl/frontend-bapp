@@ -128,7 +128,6 @@ export class ProviderHomePage implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (profile: ProviderProfile) => {
-          console.log('✅ Perfil del proveedor cargado:', profile);
           this.providerProfile = profile;
           this.providerName = profile.full_name || 'Provider';
           this.isLoading = false;
@@ -142,7 +141,7 @@ export class ProviderHomePage implements OnInit, OnDestroy {
           this.loadReviews(profile.id);
         },
         error: (error) => {
-          console.error('❌ Error cargando perfil del proveedor:', error);
+          console.error('❌ Error cargando perfil del proveedor');
           this.isLoading = false;
           
           // Si el perfil no se encuentra (404), es probable que el usuario
@@ -219,7 +218,6 @@ export class ProviderHomePage implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (stats: ProviderStats) => {
-          console.log('✅ Métricas del proveedor cargadas:', stats);
           this.stats = stats; // Guardar stats completas
           this.metrics = {
             profileViews:    stats.profile_views    ?? 0,
@@ -230,7 +228,7 @@ export class ProviderHomePage implements OnInit, OnDestroy {
           };
         },
         error: (error) => {
-          console.warn('⚠️ Error cargando métricas del proveedor:', error);
+          console.warn('⚠️ Error cargando métricas del proveedor');
           this.metrics = {
             profileViews: 0,
             serviceViews: 0,
@@ -330,7 +328,6 @@ export class ProviderHomePage implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (verification: any) => {
-          console.log('✅ Estado de verificación:', verification);
           
           if (verification && verification.face_match_status) {
             this.validationStatus = verification.face_match_status === 'APPROVED' ? 'approved' : verification.face_match_status?.toLowerCase();
@@ -342,7 +339,7 @@ export class ProviderHomePage implements OnInit, OnDestroy {
           }
         },
         error: (error) => {
-          console.warn('⚠️ Error al verificar estado de verificación:', error);
+          console.warn('⚠️ Error al verificar estado de verificación');
           
           // Si el error es 403, significa que no tiene registro de provider
           if (error.status === 403) {

@@ -360,7 +360,7 @@ export class DocumentUploadService {
       const normalized = this.normalizeOcrText(text);
       return this.extractRunFromFront(normalized);
     } catch (error) {
-      console.warn('No se pudo extraer RUN desde el frente:', error);
+      console.warn('No se pudo extraer RUN desde el frente');
       return null;
     }
   }
@@ -388,13 +388,13 @@ export class DocumentUploadService {
     return new Promise((resolve, reject) => {
       // Validate signature
       if (!signature.upload_preset) {
-        console.error('[ERROR] Missing upload_preset in signature:', signature);
+        console.error('[ERROR] Missing upload_preset in signature');
         reject(new Error('Invalid signature: missing upload_preset'));
         return;
       }
 
       if (!signature.cloud_name) {
-        console.error('[ERROR] Missing cloud_name in signature:', signature);
+        console.error('[ERROR] Missing cloud_name in signature');
         reject(new Error('Invalid signature: missing cloud_name'));
         return;
       }
@@ -441,11 +441,11 @@ export class DocumentUploadService {
           try {
             const errorResponse = JSON.parse(xhr.responseText);
             const errorMessage = errorResponse.error?.message || xhr.statusText;
-            console.error('[UPLOAD_ERROR] Cloudinary error:', errorMessage);
+            console.error('[UPLOAD_ERROR] Cloudinary error');
             reject(new Error(`Upload failed: ${errorMessage}`));
           } catch (e) {
-            console.error('[UPLOAD_ERROR] Failed to parse error response:', xhr.responseText);
-            reject(new Error(`Upload failed with status ${xhr.status}: ${xhr.responseText}`));
+            console.error('[UPLOAD_ERROR] Failed to parse error response');
+            reject(new Error(`Upload failed with status ${xhr.status}`));
           }
         }
       });
@@ -515,7 +515,7 @@ export class DocumentUploadService {
               observer.complete();
             },
             error: (err) => {
-              console.error('Document upload failed:', err);
+              console.error('Document upload failed');
               observer.error(err);
             }
           });

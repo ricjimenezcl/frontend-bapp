@@ -572,7 +572,7 @@ export class ProviderAddServicePage implements OnInit, OnDestroy {
         this.cdr.detectChanges();
       },
       error: (error) => {
-        console.error('❌ Error en autocompletado:', error);
+        console.error('❌ Error en autocompletado');
         this.addressSuggestions = [];
         this.showAddressSuggestions = false;
         this.isSearching = false;
@@ -588,9 +588,8 @@ export class ProviderAddServicePage implements OnInit, OnDestroy {
     try {
       // Usar OpenStreetMap para el mapa estático
       this.mapUrl = this.mapboxService.getStaticMapUrl(lat, lng);
-      console.log('Mapa inicializado en:', lat, lng);
     } catch (error) {
-      console.error('Error initializing map:', error);
+      console.error('Error initializing map');
       this.mapUrl = this.mapboxService.getStaticMapUrl(-33.4489, -70.6693); // Fallback a Santiago
     }
   }
@@ -903,9 +902,8 @@ export class ProviderAddServicePage implements OnInit, OnDestroy {
         loading.message = 'Subiendo imágenes...';
         try {
           portfolioUrls = await this.uploadPortfolioImages();
-          console.log('Imágenes subidas:', portfolioUrls);
         } catch (error) {
-          console.error('Error subiendo imágenes:', error);
+          console.error('Error subiendo imágenes');
           await loading.dismiss();
           this.submitting = false;
           await this.presentToast('Error al subir imágenes. Intenta nuevamente.', 'danger');
@@ -937,8 +935,6 @@ export class ProviderAddServicePage implements OnInit, OnDestroy {
       }
       // ═══════════════════════════════════════════════════════════════
 
-      console.log('Enviando datos al backend:', serviceData);
-
       if (this.coreService) {
         this.coreService.createServiceProvider(serviceData).subscribe({
           next: (response) => {
@@ -954,7 +950,7 @@ export class ProviderAddServicePage implements OnInit, OnDestroy {
           error: async (error) => {
             loading.dismiss();
             this.submitting = false;
-            console.error('Error guardando servicio:', error);
+            console.error('Error guardando servicio');
 
             if (error.status === 403) {
               const isProfileIncomplete = error.error?.detail?.includes('Perfil incompleto');
@@ -989,7 +985,7 @@ export class ProviderAddServicePage implements OnInit, OnDestroy {
     } catch (error) {
       loading.dismiss();
       this.submitting = false;
-      console.error('Error al procesar el formulario:', error);
+      console.error('Error al procesar el formulario');
       this.presentToast('Error al procesar el formulario', 'danger');
     }
   }
@@ -1181,11 +1177,11 @@ export class ProviderAddServicePage implements OnInit, OnDestroy {
           if (data.secure_url) {
             uploadedUrls.push(data.secure_url);
           } else {
-            console.error('Respuesta sin URL:', data);
+            console.error('Respuesta sin URL');
           }
           
         } catch (error) {
-          console.error(`Error subiendo imagen ${i}:`, error);
+          console.error('Error subiendo imagen');
         }
       }
 
@@ -1194,7 +1190,7 @@ export class ProviderAddServicePage implements OnInit, OnDestroy {
       
     } catch (error) {
       this.uploadingImages = false;
-      console.error('Error general en upload:', error);
+      console.error('Error general en upload');
       throw error;
     }
   }

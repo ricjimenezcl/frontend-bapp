@@ -525,7 +525,6 @@ export class MainCategoriesPage implements OnInit, OnDestroy {
   }
 
   onLocationSelected(location: { lat: number; lng: number; address: string }) {
-    console.log('📍 Ubicación seleccionada desde mapa:', location);
     this.stateService.setAlternateLocation({
       latitude: location.lat,
       longitude: location.lng,

@@ -12,6 +12,8 @@ import { Router } from '@angular/router';
 
 import { StateService } from '../services/state.service';
 import { ErrorHandlerService } from '../services/error-handler.service';
+import { Capacitor } from '@capacitor/core';
+import { environment } from '../../../environments/environment';
 
 @Injectable()
 export class AppHttpInterceptor implements HttpInterceptor {
@@ -26,7 +28,8 @@ export class AppHttpInterceptor implements HttpInterceptor {
     next: HttpHandler
   ): Observable<HttpEvent<unknown>> {
     // Agregar token al header si existe
-    const token = this.stateService.getToken();
+    const secureNativeMode = Capacitor.isNativePlatform() && environment.enableSecureSessionStorage;
+    const token = secureNativeMode ? null : this.stateService.getToken();
     if (token && !request.headers.has('Authorization')) {
       request = request.clone({
         setHeaders: {
@@ -95,7 +98,7 @@ export class AppHttpInterceptor implements HttpInterceptor {
   ): Observable<never> {
     // Los errores de validación generalmente no se muestran automáticamente
     // El componente debe manejarlos específicamente
-    console.warn('Validation error:', error.error);
+    console.warn('Validation error');
     return throwError(() => appError);
   }
 

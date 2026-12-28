@@ -112,7 +112,7 @@ export class AppleIapService {
       if (error?.userCancelled) {
         return { success: false, cancelled: true };
       }
-      console.error('[AppleIapService] Error en compra:', error);
+      console.error('[AppleIapService] Error en compra');
       return { success: false, error: error?.message ?? 'purchase-failed' };
     }
   }
@@ -124,7 +124,7 @@ export class AppleIapService {
       const { customerInfo } = await Purchases.restorePurchases();
       return { success: true, customerInfo };
     } catch (error: any) {
-      console.error('[AppleIapService] Error al restaurar compras:', error);
+      console.error('[AppleIapService] Error al restaurar compras');
       return { success: false, error: error?.message ?? 'restore-failed' };
     }
   }

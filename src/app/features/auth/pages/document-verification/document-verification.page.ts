@@ -145,7 +145,7 @@ export class DocumentVerificationPage implements OnInit, OnDestroy {
 
       await this.selfieCaptureModal.open();
     } catch (error) {
-      console.error('Error abriendo modal de captura:', error);
+      console.error('Error abriendo modal de captura');
       await this.showToast('Error al abrir la captura de selfie');
     }
   }
@@ -189,7 +189,7 @@ export class DocumentVerificationPage implements OnInit, OnDestroy {
         this.state.idCardValidationError = null;
       }
     } catch (error) {
-      console.error('ID document selection failed:', error);
+      console.error('ID document selection failed');
       await this.showToast('Error al seleccionar documento');
     }
   }
@@ -208,7 +208,7 @@ export class DocumentVerificationPage implements OnInit, OnDestroy {
 
       return this.isPermissionGranted(requestedState);
     } catch (error) {
-      console.error(`Error solicitando permiso de ${kind}:`, error);
+      console.error(`Error solicitando permiso de ${kind}`);
       return false;
     }
   }
@@ -251,7 +251,7 @@ export class DocumentVerificationPage implements OnInit, OnDestroy {
       
       this.feedback.showToast('✅ Selfie subida correctamente');
     } catch (error) {
-      console.error('Selfie upload failed:', error);
+      console.error('Selfie upload failed');
       this.feedback.showToast(`❌ Error al subir selfie: ${error}`);
     } finally {
       this.state.uploading = false;
@@ -333,7 +333,7 @@ export class DocumentVerificationPage implements OnInit, OnDestroy {
         await this.loadFacePreview();
       }
     } catch (error) {
-      console.error('ID document upload failed:', error);
+      console.error('ID document upload failed');
       this.feedback.showToast(`❌ Error al subir documento: ${error}`);
     } finally {
       this.state.uploading = false;
@@ -383,11 +383,11 @@ export class DocumentVerificationPage implements OnInit, OnDestroy {
             this.state.faceDetectionFailed = true;
             this.feedback.showToast(`⚠️ ${this.state.facePreviewError}`);
           }
-          console.warn('Face preview no disponible:', rawError);
+          console.warn('Face preview no disponible');
         }
       }
     } catch (error: any) {
-      console.warn('Failed to load face preview:', error);
+      console.warn('Failed to load face preview');
       const errorMessage = error?.error?.detail || error?.message || 'Error';
       if (!this.isAwsError(errorMessage)) {
         this.state.facePreviewError = this.mapFacePreviewError(errorMessage, null);
@@ -517,7 +517,7 @@ export class DocumentVerificationPage implements OnInit, OnDestroy {
       this.state.idCardValidationError = null;
       return true;
     } catch (error) {
-      console.error('Error validando RUN del proveedor vs documento:', error);
+      console.error('Error validando RUN del proveedor vs documento');
       this.feedback.showToast('No se pudo validar que el RUN de la cédula coincida con el registro del proveedor.');
       return false;
     }
@@ -576,7 +576,7 @@ export class DocumentVerificationPage implements OnInit, OnDestroy {
         }
       }
     } catch (error) {
-      console.error('Verification initiation failed:', error);
+      console.error('Verification initiation failed');
       this.feedback.showToast('Error al iniciar verificación. Intenta nuevamente.');
       this.state.step = 'UPLOAD';
     } finally {
@@ -662,7 +662,7 @@ export class DocumentVerificationPage implements OnInit, OnDestroy {
           }
         },
         error: (error) => {
-          console.error('Status check failed:', error);
+          console.error('Status check failed');
           // En caso de error de red, reintentar
           this.retryWithExponentialBackoff();
         },
@@ -711,11 +711,6 @@ export class DocumentVerificationPage implements OnInit, OnDestroy {
         // Guardar el usuario actualizado
         this.authService.setUser(updatedUser, currentUser.token || currentUser.access_token);
         
-        // Actualizar también en user_data de localStorage
-        localStorage.setItem('user_data', JSON.stringify(updatedUser));
-        
-        console.log('✅ Usuario actualizado con status ACTIVE:', updatedUser);
-        
         // Navegar al dashboard del proveedor con replaceUrl para evitar volver atrás
         this.router.navigate(['/provider/tabs'], { replaceUrl: true });
       } else {
@@ -724,7 +719,7 @@ export class DocumentVerificationPage implements OnInit, OnDestroy {
         this.showToast('Debes completar la verificación primero');
       }
     } catch (error) {
-      console.error('Error al actualizar usuario:', error);
+      console.error('Error al actualizar usuario');
       this.showToast('Error al procesar la verificación');
     }
   }

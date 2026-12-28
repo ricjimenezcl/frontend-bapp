@@ -171,7 +171,7 @@ export class ServiceMapPage implements OnInit, OnDestroy {
       this.subscriptions.push(mapLoadedSub);
 
     } catch (error) {
-      console.error('Error flow initialization:', error);
+      console.error('Error flow initialization');
       this.presentToast('Error inicializando el mapa', 'danger');
       this.mapInitialized = false;
     }
@@ -209,7 +209,7 @@ export class ServiceMapPage implements OnInit, OnDestroy {
           timestamp: Date.now()
         });
       } catch (error) {
-        console.error('Location error:', error);
+        console.error('Location error');
         this.userLocation = { lat: -33.451060, lng: -70.591697 };
         this.presentToast('Usando ubicación por defecto (Santiago)', 'warning');
       } finally {
@@ -322,13 +322,15 @@ export class ServiceMapPage implements OnInit, OnDestroy {
       `;
     };
 
-    const popupContent = `
-      <div class="user-popup">
-        <strong>Tu ubicación</strong><br>
-        <small>Lat: ${this.userLocation.lat.toFixed(6)}</small><br>
-        <small>Lng: ${this.userLocation.lng.toFixed(6)}</small>
-      </div>
-    `;
+    const popupContent = document.createElement('div');
+    popupContent.className = 'user-popup';
+    const title = document.createElement('strong');
+    title.textContent = 'Tu ubicación';
+    const latitude = document.createElement('small');
+    latitude.textContent = `Lat: ${this.userLocation.lat.toFixed(6)}`;
+    const longitude = document.createElement('small');
+    longitude.textContent = `Lng: ${this.userLocation.lng.toFixed(6)}`;
+    popupContent.append(title, document.createElement('br'), latitude, document.createElement('br'), longitude);
 
     this.mapService.addCustomMarker(
       [this.userLocation.lng, this.userLocation.lat],
@@ -421,7 +423,7 @@ export class ServiceMapPage implements OnInit, OnDestroy {
       this.mapService.addProviderCluster(collection);
 
     } catch (error) {
-      console.error('Error loading providers:', error);
+      console.error('Error loading providers');
       this.presentToast('Error cargando proveedores', 'danger');
     } finally {
       this.isLoading = false;

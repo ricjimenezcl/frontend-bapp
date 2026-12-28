@@ -161,7 +161,7 @@ export class ReportService {
    */
   private refreshMyReports(): void {
     this.getMyReports().subscribe({
-      error: (err) => console.error('Error al refrescar reportes:', err)
+      error: () => console.error('Error al refrescar reportes')
     });
   }
 

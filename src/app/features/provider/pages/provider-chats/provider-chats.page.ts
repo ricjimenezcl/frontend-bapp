@@ -99,7 +99,7 @@ export class ProviderChatsPage implements OnInit, OnDestroy {
           this.completeRefresher(event);
         },
         error: error => {
-          console.error('ProviderChatsPage: failed to load conversations', error);
+          console.error('ProviderChatsPage: failed to load conversations');
           if (!silent) {
             this.error.set('No pudimos cargar tus conversaciones. Intenta nuevamente.');
           }
@@ -160,7 +160,7 @@ export class ProviderChatsPage implements OnInit, OnDestroy {
       });
 
     this.webSocketService.connectToNotifications().catch(error =>
-      console.error('ProviderChatsPage: error connecting to notifications socket', error)
+      console.error('ProviderChatsPage: error connecting to notifications socket')
     );
 
     this.webSocketService.getNotifications$()

@@ -31,10 +31,9 @@ export class ApiService {
    * Obtiene los headers con el token de autenticación
    */
   private async getHeaders(): Promise<HttpHeaders> {
-    // Intentar obtener token de SQLite primero, luego localStorage
+    // Secure mode usa exclusivamente el vault enlazado.
     let token = await this.storageService.getAccessToken();
-    
-    if (!token) {
+    if (!token && !this.storageService.isSecureSessionBound()) {
       token = localStorage.getItem('token');
     }
     
@@ -53,7 +52,7 @@ export class ApiService {
    * Obtiene headers sincrónicamente (para casos donde async no es posible)
    */
   private getHeadersSync(): HttpHeaders {
-    const token = localStorage.getItem('token');
+    const token = this.storageService.isSecureSessionBound() ? null : localStorage.getItem('token');
     
     let headers = new HttpHeaders({
       'Content-Type': 'application/json'
@@ -139,12 +138,8 @@ export class ApiService {
    * POST con FormData (para archivos)
    */
   postFormData<T>(endpoint: string, formData: FormData): Observable<T> {
-    return from(this.storageService.getAccessToken()).pipe(
-      switchMap(token => {
-        let headers = new HttpHeaders();
-        if (token) {
-          headers = headers.set('Authorization', `Bearer ${token}`);
-        }
+    return from(this.getHeaders()).pipe(
+      switchMap(headers => {
         // No establecer Content-Type, el browser lo hace automáticamente con boundary
         return this.http.post<T>(`${this.apiUrl}${endpoint}`, formData, { headers });
       }),
@@ -196,7 +191,7 @@ export class ApiService {
    * Manejo centralizado de errores
    */
   private handleError(error: HttpErrorResponse): Observable<never> {
-    console.error('❌ API Error:', error);
+    console.error('❌ API Error:', error.status);
     
     let errorMessage = 'Error desconocido';
     

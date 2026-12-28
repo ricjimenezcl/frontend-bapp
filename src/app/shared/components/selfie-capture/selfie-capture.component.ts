@@ -244,18 +244,13 @@ export class SelfieCaptureComponent implements OnDestroy {
         // Guardar posición inicial en paso CENTER
         if (step.step === 'CENTER' && this.state.initialFaceX === null) {
           this.state.initialFaceX = this.state.ovalOffsetX; // Usar el offset del óvalo como referencia
-          console.log(`📍 Offset inicial del óvalo guardado: X=${this.state.ovalOffsetX.toFixed(0)}`);
         }
 
         // Validar giro de cabeza para TURN_RIGHT y TURN_LEFT
         let canAccumulate = true;
         if ((step.step === 'TURN_RIGHT' || step.step === 'TURN_LEFT') && !this.state.headTurnDetected) {
-          console.log(`🔍 Buscando giro ${step.step}... Offset: ${this.state.ovalOffsetX.toFixed(0)}, Inicial: ${this.state.initialFaceX?.toFixed(0)}`);
           this.validateHeadTurn(step.step, this.state.ovalOffsetX);
           canAccumulate = this.state.headTurnDetected;
-          if (this.state.headTurnDetected) {
-            console.log(`✅ ¡Giro detectado! Offset: ${this.state.ovalOffsetX.toFixed(0)}`);
-          }
         }
 
         if (canAccumulate) {
@@ -312,14 +307,12 @@ export class SelfieCaptureComponent implements OnDestroy {
       const isTurned = displacement < -minDisplacement;
       if (isTurned && !this.state.headTurnDetected) {
         this.state.headTurnDetected = true;
-        console.log(`✅ ¡Giro a la derecha detectado! Desplazamiento: ${displacement.toFixed(0)}px - Ahora mantén tu rostro visible`);
       }
     } else if (step === 'TURN_LEFT') {
       // Para girar a la izquierda, el rostro debe moverse a la DERECHA en la imagen (efecto espejo)
       const isTurned = displacement > minDisplacement;
       if (isTurned && !this.state.headTurnDetected) {
         this.state.headTurnDetected = true;
-        console.log(`✅ ¡Giro a la izquierda detectado! Desplazamiento: ${displacement.toFixed(0)}px - Ahora mantén tu rostro visible`);
       }
     }
   }
@@ -388,16 +381,12 @@ export class SelfieCaptureComponent implements OnDestroy {
       this.state.ovalOffsetX += (targetOffsetX - this.state.ovalOffsetX) * 0.3;
       this.state.ovalOffsetY += (targetOffsetY - this.state.ovalOffsetY) * 0.3;
       
-      console.log(`📐 OvalOffset: X=${this.state.ovalOffsetX.toFixed(0)}, Y=${this.state.ovalOffsetY.toFixed(0)} | Target: X=${targetOffsetX.toFixed(0)}, Y=${targetOffsetY.toFixed(0)}`);
-
       // Validar que el rostro tenga suficiente calidad
       const isValid = faceRegion.confidence > 0.25;
       
       if (isValid) {
-        console.log(`✅ Rostro detectado - Confianza: ${(faceRegion.confidence * 100).toFixed(0)}% - Centro: (${faceRegion.centerX.toFixed(0)}, ${faceRegion.centerY.toFixed(0)})`);
         return faceRegion;
       } else {
-        console.log(`⚠️ Rostro con baja confianza: ${(faceRegion.confidence * 100).toFixed(0)}%`);
         return null;
       }
     } catch (error) {
@@ -429,7 +418,6 @@ export class SelfieCaptureComponent implements OnDestroy {
     let validPoints = 0;
     let weightedX = 0;
     let weightedY = 0;
-    const scores: number[] = [];
 
     // Grid 2x2 = 4 puntos
     for (let row = 0; row < 2; row++) {
@@ -438,7 +426,6 @@ export class SelfieCaptureComponent implements OnDestroy {
         const y = startY + (centerH / 2) * row + centerH / 4;
         
         const score = this.quickEvaluatePoint(ctx, x, y);
-        scores.push(score);
         
         if (score > 0.15) {
           totalScore += score;
@@ -449,10 +436,7 @@ export class SelfieCaptureComponent implements OnDestroy {
       }
     }
 
-    console.log(`🔍 Grid scores: [${scores.map(s => s.toFixed(2)).join(', ')}] - Total: ${totalScore.toFixed(2)}, Válidos: ${validPoints}/4`);
-
     if (validPoints === 0 || totalScore < 0.4) {
-      console.log(`⛔ Rechazo: validPoints=${validPoints}, totalScore=${totalScore.toFixed(2)}`);
       return null;
     }
 

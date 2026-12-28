@@ -23,13 +23,15 @@
             <ion-icon slot="icon-only" name="bookmark-outline"></ion-icon>
           </ion-button>
           <app-report-button
+            *ngIf="!isGuest && providerUserId"
             [entityType]="ReportedEntityType.USER"
-            [entityId]="provider.id"
-            [userId]="provider.id"
+            [entityId]="providerUserId"
+            [userId]="providerUserId"
             buttonStyle="icon"
             color="light"
             size="small">
           </app-report-button>
+          <app-block-button *ngIf="!isGuest && providerUserId" [userId]="providerUserId" color="light"></app-block-button>
         </div>
       </div>
 

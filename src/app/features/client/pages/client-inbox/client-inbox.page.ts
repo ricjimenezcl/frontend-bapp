@@ -97,7 +97,7 @@ export class ClientInboxPage implements OnInit, OnDestroy {
           this.completeRefresher(event);
         },
         error: error => {
-          console.error('ClientInboxPage: failed to load conversations', error);
+          console.error('ClientInboxPage: failed to load conversations');
           if (!silent) {
             this.error.set('No pudimos cargar tus conversaciones. Intenta nuevamente.');
           }
@@ -154,7 +154,7 @@ export class ClientInboxPage implements OnInit, OnDestroy {
       });
 
     this.webSocketService.connectToNotifications().catch(error =>
-      console.error('ClientInboxPage: error connecting to notifications socket', error)
+      console.error('ClientInboxPage: error connecting to notifications socket')
     );
 
     this.webSocketService.getNotifications$()

@@ -80,7 +80,7 @@ export class ProviderAccountInfoPage implements OnInit {
         }
       },
       error: (error) => {
-        console.warn('Error al verificar estado:', error);
+        console.warn('Error al verificar estado');
         this.validationStatus = 'not_submitted';
       }
     });
@@ -122,7 +122,6 @@ export class ProviderAccountInfoPage implements OnInit {
 
     try {
       const dataprov = await this.providerService.getMyProfile().toPromise();
-      console.log('dataprov', dataprov);
 
       if (dataprov) {
         this.id_contacto = this.currentUser.id;
@@ -150,7 +149,7 @@ export class ProviderAccountInfoPage implements OnInit {
         this.saveOriginalData();
       }
     } catch (error) {
-      console.error('Error cargando perfil:', error);
+      console.error('Error cargando perfil');
     } finally {
       this.isLoading = false;
     }
@@ -383,11 +382,6 @@ export class ProviderAccountInfoPage implements OnInit {
         updateData.avatar = this.cameraService.extractBase64(this.avatarBase64);
       }
 
-      console.log('Enviando datos de actualización:', {
-        ...updateData,
-        avatarLength: updateData.avatar?.length || 0
-      });
-
       await this.providerService.updateProviderProfile(undefined, updateData).toPromise();
 
       this.saveOriginalData();
@@ -406,7 +400,7 @@ export class ProviderAccountInfoPage implements OnInit {
       await this.presentAlert('Éxito', 'Perfil actualizado correctamente');
 
     } catch (error: any) {
-      console.error('Error actualizando perfil:', error);
+      console.error('Error actualizando perfil');
       await this.presentAlert('Error', error.message || 'No se pudo actualizar el perfil');
     } finally {
       await loading.dismiss().catch(() => {});

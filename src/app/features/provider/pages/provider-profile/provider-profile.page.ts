@@ -70,12 +70,11 @@ export class ProviderProfilePage implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (profile: ProviderProfile) => {
-          console.log('✅ Perfil del proveedor cargado:', profile);
           this.providerProfile = profile;
           this.isLoading = false;
         },
         error: (error) => {
-          console.error('❌ Error cargando perfil:', error);
+          console.error('❌ Error cargando perfil');
           this.isLoading = false;
         }
       });
@@ -149,8 +148,7 @@ export class ProviderProfilePage implements OnInit, OnDestroy {
 
     await modal.present();
 
-    const { data, role } = await modal.onDidDismiss();
-    console.log('Modal cerrado con datos:', data, 'role:', role);
+    const { role } = await modal.onDidDismiss();
     
     // Recargar perfil después de actualizar
     if (role === 'confirm') {

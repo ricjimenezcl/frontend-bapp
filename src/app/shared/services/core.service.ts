@@ -293,7 +293,7 @@ export class CoreService {
       }),
       catchError(error => {
         this._isLoading.set(false);
-        console.error('Error fetching providers:', error);
+        console.error('Error fetching providers');
         return throwError(() => error);
       })
     );
@@ -340,7 +340,7 @@ export class CoreService {
     return this.http.post<Booking>(`${this.apiUrl}/bookings`, payload).pipe(
       tap(booking => {/* console.log('Booking created:', booking)*/}),
       catchError(error => {
-        console.error('Error creating booking:', error);
+        console.error('Error creating booking');
         return throwError(() => error);
       })
     );
@@ -361,7 +361,7 @@ export class CoreService {
   updateBookingStatus(bookingId: number, status: string): Observable<Booking> {
     return this.http.put<Booking>(`${this.apiUrl}/bookings/${bookingId}/status`, { status }).pipe(
       catchError(error => {
-        console.error('Error updating booking status:', error);
+        console.error('Error updating booking status');
         return throwError(() => error);
       })
     );
@@ -373,7 +373,7 @@ export class CoreService {
       reason_comment: reasonComment ?? null
     }).pipe(
       catchError(error => {
-        console.error('Error cancelling booking:', error);
+        console.error('Error cancelling booking');
         return throwError(() => error);
       })
     );

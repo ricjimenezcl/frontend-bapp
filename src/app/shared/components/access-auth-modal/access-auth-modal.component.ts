@@ -12,7 +12,6 @@ import { IconifyIconComponent } from '../iconify-icon/iconify-icon.component';
 import { SocialLogin } from '@capgo/capacitor-social-login';
 import { Capacitor } from '@capacitor/core';
 import { environment } from '../../../../environments/environment';
-import { logGoogleIdTokenPayload, decodeJwtPayload } from '../../utils/jwt-debug.util';
 
 @Component({
   selector: 'app-access-auth-modal',
@@ -435,7 +434,7 @@ export class AccessAuthModalComponent implements AfterViewInit {
       const base64Data = await this.cameraService.takePicture();
       await this.processAvatar(base64Data);
     } catch (error) {
-      console.error('No se pudo tomar la foto:', error);
+      console.error('No se pudo tomar la foto');
       this.error = 'No se pudo tomar la foto de perfil.';
     } finally {
       this.isTakingPhoto = false;
@@ -448,7 +447,7 @@ export class AccessAuthModalComponent implements AfterViewInit {
       const base64Data = await this.cameraService.selectFromGallery();
       await this.processAvatar(base64Data);
     } catch (error) {
-      console.error('No se pudo seleccionar la foto:', error);
+      console.error('No se pudo seleccionar la foto');
       this.error = 'No se pudo seleccionar la foto de perfil.';
     } finally {
       this.isTakingPhoto = false;
@@ -545,21 +544,11 @@ export class AccessAuthModalComponent implements AfterViewInit {
       const message = String(signInError?.message || '').toLowerCase();
       if (message.includes('cancel') || signInError?.error === 'popup_closed_by_user') return;
       this.error = `No se pudo iniciar sesión con Google en ${Capacitor.getPlatform() === 'android' ? 'Android' : 'iOS'}.`;
-      console.error('Error Google Sign-In desde access-auth-modal:', signInError);
+      console.error('Error Google Sign-In desde access-auth-modal');
     }
   }
 
   private async completeGoogleLogin(idToken: string): Promise<void> {
-    const googlePayload = decodeJwtPayload(idToken);
-    console.log('[Google OAuth modal] token claims:', {
-      aud: googlePayload?.['aud'],
-      azp: googlePayload?.['azp'],
-      iss: googlePayload?.['iss'],
-      email: googlePayload?.['email'],
-      email_verified: googlePayload?.['email_verified'],
-    });
-    logGoogleIdTokenPayload(idToken, 'access-modal-web');
-
     this.loading = true;
     this.error = '';
 
@@ -641,7 +630,7 @@ export class AccessAuthModalComponent implements AfterViewInit {
       });
     } catch (error: any) {
       this.error = 'No se pudo cargar el botón de Google.';
-      console.error('Google Identity Services:', error);
+      console.error('Google Identity Services: no se pudo cargar');
     }
   }
 

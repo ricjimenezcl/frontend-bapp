@@ -1,9 +1,9 @@
 {
   "name": "Bappsearch",
   "version": "0.0.1",
-  "author": "Ionic Framework",
-  "homepage": "https://ionicframework.com/",
-  "description": "An Ionic project",
+  "author": "R Jimenez",
+  "homepage": "https://bappsearch.com",
+  "description": "Bappsearch frontend application",
   "private": true,
   "scripts": {
     "ng": "ng",
@@ -44,6 +44,7 @@
     "@angular/platform-browser": "18.2.13",
     "@angular/platform-browser-dynamic": "18.2.13",
     "@angular/router": "18.2.13",
+    "@aparajita/capacitor-secure-storage": "7.1.6",
     "@capacitor-community/apple-sign-in": "^7.1.0",
     "@capacitor-community/sqlite": "^7.0.3",
     "@capacitor/android": "^7.0.0",

@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, inject } from '@angular/core';
+import { Component, Input, OnDestroy, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import {
@@ -45,7 +45,7 @@ interface ReportTypeOption {
     IonSpinner, IonText, IonNote, IconifyIconComponent
   ]
 })
-export class ReportModalComponent implements OnInit {
+export class ReportModalComponent implements OnInit, OnDestroy {
   @Input() entityType!: ReportedEntityType;
   @Input() entityId!: number;
   @Input() userId?: number;
@@ -55,6 +55,7 @@ export class ReportModalComponent implements OnInit {
   private readonly modalCtrl = inject(ModalController);
   private readonly toastCtrl = inject(ToastController);
   private readonly contentFilterService = inject(ContentFilterService);
+  private dismissed = false;
 
   reportForm!: FormGroup;
   reportTypes: ReportTypeOption[] = [];
@@ -74,6 +75,10 @@ export class ReportModalComponent implements OnInit {
   ngOnInit() {
     this.initForm();
     this.loadReportTypes();
+  }
+
+  ngOnDestroy() {
+    this.dismissed = true;
   }
 
   private initForm(): void {
@@ -111,7 +116,7 @@ export class ReportModalComponent implements OnInit {
    * Enviar reporte
    */
   async submitReport() {
-    if (!this.reportForm.valid || this.isSubmitting) {
+    if (this.dismissed || !this.reportForm.valid || this.isSubmitting || this.isCheckingContent) {
       return;
     }
 
@@ -127,7 +132,7 @@ export class ReportModalComponent implements OnInit {
           return;
         }
       } catch {
-        // UX fail-open: backend vuelve a validar al persistir.
+        // La validación no está disponible; se conserva el comportamiento de envío existente.
       } finally {
         this.isCheckingContent = false;
       }
@@ -135,6 +140,9 @@ export class ReportModalComponent implements OnInit {
       this.contentError = '';
     }
 
+    if (this.dismissed) {
+      return;
+    }
     this.isSubmitting = true;
 
     const report: ReportCreate = {
@@ -155,7 +163,7 @@ export class ReportModalComponent implements OnInit {
       },
       error: async (error) => {
         this.isSubmitting = false;
-        console.error('Error al enviar reporte:', error);
+        console.error('Error al enviar reporte');
 
         let message = 'Error al enviar el reporte. Intenta de nuevo.';
         
@@ -174,6 +182,7 @@ export class ReportModalComponent implements OnInit {
    * Cerrar modal
    */
   dismiss(success = false) {
+    this.dismissed = true;
     this.modalCtrl.dismiss({ success });
   }
 

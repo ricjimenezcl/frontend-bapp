@@ -102,7 +102,6 @@ export class ProviderEditServicePage implements OnInit {
     this.servicioForm = this.createForm();
     
     this.currentUser = this.authService.getCurrentUser();
-    console.log("Edit service provider:", this.currentUser);
     
     // Obtener parámetros de la ruta
     this.serviceId = parseInt(this.route.snapshot.paramMap.get('id') || '0');
@@ -154,10 +153,9 @@ export class ProviderEditServicePage implements OnInit {
       
       if (profile) {
         this.providerId = profile.id;
-        console.log('Provider ID obtenido del backend:', this.providerId);
       }
     } catch (error) {
-      console.error('Error obteniendo provider ID del backend:', error);
+      console.error('Error obteniendo provider ID del backend');
     }
   }
 
@@ -206,7 +204,7 @@ export class ProviderEditServicePage implements OnInit {
         this.isSearching = false;
       },
       error: (error) => {
-        console.error('Error en autocompletado:', error);
+        console.error('Error en autocompletado');
         this.addressSuggestions = [];
         this.showAddressSuggestions = false;
         this.isSearching = false;
@@ -231,7 +229,6 @@ export class ProviderEditServicePage implements OnInit {
         return;
       }
       
-      console.log('Obteniendo servicio con providerId:', this.providerId, 'serviceId:', this.serviceId);
       
       this.serviceData = await this.providerService.getProviderServiceById(
         this.providerId, 
@@ -276,7 +273,7 @@ export class ProviderEditServicePage implements OnInit {
       this.loadExistingPortfolioImages();
 
     } catch (error: any) {
-      console.error('Error cargando servicio:', error);
+      console.error('Error cargando servicio');
       await this.presentAlert('Error', 'No se pudo cargar el servicio');
       this.goBack();
     } finally {
@@ -401,7 +398,7 @@ export class ProviderEditServicePage implements OnInit {
         try {
           newUploadedUrls = await this.uploadPortfolioImages(newImages);
         } catch (error) {
-          console.error('Error subiendo imágenes:', error);
+          console.error('Error subiendo imágenes');
           await loading.dismiss();
           await this.presentAlert('Error', 'Error al subir imágenes. Intenta nuevamente.');
           this.isSaving = false;
@@ -431,7 +428,6 @@ export class ProviderEditServicePage implements OnInit {
       }
       // ══════════════════════════════════════════════════════════════════
 
-      console.log('Datos a actualizar:', serviceData);
 
       // Llamar al servicio para actualizar
       await this.providerService.updateProviderService(
@@ -452,7 +448,7 @@ export class ProviderEditServicePage implements OnInit {
 
     } catch (error: any) {
       await loading.dismiss();
-      console.error('Error actualizando servicio:', error);
+      console.error('Error actualizando servicio');
       await this.presentAlert('Error', error.message || 'No se pudo actualizar el servicio');
     } finally {
       this.isSaving = false;
@@ -755,11 +751,11 @@ export class ProviderEditServicePage implements OnInit {
           if (data.secure_url) {
             uploadedUrls.push(data.secure_url);
           } else {
-            console.error('Respuesta sin URL:', data);
+            console.error('Respuesta sin URL');
           }
           
         } catch (error) {
-          console.error(`Error subiendo imagen ${i}:`, error);
+          console.error('Error subiendo imagen');
         }
       }
 
@@ -768,7 +764,7 @@ export class ProviderEditServicePage implements OnInit {
       
     } catch (error) {
       this.uploadingImages = false;
-      console.error('Error general en upload:', error);
+      console.error('Error general en upload');
       throw error;
     }
   }

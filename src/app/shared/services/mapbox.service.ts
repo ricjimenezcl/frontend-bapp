@@ -90,11 +90,9 @@ export class MapboxService {
     const cacheKey = `${lat.toFixed(4)},${lng.toFixed(4)}`;
     const cached = this.reverseGeocodeCache.get(cacheKey);
     if (cached && Date.now() - cached.timestamp < this.REVERSE_CACHE_TTL) {
-      console.log('[Cache HIT] Reverse:', cacheKey);
       return of(cached.data);
     }
 
-    console.log('[Cache MISS] Reverse:', cacheKey);
     const url = `${NOMINATIM_BASE}/reverse?lat=${lat}&lon=${lng}&format=json&addressdetails=1&accept-language=es`;
 
     return this.http.get<any>(url, {
@@ -117,7 +115,7 @@ export class MapboxService {
       }),
       shareReplay(1),
       catchError(err => {
-        console.error('Error reverse geocoding:', err);
+        console.error('Error reverse geocoding');
         return of(null);
       })
     );

@@ -59,7 +59,7 @@ export class FaceDetectionService {
       // console.log('[FACE_DETECTION] FaceMesh model loaded successfully');
     } catch (error) {
       this.modelLoading = false;
-      console.error('[FACE_DETECTION] Failed to load model:', error);
+      console.error('[FACE_DETECTION] Failed to load model');
       throw new Error(`Failed to load face detection model: ${error}`);
     }
   }
@@ -146,7 +146,7 @@ export class FaceDetectionService {
       return result;
 
     } catch (error) {
-      console.error('[FACE_DETECTION] Error during face detection:', error);
+      console.error('[FACE_DETECTION] Error during face detection');
       return {
         hasFace: false,
         faceCount: 0,

@@ -53,7 +53,7 @@ export class SessionService {
       return true;
 
     } catch (error) {
-      console.error('[SessionService] Error al verificar sesión:', error);
+      console.error('[SessionService] Error al verificar sesión');
       await this.handleInvalidSession();
       return false;
     } finally {
@@ -82,7 +82,7 @@ export class SessionService {
       // Por ahora, verificamos la sesión actual
       return await this.checkSession();
     } catch (error) {
-      console.error('[SessionService] Error al renovar sesión:', error);
+      console.error('[SessionService] Error al renovar sesión');
       return false;
     }
   }
@@ -103,7 +103,7 @@ export class SessionService {
       
       return expirationTime - currentTime < bufferTime;
     } catch (error) {
-      console.error('[SessionService] Error al decodificar token:', error);
+      console.error('[SessionService] Error al decodificar token');
       return true; // Considerar expirado si hay error
     }
   }

@@ -60,7 +60,7 @@ export class ProviderBookingsPage implements OnInit, OnDestroy {
           this.enrichWithClientData(bookings);
         },
         error: (err: any) => {
-          console.error('❌ [ProviderBookings] status:', err?.status, 'body:', err?.error);
+          console.error('❌ [ProviderBookings] Error cargando reservas');
           let errorMsg = 'Error cargando reservas';
           if (err?.status === 0) {
             errorMsg = 'Conectando al servidor...';
@@ -132,7 +132,7 @@ export class ProviderBookingsPage implements OnInit, OnDestroy {
         },
         error: async (err) => {
           await loading.dismiss();
-          console.error(err);
+          console.error('Error al procesar reserva');
           this.showToast('Error al confirmar reserva', 'danger');
         }
       });
@@ -164,7 +164,7 @@ export class ProviderBookingsPage implements OnInit, OnDestroy {
                 },
                 error: async (err) => {
                   await loading.dismiss();
-                  console.error(err);
+                  console.error('Error al procesar reserva');
                   this.showToast('Error al rechazar reserva', 'danger');
                 }
               });
@@ -197,7 +197,7 @@ export class ProviderBookingsPage implements OnInit, OnDestroy {
                 },
                 error: async (err) => {
                   await loading.dismiss();
-                  console.error(err);
+                  console.error('Error al procesar reserva');
                   this.showToast('Error al completar la reserva', 'danger');
                 }
               });

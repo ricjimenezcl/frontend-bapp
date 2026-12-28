@@ -129,8 +129,7 @@ export class SettingsPage implements OnInit {
         const currentUser = this.authService.getCurrentUser();
         if (currentUser) {
           (currentUser as any).avatar = imageUrl;
-          // Guardar en localStorage
-          localStorage.setItem('user_data', JSON.stringify(currentUser));
+          this.authService.setUser(currentUser);
         }
 
         const success = await this.alertCtrl.create({

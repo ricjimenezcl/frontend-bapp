@@ -23,6 +23,106 @@ export const MAP_STYLES = {
 
 export type MapStyleKey = keyof typeof MAP_STYLES;
 
+const DEFAULT_AVATAR = 'assets/images/default-avatar.png';
+
+/** Solo se admiten URLs web y datos raster, nunca HTML o SVG como imagen. */
+export function resolveProviderPopupAvatar(value: unknown): string {
+  if (typeof value !== 'string' || !value) return DEFAULT_AVATAR;
+  if (/^data:image\/(?:png|jpeg|webp|gif);base64,[a-z0-9+/]+={0,2}$/i.test(value)) return value;
+  if (/^[a-z0-9+/]+={0,2}$/i.test(value)) return `data:image/jpeg;base64,${value}`;
+  if (!/^https?:\/\//i.test(value) || /[\s"'<>\\]/.test(value)) return DEFAULT_AVATAR;
+  try {
+    const url = new URL(value);
+    if ((url.protocol === 'https:' || url.protocol === 'http:') && !url.username && !url.password) {
+      return url.href;
+    }
+  } catch {
+    // Los datos que no son una URL o una imagen raster válida usan el avatar predeterminado.
+  }
+  return DEFAULT_AVATAR;
+}
+
+/** Construye el contenido del popup sin interpretar datos del proveedor como HTML. */
+export function createProviderPreviewContent(properties: any, onViewProfile: () => void): HTMLElement {
+  const root = document.createElement('div');
+  root.className = 'provider-popup';
+  const header = document.createElement('div');
+  header.className = 'popup-header';
+  const name = String(properties.business_name || properties.full_name || '');
+  const avatar = document.createElement('img');
+  avatar.className = 'popup-avatar';
+  avatar.alt = name;
+  avatar.addEventListener('error', () => {
+    avatar.src = DEFAULT_AVATAR;
+  }, { once: true });
+  avatar.src = resolveProviderPopupAvatar(properties.avatar);
+  header.appendChild(avatar);
+
+  const info = document.createElement('div');
+  info.className = 'popup-header-info';
+  const heading = document.createElement('h3');
+  heading.className = 'provider-name';
+  heading.textContent = name;
+  info.appendChild(heading);
+
+  const rating = Number(properties.rating_avg) || 0;
+  const reviewCount = Number(properties.total_reviews) || 0;
+  if (rating > 0) {
+    const ratingRow = document.createElement('div');
+    ratingRow.className = 'popup-rating';
+    const star = document.createElement('ion-icon');
+    star.setAttribute('name', 'star');
+    star.className = 'icon-star';
+    ratingRow.appendChild(star);
+    const value = document.createElement('span');
+    value.textContent = rating.toFixed(1);
+    ratingRow.appendChild(value);
+    if (reviewCount > 0 && Number.isFinite(reviewCount)) {
+      const count = document.createElement('span');
+      count.className = 'text-muted';
+      count.textContent = `(${reviewCount})`;
+      ratingRow.appendChild(count);
+    }
+    info.appendChild(ratingRow);
+  } else {
+    const label = document.createElement('span');
+    label.className = 'text-muted';
+    label.textContent = 'Nuevo';
+    info.appendChild(label);
+  }
+  header.appendChild(info);
+  root.appendChild(header);
+
+  const addRow = (iconName: string, iconClass: string, text: string) => {
+    const row = document.createElement('p');
+    row.className = 'popup-row';
+    const icon = document.createElement('ion-icon');
+    icon.setAttribute('name', iconName);
+    icon.className = iconClass;
+    row.append(icon, document.createTextNode(text));
+    root.appendChild(row);
+  };
+  if (properties.service_name) addRow('pricetag-outline', 'icon-star', String(properties.service_name));
+  const distanceNum = Number(properties.distance);
+  const distance = distanceNum > 0 && Number.isFinite(distanceNum) ? `${distanceNum.toFixed(1)} km` : 'No disponible';
+  const rateNum = Number(properties.hourly_rate);
+  const rate = rateNum > 0 && Number.isFinite(rateNum) ? `$${rateNum.toLocaleString('es-CL')}` : 'A consultar';
+  addRow('location-outline', 'icon-location', distance);
+  addRow('cash-outline', 'icon-money', `${rate} / hora`);
+
+  const action = document.createElement('div');
+  action.className = 'popup-action';
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'btn-details';
+  button.dataset['providerPopupAction'] = 'view-profile';
+  button.textContent = 'Ver perfil';
+  button.addEventListener('click', onViewProfile);
+  action.appendChild(button);
+  root.appendChild(action);
+  return root;
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -89,7 +189,7 @@ export class MapService {
     });
 
     this.map.on('error', (e) => {
-      console.error('Error en el mapa:', e.error);
+      console.error('Error en el mapa');
     });
 
     this.map.on('style.load', () => {
@@ -113,7 +213,7 @@ export class MapService {
   addCustomMarker(
     lngLat: [number, number],
     element: HTMLElement,
-    popupContent?: string,
+    popupContent?: HTMLElement,
     type: 'user' | 'provider' = 'provider',
     id?: number
   ): maplibregl.Marker {
@@ -130,7 +230,7 @@ export class MapService {
         closeButton: true,
         closeOnClick: false,
         maxWidth: '280px'
-      }).setHTML(popupContent);
+      }).setDOMContent(popupContent);
 
       marker.setPopup(popup);
     }
@@ -395,17 +495,6 @@ export class MapService {
   }
 
   /**
-   * Resuelve la URL de avatar del proveedor para usar en HTML plano (fuera de Angular).
-   * Misma lógica que ProviderImagePipe (shared/pipes/provider-image.pipe.ts).
-   */
-  private resolveAvatarUrl(value: string | null | undefined): string {
-    const DEFAULT_AVATAR = 'assets/images/default-avatar.png';
-    if (!value) return DEFAULT_AVATAR;
-    if (value.startsWith('http://') || value.startsWith('https://') || value.startsWith('data:')) return value;
-    return 'data:image/jpeg;base64,' + value;
-  }
-
-  /**
    * Popup informativo (no modal) con la información básica del proveedor y un
    * botón "Ver perfil". Equivalente al popup del marcador de proveedor en el
    * proyecto web (service-map.component.ts → createProviderPopup), implementado
@@ -416,38 +505,6 @@ export class MapService {
 
     this.activePreviewPopup?.remove();
 
-    const name = properties.business_name || properties.full_name || '';
-    const avatarUrl = this.resolveAvatarUrl(properties.avatar);
-    const rating = Number(properties.rating_avg) || 0;
-    const reviewCount = properties.total_reviews || 0;
-    const category = properties.service_name || '';
-    const distanceNum = Number(properties.distance);
-    const distance = distanceNum > 0 ? `${distanceNum.toFixed(1)} km` : 'No disponible';
-    const rateNum = Number(properties.hourly_rate);
-    const rate = rateNum > 0 ? `$${rateNum.toLocaleString('es-CL')}` : 'A consultar';
-
-    const ratingHtml = rating > 0
-      ? `<div class="popup-rating"><ion-icon name="star" class="icon-star"></ion-icon><span>${rating.toFixed(1)}</span>${reviewCount > 0 ? `<span class="text-muted">(${reviewCount})</span>` : ''}</div>`
-      : `<span class="text-muted">Nuevo</span>`;
-
-    const html = `
-      <div class="provider-popup">
-        <div class="popup-header">
-          <img class="popup-avatar" src="${avatarUrl}" alt="${name}" onerror="this.src='assets/images/default-avatar.png'" />
-          <div class="popup-header-info">
-            <h3 class="provider-name">${name}</h3>
-            ${ratingHtml}
-          </div>
-        </div>
-        ${category ? `<p class="popup-row"><ion-icon name="pricetag-outline" class="icon-star"></ion-icon>${category}</p>` : ''}
-        <p class="popup-row"><ion-icon name="location-outline" class="icon-location"></ion-icon>${distance}</p>
-        <p class="popup-row"><ion-icon name="cash-outline" class="icon-money"></ion-icon>${rate} / hora</p>
-        <div class="popup-action">
-          <button type="button" class="btn-details" data-provider-popup-action="view-profile">Ver perfil</button>
-        </div>
-      </div>
-    `;
-
     const popup = new maplibregl.Popup({
       offset: [0, -14],
       closeButton: true,
@@ -455,15 +512,11 @@ export class MapService {
       maxWidth: '260px'
     })
       .setLngLat(coordinates)
-      .setHTML(html)
+      .setDOMContent(createProviderPreviewContent(properties, () => {
+        popup.remove();
+        this.clusterPointClickSubject.next(properties);
+      }))
       .addTo(this.map);
-
-    const popupEl = popup.getElement();
-    const viewProfileBtn = popupEl?.querySelector('[data-provider-popup-action="view-profile"]');
-    viewProfileBtn?.addEventListener('click', () => {
-      popup.remove();
-      this.clusterPointClickSubject.next(properties);
-    });
 
     this.activePreviewPopup = popup;
   }

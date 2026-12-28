@@ -44,14 +44,6 @@ async function nativeRequest(req: any): Promise<HttpResponse<any>> {
     headers['Content-Type'] = 'application/json';
   }
 
-  // Debug: verificar que el token está presente antes de enviar
-  const hasAuth = !!(headers['Authorization'] || headers['authorization']);
-  console.log(`[NativeHTTP] → ${req.method} ${req.urlWithParams}`, {
-    hasAuth,
-    authPrefix: hasAuth ? (headers['Authorization'] || headers['authorization'])?.substring(0, 20) + '...' : 'MISSING ❌',
-    headerKeys: Object.keys(headers)
-  });
-
   let response: any;
   try {
     response = await CapacitorHttp.request({
@@ -65,11 +57,7 @@ async function nativeRequest(req: any): Promise<HttpResponse<any>> {
     });
   } catch (err: any) {
     // Error de red (sin conexión, timeout, etc.)
-    console.error('[NativeHTTP] Network error:', {
-      url: req.urlWithParams,
-      method: req.method,
-      error: err
-    });
+    console.error('[NativeHTTP] Network error');
     throw new HttpErrorResponse({
       error: {
         message: err.message || 'Network error',
@@ -86,11 +74,7 @@ async function nativeRequest(req: any): Promise<HttpResponse<any>> {
 
   // Errores HTTP (4xx, 5xx) deben llegar al errorInterceptor como HttpErrorResponse
   if (response.status >= 400) {
-    console.error('[NativeHTTP] HTTP error:', {
-      status: response.status,
-      url: req.urlWithParams,
-      errorData: response.data
-    });
+    console.error('[NativeHTTP] HTTP error:', response.status);
     throw new HttpErrorResponse({
       error: response.data,
       headers: responseHeaders,
@@ -99,13 +83,6 @@ async function nativeRequest(req: any): Promise<HttpResponse<any>> {
       url: req.url,
     });
   }
-
-  // ✅ Log exitoso para debugging en producción
-  console.log('[NativeHTTP] Success:', {
-    status: response.status,
-    url: req.urlWithParams,
-    method: req.method
-  });
 
   return new HttpResponse({
     body: response.data,

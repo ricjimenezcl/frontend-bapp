@@ -1,14 +1,16 @@
 // auth.service.ts (versión corregida)
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { Observable, BehaviorSubject, forkJoin, throwError } from 'rxjs';
-import { tap, catchError, map } from 'rxjs/operators';
+import { Observable, BehaviorSubject, forkJoin, throwError, from } from 'rxjs';
+import { tap, catchError, map, concatMap } from 'rxjs/operators';
 import { environment } from '../../../../environments/environment';
 import { SocialAuthService, SocialUser } from '@abacritt/angularx-social-login';
 import { ProviderService, ProviderProfile, ServiceProviderData } from '../../../features/provider/services/provider.service';
 import { ProfileCompletionService } from '../../../core/services/profile-completion.service';
 import { StorageService } from '../../../core/storage/storage.service';
 import { Capacitor } from '@capacitor/core';
+import { NATIVE_CREDENTIAL_INTEGRATION } from '../../../core/storage/native-credential-integration';
+import { SecureSessionCoordinator } from '../../../core/storage/secure-session-coordinator';
 
 // Interfaces exportadas
 export interface User {
@@ -23,7 +25,7 @@ export interface User {
   picture?: string;
   verified?: boolean;
   status?: string;
-  token?: string; // Alias para compatibilidad
+  token?: string;
   refresh_token?: string;
   terms_accepted?: boolean;
   is_new_user?: boolean;
@@ -31,7 +33,6 @@ export interface User {
 }
 
 export interface UserProfile extends User {
-  // Datos extendidos del perfil de proveedor
   id_contacto?: number;
   full_name: string;
   phone: string;
@@ -39,7 +40,6 @@ export interface UserProfile extends User {
   bio?: string;
   avatar?: string | null;
   rating_avg?: number;
-  status?: string;
   created_at?: string;
   updated_at?: string;
 }
@@ -50,27 +50,38 @@ export interface LoginRolesResponse {
   multiple_roles: boolean;
 }
 
-@Injectable({
-  providedIn: 'root'
-})
+@Injectable({ providedIn: 'root' })
 export class AuthService {
   private apiUrl = environment.apiUrl;
   private readonly storageService = inject(StorageService);
   private readonly socialAuthService = inject(SocialAuthService);
-  
-  // Subject para datos básicos del usuario
+  private readonly nativeCredentialIntegration = inject(NATIVE_CREDENTIAL_INTEGRATION);
+  private secureSessionCoordinator: SecureSessionCoordinator | null = null;
+  private secureSessionQueue: Promise<void> = Promise.resolve();
+  private secureSessionReady: Promise<void> = Promise.resolve();
+  private secureModeReady = false;
+  private secureModeInitError: Error | null = null;
+  private secureModeFailed = false;
+  private secureModeInitialized = false;
+  private nativeLogoutPending = false;
+  private requiresReauthentication = false;
+  private readonly reauthenticationRequiredSubject = new BehaviorSubject<boolean>(false);
+  readonly reauthenticationRequired$ = this.reauthenticationRequiredSubject.asObservable();
+  private sessionGeneration = 0;
+  private readonly sessionReady: Promise<void>;
+  private readonly secureNativeMode: boolean;
+  private readonly initializationBarrier: Promise<void>;
+  private userSessionCredentials: { accessToken: string; refreshToken?: string } | null = null;
+  private profileTokenAccessors = new WeakMap<UserProfile, { accessToken: string; refreshToken?: string }>();
+  private profileCredentialViews = new WeakSet<UserProfile>();
+  private profileRestoreSafeValues = new WeakMap<UserProfile, Pick<UserProfile, 'token' | 'access_token'>>();
+
   private currentUserSubject = new BehaviorSubject<User | null>(null);
   public currentUser$ = this.currentUserSubject.asObservable();
-  
-  // Subject para datos completos del perfil
   private userProfileSubject = new BehaviorSubject<UserProfile | null>(null);
   public userProfile$ = this.userProfileSubject.asObservable();
-  
-  // Subject para servicios del proveedor
   private providerServicesSubject = new BehaviorSubject<ServiceProviderData[]>([]);
   public providerServices$ = this.providerServicesSubject.asObservable();
-  
-  // Subject para estado de carga
   private isLoadingSubject = new BehaviorSubject<boolean>(false);
   public isLoading$ = this.isLoadingSubject.asObservable();
 
@@ -78,105 +89,283 @@ export class AuthService {
     private http: HttpClient,
     private profileCompletion: ProfileCompletionService
   ) {
-    this.loadUserFromStorage();
+    this.secureNativeMode = Capacitor.isNativePlatform() && this.nativeCredentialIntegration.isEnabled();
+    if (this.secureNativeMode) this.storageService.bindSecureModeWithoutCoordinator();
+    this.sessionReady = this.loadUserFromStorage();
+    this.initializationBarrier = this.sessionReady;
   }
 
-  /**
-   * Carga los datos del usuario desde localStorage al iniciar
-   */
-  private loadUserFromStorage(): void {
-    console.log('Cargando datos desde localStorage...');
-    
-    // Cargar datos básicos del usuario
+  private loadUserFromStorage(): Promise<void> {
+    const secureNativeMode = this.secureNativeMode;
     const userData = localStorage.getItem('user_data');
     const token = localStorage.getItem('token');
-    
-    if (userData && token) {
-      try {
-        const user = JSON.parse(userData) as User;
-        const userWithToken: User = {
-          ...user,
-          token: token,
-          access_token: token // Mantener compatibilidad
-        };
-        this.currentUserSubject.next(userWithToken);
-        console.log('Usuario cargado desde localStorage:', userWithToken);
-      } catch (error) {
-        console.error('Error parseando user_data:', error);
-        this.clearLocalStorage();
+    let restored = Promise.resolve();
+
+    if (secureNativeMode) {
+      restored = this.restoreNativeSecureSession();
+    } else {
+      if (userData && token) {
+        try {
+          const user = JSON.parse(userData) as User;
+          this.currentUserSubject.next({ ...user, token, access_token: token });
+        } catch {
+          this.clearLocalStorage();
+        }
+      } else if (userData) {
+        const generation = this.sessionGeneration;
+        restored = this.storageService.initialize()
+          .then(() => this.storageService.getAccessToken())
+          .then(storedToken => {
+            if (!storedToken || this.currentUserSubject.value || generation !== this.sessionGeneration) return;
+            try {
+              const user = JSON.parse(userData) as User;
+              this.currentUserSubject.next({ ...user, token: storedToken, access_token: storedToken });
+            } catch { /* datos de perfil inválidos */ }
+          }).catch(() => undefined);
       }
     }
 
-    // Si no hay token en localStorage (modo nativo endurecido), intentar cargarlo desde SQLite.
-    if (userData && !token) {
-      this.storageService.getAccessToken().then((storedToken) => {
-        if (!storedToken) return;
+    if (!secureNativeMode) {
+      const profileData = localStorage.getItem('user_profile');
+      if (profileData) {
+        try { this.userProfileSubject.next(JSON.parse(profileData) as UserProfile); }
+        catch { localStorage.removeItem('user_profile'); }
+      }
+      const servicesData = localStorage.getItem('provider_services');
+      if (servicesData) {
+        try { this.providerServicesSubject.next(JSON.parse(servicesData) as ServiceProviderData[]); }
+        catch { localStorage.removeItem('provider_services'); }
+      }
+    }
+    return restored;
+  }
+
+  /** Espera la restauración inicial antes de evaluar rutas protegidas. */
+  waitForSessionReady(): Promise<void> {
+    return Promise.all([this.sessionReady, this.secureSessionQueue]).then(() => undefined);
+  }
+
+  private restoreNativeSecureSession(): Promise<void> {
+    this.secureSessionReady = (async () => {
+      await this.storageService.initialize();
+      const coordinator = await this.nativeCredentialIntegration.openSession();
+      this.secureSessionCoordinator = coordinator;
+      this.storageService.bindSecureSessionCoordinator(coordinator, true);
+      const hasLegacyCredentials = await this.storageService.hasLegacyCredentials();
+      try {
+        await coordinator.restore();
+      } catch {
+        this.secureModeFailed = true;
+        this.secureModeInitError = new Error('No se pudo restaurar la sesión segura');
+        this.requiresReauthentication = true;
+        this.reauthenticationRequiredSubject.next(true);
+        this.sessionGeneration++;
         try {
-          const user = JSON.parse(userData) as User;
-          const userWithToken: User = {
-            ...user,
-            token: storedToken,
-            access_token: storedToken,
-          };
-          this.currentUserSubject.next(userWithToken);
+          await coordinator.requireReauthentication();
         } catch {
-          // noop
+          // Mantener modo seguro fallido y no exponer credenciales legacy.
         }
-      }).catch(() => undefined);
-    }
-    
-    // Cargar perfil completo
-    const profileData = localStorage.getItem('user_profile');
-    if (profileData) {
-      try {
-        const profile = JSON.parse(profileData) as UserProfile;
-        this.userProfileSubject.next(profile);
-        console.log('Perfil cargado desde localStorage:', profile);
-      } catch (error) {
-        console.error('Error parseando user_profile:', error);
-        localStorage.removeItem('user_profile');
+        await this.clearLegacyCredentialCopies();
+        this.secureModeInitialized = true;
+        this.secureModeReady = true;
+        this.storageService.completeSecureModeInitialization();
+        return;
       }
-    }
-    
-    // Cargar servicios del proveedor
-    const servicesData = localStorage.getItem('provider_services');
-    if (servicesData) {
-      try {
-        const services = JSON.parse(servicesData) as ServiceProviderData[];
-        this.providerServicesSubject.next(services);
-        console.log('Servicios cargados desde localStorage:', services.length, 'servicios');
-      } catch (error) {
-        console.error('Error parseando provider_services:', error);
-        localStorage.removeItem('provider_services');
+
+      if (coordinator.getState() === 'authenticated') {
+        const storedUser = localStorage.getItem('user_data');
+        const credentials = coordinator.getCredentials();
+        const [legacyCopiesPresent, sqliteUser] = await Promise.all([
+          this.storageService.hasLegacyCredentials(), this.storageService.getCurrentUser(),
+        ]);
+        if (!credentials) {
+          this.requiresReauthentication = true;
+          this.reauthenticationRequiredSubject.next(true);
+          await coordinator.requireReauthentication();
+          await this.clearLegacyCredentialCopies();
+          this.secureModeInitialized = true;
+          this.secureModeReady = true;
+          this.storageService.completeSecureModeInitialization();
+          return;
+        }
+        try {
+          const user = storedUser
+            ? JSON.parse(storedUser) as User
+            : sqliteUser ? { ...sqliteUser, id: sqliteUser.id, email: sqliteUser.email, role: sqliteUser.role } as User : null;
+          this.userSessionCredentials = credentials;
+          if (legacyCopiesPresent) await this.clearLegacyCredentialCopiesExceptUser();
+          if (user) {
+            const { token: _token, access_token: _accessToken, refresh_token: _refreshToken, ...persistedUser } = user;
+            localStorage.setItem('user_data', JSON.stringify(persistedUser));
+            this.currentUserSubject.next({ ...persistedUser, token: '', access_token: '' });
+            const profileJson = localStorage.getItem('user_profile');
+            if (profileJson) {
+              const profile = { ...(JSON.parse(profileJson) as UserProfile), token: '', access_token: '' };
+              this.userProfileSubject.next(profile);
+              this.profileRestoreSafeValues.set(profile, { token: '', access_token: '' });
+            }
+          } else {
+            this.currentUserSubject.next(null);
+          }
+        } catch {
+          this.requiresReauthentication = true;
+          this.reauthenticationRequiredSubject.next(true);
+          await coordinator.requireReauthentication();
+          await this.clearLegacyCredentialCopies();
+        }
+      } else if (hasLegacyCredentials) {
+        this.requiresReauthentication = true;
+        this.reauthenticationRequiredSubject.next(true);
+        await coordinator.requireReauthentication();
+        await this.clearLegacyCredentialCopies();
+      } else if (coordinator.requiresUserReauthentication()) {
+        this.requiresReauthentication = true;
+        this.reauthenticationRequiredSubject.next(true);
       }
+      this.secureModeInitialized = true;
+      this.secureModeReady = true;
+      this.storageService.completeSecureModeInitialization();
+    })().catch(async () => {
+      this.secureModeFailed = true;
+      this.requiresReauthentication = true;
+      this.reauthenticationRequiredSubject.next(true);
+      this.currentUserSubject.next(null);
+      await this.clearLegacyCredentialCopies().catch(() => undefined);
+      this.secureModeInitialized = true;
+      this.secureModeReady = false;
+    });
+    return this.secureSessionReady;
+  }
+
+  private async clearLegacyCredentialCopies(): Promise<void> {
+    try {
+      await this.storageService.clearLegacyCredentials();
+    } finally {
+      for (const key of ['token', 'refresh_token', 'auth_access_token', 'auth_refresh_token', 'user_data', 'user_profile']) {
+        localStorage.removeItem(key);
+      }
+      localStorage.removeItem('provider_services');
+      this.clearPersistedStateToken();
+      this.profileTokenAccessors = new WeakMap();
+      this.profileCredentialViews = new WeakSet();
+      this.profileRestoreSafeValues = new WeakMap();
     }
+  }
+
+  getSecureSessionInitializationError(): Error | null {
+    return this.secureModeInitError;
+  }
+
+  private async clearLegacyCredentialCopiesExceptUser(): Promise<void> {
+    await this.storageService.clearLegacyCredentials();
+    for (const key of ['token', 'refresh_token', 'auth_access_token', 'auth_refresh_token']) {
+      localStorage.removeItem(key);
+    }
+    for (const key of ['user_current_user', 'user_user_profile', 'user_provider_services']) {
+      localStorage.removeItem(key);
+    }
+    this.clearPersistedStateToken();
+    this.profileTokenAccessors = new WeakMap();
+    this.profileCredentialViews = new WeakSet();
+    this.profileRestoreSafeValues = new WeakMap();
+  }
+
+  private clearPersistedStateToken(): void {
+    const storedState = localStorage.getItem('app-state');
+    if (!storedState) return;
+    try {
+      const state = JSON.parse(storedState);
+      delete state.token;
+      localStorage.setItem('app-state', JSON.stringify(state));
+    } catch {
+      localStorage.removeItem('app-state');
+    }
+  }
+
+  needsReauthentication(): boolean {
+    return this.requiresReauthentication;
+  }
+
+  async requireNativeReauthentication(): Promise<void> {
+    if (!Capacitor.isNativePlatform()) return;
+    this.requiresReauthentication = true;
+    this.reauthenticationRequiredSubject.next(true);
+    this.sessionGeneration++;
+    this.currentUserSubject.next(null);
+    this.userProfileSubject.next(null);
+    this.providerServicesSubject.next([]);
+    if (!this.secureSessionCoordinator) {
+      this.secureSessionCoordinator = await this.nativeCredentialIntegration.openSession();
+      this.storageService.bindSecureSessionCoordinator(this.secureSessionCoordinator, true);
+      this.secureModeReady = true;
+    }
+    await this.secureSessionCoordinator.requireReauthentication();
+    await this.clearLegacyCredentialCopies();
+    void this.socialAuthService.signOut().catch(() => undefined);
+    this.profileCompletion.reset();
   }
 
   /**
    * Establece los datos del usuario (login)
    */
   setUser(user: User, token?: string): void {
-    if (!user) {
-      console.error('Intento de establecer usuario null');
-      return;
-    }
-
+    if (!user) return;
+    this.sessionGeneration++;
     const userWithToken: User = {
       ...user,
       token: token || user.token || user.access_token,
       access_token: token || user.access_token || user.token || ''
     };
-
-    console.log('Estableciendo usuario:', userWithToken);
-    
-    localStorage.setItem('user_data', JSON.stringify(userWithToken));
-    
-    if (token) {
-      this.persistTokens(token, userWithToken.refresh_token);
-    } else if (userWithToken.token) {
-      this.persistTokens(userWithToken.token, userWithToken.refresh_token);
+    const accessToken = token || userWithToken.access_token || userWithToken.token;
+    const secureNativeMode = this.secureNativeMode;
+    if (secureNativeMode && this.nativeLogoutPending) return;
+    if (secureNativeMode && this.requiresReauthentication && !accessToken) return;
+    if (secureNativeMode) {
+      const generation = this.sessionGeneration;
+      const { token: _token, access_token: _accessToken, refresh_token: _refreshToken, ...persistedUser } = userWithToken;
+      this.secureSessionQueue = this.secureSessionQueue.catch(() => undefined)
+        .then(async () => {
+          await this.initializationBarrier;
+          if (generation !== this.sessionGeneration) throw new Error('Operación de sesión cancelada');
+          if (!this.secureSessionCoordinator) {
+            this.secureSessionCoordinator = await this.nativeCredentialIntegration.openSession();
+            this.storageService.bindSecureSessionCoordinator(this.secureSessionCoordinator, true);
+          }
+          const currentCredentials = this.secureSessionCoordinator.getCredentials();
+          const nextAccessToken = accessToken || currentCredentials?.accessToken;
+          if (!nextAccessToken) throw new Error('No hay sesión segura activa');
+          const refreshToken = userWithToken.refresh_token || currentCredentials?.refreshToken;
+          const credentials = refreshToken ? { accessToken: nextAccessToken, refreshToken } : { accessToken: nextAccessToken };
+          await this.storageService.setSecureSession(credentials);
+          if (generation !== this.sessionGeneration || !this.secureSessionCoordinator.getAccessToken()) {
+            throw new Error('Operación de sesión cancelada');
+          }
+          await this.clearLegacyCredentialCopiesExceptUser();
+          if (generation !== this.sessionGeneration) throw new Error('Operación de sesión cancelada');
+          localStorage.setItem('user_data', JSON.stringify(persistedUser));
+          this.requiresReauthentication = false;
+          this.secureModeFailed = false;
+          this.secureModeReady = true;
+          this.storageService.completeSecureModeInitialization();
+          this.reauthenticationRequiredSubject.next(false);
+          this.userSessionCredentials = credentials;
+          this.currentUserSubject.next({ ...persistedUser, token: '', access_token: '' });
+        })
+        .catch(async () => {
+          if (generation !== this.sessionGeneration) throw new Error('Operación de sesión cancelada');
+          this.requiresReauthentication = true;
+          this.reauthenticationRequiredSubject.next(true);
+          this.currentUserSubject.next(null);
+          await this.secureSessionCoordinator?.requireReauthentication().catch(() => undefined);
+          await this.clearLegacyCredentialCopies();
+          throw new Error('No se pudo guardar la sesión segura');
+        });
+      return;
     }
-    
+
+    const { token: _token, access_token: _accessToken, refresh_token: _refreshToken, ...persistedUser } = userWithToken;
+    localStorage.setItem('user_data', JSON.stringify(persistedUser));
+    if (accessToken) this.persistTokens(accessToken, userWithToken.refresh_token);
     this.currentUserSubject.next(userWithToken);
   }
 
@@ -221,9 +410,18 @@ export class AuthService {
       updated_at: profile.updated_at
     };
 
-    console.log('Estableciendo perfil completo:', updatedProfile);
-    
-    localStorage.setItem('user_profile', JSON.stringify(updatedProfile));
+    if (Capacitor.isNativePlatform() && this.nativeCredentialIntegration.isEnabled()) {
+      const { token: _token, access_token: _accessToken, refresh_token: _refreshToken, ...profileWithoutCredentials } = updatedProfile;
+      const safeProfile = profileWithoutCredentials as UserProfile;
+      if (this.userSessionCredentials) this.profileTokenAccessors.set(safeProfile, this.userSessionCredentials);
+      this.profileCredentialViews.add(safeProfile);
+      localStorage.setItem('user_profile', JSON.stringify(profileWithoutCredentials));
+      this.userProfileSubject.next(safeProfile);
+      return safeProfile;
+    }
+
+    const { token: _token, access_token: _accessToken, refresh_token: _refreshToken, ...persistedProfile } = updatedProfile;
+    localStorage.setItem('user_profile', JSON.stringify(persistedProfile));
     this.userProfileSubject.next(updatedProfile);
     
     return updatedProfile;
@@ -266,8 +464,6 @@ export class AuthService {
     const currentUser = this.getCurrentUser();
     const providerId = currentUser?.provider_id || currentUser?.id;
     
-    console.log('Cargando datos completos para proveedor ID:', providerId);
-    
     if (!providerId) {
       this.isLoadingSubject.next(false);
       throw new Error('Usuario no autenticado o sin ID de proveedor');
@@ -283,11 +479,6 @@ export class AuthService {
       })),
       tap({
         next: (results) => {
-          console.log('Datos completos recibidos del backend:', {
-            profile: results.profile,
-            servicios: results.services.length
-          });
-          
           // Crear perfil completo
           const userProfile: Partial<UserProfile> = {
             ...currentUser,
@@ -305,7 +496,7 @@ export class AuthService {
           console.log('Datos completos guardados exitosamente');
         },
         error: (error) => {
-          console.error('Error en loadCompleteProviderData:', error);
+          console.error('Error en loadCompleteProviderData');
           this.isLoadingSubject.next(false);
         }
       }),
@@ -320,14 +511,34 @@ export class AuthService {
    * Obtiene el usuario actual (sincrónico)
    */
   getCurrentUser(): User | null {
-    return this.currentUserSubject.value;
+    const user = this.currentUserSubject.value;
+    if (!user || !this.secureNativeMode || !this.nativeCredentialIntegration.isEnabled()) return user;
+    return { ...user, token: '', access_token: '', refresh_token: undefined };
   }
 
   /**
    * Obtiene el perfil completo del usuario (sincrónico)
    */
   getUserProfile(): UserProfile | null {
-    return this.userProfileSubject.value;
+    let profile = this.userProfileSubject.value;
+    if (!profile && this.secureNativeMode && this.nativeCredentialIntegration.isEnabled()) {
+      const saved = localStorage.getItem('user_profile');
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved) as UserProfile;
+          const safeProfile = { ...parsed, token: '', access_token: '' };
+          const credentials = this.getEffectiveSessionCredentials();
+          if (credentials) this.profileTokenAccessors.set(safeProfile, credentials);
+          this.profileCredentialViews.add(safeProfile);
+          this.userProfileSubject.next(safeProfile);
+          profile = safeProfile;
+        } catch { localStorage.removeItem('user_profile'); }
+      }
+    }
+    if (!profile || !this.secureNativeMode || !this.nativeCredentialIntegration.isEnabled()) return profile;
+    if (this.profileCredentialViews.has(profile)) return profile;
+    const credentials = this.profileTokenAccessors.get(profile);
+    return { ...profile, token: credentials?.accessToken || '', access_token: credentials?.accessToken || '', refresh_token: undefined };
   }
 
   /**
@@ -362,11 +573,22 @@ export class AuthService {
    * Observables para suscribirse a cambios
    */
   getCurrentUserObservable(): Observable<User | null> {
-    return this.currentUser$;
+    return this.secureNativeMode && this.nativeCredentialIntegration.isEnabled()
+      ? this.currentUser$.pipe(map(user => user ? { ...user, token: '', access_token: '', refresh_token: undefined } : null))
+      : this.currentUser$;
   }
 
   getUserProfileObservable(): Observable<UserProfile | null> {
-    return this.userProfile$;
+    return this.secureNativeMode && this.nativeCredentialIntegration.isEnabled()
+      ? this.userProfile$.pipe(map(profile => {
+        if (!profile) return null;
+        if (this.profileCredentialViews.has(profile)) return profile;
+        const safeValues = this.profileRestoreSafeValues.get(profile);
+        if (safeValues) return { ...profile, ...safeValues };
+        const credentials = this.profileTokenAccessors.get(profile);
+        return { ...profile, token: credentials?.accessToken || '', access_token: credentials?.accessToken || '', refresh_token: undefined };
+      }))
+      : this.userProfile$;
   }
 
   getProviderServicesObservable(): Observable<ServiceProviderData[]> {
@@ -394,11 +616,59 @@ export class AuthService {
    */
   clearAllData(): void {
     console.log('Limpiando todos los datos...');
+    this.sessionGeneration++;
+    this.userSessionCredentials = null;
     this.clearLocalStorage();
     this.currentUserSubject.next(null);
     this.userProfileSubject.next(null);
     this.providerServicesSubject.next([]);
     this.isLoadingSubject.next(false);
+  }
+
+  private clearSecureSessionOnLogout(): Promise<void> {
+    if (!Capacitor.isNativePlatform()) return Promise.resolve();
+    if (this.nativeCredentialIntegration.isEnabled()) this.nativeLogoutPending = true;
+    if (this.nativeCredentialIntegration.isEnabled()) {
+      this.requiresReauthentication = true;
+      this.reauthenticationRequiredSubject.next(true);
+    }
+    const cleanup = async () => {
+      if (this.nativeCredentialIntegration.isEnabled() && !this.secureSessionCoordinator) {
+        this.secureSessionCoordinator = await this.nativeCredentialIntegration.openSession();
+        this.storageService.bindSecureSessionCoordinator(this.secureSessionCoordinator, true);
+        this.secureModeReady = true;
+      }
+      if (this.nativeCredentialIntegration.isEnabled() && this.secureSessionCoordinator) {
+        await this.secureSessionCoordinator.logout();
+      } else if (this.secureSessionCoordinator) {
+        this.secureSessionCoordinator = null;
+      }
+      this.requiresReauthentication = false;
+      this.secureModeFailed = false;
+      this.reauthenticationRequiredSubject.next(false);
+      await this.storageService.clearLegacyCredentials();
+      if (this.nativeCredentialIntegration.isEnabled()) {
+        this.secureModeReady = true;
+        this.secureModeInitialized = true;
+        this.storageService.completeSecureModeInitialization();
+      }
+      this.nativeLogoutPending = false;
+    };
+    this.secureSessionQueue = this.secureSessionQueue.catch(() => undefined).then(cleanup);
+    return this.secureSessionQueue;
+  }
+
+  private clearLegacySessionData(): void {
+    localStorage.removeItem('token');
+    localStorage.removeItem('refresh_token');
+    localStorage.removeItem('auth_access_token');
+    localStorage.removeItem('auth_refresh_token');
+    localStorage.removeItem('app-state');
+    localStorage.removeItem('user_data');
+    localStorage.removeItem('user_profile');
+    localStorage.removeItem('provider_services');
+    void this.storageService.clearLegacyCredentials().catch(() => undefined);
+    this.clearPersistedStateToken();
   }
 
   /**
@@ -410,24 +680,85 @@ export class AuthService {
     localStorage.removeItem('provider_services');
     localStorage.removeItem('token');
     localStorage.removeItem('refresh_token');
+    localStorage.removeItem('auth_access_token');
+    localStorage.removeItem('auth_refresh_token');
+    this.clearPersistedStateToken();
 
-    this.storageService.removeAccessToken().catch(() => undefined);
-    this.storageService.removeRefreshToken().catch(() => undefined);
+    if (Capacitor.isNativePlatform() && this.nativeCredentialIntegration.isEnabled()) {
+      this.requiresReauthentication = true;
+      this.currentUserSubject.next(null);
+      void this.clearSecureSessionOnLogout().catch(() => undefined);
+      return;
+    }
+
+    if (Capacitor.isNativePlatform() && this.secureSessionCoordinator) {
+      const generation = this.sessionGeneration;
+      this.requiresReauthentication = true;
+      this.secureSessionQueue = this.secureSessionQueue
+        .then(() => this.secureSessionCoordinator!.requireReauthentication())
+        .then(() => this.storageService.clearLegacyCredentials())
+        .catch(() => {
+          if (generation === this.sessionGeneration) this.requiresReauthentication = true;
+        });
+    } else {
+      this.storageService.removeAccessToken().catch(() => undefined);
+      this.storageService.removeRefreshToken().catch(() => undefined);
+    }
   }
 
   private persistTokens(accessToken: string, refreshToken?: string): void {
-    // En nativo priorizamos SQLite (menos expuesto que localStorage).
-    if (!Capacitor.isNativePlatform()) {
-      localStorage.setItem('token', accessToken);
-    }
-    this.storageService.setAccessToken(accessToken).catch(() => undefined);
+    if (Capacitor.isNativePlatform() && this.nativeCredentialIntegration.isEnabled()) return;
 
+    // Legacy/web path remains unchanged while native storage is not opted in.
+    if (!Capacitor.isNativePlatform()) localStorage.setItem('token', accessToken);
+    this.storageService.setAccessToken(accessToken).catch(() => undefined);
     if (refreshToken) {
-      if (!Capacitor.isNativePlatform()) {
-        localStorage.setItem('refresh_token', refreshToken);
-      }
+      if (!Capacitor.isNativePlatform()) localStorage.setItem('refresh_token', refreshToken);
       this.storageService.setRefreshToken(refreshToken).catch(() => undefined);
     }
+  }
+
+  async persistRefreshedCredentials(accessToken: string, refreshToken?: string, expectedAccessToken?: string): Promise<void> {
+    if (Capacitor.isNativePlatform() && this.nativeCredentialIntegration.isEnabled()) {
+      const generation = this.sessionGeneration;
+      await this.waitForSessionReady();
+      if (!this.secureSessionCoordinator || this.secureModeFailed || this.requiresReauthentication ||
+          generation !== this.sessionGeneration || (expectedAccessToken && this.getToken() !== expectedAccessToken)) {
+        throw new Error('Sesión segura nativa no inicializada');
+      }
+      const currentRefreshToken = refreshToken || this.secureSessionCoordinator.getCredentials()?.refreshToken;
+      const credentials = currentRefreshToken ? { accessToken, refreshToken: currentRefreshToken } : { accessToken };
+      await this.storageService.setSecureSession(credentials);
+      if (generation !== this.sessionGeneration || this.secureSessionCoordinator.getAccessToken() !== accessToken) {
+        throw new Error('Renovación de sesión cancelada');
+      }
+      this.userSessionCredentials = credentials;
+      this.syncUserTokensInMemory(accessToken);
+      this.secureModeFailed = false;
+      this.storageService.syncSecureSessionState();
+      return;
+    }
+    this.persistTokens(accessToken, refreshToken);
+  }
+
+  private syncUserTokensInMemory(accessToken: string): void {
+    const refreshToken = this.getEffectiveSessionCredentials()?.refreshToken;
+    const credentials = refreshToken ? { accessToken, refreshToken } : { accessToken };
+    const user = this.currentUserSubject.value;
+    if (user) this.currentUserSubject.next({ ...user, token: '', access_token: '' });
+    const profile = this.userProfileSubject.value;
+    if (profile) this.userProfileSubject.next({ ...profile, token: '', access_token: '' });
+    this.userSessionCredentials = credentials;
+    const updatedProfile = this.userProfileSubject.value;
+    if (updatedProfile) this.profileTokenAccessors.set(updatedProfile, credentials);
+  }
+
+  private getEffectiveSessionCredentials(): { accessToken: string; refreshToken?: string } | null {
+    return this.secureSessionCoordinator?.getCredentials() ?? this.userSessionCredentials;
+  }
+
+  private getEffectiveAccessToken(): string | null {
+    return this.secureSessionCoordinator?.getAccessToken() ?? null;
   }
 
   /**
@@ -450,8 +781,6 @@ export class AuthService {
 
     return this.http.post(`${this.apiUrl}/auth/login`, body).pipe(
       tap((response: any) => {
-        console.log('Respuesta de login:', response);
-
         if (!response || typeof response !== 'object' || !response.access_token) {
           throw new HttpErrorResponse({
             status: 401,
@@ -493,25 +822,21 @@ export class AuthService {
           };
         }
         
-        this.setUser(tempUser, response.access_token);
+        this.setUser({ ...tempUser, refresh_token: response.refresh_token }, response.access_token);
       }),
+      concatMap((response: any) => from(this.waitForSessionReady()).pipe(map(() => response))),
       catchError((error) => {
-        console.error('Error en login:', error);
+        console.error('Error en login');
         return throwError(() => error);
       })
     );
   }
 
   loginWithGoogle(idToken: string, role: string = 'CLIENT'): Observable<any> {
-    console.log('Enviando token Google al backend:', idToken?.substring(0, 50) + '...');
-    console.log('Payload Google completo:', { id_token: idToken, role });
-
     // Backend espera: { id_token: string, role: string }
     // Backend retorna: { access_token, user_id, role, provider_id, client_id, email, name, avatar_url, terms_accepted }
     return this.http.post(`${this.apiUrl}/auth/oauth/google`, { id_token: idToken, role }).pipe(
       tap((response: any) => {
-        console.log('Respuesta del backend Google:', response);
-
         this.persistTokens(response.access_token, response.refresh_token);
 
         const googleUser: User = {
@@ -528,10 +853,11 @@ export class AuthService {
           is_new_user: response.is_new_user,
         };
 
-        this.setUser(googleUser, response.access_token);
+        this.setUser({ ...googleUser, refresh_token: response.refresh_token }, response.access_token);
       }),
+      concatMap((response: any) => from(this.waitForSessionReady()).pipe(map(() => response))),
       catchError((error) => {
-        console.error('Error completo en loginWithGoogle:', error);
+        console.error('Error en loginWithGoogle');
         throw error;
       })
     );
@@ -560,10 +886,11 @@ export class AuthService {
           terms_accepted: response.terms_accepted,
           is_new_user: response.is_new_user,
         };
-        this.setUser(facebookUser, response.access_token);
+        this.setUser({ ...facebookUser, refresh_token: response.refresh_token }, response.access_token);
       }),
+      concatMap((response: any) => from(this.waitForSessionReady()).pipe(map(() => response))),
       catchError((error) => {
-        console.error('Error en loginWithFacebook:', error);
+        console.error('Error en loginWithFacebook');
         throw error;
       })
     );
@@ -594,10 +921,11 @@ export class AuthService {
           terms_accepted: response.terms_accepted,
           is_new_user: response.is_new_user,
         };
-        this.setUser(appleUser, response.access_token);
+        this.setUser({ ...appleUser, refresh_token: response.refresh_token }, response.access_token);
       }),
+      concatMap((response: any) => from(this.waitForSessionReady()).pipe(map(() => response))),
       catchError((error) => {
-        console.error('Error en loginWithApple:', error);
+        console.error('Error en loginWithApple');
         throw error;
       })
     );
@@ -613,7 +941,7 @@ export class AuthService {
         }
       }),
       catchError((error) => {
-        console.error('Error en acceptTerms:', error);
+        console.error('Error en acceptTerms');
         throw error;
       })
     );
@@ -629,7 +957,7 @@ export class AuthService {
     return this.loginWithGoogle(googleIdToken);
   }
 
-  logout(): void {
+  logout(): Promise<void> {
     console.log('Ejecutando logout...');
     const accessToken = this.getToken();
     if (accessToken) {
@@ -647,6 +975,11 @@ export class AuthService {
     void this.socialAuthService.signOut().catch(() => undefined);
     this.profileCompletion.reset();
     this.clearAllData();
+    return (this.secureNativeMode ? this.secureSessionQueue : this.clearSecureSessionOnLogout()).catch(() => {
+      this.requiresReauthentication = true;
+      this.reauthenticationRequiredSubject.next(true);
+      throw new Error('No se pudo completar la limpieza de la sesión segura');
+    });
   }
 
   /**
@@ -658,13 +991,66 @@ export class AuthService {
   }
 
   isAuthenticated(): boolean {
-    const hasToken = !!this.currentUserSubject.value?.access_token || !!this.currentUserSubject.value?.token;
+    if (Capacitor.isNativePlatform() && this.nativeCredentialIntegration.isEnabled()) {
+      const authenticated = this.secureModeReady && !this.secureModeFailed && !this.requiresReauthentication && !!this.getEffectiveAccessToken() && !!this.currentUserSubject.value;
+      this.storageService.syncSecureSessionState();
+      return authenticated;
+    }
+    const hasToken = Capacitor.isNativePlatform() && this.secureSessionCoordinator
+      ? !!this.secureSessionCoordinator.getAccessToken()
+      : !!this.currentUserSubject.value?.access_token || !!this.currentUserSubject.value?.token || !!localStorage.getItem('token');
     const hasUser = !!this.currentUserSubject.value;
     return hasToken && hasUser;
   }
 
   getToken(): string | null {
+    if (Capacitor.isNativePlatform() && this.nativeCredentialIntegration.isEnabled()) {
+      return this.secureModeReady && !this.secureModeFailed && !this.requiresReauthentication && !this.nativeLogoutPending
+        ? this.secureSessionCoordinator?.getAccessToken() ?? null : null;
+    }
+    if (Capacitor.isNativePlatform() && this.secureSessionCoordinator) {
+      return this.secureSessionCoordinator.getAccessToken();
+    }
     return this.currentUserSubject.value?.access_token || this.currentUserSubject.value?.token || localStorage.getItem('token');
+  }
+
+  handleSecureRefreshFailure(): void {
+    this.invalidateSecureSessionAfterRefreshFailure();
+  }
+
+  private invalidateSecureSessionAfterRefreshFailure(): void {
+    if (!Capacitor.isNativePlatform() || !this.nativeCredentialIntegration.isEnabled()) return;
+    this.requiresReauthentication = true;
+    this.secureModeFailed = true;
+    this.reauthenticationRequiredSubject.next(true);
+    this.sessionGeneration++;
+    this.currentUserSubject.next(null);
+    this.userProfileSubject.next(null);
+    this.userSessionCredentials = null;
+    this.nativeLogoutPending = true;
+    localStorage.removeItem('user_data');
+    localStorage.removeItem('user_profile');
+    localStorage.removeItem('provider_services');
+    localStorage.removeItem('token');
+    localStorage.removeItem('refresh_token');
+    this.clearPersistedStateToken();
+    this.secureSessionQueue = this.secureSessionQueue.catch(() => undefined).then(async () => {
+      await this.nativeCredentialIntegration.requireReauthentication();
+      this.secureSessionCoordinator = await this.nativeCredentialIntegration.openSession();
+      this.storageService.bindSecureSessionCoordinator(this.secureSessionCoordinator, true);
+      await this.storageService.clearLegacyCredentials();
+    }).catch(() => {
+      this.secureModeFailed = true;
+      this.secureModeReady = false;
+    }).finally(() => {
+      this.nativeLogoutPending = false;
+    });
+    void this.socialAuthService.signOut().catch(() => undefined);
+    this.profileCompletion.reset();
+  }
+
+  isLoggedIn(): boolean {
+    return this.isAuthenticated();
   }
 
   /**
@@ -688,10 +1074,11 @@ export class AuthService {
       tap((response: any) => {
         this.persistTokens(response.access_token, response.refresh_token);
         const userFromResponse = response.user as User;
-        this.setUser(userFromResponse, response.access_token);
+        this.setUser({ ...userFromResponse, refresh_token: response.refresh_token }, response.access_token);
       }),
+      concatMap((response: any) => from(this.waitForSessionReady()).pipe(map(() => response))),
       catchError((error) => {
-        console.error('Error en loginClientJson:', error);
+        console.error('Error en loginClientJson');
         throw error;
       })
     );
@@ -700,7 +1087,7 @@ export class AuthService {
   registerClient(clientData: any): Observable<any> {
     return this.http.post(`${this.apiUrl}/auth/register-client`, clientData).pipe(
       catchError((error) => {
-        console.error('Error en registerClient:', error);
+        console.error('Error en registerClient');
         throw error;
       })
     );
@@ -757,8 +1144,7 @@ export class AuthService {
         }
       }),
       catchError((error) => {
-        console.error('Error en registerProvider:', error);
-        console.error('Error detail (422):', JSON.stringify(error.error));
+        console.error('Error en registerProvider');
         throw error;
       })
     );
@@ -798,7 +1184,7 @@ export class AuthService {
           this.isLoadingSubject.next(false);
         },
         error: (error) => {
-          console.error('Error actualizando servicios:', error);
+          console.error('Error actualizando servicios');
           this.isLoadingSubject.next(false);
         }
       })

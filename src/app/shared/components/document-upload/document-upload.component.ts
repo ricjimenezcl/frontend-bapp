@@ -118,7 +118,7 @@ export class DocumentUploadComponent implements OnInit, OnDestroy {
         this.state.selfieUrl = image.webPath;
       }
     } catch (error) {
-      console.error('Selfie capture failed:', error);
+      console.error('Selfie capture failed');
       this.feedback.showToast('Error al capturar selfie');
     }
   }
@@ -138,7 +138,7 @@ export class DocumentUploadComponent implements OnInit, OnDestroy {
         this.state.idDocumentUrl = image.webPath;
       }
     } catch (error) {
-      console.error('ID document selection failed:', error);
+      console.error('ID document selection failed');
       this.feedback.showToast('Error al seleccionar documento');
     }
   }
@@ -190,7 +190,7 @@ export class DocumentUploadComponent implements OnInit, OnDestroy {
         this.feedback.showToast(`${documentType} subida exitosamente`);
       },
       error: (error) => {
-        console.error(`Upload failed for ${documentType}:`, error);
+        console.error('Document upload failed');
         this.feedback.showToast('Error al subir documento');
       },
       complete: () => {
@@ -219,7 +219,7 @@ export class DocumentUploadComponent implements OnInit, OnDestroy {
           this.loadVerificationStatus();
         },
         error: (error) => {
-          console.error('Verification initiation failed:', error);
+          console.error('Verification initiation failed');
           this.feedback.showToast('Error al iniciar verificación');
         },
         complete: () => {
@@ -240,7 +240,7 @@ export class DocumentUploadComponent implements OnInit, OnDestroy {
         }
       },
       error: (error) => {
-        console.error('Failed to load verification status:', error);
+        console.error('Failed to load verification status');
       }
     });
   }
@@ -275,7 +275,7 @@ export class DocumentUploadComponent implements OnInit, OnDestroy {
         await this.showAlert('Requisito no cumplido', result.reason);
       }
     } catch (error) {
-      console.error('Check failed:', error);
+      console.error('Check failed');
     }
   }
 

@@ -95,7 +95,7 @@ export class EditProfilePage implements OnInit {
         this.saveOriginalData();
       },
       error: (err) => {
-        console.error('❌ [EditProfile] Error loading profile:', err);
+        console.error('❌ [EditProfile] Error loading profile');
         // ✅ Fallback a datos del token
         this.fullName = (user as any)?.full_name || '';
         this.phone = (user as any)?.phone || '';
@@ -122,7 +122,6 @@ export class EditProfilePage implements OnInit {
     try {
       // ✅ CORRECCIÓN: usar /clients/me en lugar de /clients/{user_id}
       const dataprov = await this.clientService.getMyProfile().toPromise();
-      console.log('dataprov', dataprov);
 
       if (dataprov) {
 
@@ -150,7 +149,7 @@ export class EditProfilePage implements OnInit {
         this.saveOriginalData();
       }
     } catch (error) {
-      console.error('Error cargando perfil:', error);
+      console.error('Error cargando perfil');
     } finally {
       this.isLoading = false;
     }
@@ -432,7 +431,6 @@ export class EditProfilePage implements OnInit {
         updateData.avatar = this.avatar;
       }
 
-      console.log('[EditProfile] Sending PATCH...', updateData);
       await this.clientService.updateClientProfile(undefined, updateData).toPromise();
       console.log('[EditProfile] PATCH success!');
 
@@ -444,7 +442,7 @@ export class EditProfilePage implements OnInit {
       this.router.navigate(['/client/tabs/profile']);
 
     } catch (error: any) {
-      console.error('[EditProfile] Error en PATCH:', error);
+      console.error('[EditProfile] Error en PATCH');
       const msg = (error?.error?.detail) || (error?.message) || 'No se pudo actualizar el perfil';
       await this.presentToast(msg, 'danger');
     } finally {
@@ -633,7 +631,7 @@ export class EditProfilePage implements OnInit {
       await this.presentToast('Foto de perfil actualizada', 'success');
 
     } catch (error: any) {
-      console.error('[EditProfile] Error guardando avatar:', error);
+      console.error('[EditProfile] Error guardando avatar');
       const msg = error?.error?.detail || error?.message || 'No se pudo actualizar la foto';
       await this.presentToast(msg, 'danger');
     } finally {

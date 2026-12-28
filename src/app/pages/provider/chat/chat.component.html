@@ -14,6 +14,9 @@
         </div>
       </div>
     </ion-title>
+    <ion-buttons slot="end">
+      <app-block-button *ngIf="peerUserId()" [userId]="peerUserId()" color="light"></app-block-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 

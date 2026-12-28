@@ -35,7 +35,7 @@ export class ClientService {
       return this.http.patch<ClientProfile>(`${this.apiUrl}/clients/me`, data).pipe(
         tap(profile => this._clientProfile.set(profile)),
         catchError(error => {
-          console.error('Error updating provider profile:', error);
+          console.error('Error updating provider profile');
           return throwError(() => error);
         })
       );

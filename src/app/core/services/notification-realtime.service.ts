@@ -74,7 +74,7 @@ export class NotificationRealtimeService {
       const wsProtocol = apiUrl.protocol === 'https:' ? 'wss:' : 'ws:';
       const wsUrl = `${wsProtocol}//${apiUrl.host}/api/v1/ws/notifications?token=${token}`;
 
-      console.log('🔌 Connecting to WebSocket:', wsUrl.replace(token, '***'));
+      console.log('🔌 Connecting to notification WebSocket');
 
       this.ws = new WebSocket(wsUrl);
 
@@ -98,13 +98,13 @@ export class NotificationRealtimeService {
             console.log('💓 Heartbeat pong received');
           }
         } catch (error) {
-          console.error('❌ Error parsing WebSocket message:', error);
+          console.error('❌ Error parsing WebSocket message');
         }
       };
 
       // Connection error
       this.ws.onerror = (error) => {
-        console.error('❌ WebSocket error:', error);
+        console.error('❌ WebSocket error');
         this.connectionStatusSubject.next('disconnected');
       };
 
@@ -128,7 +128,7 @@ export class NotificationRealtimeService {
       };
 
     } catch (error) {
-      console.error('❌ Error creating WebSocket connection:', error);
+      console.error('❌ Error creating WebSocket connection');
       this.connectionStatusSubject.next('disconnected');
     }
   }
@@ -199,8 +199,6 @@ export class NotificationRealtimeService {
 
     await toast.present();
 
-    // Log notification
-    console.log('📬 Notification displayed:', notification);
   }
 
   /**

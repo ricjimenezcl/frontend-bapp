@@ -136,7 +136,7 @@ export class ChatService {
         this.conversationsCacheTime = Date.now();
       }),
       catchError(error => {
-        console.error('[ChatService] loadConversations failed', error);
+        console.error('[ChatService] loadConversations failed');
         const cached = this.conversationsSubject.value;
         if (cached.length > 0) {
           return of(cached);
@@ -200,7 +200,7 @@ export class ChatService {
         this.upsertConversation(conversation);
       }),
       catchError(error => {
-        console.error(`[ChatService] getConversation failed (${conversationId})`, error);
+        console.error('[ChatService] getConversation failed');
         return throwError(() => error);
       })
     );
@@ -213,7 +213,7 @@ export class ChatService {
         switchMap(conversation => this.fetchConversationDetail(conversation.id)),
         tap(conversation => this.upsertConversation(conversation)),
         catchError(error => {
-          console.error(`[ChatService] startConversationWithProvider failed (${providerId})`, error);
+          console.error('[ChatService] startConversationWithProvider failed');
           return throwError(() => error);
         })
       );
@@ -225,7 +225,7 @@ export class ChatService {
       .pipe(
         map(message => this.mapMessage(message)),
         catchError(error => {
-          console.error(`[ChatService] sendMessage failed (${conversationId})`, error);
+          console.error('[ChatService] sendMessage failed');
           return throwError(() => error);
         })
       );
@@ -247,7 +247,7 @@ export class ChatService {
       .pipe(
         map(messages => messages.map(msg => this.mapMessage(msg))),
         catchError(error => {
-          console.error(`[ChatService] getMessages failed (${conversationId})`, error);
+          console.error('[ChatService] getMessages failed');
           return throwError(() => error);
         })
       );
@@ -266,7 +266,7 @@ export class ChatService {
         this.conversationsSubject.next(conversations);
       }),
       catchError(error => {
-        console.error(`[ChatService] markAllMessagesAsRead failed (${conversationId})`, error);
+        console.error('[ChatService] markAllMessagesAsRead failed');
         return throwError(() => error);
       })
     );
@@ -297,7 +297,7 @@ export class ChatService {
   markMessageAsRead(messageId: number): Observable<void> {
     return this.http.put<void>(`${this.chatUrl}/messages/${messageId}/read`, {}).pipe(
       catchError(error => {
-        console.error(`[ChatService] markMessageAsRead failed (${messageId})`, error);
+        console.error('[ChatService] markMessageAsRead failed');
         return throwError(() => error);
       })
     );

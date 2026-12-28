@@ -103,7 +103,7 @@ export class ProviderService {
       }),
       catchError(error => {
         this._isLoading.set(false);
-        console.error('Error fetching provider profile:', error);
+        console.error('Error fetching provider profile');
         return throwError(() => error);
       })
     );
@@ -143,7 +143,7 @@ export class ProviderService {
     return this.http.patch<ProviderProfile>(`${this.apiUrl}/providers/me`, data).pipe(
       tap(profile => this._providerProfile.set(profile)),
       catchError(error => {
-        console.error('Error updating provider profile:', error);
+        console.error('Error updating provider profile');
         return throwError(() => error);
       })
     );
@@ -166,7 +166,7 @@ export class ProviderService {
       }),
       catchError(error => {
         this._isLoading.set(false);
-        console.error('Error fetching provider services:', error);
+        console.error('Error fetching provider services');
         return throwError(() => error);
       })
     );
@@ -196,7 +196,7 @@ export class ProviderService {
         this._providerServices.set([...current, service]);
       }),
       catchError(error => {
-        console.error('Error creating provider service:', error);
+        console.error('Error creating provider service');
         return throwError(() => error);
       })
     );
@@ -214,7 +214,7 @@ export class ProviderService {
         }
       }),
       catchError(error => {
-        console.error('Error updating provider service:', error);
+        console.error('Error updating provider service');
         return throwError(() => error);
       })
     );
@@ -227,7 +227,7 @@ export class ProviderService {
         this._providerServices.set(current.filter(s => s.id !== serviceId));
       }),
       catchError(error => {
-        console.error('Error deleting provider service:', error);
+        console.error('Error deleting provider service');
         return throwError(() => error);
       })
     );
@@ -253,7 +253,7 @@ export class ProviderService {
     return this.http.get<ProviderStats>(`${this.apiUrl}/providers/${providerId}/stats`).pipe(
       tap(stats => this._providerStats.set(stats)),
       catchError(error => {
-        console.error('Error fetching provider stats:', error);
+        console.error('Error fetching provider stats');
         return throwError(() => error);
       })
     );

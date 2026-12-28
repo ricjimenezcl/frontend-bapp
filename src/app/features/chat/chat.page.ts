@@ -4,18 +4,20 @@ import { IonicModule } from '@ionic/angular';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ChatService } from '../../core/services/chat.service';
-import { ChatMessage } from '../../core/models/chat.model';
+import { ChatConversation, ChatMessage } from '../../core/models/chat.model';
 import { WebSocketService } from '../../core/services/websocket.service';
 import { takeUntil, filter } from 'rxjs/operators';
 import { Subject, forkJoin } from 'rxjs';
 import { ContentFilterService } from '../../shared/services/content-filter.service';
+import { BlockButtonComponent } from '../../shared/components/block-button/block-button.component';
+import { CHAT_UNAVAILABLE_MESSAGE, conversationPeerUserId, isChatUnavailable, sessionUserId } from '../../core/services/chat-identity';
 
 @Component({
   selector: 'app-chat',
   templateUrl: './chat.page.html',
   styleUrls: ['./chat.page.scss'],
   standalone: true,
-  imports: [CommonModule, IonicModule, FormsModule]
+  imports: [CommonModule, IonicModule, FormsModule, BlockButtonComponent]
 })
 export class ChatPage implements OnInit, OnDestroy {
   conversationId: number | null = null;
@@ -26,6 +28,8 @@ export class ChatPage implements OnInit, OnDestroy {
   isSendingMessage = false;
   isValidatingMessage = false;
   chatInputError = '';
+  peerUserId: number | null = null;
+  private conversation: ChatConversation | null = null;
   private currentUserId: number | null = null;
   private destroy$ = new Subject<void>();
 
@@ -38,11 +42,9 @@ export class ChatPage implements OnInit, OnDestroy {
     private location: Location
   ) {
     // Obtener el usuario actual al inicializar
-    this.chatService.getCurrentUser().subscribe(user => {
-      // senderId del backend es User.id: se compara con user_id (id puede ser provider_id en proveedores)
-      const authorId = user?.user_id ?? user?.id;
-      this.currentUserId = authorId ? Number(authorId) : null;
-      console.log('🔑 Current user ID:', this.currentUserId, 'User:', user);
+    this.chatService.getCurrentUser().pipe(takeUntil(this.destroy$)).subscribe(user => {
+      this.currentUserId = sessionUserId(user);
+      if (this.conversation) this.peerUserId = conversationPeerUserId(this.conversation, this.currentUserId);
     });
   }
 
@@ -51,6 +53,8 @@ export class ChatPage implements OnInit, OnDestroy {
     this.route.params.subscribe(params => {
       if (params['id']) {
         this.conversationId = Number(params['id']);
+        this.conversation = null;
+        this.peerUserId = null;
         this.loadConversation();
         this.setupRealtimeForConversation();
       }
@@ -90,6 +94,7 @@ export class ChatPage implements OnInit, OnDestroy {
 
   loadConversation(silent = false) {
     if (!this.conversationId) return;
+    const conversationId = this.conversationId;
 
     if (!silent) {
       this.loading = true;
@@ -97,10 +102,13 @@ export class ChatPage implements OnInit, OnDestroy {
 
     // Optimización: cargar conversación y mensajes en paralelo
     forkJoin({
-      conversation: this.chatService.getConversation(this.conversationId, { setActive: true }),
-      messages: this.chatService.getMessages(this.conversationId)
-    }).subscribe({
+      conversation: this.chatService.getConversation(conversationId, { setActive: true }),
+      messages: this.chatService.getMessages(conversationId)
+    }).pipe(takeUntil(this.destroy$)).subscribe({
       next: ({ conversation, messages }) => {
+        if (conversationId !== this.conversationId) return;
+        this.conversation = conversation;
+        this.peerUserId = conversationPeerUserId(conversation, this.currentUserId);
         const cachedConv = this.chatService.getCachedConversations().find(c => c.id === this.conversationId);
 
         // Strategy 1: Use cached display name if available (usually has the correct "Other" name)
@@ -139,7 +147,8 @@ export class ChatPage implements OnInit, OnDestroy {
         this.markUnreadMessages();
       },
       error: (error) => {
-        console.error('Error loading conversation:', error);
+        if (conversationId !== this.conversationId) return;
+        console.error('Error loading conversation');
         this.loading = false;
       }
     });
@@ -154,12 +163,6 @@ export class ChatPage implements OnInit, OnDestroy {
   isMyMessage(message: ChatMessage): boolean {
     // Comparar con el usuario actual almacenado
     const isMine = this.currentUserId !== null && message.senderId === this.currentUserId;
-    console.log('💬 Message check:', {
-      messageId: message.id,
-      senderId: message.senderId,
-      currentUserId: this.currentUserId,
-      isMine
-    });
     return isMine;
   }
 
@@ -205,10 +208,10 @@ export class ChatPage implements OnInit, OnDestroy {
         this.isSendingMessage = false;
       },
       error: (error) => {
-        console.error('Error sending message:', error);
+        console.error('Error sending message');
         // Restaurar el mensaje si falló
         this.newMessage = messageContent;
-        this.chatInputError = 'No pudimos enviar el mensaje. Intenta nuevamente.';
+        this.chatInputError = isChatUnavailable(error) ? CHAT_UNAVAILABLE_MESSAGE : 'No pudimos enviar el mensaje. Intenta nuevamente.';
         this.isSendingMessage = false;
       }
     });

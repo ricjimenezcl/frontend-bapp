@@ -150,7 +150,7 @@ export class ServiceSearchPage implements OnInit, OnDestroy {
         this.isLoading = false;
       },
       error: (error) => {
-        console.error('Error loading services:', error);
+        console.error('Error loading services');
         this.isLoading = false;
       }
     });
@@ -253,7 +253,7 @@ export class ServiceSearchPage implements OnInit, OnDestroy {
       this.currentSkip += this.PAGE_SIZE;
 
     } catch (error: any) {
-      console.error('Error cargando proveedores:', error);
+      console.error('Error cargando proveedores');
 
       // Límite de negocio (plan gratuito): redirigir a categorías para mostrar el modal premium
       if (this.handleBusinessLimitError(error)) {
@@ -380,7 +380,6 @@ export class ServiceSearchPage implements OnInit, OnDestroy {
   }
 
   viewProviderDetails(provider: any) {
-    console.log('Ver detalles del proveedor:', provider);
   }
 
   async openProviderDetails(provider: any) {
@@ -441,6 +440,5 @@ export class ServiceSearchPage implements OnInit, OnDestroy {
   }
 
   bookProvider(provider: any) {
-    console.log('Reservar con proveedor:', provider);
   }
 }

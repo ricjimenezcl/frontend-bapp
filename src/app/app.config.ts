@@ -80,7 +80,7 @@ export const appConfig: ApplicationConfig = {
             },
           ] : []),
         ],
-        onError: (err) => console.error('[SocialAuth] Error:', err),
+        onError: () => console.error('[SocialAuth] Error'),
       } as SocialAuthServiceConfig,
     },
   ]

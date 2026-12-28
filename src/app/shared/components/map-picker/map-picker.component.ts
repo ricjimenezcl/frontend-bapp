@@ -51,7 +51,6 @@ export class MapPickerComponent implements OnInit, OnDestroy, AfterViewInit {
       ),
       takeUntil(this.destroy$)
     ).subscribe(({lat, lng}) => {
-      console.log('[Debounced] Reverse geocoding:', lat, lng);
       this.updateAddressFromCoords(lat, lng);
     });
   }
@@ -124,7 +123,7 @@ export class MapPickerComponent implements OnInit, OnDestroy, AfterViewInit {
       this.updateAddressFromCoords(this.currentLat, this.currentLng);
       
     } catch (error) {
-      console.error('Error inicializando mapa:', error);
+      console.error('Error inicializando mapa');
       this.locationError.set('No se pudo cargar el mapa');
       this.loading.set(false);
     }
@@ -148,7 +147,7 @@ export class MapPickerComponent implements OnInit, OnDestroy, AfterViewInit {
         }
       },
       error: (err) => {
-        console.error('Error reverse geocode:', err);
+        console.error('Error reverse geocode');
         this.selectedAddress.set(`${lat.toFixed(4)}, ${lng.toFixed(4)}`);
       }
     });
@@ -168,7 +167,7 @@ export class MapPickerComponent implements OnInit, OnDestroy, AfterViewInit {
       this.currentLng = lng;
       this.updateAddressFromCoords(lat, lng);
     } catch (error) {
-      console.error('Error obteniendo ubicación:', error);
+      console.error('Error obteniendo ubicación');
       this.locationError.set('No se pudo obtener tu ubicación. Selecciona una ubicación en el mapa.');
       // Usar ubicación por defecto (Santiago Centro) para no bloquear el mapa
       const defaultLat = -33.4489;
@@ -183,7 +182,6 @@ export class MapPickerComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   confirmLocation(): void {
-    console.log('📍 Confirmando ubicación:', this.currentLat, this.currentLng, this.selectedAddress());
     this.locationSelected.emit({
       lat: this.currentLat,
       lng: this.currentLng,

@@ -52,6 +52,8 @@ export class AppComponent implements OnInit, OnDestroy {
   }
 
   async ngOnInit() {
+    await this.authService.waitForSessionReady();
+
     // Initialize WebSocket notification service when user is authenticated
     this.authService.getCurrentUserObservable().pipe(takeUntil(this.destroy$)).subscribe(user => {
       const isAuth = !!user;
@@ -132,6 +134,7 @@ export class AppComponent implements OnInit, OnDestroy {
     await this.platform.ready();
     
     try {
+      await this.authService.waitForSessionReady();
       await this.sqliteService.initialize();
       console.log('Database initialized successfully');
     } catch (error) {

@@ -1,5 +1,6 @@
 export const environment = {
   production: false,
+  enableSecureSessionStorage: false,
   apiUrl: 'https://backend-bapp.onrender.com/api/v1',
   wsUrl: '',
   appName: 'Bappsearch',

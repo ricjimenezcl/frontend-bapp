@@ -13,7 +13,6 @@ import { SocialLogin } from '@capgo/capacitor-social-login';
 import { Capacitor } from '@capacitor/core';
 import { SignInWithApple } from '@capacitor-community/apple-sign-in';
 import { environment } from '../../../../../environments/environment';
-import { logGoogleIdTokenPayload } from '../../../../shared/utils/jwt-debug.util';
 import { IconifyIconComponent } from '../../../../shared/components/iconify-icon/iconify-icon.component';
 
 @Component({
@@ -119,6 +118,12 @@ export class LoginPage implements OnInit, OnDestroy {
         this.sessionExpired = true;
         this.errorMessage = 'Tu sesión ha expirado. Por favor, inicia sesión nuevamente.';
       }
+      if (params['reauthenticationRequired'] === 'true') {
+        this.errorMessage = 'Por seguridad, inicia sesión nuevamente para restablecer tu sesión en este dispositivo.';
+      }
+      if (this.authService.needsReauthentication()) {
+        this.errorMessage = 'Por seguridad, inicia sesión nuevamente para restablecer tu sesión en este dispositivo.';
+      }
 
       // El registro se maneja desde los modales de acceso y no desde esta pantalla.
       this.activeTab.set('login');
@@ -187,8 +192,6 @@ export class LoginPage implements OnInit, OnDestroy {
         role: this.registerRole() === 'provider' ? 'PROVIDER' : 'CLIENT'
       };
 
-      console.log("📤 Registrando usuario:", data.email, data.role);
-
       const register$ = data.role === 'PROVIDER'
         ? this.authService.registerProvider(data)
         : this.authService.registerClient(data);
@@ -196,7 +199,6 @@ export class LoginPage implements OnInit, OnDestroy {
       register$.subscribe({
         next: (resp) => {
           this.isLoading = false;
-          console.log('✅ Registro exitoso', resp);
           const registeredEmail = data.email;
           this.alertController.create({
             header: 'Verifica tu correo',
@@ -212,7 +214,7 @@ export class LoginPage implements OnInit, OnDestroy {
         },
         error: (err) => {
           this.isLoading = false;
-          console.error('❌ Error en registro:', err);
+          console.error('❌ Error en registro');
           
           const detail = err.error?.detail || err.error?.message;
 
@@ -252,8 +254,6 @@ export class LoginPage implements OnInit, OnDestroy {
         password: this.loginForm.value.password
       };
 
-      console.log("📤 Credenciales a enviar:", credentials.email);
-
       this.authService.getLoginRoles(credentials.email).subscribe({
         next: (rolesResponse) => {
           const roles = rolesResponse.roles || [];
@@ -292,12 +292,11 @@ export class LoginPage implements OnInit, OnDestroy {
           this.retryAttempts = 0;
           this.loginRolePrompt = false;
           this.pendingLoginCredentials = null;
-          console.log('✅ Login exitoso', response);
           this.handleRoleBasedNavigation(response.role);
         },
         error: (error) => {
           this.isLoading = false;
-          console.error('❌ Error en login:', error);
+          console.error('❌ Error en login');
 
           const detail = error?.error?.detail;
           if (error?.status === 409 && detail?.code === 'ROLE_SELECTION_REQUIRED') {
@@ -421,17 +420,14 @@ export class LoginPage implements OnInit, OnDestroy {
         password: this.loginForm.value.password
       };
 
-      console.log("📤 Usando método JSON:", credentials);
-
       this.authService.loginClientJson(credentials).subscribe({
         next: (response) => {
           this.isLoading = false;
-          console.log('✅ Login JSON exitoso', response);
           this.redirectToMainCategories();
         },
         error: (error) => {
           this.isLoading = false;
-          console.error('❌ Error en login JSON:', error);
+          console.error('❌ Error en login JSON');
           this.errorMessage = this.getErrorMessage(error);
         }
       });
@@ -484,7 +480,7 @@ export class LoginPage implements OnInit, OnDestroy {
         this.isLoading = false;
         if (error?.message?.toLowerCase().includes('cancel')) return;
         this.errorMessage = 'No se pudo conectar con Facebook.';
-        console.error('Error en Facebook signIn (nativo):', error);
+        console.error('Error en Facebook signIn (nativo)');
       }
       return;
     }
@@ -504,7 +500,7 @@ export class LoginPage implements OnInit, OnDestroy {
         this.isLoading = false;
         if (error?.error === 'popup_closed_by_user') return;
         this.errorMessage = this.getSocialErrorMessage(error, 'Facebook');
-        console.error('Error en Facebook signIn:', error);
+        console.error('Error en Facebook signIn');
       });
   }
 
@@ -551,15 +547,13 @@ export class LoginPage implements OnInit, OnDestroy {
           return;
         }
 
-        logGoogleIdTokenPayload(googleIdToken, isAndroid ? 'login-android' : 'login-ios');
-
         const wasRegistering = this.activeTab() === 'register';
         this.resolveSocialLoginRole('google', googleIdToken, googleEmail, wasRegistering);
       } catch (error: any) {
         this.isLoading = false;
         if (error?.message?.toLowerCase().includes('cancel') || error?.error === 'popup_closed_by_user') return;
         this.errorMessage = `No se pudo iniciar sesión con Google en ${isAndroid ? 'Android' : 'iOS'}.`;
-        console.error('Error en Google signIn (nativo):', error);
+        console.error('Error en Google signIn (nativo)');
       }
       return;
     }
@@ -571,10 +565,6 @@ export class LoginPage implements OnInit, OnDestroy {
     this.signInWithRetry(GoogleLoginProvider.PROVIDER_ID)
       .then((socialUser) => {
         const googleIdToken = socialUser?.idToken || socialUser?.authToken || (socialUser as any)?.response?.id_token || '';
-
-        console.log('Google socialUser raw:', socialUser);
-        console.log('Google idToken:', googleIdToken || 'NO_HAY_ID_TOKEN');
-        console.log('Google email:', socialUser?.email);
 
         if (!googleIdToken) {
           this.isLoading = false;
@@ -588,7 +578,7 @@ export class LoginPage implements OnInit, OnDestroy {
         this.isLoading = false;
         if (error?.error === 'popup_closed_by_user') return;
         this.errorMessage = this.getSocialErrorMessage(error, 'Google');
-        console.error('Error en Google signIn:', error);
+        console.error('Error en Google signIn');
       });
   }
 
@@ -618,7 +608,7 @@ export class LoginPage implements OnInit, OnDestroy {
       this.isLoading = false;
       if (String(error?.message || '').toLowerCase().includes('cancel')) return;
       this.errorMessage = 'No se pudo conectar con Apple';
-      console.error('Error en Apple signIn:', error);
+      console.error('Error en Apple signIn');
     }
   }
 

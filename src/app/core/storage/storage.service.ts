@@ -1,6 +1,9 @@
 // src/app/core/storage/storage.service.ts
-import { Injectable, signal, computed } from '@angular/core';
+import { Injectable, signal, computed, inject } from '@angular/core';
 import { SqliteService, PendingSync } from './sqlite.service';
+import { SecureSessionCoordinator } from './secure-session-coordinator';
+import { NATIVE_CREDENTIALS_ENABLED } from './native-credential-integration';
+import { Capacitor } from '@capacitor/core';
 
 export interface StoredUser {
   id: number | string;
@@ -36,6 +39,9 @@ export interface StoredProfile {
 export class StorageService {
   private _isInitialized = signal<boolean>(false);
   private _initPromise: Promise<boolean> | null = null;
+  private secureSessionCoordinator: SecureSessionCoordinator | null = null;
+  private secureModeEnabled: boolean;
+  private secureModeReady = false;
   private _hasTokenSignal = signal<boolean>(!!localStorage.getItem('auth_access_token') || !!localStorage.getItem('token'));
   
   public readonly isInitialized = this._isInitialized.asReadonly();
@@ -45,7 +51,9 @@ export class StorageService {
     return this._isInitialized() && this._hasTokenSignal();
   });
 
-  constructor(private sqliteService: SqliteService) {}
+  constructor(private sqliteService: SqliteService) {
+    this.secureModeEnabled = Capacitor.isNativePlatform() && inject(NATIVE_CREDENTIALS_ENABLED);
+  }
 
   /**
    * Inicializa el servicio de almacenamiento
@@ -67,8 +75,12 @@ export class StorageService {
       
       if (sqliteReady) {
         console.log('✅ StorageService: SQLite inicializado correctamente');
-        const persistedToken = await this.sqliteService.getAuthToken('access_token');
-        this._hasTokenSignal.set(!!persistedToken || !!localStorage.getItem('token'));
+        if (this.secureModeEnabled) {
+          this._hasTokenSignal.set(false);
+        } else {
+          const persistedToken = await this.sqliteService.getAuthToken('access_token');
+          this._hasTokenSignal.set(!!persistedToken || !!localStorage.getItem('token'));
+        }
       } else if (typeof window !== 'undefined') {
         // En navegador web, esto es esperado
         console.debug('ℹ️ StorageService: SQLite no disponible en web, usando localStorage');
@@ -98,29 +110,132 @@ export class StorageService {
   // ==================== TOKEN MANAGEMENT ====================
 
   async setAccessToken(token: string): Promise<void> {
+    if (this.secureModeEnabled && !this.secureSessionCoordinator) throw new Error('Sesión segura nativa no inicializada');
+    if (this.secureSessionCoordinator) {
+      const current = this.secureSessionCoordinator.getCredentials();
+      await this.secureSessionCoordinator.login(current?.refreshToken
+        ? { accessToken: token, refreshToken: current.refreshToken }
+        : { accessToken: token });
+      this._hasTokenSignal.set(!!token);
+      return;
+    }
     await this.sqliteService.setAuthToken('access_token', token);
     this._hasTokenSignal.set(!!token);
   }
 
   async getAccessToken(): Promise<string | null> {
+    if (this.secureModeEnabled) return this.secureSessionCoordinator?.getAccessToken() ?? null;
+    if (this.secureSessionCoordinator) return this.secureSessionCoordinator.getAccessToken();
     return this.sqliteService.getAuthToken('access_token');
   }
 
+  bindSecureSessionCoordinator(coordinator: SecureSessionCoordinator, secureModeEnabled = true): void {
+    this.secureSessionCoordinator = coordinator;
+    this.secureModeEnabled = secureModeEnabled;
+    this._hasTokenSignal.set(!!coordinator.getAccessToken());
+  }
+
+  bindSecureModeWithoutCoordinator(): void {
+    this.secureModeEnabled = true;
+    this.secureModeReady = false;
+    this._hasTokenSignal.set(false);
+  }
+
+  completeSecureModeInitialization(): void {
+    this.secureModeReady = true;
+    this._hasTokenSignal.set(!!this.secureSessionCoordinator?.getAccessToken());
+  }
+
+  clearSecureSessionCoordinator(): void {
+    this.secureSessionCoordinator = null;
+    this._hasTokenSignal.set(false);
+  }
+
+  syncSecureSessionState(): void {
+    if (this.secureModeEnabled) this._hasTokenSignal.set(!!this.secureSessionCoordinator?.getAccessToken());
+  }
+
+  getSecureRefreshToken(): string | null {
+    return this.secureSessionCoordinator?.getCredentials()?.refreshToken ?? null;
+  }
+
+  isSecureSessionBound(): boolean {
+    return this.secureModeEnabled || this.secureSessionCoordinator !== null;
+  }
+
+  isSecureModeReady(): boolean {
+    return !this.secureModeEnabled || this.secureModeReady;
+  }
+
   async removeAccessToken(): Promise<void> {
+    if (this.secureSessionCoordinator) {
+      await this.secureSessionCoordinator.logout();
+      this._hasTokenSignal.set(false);
+      return;
+    }
     await this.sqliteService.removeAuthToken('access_token');
     this._hasTokenSignal.set(false);
   }
 
   async setRefreshToken(token: string): Promise<void> {
+    if (this.secureModeEnabled && !this.secureSessionCoordinator) throw new Error('Sesión segura nativa no inicializada');
+    if (this.secureSessionCoordinator) {
+      const accessToken = this.secureSessionCoordinator.getAccessToken();
+      if (!accessToken) throw new Error('No hay sesión segura activa');
+      await this.secureSessionCoordinator.login({ accessToken, refreshToken: token });
+      return;
+    }
     await this.sqliteService.setAuthToken('refresh_token', token);
   }
 
   async getRefreshToken(): Promise<string | null> {
+    if (this.secureModeEnabled) return this.getSecureRefreshToken();
+    if (this.secureSessionCoordinator) return this.getSecureRefreshToken();
     return this.sqliteService.getAuthToken('refresh_token');
   }
 
+  async setSecureSession(credentials: { accessToken: string; refreshToken?: string }): Promise<void> {
+    if (!this.secureSessionCoordinator) throw new Error('Sesión segura nativa no inicializada');
+    await this.secureSessionCoordinator.login(credentials);
+    this._hasTokenSignal.set(true);
+  }
+
   async removeRefreshToken(): Promise<void> {
+    if (this.secureSessionCoordinator) {
+      const accessToken = this.secureSessionCoordinator.getAccessToken();
+      if (accessToken) await this.secureSessionCoordinator.login({ accessToken });
+      return;
+    }
     await this.sqliteService.removeAuthToken('refresh_token');
+  }
+
+  /** Elimina claves de sesión heredadas sin borrar cachés ni preferencias locales. */
+  async clearLegacyCredentials(): Promise<void> {
+    await this.sqliteService.clearAuthTokens();
+    for (const key of ['current_user', 'user_profile', 'provider_services']) {
+      await this.sqliteService.removeUserData(key);
+      localStorage.removeItem(`user_${key}`);
+    }
+    for (const key of ['token', 'refresh_token', 'auth_access_token', 'auth_refresh_token']) {
+      localStorage.removeItem(key);
+    }
+  }
+
+  async hasLegacyCredentials(): Promise<boolean> {
+    const localLegacy = ['token', 'refresh_token', 'auth_access_token', 'auth_refresh_token']
+      .some(key => !!localStorage.getItem(key)) ||
+      ['user_data', 'user_profile', 'provider_services', 'user_current_user', 'user_user_profile']
+        .some(key => !!localStorage.getItem(key));
+    const userData = localStorage.getItem('user_data');
+    if (localLegacy || !!userData) return true;
+    const [accessToken, refreshToken, currentUser, profile, services] = await Promise.all([
+      this.sqliteService.getAuthToken('access_token'),
+      this.sqliteService.getAuthToken('refresh_token'),
+      this.sqliteService.getUserData('current_user'),
+      this.sqliteService.getUserData('user_profile'),
+      this.sqliteService.getUserData('provider_services'),
+    ]);
+    return !!accessToken || !!refreshToken || !!currentUser || !!profile || !!services;
   }
 
   hasToken(): boolean {
@@ -130,7 +245,12 @@ export class StorageService {
   // ==================== USER DATA ====================
 
   async setCurrentUser(user: StoredUser): Promise<void> {
-    await this.sqliteService.setUserData('current_user', user);
+    if (this.secureModeEnabled) {
+      const { access_token: _token, ...profile } = user;
+      await this.sqliteService.setUserData('current_user', profile);
+    } else {
+      await this.sqliteService.setUserData('current_user', user);
+    }
     // También guardar token si viene incluido
     if (user.access_token) {
       await this.setAccessToken(user.access_token);
@@ -319,6 +439,7 @@ export class StorageService {
    * Migra datos de localStorage a SQLite
    */
   async migrateFromLocalStorage(): Promise<void> {
+    if (this.secureModeEnabled) throw new Error('La migración automática de credenciales está desactivada');
     console.log('🔄 StorageService: Migrando datos de localStorage...');
     
     // Migrar token
@@ -338,7 +459,7 @@ export class StorageService {
         const user = JSON.parse(userData);
         await this.setCurrentUser(user);
       } catch (e) {
-        console.warn('Error migrando user_data:', e);
+        console.warn('Error migrando user_data');
       }
     }
     
@@ -349,7 +470,7 @@ export class StorageService {
         const profile = JSON.parse(profileData);
         await this.setUserProfile(profile);
       } catch (e) {
-        console.warn('Error migrando user_profile:', e);
+        console.warn('Error migrando user_profile');
       }
     }
     
@@ -360,7 +481,7 @@ export class StorageService {
         const services = JSON.parse(servicesData);
         await this.setProviderServices(services);
       } catch (e) {
-        console.warn('Error migrando provider_services:', e);
+        console.warn('Error migrando provider_services');
       }
     }
     

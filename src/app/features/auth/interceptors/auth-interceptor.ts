@@ -3,6 +3,8 @@ import { HttpInterceptor, HttpRequest, HttpHandler, HttpEvent, HttpErrorResponse
 import { Observable, throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import { Router } from '@angular/router';
+import { Capacitor } from '@capacitor/core';
+import { environment } from '../../../../environments/environment';
 
 @Injectable()
 export class AuthInterceptor implements HttpInterceptor {
@@ -11,7 +13,8 @@ export class AuthInterceptor implements HttpInterceptor {
 
   intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
     // Obtener el token del localStorage
-    const token = localStorage.getItem('token');
+    const secureNativeMode = Capacitor.isNativePlatform() && environment.enableSecureSessionStorage;
+    const token = secureNativeMode ? null : localStorage.getItem('token');
     
     let clonedRequest = req;
 
@@ -29,8 +32,10 @@ export class AuthInterceptor implements HttpInterceptor {
       catchError((error: HttpErrorResponse) => {
         // Si el error es 401 (Unauthorized), redirigir al login
         if (error.status === 401) {
-          localStorage.removeItem('token');
-          localStorage.removeItem('refresh_token');
+          if (!secureNativeMode) {
+            localStorage.removeItem('token');
+            localStorage.removeItem('refresh_token');
+          }
           this.router.navigate(['/auth/login']);
         }
         

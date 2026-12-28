@@ -1,6 +1,8 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 import { map, distinctUntilChanged } from 'rxjs/operators';
+import { Capacitor } from '@capacitor/core';
+import { environment } from '../../../environments/environment';
 
 // Interfaces
 export interface User {
@@ -97,6 +99,7 @@ export class StateService {
   }
 
   getToken(): string | null {
+    if (Capacitor.isNativePlatform() && environment.enableSecureSessionStorage) return null;
     return this.stateSubject.value.token;
   }
 
@@ -169,8 +172,15 @@ export class StateService {
 
   private loadState(): AppState {
     try {
+      const secureNativeMode = Capacitor.isNativePlatform() && environment.enableSecureSessionStorage;
       const saved = localStorage.getItem(this.STORAGE_KEY);
       const base = saved ? { ...this.initialState, ...JSON.parse(saved) } : { ...this.initialState };
+
+      if (secureNativeMode) {
+        base.token = null;
+        base.user = null;
+        return base;
+      }
 
       // ✅ CORRECCIÓN MOBILE: sincronizar token desde AuthService si StateService no lo tiene.
       // AuthService guarda el token en 'token', StateService en 'app-state'.
@@ -191,13 +201,14 @@ export class StateService {
 
   private saveState(state: AppState): void {
     try {
+      const secureNativeMode = Capacitor.isNativePlatform() && environment.enableSecureSessionStorage;
       // No guardar loading ni error para mantener el estado persistido limpio
       const persistedState: Partial<AppState> = {
         user: state.user,
-        token: state.token,
         selectedServices: state.selectedServices,
         userLocation: state.userLocation
       };
+      if (!secureNativeMode) persistedState.token = state.token;
       localStorage.setItem(this.STORAGE_KEY, JSON.stringify(persistedState));
     } catch (error) {
       console.error('Error saving state to localStorage:', error);

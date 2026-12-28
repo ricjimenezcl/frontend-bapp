@@ -19,7 +19,6 @@ import { environment } from '../../../../../environments/environment';
 import { ContentFilterService } from '../../../../shared/services/content-filter.service';
 import { offensiveContentAsyncValidator } from '../../../../shared/validators/content-filter.validators';
 import { PhoneFormatter } from '../../../../shared/formatters';
-import { logGoogleIdTokenPayload } from '../../../../shared/utils/jwt-debug.util';
 import { IconifyIconComponent } from '../../../../shared/components/iconify-icon/iconify-icon.component';
 
 @Component({
@@ -536,8 +535,6 @@ export class RegisterProviderPage implements OnInit {
           await this.showAlert('Error', `Google no devolvió un idToken válido para ${isAndroid ? 'Android' : 'iOS'}.`);
           return;
         }
-
-        logGoogleIdTokenPayload(googleIdToken, isAndroid ? 'register-provider-android' : 'register-provider-ios');
 
         this.authService.loginWithGoogle(googleIdToken, 'PROVIDER').subscribe({
           next: (response) => {
