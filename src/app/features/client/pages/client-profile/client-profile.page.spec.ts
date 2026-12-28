@@ -11,7 +11,11 @@ describe('ClientProfilePage', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [ClientProfilePage],
-      providers: [provideHttpClient(), provideHttpClientTesting()],
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        { provide: 'SocialAuthServiceConfig', useValue: { autoLogin: false, providers: [], onError: () => {} } },
+      ],
       schemas: [NO_ERRORS_SCHEMA],
     }).compileComponents();
 

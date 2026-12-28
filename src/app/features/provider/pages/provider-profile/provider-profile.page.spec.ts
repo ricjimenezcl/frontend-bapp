@@ -16,6 +16,7 @@ describe('ProviderProfilePage', () => {
         provideHttpClient(),
         provideHttpClientTesting(),
         provideIonicAngular(),
+        { provide: 'SocialAuthServiceConfig', useValue: { autoLogin: false, providers: [], onError: () => {} } },
       ],
       schemas: [NO_ERRORS_SCHEMA],
     }).compileComponents();

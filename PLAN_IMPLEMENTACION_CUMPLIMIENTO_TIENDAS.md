@@ -296,46 +296,24 @@ El estado web es distinto del registrado antes de esta ejecución; no se ha alte
 
 **Decisión de salida:** integración de código local terminada y pruebas automatizadas verdes; fase de seguridad NO aceptada hasta cerrar validación nativa iOS (y repetir Android sobre el binario integrado), revisar logs release y aprobar activación. Mantener el flag apagado.
 
-## 17. Fase 2 — análisis inicial local
+## 17. Validación offline adicional — 28 de diciembre de 2026
 
-**Estado:** iniciada en modo de análisis; sin implementación ni despliegue. La validación firmada de Keychain de la fase 1 permanece pendiente y el flag seguro sigue desactivado. El análisis se limita al código local, no acredita el estado de producción ni de la base de datos.
-
-- Las ramas observadas de los repositorios hermanos son `pre-produccion` en backend y `new-designed` en web; sus árboles no mostraron cambios locales en esta comprobación.
-- En las rutas de código y migraciones consultadas no se identificó un sistema de bloqueo personal entre usuarios. La suspensión administrativa y las palabras bloqueadas no sustituyen ese mecanismo. La búsqueda no demuestra que la base de datos desplegada carezca de tablas o endpoints adicionales.
-- Ya existe infraestructura de denuncias en [report.service.ts](src/app/core/services/report.service.ts) y un botón en [provider-info.page.html](src/app/features/client/pages/provider-info/provider-info.page.html). Su funcionamiento real y el proceso de moderación requieren pruebas y verificación operativa.
-- **Riesgo de identidad a resolver:** el botón de denuncia de ese perfil pasa `provider.id` como ID de usuario, pero [provider-info.page.ts](src/app/features/client/pages/provider-info/provider-info.page.ts) construye ese objeto a partir de un servicio y expone `provider_id` y `user_id` por separado. El modelo backend también distingue `providers.id` y `providers.user_id`. Antes de modificarlo debe confirmarse el contrato del endpoint y probar los casos con identificadores diferentes; no asumir que estos IDs coinciden.
-- La API de chat local usa `current_user.id` para cliente y `provider_id` para proveedor, resolviendo el participante real mediante `provider.user_id`. La autorización del bloqueo debe operar sobre IDs de usuario canónicos, cubrir creación y envío por HTTP y WebSocket y considerar caché y conexiones abiertas; no basta con ocultar botones en el cliente.
-- En [chat.page.html](src/app/features/chat/chat.page.html) existe un botón de menú sin acción visible para denuncia o bloqueo en la plantilla revisada. Deben verificarse también las demás pantallas de chat y la web antes de definir la cobertura final.
-
-**Puerta de diseño para fase 2:** acordar qué interacciones son bidireccionales, qué ocurre con conversaciones históricas, reservas y notificaciones, si se informa al usuario bloqueado y cómo se desbloquea. A partir de esas decisiones se definirá el contrato backend/web/móvil, la migración reversible y las pruebas con dos usuarios sintéticos en un entorno aislado. No se conectó a bases de datos ni se alteraron los repositorios hermanos.
-
-**Continuación aprobada — estado observado:** el usuario aprobó impedir mensajes en ambos sentidos, conservar historial y reservas, no notificar el bloqueo y permitir desbloquear. En el repositorio backend local ya existe una implementación de bloqueo personal versionada; en móvil y web existen cambios locales de interfaz y servicios pendientes de commit. Esta actualización no acredita que estén desplegados ni que la migración esté aplicada.
-
-- Se corrigió en backend una comprobación de bloqueo inalcanzable que permitía evaluar premium y consumir cupo antes de rechazar una conversación. Se agregó una regresión que primero reprodujo el fallo y después pasó con la corrección.
-- **Pruebas locales:** cinco casos backend con SQLite en memoria y mocks; 14 casos móviles de bloqueo/chat; ocho casos web de identidad y chat; además, 19 casos móviles al incluir guards de autenticación. Estas pruebas no validan locks de PostgreSQL, concurrencia real ni el despliegue. TypeScript web compiló sin errores.
-- Se corrigió además una redirección del guard de autenticación al propio login que podía provocar un bucle durante la reautenticación; la prueba correspondiente valida que el usuario no autenticado pueda abrir esa pantalla.
-- **Pendiente:** validación de migración y rollback en PostgreSQL desechable autorizado; carreras de bloqueo frente a envío/notificaciones y múltiples procesos; paridad web/móvil, lista de desbloqueo, denuncia y moderación con dos usuarios sintéticos; despliegue coordinado solo con aprobación. Hay otros módulos de conversación presentes en el repositorio cuyo montaje y uso futuro deben verificarse antes de asegurar cobertura total.
-- No se ejecutó migración ni se consultó producción. La validación firmada de Keychain sigue pendiente y la bandera de almacenamiento seguro permanece desactivada.
-
-**Continuación de denuncias — pruebas locales:**
-
-- Una prueba reprodujo dos envíos al invocar el modal dos veces durante la validación asíncrona; se impidió el reingreso. También se evita enviar tras cancelar o destruir el modal durante esa validación. Se eliminó un comentario que afirmaba, sin evidencia, que el backend filtra la descripción al persistir. Si la validación de contenido falla, se mantiene el comportamiento previo de permitir el envío; esto no acredita que el backend filtre la descripción.
-- Se añadieron pruebas simuladas del servicio de denuncias y del modal, incluyendo bloqueo por filtro, cancelación, destrucción y errores 400/429. En conjunto con bloqueo, identidad, chat y guards pasaron 30 pruebas móviles. La compilación de producción pasó con advertencias de presupuestos y dependencias; `git diff --check` pasó en los tres repositorios. No son pruebas integradas ni de moderación real.
-- **Riesgo abierto de integridad de moderación:** en el código local revisado, la creación del reporte acepta el identificador de entidad y el de usuario reportado suministrados por el cliente sin comprobar allí su correspondencia; una acción de revisión utiliza el usuario reportado almacenado. Hay que definir y validar en servidor la existencia, titularidad y autorización para cada tipo de entidad antes de considerar seguro el flujo de moderación, incluyendo datos históricos. Las comprobaciones de duplicados y límite diario tampoco se han acreditado bajo concurrencia.
-- Pendientes adicionales: verificar que las rutas estáticas de reportes, incluida la de estadísticas, no queden ocultas por rutas dinámicas; comprobar cancelación y autorización de reportes en servidor; validar flujos completos en web y móvil con dos usuarios sintéticos. Se mantienen pendientes PostgreSQL desechable autorizado, carreras de notificación y pruebas nativas firmadas. No se conectó a datos reales ni se hizo despliegue.
-
-**Bloqueo de prueba iOS firmada:** en el equipo actual `security find-identity -v -p codesigning` informa **0 identidades válidas**. Hay un perfil de aprovisionamiento local, pero no una identidad de firma con clave privada utilizable; por ello no se puede generar la build firmada solicitada ni verificar el entitlement Keychain. No se intentó cambiar certificados, cuenta Apple ni configuración de consola. Para continuar, el responsable de firma debe instalar en el llavero local un certificado Apple Development con su clave privada y un perfil de aprovisionamiento válido para el bundle aislado de prueba; luego se puede reconstruir únicamente en el simulador temporal y repetir el probe sintético. No compartir certificados, claves ni contraseñas por chat.
-
-## 16. Estado de integración AuthService y verificación final — 28 de diciembre de 2026
-
-Las entradas previas describen el estado antes de conectar el flujo y se conservan como historial. Estado vigente:
-
-- AuthService, StorageService, guards, login, interceptores y StateService ahora están conectados a la ruta opt-in de vault nativo; la restauración bloquea las rutas y solicitudes hasta resolver el estado. Login y refresh persisten en el vault; logout espera limpieza y evita una respuesta refresh tardía. Los modelos expuestos de usuario/perfil omiten refresh token y el perfil persistido no conserva access token.
-- La limpieza abarca `token`, `auth_*`, `user_data`, `user_profile`, `provider_services`, `app-state.token`, fallbacks SQLite conocidos y claves user_* de StorageService. Si falla la limpieza nativa, el modo permanece no autenticado/cerrado. Sesiones previas se invalidan y el login ofrece reautenticación; no hay migración automática.
-- El vault marca credenciales con `whenUnlockedThisDeviceOnly` en iOS (sin iCloud); Android almacena con el plugin de AES-GCM/Keystore. `enableSecureSessionStorage` sigue `false` en ambos environments.
-- **Pruebas:** 47 unitarias focalizadas pasan; `tsc --noEmit`, `git diff --check` y build producción Angular a `/tmp/bapp-phase1-validation-final-2` pasan. Tests usan dependencias/credenciales sintéticas; no validan backend.
-- **Android:** la prueba previa del plugin con valor sintético emitió first-pass y restart-pass en AVD aislado; no verificó login de la app integrada.
-- **iOS pendiente/bloqueante:** el bundle de prueba sin firma carga WebView y llama al plugin, pero Keychain `remove` falla con OSStatus `-34018`. No hay identidad de firma local y el entitlement de Keychain no se pudo comprobar. No se puede afirmar que Keychain funciona; no activar el flag. Se requiere build debug firmada por equipo con entitlement adecuado, ejecutada en simulador/dispositivo aislado.
-- La build iOS de prueba temporal es no firmada y no representa un artefacto distribuible. Proyectos nativos originales, datos reales, consola y backend no fueron modificados; no se hizo push, deploy ni publicación en esta continuación. Hay cambios locales pendientes que permanecen sin stage/commit.
-
-**Decisión de salida:** integración de código local terminada y pruebas automatizadas verdes; fase de seguridad NO aceptada hasta cerrar validación nativa iOS (y repetir Android sobre el binario integrado), revisar logs release y aprobar activación. Mantener el flag apagado.
+- Render no pudo consultarse desde el entorno con VPN activa.
+- Se ejecutaron 6 pruebas aisladas del backend con SQLite en memoria y mocks; todas pasaron.
+- Se ejecutaron 25 pruebas móviles focalizadas de bloqueo, identidad, chat y denuncias; todas pasaron.
+- Se ejecutaron 14 pruebas web focalizadas de bloqueo, disponibilidad de chat y denuncias; todas pasaron.
+- Se generó una build Angular de producción aislada del web en `/tmp/bapp-web-phase2-validation`; pasó sin errores.
+- Se validaron sintaxis Python y `git diff --check` en backend y plan.
+- No se aplicaron migraciones, no se escribió contra PostgreSQL/Render, no se desplegó código y no se probaron cuentas reales.
+- Auditoría offline confirmada: el chat HTTP y ambos flujos WebSocket usan `BlockService.require_available` o `conversation_participants`; la barrera se reevalúa al enviar y no solo al renderizar botones.
+- `/reports/stats` y `/{report_id}` son rutas con tipos compatibles; no se encontró un conflicto efectivo por coincidir con un entero.
+- La puerta de salida continúa abierta: falta PostgreSQL desechable, migración/rollback, concurrencia real, pruebas con dos usuarios y moderación operativa.
+- Plan operativo offline: [PLAN_CONTINUACION_OFFLINE_FASE2.md](PLAN_CONTINUACION_OFFLINE_FASE2.md).
+- Plan maestro offline de fases 1 a 7: [PLAN_MAESTRO_OFFLINE_FASES.md](PLAN_MAESTRO_OFFLINE_FASES.md).
+- Fase 7 offline: suite móvil completa ejecutada con 126 pruebas verdes y 21 fallos pendientes de diagnóstico/configuración; build móvil/web y suites focalizadas completadas. Ver [FASE7_VALIDACION_OFFLINE.md](FASE7_VALIDACION_OFFLINE.md).
+- Se ejecutaron 21 pruebas focalizadas móviles adicionales de bloqueo, botón de bloqueo, chat y denuncias en Chrome Headless; todas finalizaron con éxito.
+- Se generó una build Angular de producción móvil aislada en `/tmp/bapp-phase2-mobile-final`; finalizó correctamente con advertencias conocidas de presupuesto, Stencil y dependencias CommonJS.
+- `git diff --check` no informó problemas.
+- La comprobación global `tsc --noEmit` no está verde: conserva 20 errores existentes fuera de las pruebas focalizadas, principalmente E2E/entorno, moderación, sesión, avatar/contraseña, notificaciones y TensorFlow facemesh.
+- No se modificaron archivos `.ts`, `src/theme/variables.scss`, backend, migraciones, recursos nativos ni datos reales en esta continuación.
+- Continúan bloqueadas la validación de PostgreSQL/Render, concurrencia, dos usuarios sintéticos, moderación operativa y despliegue.

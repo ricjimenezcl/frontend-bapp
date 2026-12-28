@@ -16,6 +16,7 @@ import { MapboxService } from '../../../../shared/services/mapbox.service';
 import { ProviderActionSheetComponent } from '../../../../shared/components/provider-action-sheet/provider-action-sheet.component';
 import { GeoLocationService } from '../../../../shared/services/geo-location.service';
 import { AuthService } from '../../../../features/auth/services/auth.service';
+import { sortByDistance } from '../../../../core/services/distance-sort';
 
 @Component({
   selector: 'app-service-map',
@@ -451,7 +452,11 @@ export class ServiceMapPage implements OnInit, OnDestroy {
   private sortProviders(): void {
     switch (this.selectedFilter) {
       case 'distance':
-        this.providers.sort((a, b) => (a.distance || 999) - (b.distance || 999));
+        this.providers.sort((a, b) => {
+          const distanceA = typeof a.distance === 'number' && Number.isFinite(a.distance) ? a.distance : 999;
+          const distanceB = typeof b.distance === 'number' && Number.isFinite(b.distance) ? b.distance : 999;
+          return distanceA - distanceB;
+        });
         break;
       case 'rating':
         this.providers.sort((a, b) => (b.rating_avg || 0) - (a.rating_avg || 0));
@@ -462,6 +467,8 @@ export class ServiceMapPage implements OnInit, OnDestroy {
     this.providers.forEach((provider, index) => {
       provider.isLocked = !isGuest && index >= this.freeProviderLimit;
     });
+
+    this.providers = sortByDistance(this.providers);
   }
 
   // ============ Controles del mapa ============

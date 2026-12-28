@@ -21,6 +21,7 @@ import { EmptyStateComponent } from '../../../../shared/components/empty-state/e
 import { MapService } from '../../../../core/services/map.service';
 import { ServiceMapPage } from '../service-map/service-map.page';
 import { DEFAULT_AVATAR_URL } from '../../../../core/constants/default-avatar';
+import { sortByDistance } from '../../../../core/services/distance-sort';
 
 @Component({
   selector: 'app-service-search',
@@ -345,7 +346,7 @@ export class ServiceSearchPage implements OnInit, OnDestroy {
 
     switch (this.selectedFilter) {
       case 'distance':
-        filtered.sort((a, b) => (a.distance || 999) - (b.distance || 999));
+        filtered = sortByDistance(filtered);
         break;
       case 'rating':
         filtered.sort((a, b) => (b.rating_avg || 0) - (a.rating_avg || 0));
