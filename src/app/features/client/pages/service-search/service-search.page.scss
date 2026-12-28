@@ -79,7 +79,13 @@ app-service-map {
     font-size: clamp(10px, 3vw, 13px);
     font-weight: var(--bapp-font-medium);
     color: var(--bapp-text-secondary);
-    @include truncate-text(1);
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+  .loc-label {
+    display: block;
+    font-size: var(--bapp-text-xs);
+    color: var(--bapp-text-tertiary);
   }
 }
 

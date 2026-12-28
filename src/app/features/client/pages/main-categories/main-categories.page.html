@@ -32,10 +32,10 @@
       </div>
 
       <!-- Location pill -->
-      <button class="location-pill" (click)="toggleLocationSearch()" type="button">
+      <button class="location-pill" (click)="toggleLocationSearch()" type="button" [attr.aria-expanded]="showLocationSearch" aria-controls="mc-location-panel">
         <div class="loc-pill-left">
           <ion-icon name="location" class="loc-icon"></ion-icon>
-          <span class="loc-text">{{ selectedLocationName }}</span>
+          <span class="loc-text"><span class="loc-label">Zona de búsqueda</span>{{ selectedLocationName }}</span>
         </div>
         <ion-icon
           role="button"
@@ -48,14 +48,8 @@
         </ion-icon>
       </button>
 
-      <!-- Map picker button -->
-      <button class="map-picker-btn" (click)="openMapPicker()" type="button">
-        <ion-icon name="map-outline" class="map-icon"></ion-icon>
-        <span>Elegir ubicación en el mapa</span>
-      </button>
-
       <!-- Location dropdown -->
-      <div class="loc-dropdown" *ngIf="showLocationSearch">
+      <div class="loc-dropdown" id="mc-location-panel" *ngIf="showLocationSearch">
         <div class="loc-input-row">
           <ion-icon name="search-outline" class="loc-input-icon"></ion-icon>
           <label class="sr-only" for="mc-location-input">Zona, ciudad o dirección</label>
@@ -81,6 +75,10 @@
             </div>
           </button>
         </div>
+        <button class="map-picker-btn" (click)="openMapPicker()" type="button">
+          <ion-icon name="map-outline" class="map-icon"></ion-icon>
+          <span>Elegir ubicación en el mapa</span>
+        </button>
       </div>
 
       <!-- Search bar -->

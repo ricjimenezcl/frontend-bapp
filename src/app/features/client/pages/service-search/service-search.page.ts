@@ -20,6 +20,7 @@ import { LoadingSkeletonComponent } from '../../../../shared/components/loading-
 import { EmptyStateComponent } from '../../../../shared/components/empty-state/empty-state.component';
 import { MapService } from '../../../../core/services/map.service';
 import { ServiceMapPage } from '../service-map/service-map.page';
+import { DEFAULT_AVATAR_URL } from '../../../../core/constants/default-avatar';
 
 @Component({
   selector: 'app-service-search',
@@ -29,6 +30,7 @@ import { ServiceMapPage } from '../service-map/service-map.page';
   imports: [CommonModule, FormsModule, IonicModule, ProviderImagePipe, ProviderActionSheetComponent, EmptyStateComponent, LoadingSkeletonComponent, ServiceMapPage]
 })
 export class ServiceSearchPage implements OnInit, OnDestroy {
+  readonly defaultAvatarUrl = DEFAULT_AVATAR_URL;
 
   // Fusión service-search + service-map: alterna entre la lista de
   // proveedores y el mapa embebido sin perder el estado de ninguno de los dos.
@@ -121,7 +123,7 @@ export class ServiceSearchPage implements OnInit, OnDestroy {
 
   get activeLocationLabel(): string {
     const alt = this.stateService.getAlternateLocation();
-    return alt ? alt.address : 'Tu ubicación actual';
+    return alt ? alt.address : 'Ubicación actual o predeterminada';
   }
 
   ngOnInit() {

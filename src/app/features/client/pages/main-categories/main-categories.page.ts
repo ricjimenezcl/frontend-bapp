@@ -11,8 +11,8 @@ import { StateService } from '../../../../shared/services/state.service';
 import { GeoLocationService } from '../../../../shared/services/geo-location.service';
 import { MapboxService } from '../../../../shared/services/mapbox.service';
 import { MapPickerComponent } from '../../../../shared/components/map-picker/map-picker.component';
-import { Subject } from 'rxjs';
-import { debounceTime, distinctUntilChanged, switchMap } from 'rxjs/operators';
+import { Subject, of, timer } from 'rxjs';
+import { catchError, debounceTime, distinctUntilChanged, switchMap } from 'rxjs/operators';
 import { AuthService } from '../../../../features/auth/services/auth.service';
 import { PaymentRedirectService } from '../../../../services/payment-redirect.service';
 import { PlatformDetectionService } from '../../../../services/platform-detection.service';
@@ -116,16 +116,33 @@ export class MainCategoriesPage implements OnInit, OnDestroy {
     });
 
     this.locationSearch$.pipe(
-      debounceTime(350),
       distinctUntilChanged(),
       switchMap(query => {
-        if (query.length < 2) { this.locationSuggestions = []; return []; }
+        this.locationSuggestions = [];
+        if (query.trim().length < 4) {
+          this.locationSuggestions = [];
+          this.isLocationSearching = false;
+          return of([] as any[]);
+        }
         this.isLocationSearching = true;
-        return this.mapboxService.autocompleteChile(query);
+        return timer(400).pipe(
+          switchMap(() => this.mapboxService.autocompleteChile(query)),
+          catchError(() => {
+            this.locationSuggestions = [];
+            this.isLocationSearching = false;
+            return of([] as any[]);
+          })
+        );
       })
     ).subscribe({
       next: (features) => {
-        this.locationSuggestions = features;
+        this.locationSuggestions = features.map((feature: any) => ({
+          ...feature,
+          text: feature.text,
+          place_name: feature.place_name,
+          lat: Number(feature.center?.[1] ?? feature.lat),
+          lon: Number(feature.center?.[0] ?? feature.lon),
+        })).filter((suggestion: any) => Number.isFinite(suggestion.lat) && Number.isFinite(suggestion.lon));
         this.isLocationSearching = false;
       },
       error: () => { this.isLocationSearching = false; }
@@ -137,6 +154,7 @@ export class MainCategoriesPage implements OnInit, OnDestroy {
   }
 
   ionViewWillEnter() {
+    this.selectedLocationName = this.stateService.getAlternateLocation()?.address || 'Tu ubicación actual';
     // Limpiar selecciones previas al entrar
     this.selectionService.clearSelectedServices();
     // Restricciones del plan gratuito: se informan al inicio del flujo, no al final
@@ -443,6 +461,7 @@ export class MainCategoriesPage implements OnInit, OnDestroy {
   toggleLocationSearch() {
     this.showLocationSearch = !this.showLocationSearch;
     if (!this.showLocationSearch) {
+      this.locationSearch$.next('');
       this.locationSuggestions = [];
       this.locationQuery = '';
     }
@@ -455,16 +474,18 @@ export class MainCategoriesPage implements OnInit, OnDestroy {
   }
 
   selectLocation(feature: any) {
+    this.locationSearch$.next('');
     const [lng, lat] = feature.center;
     const address = feature.place_name || feature.text;
     this.stateService.setAlternateLocation({ latitude: lat, longitude: lng, address });
-    this.selectedLocationName = feature.text || address;
+    this.selectedLocationName = address;
     this.showLocationSearch = false;
     this.locationSuggestions = [];
     this.locationQuery = '';
   }
 
   clearLocation() {
+    this.locationSearch$.next('');
     this.stateService.setAlternateLocation(null);
     this.selectedLocationName = 'Tu ubicación actual';
     this.showLocationSearch = false;
@@ -474,6 +495,7 @@ export class MainCategoriesPage implements OnInit, OnDestroy {
 
   // ── Map picker methods ───────────────────────────────────────────────
   async openMapPicker() {
+    this.locationSearch$.next('');
     console.log('🗺️ Abriendo map picker');
     
     // Priorizar ubicación alternativa, luego ubicación del usuario, finalmente default Santiago

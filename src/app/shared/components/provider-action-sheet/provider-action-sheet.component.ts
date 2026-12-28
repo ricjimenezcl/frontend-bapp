@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { IonicModule, ModalController, ToastController, LoadingController, AlertController } from '@ionic/angular';
-import { Subject, of, forkJoin, firstValueFrom } from 'rxjs';
+import { Subject, of, forkJoin, firstValueFrom, timer } from 'rxjs';
 import { debounceTime, distinctUntilChanged, switchMap, catchError, takeUntil } from 'rxjs/operators';
 import { SocialAuthService, GoogleLoginProvider, FacebookLoginProvider } from '@abacritt/angularx-social-login';
 import { SignInWithApple } from '@capacitor-community/apple-sign-in';
@@ -449,16 +449,19 @@ export class ProviderActionSheetComponent implements OnInit {
 
   private setupAutocomplete() {
     this.searchTerms.pipe(
-      debounceTime(300),
       distinctUntilChanged(),
       switchMap((term: string) => {
-        if (term.length < 3) {
+        this.addressSuggestions = [];
+        this.showAddressSuggestions = false;
+        if (term.trim().length < 4) {
           this.addressSuggestions = [];
           this.showAddressSuggestions = false;
+          this.isSearching = false;
           return of([]);
         }
         this.isSearching = true;
-        return this.mapboxService.autocompleteChile(term).pipe(
+        return timer(400).pipe(
+          switchMap(() => this.mapboxService.autocompleteChile(term)),
           catchError(() => of([]))
         );
       })
@@ -660,12 +663,14 @@ export class ProviderActionSheetComponent implements OnInit {
     this.locationAddress = query;
     if (this.selectedAddressObject && query !== this.getSuggestionDisplayText(this.selectedAddressObject)) {
       this.selectedAddressObject = null;
+      this.userLocation = null;
     }
-    if (query.length >= 3) {
+    this.searchTerms.next(query);
+    if (query.trim().length >= 4) {
       this.isSearching = true;
       this.showAddressSuggestions = true;
-      this.searchTerms.next(query);
     } else {
+      this.isSearching = false;
       this.showAddressSuggestions = false;
       this.addressSuggestions = [];
     }
@@ -674,6 +679,8 @@ export class ProviderActionSheetComponent implements OnInit {
   onAddressBlur() {
     if (!this.useManualAddress) return;
     setTimeout(() => {
+      const active = document.activeElement as HTMLElement | null;
+      if (active?.closest('#provider-sheet-booking-address')) return;
       if (this.selectedAddressObject && !this.selectedAddressText) {
         this.selectedAddressText = this.getSuggestionDisplayText(this.selectedAddressObject);
         this.locationAddress = this.selectedAddressText;
@@ -719,6 +726,7 @@ export class ProviderActionSheetComponent implements OnInit {
   }
 
   selectAddressSuggestion(suggestion: any) {
+    this.searchTerms.next('');
     this.selectedAddressObject = suggestion;
     this.selectedAddressText = this.getSuggestionDisplayText(suggestion);
     this.locationAddress = this.selectedAddressText;
@@ -731,6 +739,7 @@ export class ProviderActionSheetComponent implements OnInit {
   }
 
   clearAddress() {
+    this.searchTerms.next('');
     this.selectedAddressText = '';
     this.locationAddress = '';
     this.selectedAddressObject = null;

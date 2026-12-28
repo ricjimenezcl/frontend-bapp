@@ -5,7 +5,7 @@ import baseConfig from '../playwright.config';
 export default defineConfig({
   ...baseConfig,
   testDir: '.',
-  testMatch: 'guest-provider-access.spec.ts',
+  testMatch: ['guest-provider-access.spec.ts', 'service-search-avatar.mock.spec.ts', 'guest-provider-dashboard.mock.spec.ts'],
   globalSetup: undefined,
   outputDir: './test-results',
 });

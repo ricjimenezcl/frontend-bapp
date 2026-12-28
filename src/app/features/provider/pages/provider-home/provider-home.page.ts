@@ -18,6 +18,7 @@ import { PaymentRedirectService } from '../../../../services/payment-redirect.se
 import { PlatformDetectionService } from '../../../../services/platform-detection.service';
 import { parseUtcDate } from '../../../../shared/utils/date.util';
 import { AccessAuthModalComponent } from '../../../../shared/components/access-auth-modal/access-auth-modal.component';
+import { ProviderAddServicePage } from '../provider-add-service/provider-add-service.page';
 
 @Component({
   selector: 'app-provider-home',
@@ -287,6 +288,17 @@ export class ProviderHomePage implements OnInit, OnDestroy {
 
   async openProviderRegisterModal() {
     await this.openAccessAuthModal('register', 'provider');
+  }
+
+  async openGuestAddService() {
+    if (!this.isGuestMode) return;
+    const modal = await this.modalCtrl.create({
+      component: ProviderAddServicePage,
+      componentProps: { currentUser: null, mainCategories: [], providerData: null },
+      backdropDismiss: false,
+      cssClass: 'provider-add-service-modal'
+    });
+    await modal.present();
   }
 
   async openAccessAuthModal(mode: 'login' | 'register' = 'register', role: 'client' | 'provider' = 'provider') {

@@ -6,8 +6,8 @@ import { Router } from '@angular/router';
 import { FormsModule, ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { CustomValidators } from '../../../../shared/validators/custom-validators';
 import { IonicModule, ModalController, AlertController, LoadingController, ToastController, ActionSheetController } from '@ionic/angular';
-import { Subject, firstValueFrom, of } from 'rxjs';
-import { debounceTime, distinctUntilChanged, switchMap, takeUntil } from 'rxjs/operators';
+import { Subject, firstValueFrom, of, timer } from 'rxjs';
+import { catchError, debounceTime, distinctUntilChanged, switchMap, takeUntil } from 'rxjs/operators';
 import { MapboxService } from '../../../../shared/services/mapbox.service';
 import { CoreService } from '../../../../shared/services/core.service';
 import { AuthService } from '../../../../features/auth/services/auth.service';
@@ -114,6 +114,7 @@ export class ProviderAddServicePage implements OnInit, OnDestroy {
   // ══ IDENTITY GATE (homologado con web-bapp: AddServiceComponent) ══════
   /** true cuando ya se consultó el estado de verificación al backend */
   identityCheckDone = false;
+  isGuestMode = false;
   /** true si el proveedor NO puede agregar servicios hasta verificar su identidad */
   showIdentityGate = false;
   validationStatus: string = 'not_submitted';
@@ -236,20 +237,14 @@ export class ProviderAddServicePage implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    // Verificar autenticación
-    if (!this.currentUser || typeof this.currentUser !== 'object' || !this.currentUser.id) {
-      this.presentGuestAccessModal({
-        message: 'Para agregar servicios y gestionar tu negocio debes crear una cuenta de proveedor.',
-        registerRoute: '/auth/login',
-        loginRoute: '/auth/login'
-      });
-      this.cancel();
-      return;
-    }
+    this.currentUser = this.currentUser ?? this.authService.getCurrentUser();
+    this.isGuestMode = !this.currentUser || typeof this.currentUser !== 'object' || !this.currentUser.id;
 
-    // Bloquear desde el inicio: no permitir usar el formulario (ni ninguna otra
-    // acción de este flujo) hasta confirmar que la identidad está verificada.
-    this.checkIdentityStatus();
+    if (!this.isGuestMode) {
+      // Bloquear desde el inicio: no permitir usar el formulario (ni ninguna otra
+      // acción de este flujo) hasta confirmar que la identidad está verificada.
+      this.checkIdentityStatus();
+    }
 
     // Cargar categorías principales propias (homologado con web: AddServiceComponent
     // las carga siempre en ngOnInit). El @Input() solo las precarga cuando este
@@ -265,19 +260,21 @@ export class ProviderAddServicePage implements OnInit, OnDestroy {
     }
 
     // Cargar perfil del proveedor para obtener providers.id garantizado
-    this.providerService.getMyProfile()
-      .pipe(takeUntil(this.destroy$))
-      .subscribe({
-        next: async (profile) => {
-          this.providerProfile = profile;
-          const entitlement = await this.evaluateServiceCreationEntitlement();
-          if (!entitlement.canCreate) {
-            await this.presentServiceLimitAlert(entitlement);
-            this.cancel();
-          }
-        },
-        error: () => { /* no-critical — id_contacto usará fallback */ }
-      });
+    if (!this.isGuestMode) {
+      this.providerService.getMyProfile()
+        .pipe(takeUntil(this.destroy$))
+        .subscribe({
+          next: async (profile) => {
+            this.providerProfile = profile;
+            const entitlement = await this.evaluateServiceCreationEntitlement();
+            if (!entitlement.canCreate) {
+              await this.presentServiceLimitAlert(entitlement);
+              this.cancel();
+            }
+          },
+          error: () => { /* no-critical — id_contacto usará fallback */ }
+        });
+    }
 
     // Si se proporcionan datos del proveedor, llenar automáticamente algunos campos
     if (this.providerData) {
@@ -545,20 +542,28 @@ export class ProviderAddServicePage implements OnInit, OnDestroy {
     }
 
     direccionControl.valueChanges.pipe(
-      debounceTime(600),
       distinctUntilChanged(),
-      takeUntil(this.destroy$),
       switchMap((term: string) => {
-        if (!term || term.length < 3) {
+        this.selectedAddressObject = null;
+        this.servicioForm.patchValue({ lat: '', lng: '' }, { emitEvent: false });
+        this.addressSuggestions = [];
+        this.showAddressSuggestions = false;
+        if (!term || term.trim().length < 4) {
           this.addressSuggestions = [];
           this.showAddressSuggestions = false;
           this.isSearching = false;
-          return of([]); // Usar of([]) para emitir observable vacío
+          return of([]);
         }
-        
         this.isSearching = true;
-        return this.mapboxService.autocompleteChile(term);
-      })
+        return timer(400).pipe(
+          switchMap(() => this.mapboxService.autocompleteChile(term)),
+          catchError(() => {
+            this.isSearching = false;
+            return of([] as any[]);
+          })
+        );
+      }),
+      takeUntil(this.destroy$)
     ).subscribe({
       next: (suggestions: any[]) => {
         this.addressSuggestions = suggestions;
@@ -607,7 +612,10 @@ export class ProviderAddServicePage implements OnInit, OnDestroy {
 
   onAddressBlur() {
     setTimeout(() => {
-      this.showAddressSuggestions = false;
+      const active = document.activeElement as HTMLElement | null;
+      if (!active?.closest('ion-input[formControlName="direccion"]')) {
+        this.showAddressSuggestions = false;
+      }
     }, 200);
   }
 
@@ -844,7 +852,7 @@ export class ProviderAddServicePage implements OnInit, OnDestroy {
   async submitService() {
     // Defensa en profundidad: el formulario no debería ser alcanzable mientras
     // el gate de identidad está activo, pero se valida igualmente aquí.
-    if (this.showIdentityGate) {
+    if (!this.isGuestMode && this.showIdentityGate) {
       await this.presentToast('Debes verificar tu identidad antes de agregar servicios', 'warning');
       return;
     }
@@ -863,15 +871,21 @@ export class ProviderAddServicePage implements OnInit, OnDestroy {
     this.servicioForm.markAllAsTouched();
 
     const missingFields = this.getMissingFieldLabels();
-    if (missingFields.length > 0 || !this.currentUser) {
-      if (!this.currentUser) {
-        await this.presentToast('Sesión no válida. Vuelve a iniciar sesión.', 'danger');
-        return;
-      }
+    if (missingFields.length > 0) {
       await this.presentAlert(
         'Faltan datos por completar',
         `Antes de guardar, completa: ${missingFields.join(', ')}.`
       );
+      return;
+    }
+
+    if (this.isGuestMode) {
+      await this.presentGuestAccessModal();
+      return;
+    }
+
+    if (!this.currentUser) {
+      await this.presentToast('Sesión no válida. Vuelve a iniciar sesión.', 'danger');
       return;
     }
 

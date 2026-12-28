@@ -40,11 +40,11 @@ export class MapboxService {
   constructor(private readonly http: HttpClient) {}
 
   // ── Autocompletado de direcciones (Chile) ──────────────────────────────
-  // Cadena de fallback: 1º backend proxy (Geoapify) → 2º Nominatim OSM
-  // El backend protege la API key y evita restricciones de CORS/rate-limit en cliente
+  // Primero el proxy existente; si no responde o no encuentra la consulta exacta,
+  // Photon permite búsqueda aproximada por nombre sin fabricar coordenadas.
   autocompleteChile(query: string): Observable<GeocodingFeature[]> {
     const sanitized = query?.trim();
-    if (!sanitized || sanitized.length < 3) return of([]);
+    if (!sanitized || sanitized.length < 4) return of([]);
 
     const cacheKey = sanitized.toLowerCase();
     const cached = this.autocompleteCache.get(cacheKey);
@@ -52,44 +52,26 @@ export class MapboxService {
       return of(cached.data);
     }
 
-    // 1º intento: backend proxy — sin restricciones CORS ni rate-limit en cliente
     const backendUrl = `${environment.apiUrl}/providers/geocoding/search?q=${encodeURIComponent(sanitized)}&country=cl`;
-    // 2º fallback: Nominatim directo (ya excluido del headersInterceptor)
-    const nominatimUrl = `${NOMINATIM_BASE}/search?q=${encodeURIComponent(sanitized)}&countrycodes=cl&format=json&limit=8&addressdetails=1`;
+    const photonQuery = sanitized.replace(/\s+\d+\s*$/, '').trim() || sanitized;
+    const photonUrl = `${PHOTON_BASE}/?q=${encodeURIComponent(photonQuery)}&limit=8&bbox=-76,-56,-66,-17`;
+
+    const approximate$ = this.http.get<any>(photonUrl).pipe(
+      map(response => (response?.features ?? []).map((feature: any) => {
+        const p = feature.properties ?? {};
+        const street = [p.street || p.name, p.housenumber].filter(Boolean).join(' ');
+        const place_name = [...new Set([street, p.district, p.city, p.state, p.country].filter(Boolean))].join(', ');
+        return { place_name, text: street || place_name, center: feature.geometry?.coordinates, place_type: [p.type || 'place'] };
+      })),
+      catchError(() => of([] as any[]))
+    );
 
     return this.http.get<any>(backendUrl).pipe(
-      catchError(err => {
-        // 429: rate limit del backend — no escalar a Nominatim para evitar cascada
-        if (err?.status === 429) {
-          console.warn('[Geocoding] Rate limit (429) — omitiendo fallback para no saturar');
-          return of([]);
-        }
-        console.warn('[Geocoding] Backend proxy falló, usando Nominatim...');
-        return this.http.get<any>(nominatimUrl).pipe(
-          catchError(nominatimErr => {
-            if (nominatimErr?.status === 429) {
-              console.warn('[Geocoding] Nominatim también con rate limit (429)');
-            } else {
-              console.error('[Geocoding] Nominatim también falló:', nominatimErr);
-            }
-            return of([]);
-          })
-        );
-      }),
-      map((results: any) => {
-        // ✅ El backend puede devolver {source: 'api'|'cache', results: [...]}
-        let resultArray: any[] = [];
-        if (Array.isArray(results)) {
-          resultArray = results;
-        } else if (results && typeof results === 'object' && Array.isArray(results.results)) {
-          resultArray = results.results;
-        }
-        
-        const features = this.normalizeSearchResults(resultArray);
-        // Solo cachear si hay resultados reales (no cachear vacíos por 429)
-        if (features.length > 0) {
-          this.setAutocompleteCache(cacheKey, features);
-        }
+      map(response => this.normalizeSearchResults(Array.isArray(response) ? response : response?.results ?? [])),
+      catchError(() => of([] as GeocodingFeature[])),
+      switchMap(results => results.length ? of(results) : approximate$.pipe(map(raw => this.normalizeSearchResults(raw)))),
+      map(features => {
+        if (features.length) this.setAutocompleteCache(cacheKey, features);
         return features;
       })
     );
@@ -113,7 +95,7 @@ export class MapboxService {
     }
 
     console.log('[Cache MISS] Reverse:', cacheKey);
-    const url = `${NOMINATIM_BASE}/reverse?lat=${lat}&lon=${lng}&format=json&accept-language=es`;
+    const url = `${NOMINATIM_BASE}/reverse?lat=${lat}&lon=${lng}&format=json&addressdetails=1&accept-language=es`;
 
     return this.http.get<any>(url, {
       headers: { 'Accept': 'application/json' }
@@ -218,7 +200,7 @@ export class MapboxService {
           : this.inferPlaceType(r.class ?? '', r.type ?? '');
 
         return { place_name, center: [lon, lat] as [number, number], text, place_type };
-      });
+      }).filter(feature => Number.isFinite(feature.center[0]) && Number.isFinite(feature.center[1]));
   }
 
   // Deriva place_type a partir de la taxonomía de Nominatim (class + type)

@@ -23,14 +23,14 @@
   <div class="as-body">
 
     <!-- ══ IDENTITY GATE: validando ═════════════════════════════════ -->
-    <div class="as-gate" *ngIf="!identityCheckDone">
+    <div class="as-gate" *ngIf="!isGuestMode && !identityCheckDone">
       <ion-spinner name="crescent" color="primary" class="as-gate-spinner"></ion-spinner>
       <h2 class="as-gate-title">Validando identidad</h2>
       <p class="as-gate-desc">Estamos verificando tu estado de identidad para habilitar esta sección.</p>
     </div>
 
     <!-- ══ IDENTITY GATE: bloqueado hasta verificar identidad ════════ -->
-    <div class="as-gate" *ngIf="identityCheckDone && showIdentityGate">
+    <div class="as-gate" *ngIf="!isGuestMode && identityCheckDone && showIdentityGate">
       <div class="as-gate-icon">
         <app-iconify-icon icon="mdi:shield-check"></app-iconify-icon>
       </div>
@@ -45,7 +45,7 @@
     </div>
 
     <!-- ══ FORM ═══════════════════════════════════════════════════ -->
-    <form [formGroup]="servicioForm" class="as-form" *ngIf="identityCheckDone && !showIdentityGate">
+    <form [formGroup]="servicioForm" class="as-form" *ngIf="isGuestMode || (identityCheckDone && !showIdentityGate)">
 
       <!-- ── Sección: Categoría ───────────────────────────────── -->
       <div class="as-section">
@@ -411,7 +411,7 @@
         Cancelar
       </ion-button>
       <ion-button
-        *ngIf="identityCheckDone && !showIdentityGate"
+        *ngIf="isGuestMode || (identityCheckDone && !showIdentityGate)"
         (click)="confirm()"
         expand="block"
         class="as-btn as-btn--primary"

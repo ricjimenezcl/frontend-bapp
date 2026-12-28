@@ -14,10 +14,12 @@ import {
 } from '@ionic/angular/standalone';
 import { Subject } from 'rxjs';
 import { filter, takeUntil } from 'rxjs/operators';
+import { ModalController } from '@ionic/angular';
 import { AuthService } from '../../../../features/auth/services/auth.service';
 import { ProviderService } from '../../services/provider.service';
 import { resolveAvatarUrl } from '../../../../shared/utils/avatar.util';
 import { AccessAuthModalComponent } from '../../../../shared/components/access-auth-modal/access-auth-modal.component';
+import { ProviderAddServicePage } from '../provider-add-service/provider-add-service.page';
 
 @Component({
   selector: 'app-provider-tabs',
@@ -64,7 +66,8 @@ export class ProviderTabsPage implements OnInit, OnDestroy {
   constructor(
     private router: Router,
     private authService: AuthService,
-    private providerService: ProviderService
+    private providerService: ProviderService,
+    private modalCtrl: ModalController
   ) {}
 
   ngOnInit() {
@@ -122,9 +125,15 @@ export class ProviderTabsPage implements OnInit, OnDestroy {
     this.router.navigate(['/provider/tabs', route]);
   }
 
-  goToAddService() {
+  async goToAddService() {
     if (!this.authService.isAuthenticated() && localStorage.getItem('bapp_user_role') === 'provider') {
-      this.openAccessAuthModal('register');
+      const modal = await this.modalCtrl.create({
+        component: ProviderAddServicePage,
+        componentProps: { currentUser: null, mainCategories: [], providerData: null },
+        backdropDismiss: false,
+        cssClass: 'provider-add-service-modal',
+      });
+      await modal.present();
       return;
     }
 

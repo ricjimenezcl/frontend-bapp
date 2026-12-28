@@ -9,8 +9,8 @@ import { CoreService } from '../../../../shared/services/core.service';
 import { MapboxService } from '../../../../shared/services/mapbox.service';
 import { CameraService } from '../../../../shared/services/camera.service';
 import { DocumentUploadService } from '../../../../shared/services/document-upload.service';
-import { Subject } from 'rxjs';
-import { debounceTime, distinctUntilChanged, switchMap } from 'rxjs/operators';
+import { Subject, of, timer } from 'rxjs';
+import { catchError, debounceTime, distinctUntilChanged, switchMap } from 'rxjs/operators';
 import { CustomValidators } from '../../../../shared/validators/custom-validators';
 import { ContentFilterService } from '../../../../shared/services/content-filter.service';
 import { offensiveContentAsyncValidator } from '../../../../shared/validators/content-filter.validators';
@@ -180,16 +180,24 @@ export class ProviderEditServicePage implements OnInit {
 
   private setupAutocomplete() {
     this.searchTerms.pipe(
-      debounceTime(600),
       distinctUntilChanged(),
       switchMap((term: string) => {
-        if (term.length < 3) {
+        this.addressSuggestions = [];
+        this.showAddressSuggestions = false;
+        if (term.trim().length < 4) {
           this.addressSuggestions = [];
           this.showAddressSuggestions = false;
-          return [];
+          this.isSearching = false;
+          return of([] as any[]);
         }
         this.isSearching = true;
-        return this.mapboxService.autocompleteChile(term);
+        return timer(400).pipe(
+          switchMap(() => this.mapboxService.autocompleteChile(term)),
+          catchError(() => {
+            this.isSearching = false;
+            return of([] as any[]);
+          })
+        );
       })
     ).subscribe({
       next: (suggestions: any[]) => {
@@ -455,19 +463,21 @@ export class ProviderEditServicePage implements OnInit {
     const query = event.target.value;
     this.selectedAddressText = query;
     
-    if (this.selectedAddressObject && query !== this.getSuggestionDisplayText(this.selectedAddressObject)) {
+    if (query !== this.servicioForm.get('address')?.value) {
       this.selectedAddressObject = null;
       this.servicioForm.patchValue({
+        address: query,
         latitude: '',
         longitude: ''
-      });
+      }, { emitEvent: false });
     }
     
-    if (query.length >= 3) {
+    this.searchTerms.next(query);
+    if (query.trim().length >= 4) {
       this.isSearching = true;
       this.showAddressSuggestions = true;
-      this.searchTerms.next(query);
     } else {
+      this.isSearching = false;
       this.showAddressSuggestions = false;
       this.addressSuggestions = [];
     }
@@ -475,11 +485,13 @@ export class ProviderEditServicePage implements OnInit {
 
   onAddressBlur() {
     setTimeout(() => {
-      this.showAddressSuggestions = false;
+      const active = document.activeElement as HTMLElement | null;
+      if (!active?.closest('#edit-service-address')) this.showAddressSuggestions = false;
     }, 200);
   }
 
   selectAddressSuggestion(suggestion: any) {
+    this.searchTerms.next('');
     this.selectedAddressObject = suggestion;
     this.selectedAddressText = this.getSuggestionDisplayText(suggestion);
     
@@ -552,6 +564,10 @@ export class ProviderEditServicePage implements OnInit {
   }
 
   clearAddress() {
+    this.searchTerms.next('');
+    this.addressSuggestions = [];
+    this.showAddressSuggestions = false;
+    this.isSearching = false;
     this.selectedAddressText = '';
     this.selectedAddressObject = null;
     this.servicioForm.patchValue({

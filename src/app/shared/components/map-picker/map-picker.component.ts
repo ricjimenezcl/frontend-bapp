@@ -136,9 +136,12 @@ export class MapPickerComponent implements OnInit, OnDestroy, AfterViewInit {
     this.mapboxSvc.reverseGeocode(lng, lat).subscribe({
       next: (result) => {
         if (result?.display_name) {
-          // Extraer nombre más legible del display_name de Nominatim
-          const parts = result.display_name.split(',');
-          const address = parts.slice(0, 3).join(', ') || result.display_name;
+          const parts = result.display_name.split(',').map((part: string) => part.trim()).filter(Boolean);
+          const details = result.address ?? {};
+          const street = [details.road || details.pedestrian || details.footway, details.house_number].filter(Boolean).join(' ');
+          const commune = details.municipality || details.city_district || details.suburb;
+          const city = details.city || details.town || details.village;
+          const address = [...new Set([street, commune, city].filter(Boolean))].join(', ') || parts.slice(0, 3).join(', ');
           this.selectedAddress.set(address);
         } else {
           this.selectedAddress.set(`${lat.toFixed(4)}, ${lng.toFixed(4)}`);

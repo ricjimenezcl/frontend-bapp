@@ -122,7 +122,15 @@ ion-content.mc-content {
       font-size: clamp(11px, 3vw, 14px);
       font-weight: var(--bapp-font-medium);
       color: var(--bapp-text-secondary);
-      @include truncate-text(1);
+      overflow-wrap: anywhere;
+      min-width: 0;
+    }
+
+    .loc-label {
+      display: block;
+      color: var(--bapp-text-tertiary);
+      font-size: var(--bapp-text-xs);
+      margin-bottom: var(--bapp-space-1);
     }
   }
 
@@ -173,6 +181,11 @@ ion-content.mc-content {
   margin-bottom: var(--bapp-space-3);
   overflow: hidden;
   box-shadow: var(--bapp-shadow-md);
+
+  .map-picker-btn {
+    width: calc(100% - 2 * var(--bapp-space-3));
+    margin: var(--bapp-space-3);
+  }
 
   .loc-input-row {
     @include flex-start;

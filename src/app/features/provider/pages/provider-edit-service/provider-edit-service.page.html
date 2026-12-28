@@ -141,6 +141,7 @@
               type="text"
               placeholder="Calle, número, ciudad..."
               class="as-input"
+              id="edit-service-address"
               [class.as-input--error]="servicioForm.get('address')?.touched && servicioForm.get('latitude')?.errors?.['required']"
               (ionInput)="onAddressInput($event)"
               (ionFocus)="onAddressFocus()"

@@ -25,8 +25,9 @@
     </div>
 
     <!-- Active location bar -->
-    <div class="location-bar">
-
+    <div class="location-bar" role="status" aria-live="polite">
+      <ion-icon name="location" class="loc-icon" aria-hidden="true"></ion-icon>
+      <span class="loc-text"><span class="loc-label">Zona de búsqueda</span>{{ activeLocationLabel }}</span>
     </div>
 
     <!-- Filter segment -->
@@ -88,7 +89,7 @@
           <div class="provider-avatar-wrap">
             <img
               class="provider-avatar"
-              [src]="provider.locked ? 'assets/images/default-avatar.png' : (provider.avatar | providerImage)"
+              [src]="provider.locked ? 'assets/images/default-avatar.png' : (provider.avatar?.trim() ? (provider.avatar | providerImage) : defaultAvatarUrl)"
               [alt]="provider.locked ? 'Proveedor Premium' : (provider.business_name || provider.full_name)" />
             <div class="online-dot"></div>
           </div>
