@@ -5,10 +5,9 @@ import { defineConfig, devices } from '@playwright/test';
  *
  * - La app corre en Capacitor WebView: proyecto principal movil (390x844) + movil pequeno (360x740)
  *   y un control de escritorio para detectar regresiones de layout.
- * - globalSetup levanta el backend AISLADO (PostgreSQL/Redis temporales, claves externas vacias),
- *   re-aplica el seed y autentica las cuentas sinteticas. Nunca se usa produccion.
- * - Las peticiones del navegador a produccion (environment.ts) se redirigen al backend local desde
- *   e2e/support/test.ts, sin tocar src/.
+ * - La infraestructura está pausada hasta verificar aislamiento y propiedad de recursos.
+ * - El fixture e2e/support/test.ts restringe peticiones HTTP del contexto, pero no sustituye
+ *   una barrera de red del sistema ni protege todos los tipos de tráfico o de tests.
  * - Los casos etiquetados @ui se repiten en los tres proyectos; el resto (API, limites, seguridad,
  *   pagos por contrato) solo corre en mobile-390 porque modifica el estado del seed.
  */
@@ -37,6 +36,7 @@ export default defineConfig({
   ],
   use: {
     baseURL: BASE_URL,
+    serviceWorkers: 'block',
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
     video: 'on-first-retry',

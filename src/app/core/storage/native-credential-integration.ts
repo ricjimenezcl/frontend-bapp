@@ -17,7 +17,9 @@ export interface NativePluginAvailability {
   isPluginAvailable(name: string): boolean;
 }
 
-type PluginLoader = () => Promise<NativeSecureStoragePort>;
+// Los proxies de Capacitor pueden exponer `then`: no resolver una promesa con
+// el proxy directamente, porque JavaScript lo trataría como un thenable.
+type PluginLoader = () => Promise<{ plugin: NativeSecureStoragePort }>;
 
 /**
  * Integración explícita: por defecto no importa el plugin ni crea un almacén.
@@ -35,7 +37,7 @@ export class NativeCredentialIntegration {
     private readonly platform: NativePluginAvailability = Capacitor,
     private readonly loadPlugin: PluginLoader = async () => {
       const { SecureStorage } = await import('@aparajita/capacitor-secure-storage');
-      return SecureStorage;
+      return { plugin: SecureStorage };
     },
   ) {}
 
@@ -51,7 +53,7 @@ export class NativeCredentialIntegration {
     }
     if (!this.vaultPromise) {
       this.vaultPromise = this.loadPlugin()
-        .then(plugin => new NativeCredentialVault(plugin))
+        .then(({ plugin }) => new NativeCredentialVault(plugin))
         .catch(() => {
           this.vaultPromise = undefined;
           throw new Error('No se pudo cargar el plugin de credenciales');

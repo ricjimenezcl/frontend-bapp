@@ -1,0 +1,26 @@
+FROM mcr.microsoft.com/playwright:v1.63.0-noble AS mobile-build
+WORKDIR /work/mobile
+COPY frontend-bapp/package.json frontend-bapp/package-lock.json ./
+RUN npm ci --ignore-scripts --no-audit --no-fund
+COPY frontend-bapp/angular.json frontend-bapp/tsconfig.json frontend-bapp/tsconfig.app.json ./
+COPY frontend-bapp/src ./src
+RUN ./node_modules/.bin/ng build --configuration production --output-path=/tmp/mobile
+
+FROM mcr.microsoft.com/playwright:v1.63.0-noble AS web-build
+WORKDIR /work/web
+COPY web-bapp/package.json web-bapp/package-lock.json ./
+RUN npm ci --ignore-scripts --no-audit --no-fund
+COPY web-bapp/angular.json web-bapp/tsconfig.json web-bapp/tsconfig.app.json web-bapp/tailwind.config.js web-bapp/postcss.config.js web-bapp/ngsw-config.json ./
+COPY web-bapp/src ./src
+COPY web-bapp/public ./public
+RUN ./node_modules/.bin/ng build --configuration production --output-path=/tmp/web
+
+FROM mcr.microsoft.com/playwright:v1.63.0-noble
+WORKDIR /runner
+COPY frontend-bapp/e2e/isolated/runner/package.json ./package.json
+RUN npm install --ignore-scripts --no-audit --no-fund --save-exact @playwright/test@1.63.0
+COPY --from=mobile-build /tmp/mobile /runner/frontend
+COPY --from=web-build /tmp/web /runner/web
+COPY frontend-bapp/e2e/isolated/runner/ /runner/
+USER pwuser
+CMD ["node", "--test", "--test-concurrency=1", "/runner/smoke.test.mjs"]

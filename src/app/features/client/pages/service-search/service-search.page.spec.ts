@@ -32,3 +32,27 @@ describe('ServiceSearchPage', () => {
     expect(component).toBeTruthy();
   });
 });
+
+describe('ServiceSearchPage: coordenadas de proveedores', () => {
+  it('calcula distancias con coordenadas cero y omite coordenadas ausentes o inválidas', () => {
+    const calculateDistance = jasmine.createSpy('calculateDistance').and.returnValue(0);
+    const page = new ServiceSearchPage(
+      null as never, null as never, null as never, null as never,
+      { getAlternateLocation: () => null } as never,
+      null as never, null as never, { calculateDistance } as never,
+      null as never, null as never, null as never, null as never,
+      null as never, null as never, null as never, null as never,
+    );
+    page.userLocation = { latitude: 0, longitude: 0 };
+    page.providers = [
+      { id: 1, latitude: 0, longitude: 0 },
+      { id: 2, latitude: null, longitude: 0 },
+      { id: 3, latitude: NaN, longitude: 1 },
+    ];
+    page.calculateProviderDistances();
+    expect(calculateDistance).toHaveBeenCalledOnceWith(0, 0, 0, 0);
+    expect(page.providers[0].distance).toBe(0);
+    expect(page.providers[1].distance).toBeUndefined();
+    expect(page.providers[2].distance).toBeUndefined();
+  });
+});

@@ -1,0 +1,95 @@
+services:
+  database:
+    image: postgis/postgis:15-3.5
+    platform: linux/amd64
+    network_mode: none
+    environment:
+      POSTGRES_DB: bapp_e2e
+      POSTGRES_USER: bapp_e2e
+      POSTGRES_HOST_AUTH_METHOD: trust
+    command: ["postgres", "-c", "listen_addresses=127.0.0.1", "-p", "55432"]
+    tmpfs:
+      - /var/lib/postgresql/data:rw,nosuid,nodev,size=512m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -p 55432 -U bapp_e2e -d bapp_e2e"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+
+  redis:
+    image: redis:7-alpine
+    network_mode: service:database
+    command: ["redis-server", "--bind", "127.0.0.1", "--port", "56379", "--save", "", "--appendonly", "no"]
+    depends_on:
+      database:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "redis-cli", "-h", "127.0.0.1", "-p", "56379", "ping"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+
+  backend:
+    build:
+      context: ../../..
+      dockerfile: frontend-bapp/e2e/isolated/Dockerfile.backend
+    network_mode: service:database
+    depends_on:
+      database:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    read_only: true
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,size=256m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      ENVIRONMENT: development
+      DATABASE_URL: postgresql+asyncpg://bapp_e2e@127.0.0.1:55432/bapp_e2e
+      DB_HOST: 127.0.0.1
+      DB_PORT: "55432"
+      DB_NAME: bapp_e2e
+      DB_USER: bapp_e2e
+      DB_PASS: ""
+      SECRET_KEY: e2e-only-not-for-production-0123456789
+      REDIS_ENABLED: "true"
+      REDIS_HOST: 127.0.0.1
+      REDIS_PORT: "56379"
+      REDIS_DB: "0"
+      USE_POSTGIS: "false"
+      FRONTEND_URL: http://127.0.0.1:4200
+      BACKEND_PUBLIC_URL: http://127.0.0.1:8765
+      ALLOWED_ORIGINS: '["http://127.0.0.1:4200"]'
+      E2E_SEED_JSON: /tmp/bapp-e2e/seed.json
+      HOME: /tmp
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONUNBUFFERED: "1"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import json,urllib.request; body=json.load(urllib.request.urlopen('http://127.0.0.1:8765/health',timeout=2)); assert body.get('environment')=='development'"]
+      interval: 5s
+      timeout: 4s
+      retries: 30
+      start_period: 30s
+
+  runner:
+    profiles: ["test"]
+    build:
+      context: ../../..
+      dockerfile: frontend-bapp/e2e/isolated/Dockerfile.runner
+    network_mode: service:database
+    depends_on:
+      backend:
+        condition: service_healthy
+    read_only: true
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,size=512m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      HOME: /tmp
+      CI: "true"

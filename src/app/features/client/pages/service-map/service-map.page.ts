@@ -452,11 +452,7 @@ export class ServiceMapPage implements OnInit, OnDestroy {
   private sortProviders(): void {
     switch (this.selectedFilter) {
       case 'distance':
-        this.providers.sort((a, b) => {
-          const distanceA = typeof a.distance === 'number' && Number.isFinite(a.distance) ? a.distance : 999;
-          const distanceB = typeof b.distance === 'number' && Number.isFinite(b.distance) ? b.distance : 999;
-          return distanceA - distanceB;
-        });
+        this.providers = sortByDistance(this.providers);
         break;
       case 'rating':
         this.providers.sort((a, b) => (b.rating_avg || 0) - (a.rating_avg || 0));
@@ -467,8 +463,6 @@ export class ServiceMapPage implements OnInit, OnDestroy {
     this.providers.forEach((provider, index) => {
       provider.isLocked = !isGuest && index >= this.freeProviderLimit;
     });
-
-    this.providers = sortByDistance(this.providers);
   }
 
   // ============ Controles del mapa ============

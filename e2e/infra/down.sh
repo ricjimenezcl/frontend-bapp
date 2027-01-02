@@ -2,6 +2,9 @@
 # Detiene backend, Redis y PostgreSQL temporales. Con --purge borra tambien los datos.
 set -uo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# Do not stop or delete resources until ownership is verifiable.
+source "$HERE/isolation-guard.sh"
+e2e_require_verified_isolation || exit 1
 # shellcheck disable=SC1091
 source "$HERE/env.sh"
 

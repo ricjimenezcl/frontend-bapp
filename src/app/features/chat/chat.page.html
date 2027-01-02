@@ -66,6 +66,15 @@
         <p class="chat-bubble-text">{{ msg.messageContent }}</p>
         <span class="chat-bubble-time">{{ msg.createdAt | date:'HH:mm' }}</span>
       </div>
+      <app-report-button
+        *ngIf="!isMyMessage(msg)"
+        [entityType]="chatMessageEntityType"
+        [entityId]="msg.id"
+        [userId]="msg.senderId"
+        buttonStyle="text"
+        size="small"
+        [attr.data-testid]="'report-message-' + msg.id">
+      </app-report-button>
 
     </div>
   </div>

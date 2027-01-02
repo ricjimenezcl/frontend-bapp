@@ -10,6 +10,8 @@ import { takeUntil, filter } from 'rxjs/operators';
 import { Subject, forkJoin } from 'rxjs';
 import { ContentFilterService } from '../../shared/services/content-filter.service';
 import { BlockButtonComponent } from '../../shared/components/block-button/block-button.component';
+import { ReportButtonComponent } from '../../shared/components/report-button/report-button.component';
+import { ReportedEntityType } from '../../core/models/report.model';
 import { CHAT_UNAVAILABLE_MESSAGE, conversationPeerUserId, isChatUnavailable, sessionUserId } from '../../core/services/chat-identity';
 
 @Component({
@@ -17,9 +19,10 @@ import { CHAT_UNAVAILABLE_MESSAGE, conversationPeerUserId, isChatUnavailable, se
   templateUrl: './chat.page.html',
   styleUrls: ['./chat.page.scss'],
   standalone: true,
-  imports: [CommonModule, IonicModule, FormsModule, BlockButtonComponent]
+  imports: [CommonModule, IonicModule, FormsModule, BlockButtonComponent, ReportButtonComponent]
 })
 export class ChatPage implements OnInit, OnDestroy {
+  readonly chatMessageEntityType = ReportedEntityType.CHAT_MESSAGE;
   conversationId: number | null = null;
   messages: ChatMessage[] = [];
   loading = false;

@@ -322,7 +322,8 @@ export class ServiceSearchPage implements OnInit, OnDestroy {
     if (!location) return;
 
     this.providers.forEach(provider => {
-      if (provider.latitude && provider.longitude) {
+      if (typeof provider.latitude === 'number' && Number.isFinite(provider.latitude) &&
+          typeof provider.longitude === 'number' && Number.isFinite(provider.longitude)) {
         provider.distance = this.mapboxService.calculateDistance(
           location.latitude,
           location.longitude,

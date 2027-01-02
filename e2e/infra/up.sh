@@ -3,6 +3,9 @@
 # Idempotente. Uso: e2e/infra/up.sh [--no-seed]
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# Fail before touching processes, directories, databases or network.
+source "$HERE/isolation-guard.sh"
+e2e_require_verified_isolation || exit 1
 # shellcheck disable=SC1091
 source "$HERE/env.sh"
 

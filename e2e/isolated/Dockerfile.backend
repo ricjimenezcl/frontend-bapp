@@ -1,0 +1,17 @@
+FROM python:3.11-slim
+
+WORKDIR /work
+RUN apt-get update && apt-get install -y --no-install-recommends gcc \
+    && rm -rf /var/lib/apt/lists/*
+COPY backend-bapp/requirements.txt /work/requirements.txt
+RUN pip install --no-cache-dir -r /work/requirements.txt \
+    && pip install --no-cache-dir 'SQLAlchemy>=2.0.40,<2.1'
+COPY backend-bapp/main.py /work/main.py
+COPY backend-bapp/app /work/app
+COPY backend-bapp/migrations /work/migrations
+COPY frontend-bapp/e2e/infra/bootstrap_schema.py /e2e/bootstrap_schema.py
+COPY frontend-bapp/e2e/infra/seed.py /e2e/seed.py
+COPY frontend-bapp/e2e/isolated/entrypoint.sh /e2e/entrypoint.sh
+RUN useradd --system --uid 10001 e2e
+USER 10001
+ENTRYPOINT ["/bin/sh", "/e2e/entrypoint.sh"]

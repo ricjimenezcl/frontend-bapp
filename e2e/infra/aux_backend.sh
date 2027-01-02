@@ -4,6 +4,7 @@
 # Uso: bash e2e/infra/aux_backend.sh start|stop
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$HERE/isolation-guard.sh"
 source "$HERE/env.sh"
 
 AUX_PORT="${E2E_AUX_PORT:-8766}"
@@ -11,6 +12,7 @@ PID_FILE="$E2E_STATE_DIR/aux-backend.pid"
 
 case "${1:-}" in
   start)
+    e2e_require_verified_isolation || exit 1
     e2e_export_backend_env   # comprueba aislamiento (BD local) antes de sobrescribir el entorno
     export ENVIRONMENT=production
     export SECRET_KEY="$(openssl rand -hex 32)"
@@ -30,10 +32,11 @@ case "${1:-}" in
     exit 1
     ;;
   stop)
-    [ -f "$PID_FILE" ] && kill "$(cat "$PID_FILE")" 2>/dev/null || true
-    lsof -ti "tcp:$AUX_PORT" | xargs -r kill 2>/dev/null || true
-    rm -f "$PID_FILE"
-    echo "Backend auxiliar detenido"
+    if [ -e "$PID_FILE" ] || [ -L "$PID_FILE" ]; then
+      echo "ABORTADO: no se puede verificar la propiedad del PID auxiliar; no se envió ninguna señal." >&2
+      exit 1
+    fi
+    echo "No hay PID auxiliar registrado; no se envió ninguna señal."
     ;;
   *)
     echo "Uso: $0 start|stop" >&2; exit 2 ;;

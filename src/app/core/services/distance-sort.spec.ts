@@ -16,7 +16,16 @@ describe('distance sorting offline', () => {
   });
 
   it('rechaza NaN e infinito como distancias desconocidas', () => {
-    expect(distanceValue(NaN)).toBe(999);
-    expect(distanceValue(Infinity)).toBe(999);
+    expect(distanceValue(NaN)).toBe(Infinity);
+    expect(distanceValue(Infinity)).toBe(Infinity);
+  });
+
+  it('sitúa distancias desconocidas después de cualquier distancia válida', () => {
+    const ordered = sortByDistance([
+      { id: 'sin-distancia', distance: null },
+      { id: 'lejos', distance: 1200 },
+      { id: 'cerca', distance: 0 },
+    ]);
+    expect(ordered.map(item => item.id)).toEqual(['cerca', 'lejos', 'sin-distancia']);
   });
 });

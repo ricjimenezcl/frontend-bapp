@@ -81,6 +81,9 @@ interface VerificationState {
 export class DocumentVerificationPage implements OnInit, OnDestroy {
   @ViewChild(SelfieCaptureComponent) selfieCaptureModal!: SelfieCaptureComponent;
 
+  // Keep disabled until the backend, consent and review workflow are approved.
+  readonly identityVerificationAvailable = false;
+
   state: VerificationState = {
     selfieUrl: null,
     idDocumentFrontUrl: null,
@@ -121,7 +124,9 @@ export class DocumentVerificationPage implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.subscribeToUploadProgress();
-    this.checkVerificationStatus();
+    if (this.identityVerificationAvailable) {
+      this.checkVerificationStatus();
+    }
   }
 
   ngOnDestroy(): void {
@@ -136,6 +141,7 @@ export class DocumentVerificationPage implements OnInit, OnDestroy {
    * Capturar selfie con liveness detection
    */
   async captureSelfie(): Promise<void> {
+    if (!this.identityVerificationAvailable) return;
     try {
       const hasCameraPermission = await this.ensurePermission('camera');
       if (!hasCameraPermission) {
@@ -162,6 +168,7 @@ export class DocumentVerificationPage implements OnInit, OnDestroy {
    * Seleccionar documento de identidad
    */
   async selectIdDocument(side: 'front' | 'back'): Promise<void> {
+    if (!this.identityVerificationAvailable) return;
     try {
       const hasPhotosPermission = await this.ensurePermission('photos');
       if (!hasPhotosPermission) {
@@ -221,6 +228,7 @@ export class DocumentVerificationPage implements OnInit, OnDestroy {
    * Subir selfie a Cloudinary
    */
   async uploadSelfie(): Promise<void> {
+    if (!this.identityVerificationAvailable) return;
     if (!this.state.selfieUrl) {
       this.feedback.showToast('Por favor captura una selfie');
       return;
@@ -263,6 +271,7 @@ export class DocumentVerificationPage implements OnInit, OnDestroy {
    * Subir documento de identidad a Cloudinary
    */
   async uploadIdDocument(side: 'front' | 'back'): Promise<void> {
+    if (!this.identityVerificationAvailable) return;
     const docUrl = side === 'front' ? this.state.idDocumentFrontUrl : this.state.idDocumentBackUrl;
 
     if (!docUrl) {
@@ -524,6 +533,7 @@ export class DocumentVerificationPage implements OnInit, OnDestroy {
   }
 
   async initiateVerification(): Promise<void> {
+    if (!this.identityVerificationAvailable) return;
     if (!this.state.selfieDocumentId || !this.state.idDocumentFrontId || !this.state.idDocumentBackId) {
       this.feedback.showToast('Debe subir selfie, frente y reverso del documento de identidad');
       return;
@@ -612,10 +622,9 @@ export class DocumentVerificationPage implements OnInit, OnDestroy {
         this.checkVerificationStatus();
       }, delayMs);
     } else {
-      // Máximo de reintentos alcanzado
-      this.state.verificationStatus = 'REJECTED';
-      this.state.step = 'REJECTED';
-      this.showToast('❌ No se pudo completar la verificación. Intenta nuevamente.');
+      // A timeout or unavailable service is not a rejection decision.
+      this.state.step = 'WAITING';
+      this.showToast('No se pudo actualizar el estado. Intenta consultarlo más tarde.');
     }
   }
 
@@ -656,8 +665,8 @@ export class DocumentVerificationPage implements OnInit, OnDestroy {
             }
             this.state.rejectionReason = this.mapRejectionReason(status);
             this.showToast(`❌ ${this.state.rejectionReason}`);
-          } else if (status.face_match_status === 'PENDING') {
-            // Si sigue PENDING, reintentar con backoff
+          } else if (status.face_match_status === 'PENDING' || status.face_match_status === 'PROCESSING') {
+            this.state.step = 'WAITING';
             this.retryWithExponentialBackoff();
           }
         },

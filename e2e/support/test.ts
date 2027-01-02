@@ -1,7 +1,9 @@
 import { test as base, expect, APIRequestContext, APIResponse, BrowserContext } from '@playwright/test';
 import * as fs from 'fs';
-import { LOCAL_API, PROD_API_ORIGIN, AccountKey, Session } from './accounts';
+import { LOCAL_API, LOCAL_API_PORT, AccountKey, Session } from './accounts';
 import { SESSIONS_FILE } from './global-setup';
+import { assertLocalApiTarget } from './local-api-safety';
+import { blockOtherBrowserOrigins, localFrontendOrigin } from './browser-network-guard';
 
 export interface ExternalHit {
   url: string;
@@ -32,10 +34,12 @@ export function loadSession(key: AccountKey): Session {
 }
 
 /**
- * Aisla el navegador de produccion: la app compila con apiUrl de produccion, asi que toda peticion a ese
- * origen se redirige al backend local; bappsearch.com (pasarela web) se simula; el resto de onrender se aborta.
+ * Bloquea otros orígenes HTTP en este contexto y simula rutas conocidas.
+ * No controla APIRequestContext, WebSockets, procesos ni otros fixtures.
  */
-async function installIsolation(context: BrowserContext, hits: ExternalHit[]): Promise<void> {
+async function installIsolation(context: BrowserContext, hits: ExternalHit[], baseURL: string | undefined): Promise<void> {
+  assertLocalApiTarget(LOCAL_API, LOCAL_API_PORT);
+  await blockOtherBrowserOrigins(context, new Set([localFrontendOrigin(baseURL), new URL(LOCAL_API).origin]));
   await context.route(/^https:\/\/backend-bapp\.onrender\.com\//, async (route) => {
     const url = new URL(route.request().url());
     if (!url.pathname.startsWith('/api/v1')) {
@@ -45,7 +49,7 @@ async function installIsolation(context: BrowserContext, hits: ExternalHit[]): P
     const target = LOCAL_API.replace(/\/api\/v1$/, '') + url.pathname + url.search;
     hits.push({ url: url.href, action: 'redirected' });
     try {
-      const response = await route.fetch({ url: target });
+      const response = await route.fetch({ url: target, maxRedirects: 0 });
       return await route.fulfill({ response });
     } catch (e) {
       // Peticion en vuelo cuando el test termina y el contexto se cierra: no es un fallo de la prueba.
@@ -90,8 +94,8 @@ export const test = base.extend<Fixtures>({
   },
 
   _isolation: [
-    async ({ context, externalHits }, use) => {
-      await installIsolation(context, externalHits);
+    async ({ context, externalHits, baseURL }, use) => {
+      await installIsolation(context, externalHits, baseURL);
       await use();
     },
     { auto: true },

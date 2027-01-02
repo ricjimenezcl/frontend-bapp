@@ -6,7 +6,7 @@ import { NativeSecureStoragePort } from './native-credential-vault';
 describe('NativeCredentialIntegration', () => {
   let platform: jasmine.SpyObj<NativePluginAvailability>;
   let port: jasmine.SpyObj<NativeSecureStoragePort>;
-  let loader: jasmine.Spy<() => Promise<NativeSecureStoragePort>>;
+  let loader: jasmine.Spy<() => Promise<{ plugin: NativeSecureStoragePort }>>;
 
   beforeEach(() => {
     platform = jasmine.createSpyObj('platform', ['isNativePlatform', 'getPlatform', 'isPluginAvailable']);
@@ -14,7 +14,7 @@ describe('NativeCredentialIntegration', () => {
     platform.getPlatform.and.returnValue('ios');
     platform.isPluginAvailable.and.returnValue(true);
     port = jasmine.createSpyObj('port', ['get', 'set', 'remove']);
-    loader = jasmine.createSpy('loader').and.resolveTo(port);
+    loader = jasmine.createSpy('loader').and.resolveTo({ plugin: port });
   });
 
   it('no carga el plugin cuando está desactivado', async () => {
@@ -56,7 +56,7 @@ describe('NativeCredentialIntegration', () => {
     loader.and.rejectWith(new Error('SYNTHETIC_SECRET'));
     const integration = new NativeCredentialIntegration(true, platform, loader);
     await expectAsync(integration.open()).toBeRejectedWithError('No se pudo cargar el plugin de credenciales');
-    loader.and.resolveTo(port);
+    loader.and.resolveTo({ plugin: port });
     await expectAsync(integration.open()).toBeResolved();
     expect(loader).toHaveBeenCalledTimes(2);
   });
@@ -75,5 +75,35 @@ describe('NativeCredentialIntegration', () => {
     expect(port.get).not.toHaveBeenCalled();
     expect(port.set).not.toHaveBeenCalled();
     expect(port.remove).not.toHaveBeenCalled();
+  });
+
+  it('abre un proxy thenable sin acceder a then y conserva las opciones del vault', async () => {
+    spyOn(Capacitor, 'isNativePlatform').and.returnValue(true);
+    spyOn(Capacitor, 'getPlatform').and.returnValue('ios');
+    let thenReads = 0;
+    const plugin = new Proxy(port, {
+      get(target, property, receiver) {
+        if (property === 'then') {
+          thenReads++;
+          return () => {};
+        }
+        return Reflect.get(target, property, receiver);
+      },
+    });
+    port.set.and.resolveTo();
+    port.get.and.resolveTo({ version: 1, accessToken: 'SYNTHETIC_ACCESS' });
+    port.remove.and.resolveTo(true);
+    loader.and.resolveTo({ plugin });
+    const integration = new NativeCredentialIntegration(true, platform, loader);
+    const [session, sameSession] = await Promise.all([integration.openSession(), integration.openSession()]);
+    expect(session).toBe(sameSession);
+    await session.login({ accessToken: 'SYNTHETIC_ACCESS' });
+    expect(port.set).toHaveBeenCalledWith(
+      'bapp_session_credentials_v1', { version: 1, accessToken: 'SYNTHETIC_ACCESS' }, false, false, 1,
+    );
+    await session.logout();
+    expect(port.remove).toHaveBeenCalledOnceWith('bapp_session_credentials_v1', false);
+    expect(thenReads).toBe(0);
+    expect(loader).toHaveBeenCalledTimes(1);
   });
 });

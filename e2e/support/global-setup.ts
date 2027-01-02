@@ -1,7 +1,8 @@
 import * as fs from 'fs';
 import * as path from 'path';
 import { execFileSync } from 'child_process';
-import { ACCOUNTS, AccountKey, LOCAL_API, LOGGABLE, PASSWORD, Session, emailOf } from './accounts';
+import { ACCOUNTS, AccountKey, LOCAL_API, LOCAL_API_PORT, LOGGABLE, PASSWORD, Session, emailOf } from './accounts';
+import { assertInfraNotSkipped, assertLocalApiTarget } from './local-api-safety';
 
 export const SESSIONS_FILE = path.resolve(__dirname, '..', '.auth', 'sessions.json');
 
@@ -21,6 +22,10 @@ async function healthOk(): Promise<{ ok: boolean; environment?: string }> {
  * 3) Autentica una vez cada cuenta (evita el rate limit de login de 5/min) y guarda las sesiones.
  */
 export default async function globalSetup(): Promise<void> {
+  // Validate before starting infrastructure or contacting the health endpoint.
+  assertLocalApiTarget(LOCAL_API, LOCAL_API_PORT);
+  assertInfraNotSkipped(process.env['E2E_SKIP_INFRA']);
+
   const login = (key: AccountKey) =>
     fetch(`${LOCAL_API}/auth/login`, {
       method: 'POST',
@@ -37,10 +42,6 @@ export default async function globalSetup(): Promise<void> {
   if (health.environment !== 'development') {
     throw new Error(`ABORTADO: el backend reporta environment="${health.environment}" (se exige "development").`);
   }
-  if (!/^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?\//.test(LOCAL_API)) {
-    throw new Error(`ABORTADO: E2E_API_URL debe ser local (recibido ${LOCAL_API}).`);
-  }
-
   const sessions: Partial<Record<AccountKey, Session>> = {};
   for (const key of LOGGABLE) {
     let res = await login(key);

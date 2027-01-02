@@ -67,7 +67,7 @@
     "animejs": "^4.5.0",
     "ionicons": "^7.4.0",
     "leaflet": "^1.9.4",
-    "maplibre-gl": "^5.20.1",
+    "maplibre-gl": "^5.24.2",
     "rxjs": "7.8.1",
     "sharp": "^0.34.5",
     "swiper": "11.1.15",

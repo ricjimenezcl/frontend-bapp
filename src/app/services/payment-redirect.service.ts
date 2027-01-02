@@ -18,7 +18,7 @@ import { LoadingController, ToastController } from '@ionic/angular';
 import { Capacitor } from '@capacitor/core';
 import { AuthService } from '../features/auth/services/auth.service';
 import { ProductType } from '../core/models/payment.model';
-import { AppleIapService } from './apple-iap.service';
+import { AppleIapPurchaseResult, AppleIapService } from './apple-iap.service';
 import { HttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import { environment } from '../../environments/environment';
@@ -58,7 +58,13 @@ export class PaymentRedirectService {
     // Apple Guideline 3.1.1: en iOS los productos digitales se compran vía
     // StoreKit (RevenueCat), nunca redirigiendo a un pago externo.
     if (Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'ios') {
-      void this.purchaseViaAppleIap(options);
+      void this.purchaseViaNativeIap(options);
+      return;
+    }
+
+    // Android usa Google Play Billing a través de RevenueCat.
+    if (Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'android') {
+      void this.purchaseViaNativeIap(options);
       return;
     }
 
@@ -137,14 +143,17 @@ export class PaymentRedirectService {
     this.openPayment({ productType: 'PROVIDER_PLAN_ANNUAL', returnTo, action });
   }
 
-  /**
-   * Flujo de compra In-App (StoreKit vía RevenueCat) para iOS.
-   * Reemplaza la redirección externa, prohibida por Apple Guideline 3.1.1.
-   */
-  private async purchaseViaAppleIap(options: PaymentRedirectOptions): Promise<void> {
-    if (!this.appleIap.isAvailableOnIos(options.productType)) {
+  /** Flujo de compra nativa: StoreKit en iOS y Google Play Billing en Android. */
+  private async purchaseViaNativeIap(options: PaymentRedirectOptions): Promise<void> {
+    const available = typeof (this.appleIap as any).isAvailableOnPlatform === 'function'
+      ? (this.appleIap as any).isAvailableOnPlatform(options.productType)
+      : typeof (this.appleIap as any).isAvailableOnIos === 'function'
+        ? (this.appleIap as any).isAvailableOnIos(options.productType)
+        : false;
+    if (!available) {
+      const platform = Capacitor.getPlatform();
       const toast = await this.toastCtrl.create({
-        message: 'Este producto todavía no está disponible como compra dentro de la app en iOS.',
+        message: `Este producto todavía no está disponible como compra dentro de la app en ${platform === 'ios' ? 'iOS' : 'Android'}.`,
         duration: 3000,
         color: 'warning',
         position: 'bottom',
@@ -154,14 +163,19 @@ export class PaymentRedirectService {
     }
 
     const loading = await this.loadingCtrl.create({ message: 'Procesando compra...' });
-    await loading.present();
-
-    const result = await this.appleIap.purchase(options.productType);
-    await loading.dismiss();
+    let result: AppleIapPurchaseResult;
+    try {
+      await loading.present();
+      result = await this.appleIap.purchase(options.productType);
+    } catch {
+      result = { success: false };
+    } finally {
+      await loading.dismiss().catch(() => undefined);
+    }
 
     if (result.success) {
       const toast = await this.toastCtrl.create({
-        message: '¡Compra exitosa! Tu beneficio se activará en unos segundos.',
+        message: 'Compra registrada. La activación del beneficio está pendiente de confirmación y puede tardar.',
         duration: 3000,
         color: 'success',
         position: 'bottom',
@@ -177,12 +191,24 @@ export class PaymentRedirectService {
       return;
     }
 
+    const message = result.error === 'purchase-identity-mismatch' || result.error === 'purchase-identity-changed'
+      ? 'No se pudo verificar la cuenta de compra. Contacta a soporte antes de volver a intentarlo.'
+      : result.error === 'authentication-required'
+        ? 'Inicia sesión con tu cuenta antes de comprar.'
+        : result.error === 'purchase-in-progress'
+          ? 'Ya hay una operación de compra en curso.'
+          : 'No se pudo confirmar la compra. Revisa su estado antes de intentar nuevamente.';
     const toast = await this.toastCtrl.create({
-      message: 'No se pudo completar la compra. Intenta nuevamente.',
+      message,
       duration: 3000,
       color: 'danger',
       position: 'bottom',
     });
     await toast.present();
+  }
+
+  /** Alias de compatibilidad con pruebas y consumidores internos existentes. */
+  private async purchaseViaAppleIap(options: PaymentRedirectOptions): Promise<void> {
+    await this.purchaseViaNativeIap(options);
   }
 }
